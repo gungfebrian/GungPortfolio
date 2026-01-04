@@ -55,7 +55,7 @@ const BeyondTheCode = () => {
     ];
 
     return (
-        <section id="experience" className="w-full py-24 px-6 md:px-12 max-w-5xl mx-auto">
+        <section id="experience" className="w-full py-16 md:py-24 px-4 md:px-12 max-w-5xl mx-auto">
             {/* Header */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -64,9 +64,12 @@ const BeyondTheCode = () => {
                 transition={{ duration: 0.6 }}
                 className="text-center mb-16"
             >
-                <h2 className="text-3xl md:text-5xl font-bold mb-4 text-zinc-100 font-display">
+                <h2 className="text-2xl md:text-5xl font-bold mb-3 text-zinc-100 font-display">
                     Beyond the Code
                 </h2>
+                <p className="text-zinc-500 text-sm italic mb-4">
+                    How I operate with people, not just machines.
+                </p>
                 <p className="text-zinc-400 text-sm md:text-base max-w-2xl mx-auto">
                     Technical skills build products, but leadership builds legacies. Here is how I drive impact outside the terminal.
                 </p>
@@ -86,7 +89,7 @@ const BeyondTheCode = () => {
                             transition={{ duration: 0.5, ease: "easeOut" }}
                         >
                             <Card>
-                                <div className="p-6 md:p-8">
+                                <div className="p-4 md:p-8">
                                     {/* Header section with icon and meta */}
                                     <div className="flex items-start gap-4 mb-6">
                                         {/* Icon */}

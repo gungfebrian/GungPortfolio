@@ -32,7 +32,7 @@ const Footer = () => {
     return (
         <footer
             ref={footerRef}
-            className="relative w-full py-32 px-6"
+            className="relative w-full py-20 md:py-32 px-4 md:px-6"
         >
             {/* MAIN CONTENT with Parallax */}
             <div className="relative z-10 flex items-center justify-center">
@@ -50,7 +50,7 @@ const Footer = () => {
                             The Journey Continues
                         </p>
 
-                        <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white font-display mb-10 leading-none">
+                        <h2 className="text-3xl md:text-7xl lg:text-8xl font-bold text-white font-display mb-8 md:mb-10 leading-none">
                             Every project<br />
                             tells a <span className="text-zinc-400 italic">story</span>
                         </h2>
@@ -74,7 +74,7 @@ const Footer = () => {
                         >
                             <Link
                                 href="/contact"
-                                className="group inline-flex items-center gap-3 px-12 py-6 bg-white text-black text-xl font-semibold rounded-full hover:bg-zinc-100 transition-all duration-300 hover:scale-105"
+                                className="group inline-flex items-center gap-2 md:gap-3 px-8 py-4 md:px-12 md:py-6 bg-white text-black text-base md:text-xl font-semibold rounded-full hover:bg-zinc-100 transition-all duration-300 hover:scale-105"
                             >
                                 <span>Let's Work Together</span>
                                 <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />

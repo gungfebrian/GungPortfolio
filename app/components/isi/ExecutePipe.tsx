@@ -43,20 +43,20 @@ const ExecutePipe = () => {
   ];
 
   return (
-    <section id="pipeline" className="relative min-h-screen flex flex-col justify-center py-24 bg-transparent overflow-hidden">
+    <section id="pipeline" className="relative min-h-screen flex flex-col justify-center py-16 md:py-24 bg-transparent overflow-hidden">
 
       {/* --- BACKGROUND AMBIENT GLOW --- */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* --- STATIC HEADER --- */}
         <div className="text-center mb-24">
-          <div className="inline-block px-3 py-1 mb-6 border border-zinc-800 rounded-full bg-zinc-900/50">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Workflow System</span>
-          </div>
-          <h2 className="text-4xl sm:text-6xl font-bold text-white font-display uppercase tracking-tighter mb-6">
+          <p className="text-zinc-500 text-sm uppercase tracking-[0.3em] mb-4">
+            Workflow System
+          </p>
+          <h2 className="text-3xl sm:text-6xl font-bold text-white font-display uppercase tracking-tighter mb-4">
             Execution Pipeline
           </h2>
-          <p className="text-zinc-500 max-w-xl mx-auto text-base md:text-lg leading-relaxed">
+          <p className="text-zinc-500 text-sm italic max-w-xl mx-auto">
             A repeatable process for building reliable systems.
           </p>
         </div>

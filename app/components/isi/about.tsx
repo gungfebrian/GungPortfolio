@@ -18,7 +18,7 @@ import {
 
 const About = () => {
     return (
-        <section id="about" className="relative w-full py-12 px-6 md:px-12 max-w-7xl mx-auto min-h-screen flex items-center overflow-hidden">
+        <section id="about" className="relative w-full py-8 md:py-12 px-4 md:px-12 max-w-7xl mx-auto min-h-screen flex items-center overflow-hidden">
             {/* 3D Background */}
             <Scene3D />
 
@@ -30,7 +30,7 @@ const About = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="relative w-full h-[500px] md:h-[650px] translate-y-6 md:translate-y-12 group"
+                    className="relative w-full h-[400px] md:h-[650px] translate-y-6 md:translate-y-12 group"
                 >
                     {/* Ambient glow */}
                     <div className="absolute -inset-4 bg-gradient-to-br from-white/10 to-zinc-600/20 blur-3xl opacity-50 group-hover:opacity-100 transition-all duration-700"></div>
@@ -100,15 +100,19 @@ const About = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        <h2 className="text-3xl md:text-5xl font-bold text-zinc-100 font-display mb-6">
+                        <h2 className="text-3xl md:text-5xl font-bold text-zinc-100 font-display mb-3">
                             The Hybrid Mindset
                         </h2>
+                        <p className="text-zinc-500 text-sm italic mb-4">
+                            Who I am beyond the projects.
+                        </p>
                         <p className="text-zinc-400 text-base md:text-lg leading-relaxed mb-8">
-                            I don't just write code. I build systems, lead teams, and ship ideas into reality. My philosophy is built on the intersection of three pillars: technical expertise, physical discipline, and global leadership.
+                            I’m a Computer Engineering student focused on building reliable systems
+                            at the intersection of software, embedded hardware, and people. I don’t just write code. I build systems, lead teams, and ship ideas into reality.
                         </p>
 
                         {/* Dual Action Buttons */}
-                        <div className="flex flex-wrap gap-4">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                             <Link
                                 href="/projects"
                                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-100 text-zinc-900 font-medium hover:bg-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
@@ -136,7 +140,7 @@ const About = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-zinc-200 mb-1">Engineering & Systems</h3>
-                                    <p className="text-sm text-zinc-400">I build end to end solutions: software, IoT, and data driven prototypes.</p>
+                                    <p className="text-sm text-zinc-400">Build end to end systems across software, IoT, and data driven prototypes.</p>
                                 </div>
                             </div>
                         </AboutCard>
@@ -148,7 +152,7 @@ const About = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-zinc-200 mb-1">Execution & Discipline</h3>
-                                    <p className="text-sm text-zinc-400">Consistent iteration, measurable progress, and strong habits on and off the screen.</p>
+                                    <p className="text-sm text-zinc-400">Measurable progress and habits built through shipping, testing, and refinement.</p>
                                 </div>
                             </div>
                         </AboutCard>
@@ -160,7 +164,7 @@ const About = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-bold text-zinc-200 mb-1">Global Leader</h3>
-                                    <p className="text-sm text-zinc-400">Comfortable leading, supporting, and coordinating across diverse teams.</p>
+                                    <p className="text-sm text-zinc-400">Comfortable leading, supporting, and coordinating across diverse, cross functional teams.</p>
                                 </div>
                             </div>
                         </AboutCard>

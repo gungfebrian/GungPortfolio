@@ -7,9 +7,10 @@ interface Props {
 	showSearch?: boolean;
 	searchQuery?: string;
 	setSearchQuery?: (query: string) => void;
+	rightLink?: { href: string; label: string };
 }
 
-export const Navigation: React.FC<Props> = ({ showSearch, searchQuery, setSearchQuery }) => {
+export const Navigation: React.FC<Props> = ({ showSearch, searchQuery, setSearchQuery, rightLink = { href: "/contact", label: "Contact" } }) => {
 	const ref = useRef<HTMLElement>(null);
 	const [isIntersecting, setIntersecting] = useState(true);
 
@@ -69,10 +70,10 @@ export const Navigation: React.FC<Props> = ({ showSearch, searchQuery, setSearch
 							</div>
 						)}
 						<Link
-							href="/contact"
+							href={rightLink.href}
 							className="duration-200 text-zinc-400 hover:text-zinc-100 focus-visible:text-zinc-100 focus-visible:outline-none rounded px-2 py-1 -mx-2 -my-1"
 						>
-							Contact
+							{rightLink.label}
 						</Link>
 					</div>
 

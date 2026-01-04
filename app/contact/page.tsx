@@ -1,6 +1,7 @@
 "use client";
 import { Github, Mail, Linkedin, Instagram } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Navigation } from "../components/nav";
 
 const socials = [
@@ -30,54 +31,149 @@ const socials = [
 	},
 ];
 
+// Animation variants
+const containerVariants = {
+	hidden: { opacity: 0 },
+	visible: {
+		opacity: 1,
+		transition: {
+			staggerChildren: 0.1,
+			delayChildren: 0.3,
+		},
+	},
+};
+
+const cardVariants = {
+	hidden: {
+		opacity: 0,
+		y: 30,
+		scale: 0.95,
+	},
+	visible: {
+		opacity: 1,
+		y: 0,
+		scale: 1,
+		transition: {
+			duration: 0.6,
+			ease: [0.22, 1, 0.36, 1], // Apple ease
+		},
+	},
+};
+
+const headerVariants = {
+	hidden: { opacity: 0, y: 20 },
+	visible: {
+		opacity: 1,
+		y: 0,
+		transition: {
+			duration: 0.7,
+			ease: [0.22, 1, 0.36, 1],
+		},
+	},
+};
+
 export default function Contact() {
 	return (
-		<div className="bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
-			<Navigation />
+		<div className="bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0 min-h-screen">
+			<Navigation rightLink={{ href: "/projects", label: "Projects" }} />
 			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto pt-8">
 				<div className="w-full max-w-6xl mx-auto mt-32 sm:mt-0">
-					{/* Header Section */}
-					<div className="text-center mb-16">
-						<h1 className="text-4xl md:text-6xl font-bold text-zinc-100 font-display mb-4">
+					{/* Header Section with animation */}
+					<motion.div
+						className="text-center mb-16"
+						initial="hidden"
+						animate="visible"
+						variants={headerVariants}
+					>
+						<motion.p
+							className="text-zinc-500 text-sm uppercase tracking-[0.3em] mb-4"
+							initial={{ opacity: 0, y: 10 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+						>
+							Get in Touch
+						</motion.p>
+						<motion.h1
+							className="text-4xl md:text-6xl font-bold text-zinc-100 font-display mb-4"
+							initial={{ opacity: 0, y: 20 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+						>
 							Let's Connect
-						</h1>
-						<p className="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+						</motion.h1>
+						<motion.p
+							className="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
+							initial={{ opacity: 0, y: 15 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+						>
 							Open to opportunities, internships, research collaboration. Choose your preferred platform below.
-						</p>
-					</div>
+						</motion.p>
+					</motion.div>
 
-					{/* Social Cards Grid - Original tall design */}
-					<div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-						{socials.map((s) => (
-							<Link
+					{/* Social Cards Grid with staggered animation */}
+					<motion.div
+						className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+						variants={containerVariants}
+						initial="hidden"
+						animate="visible"
+					>
+						{socials.map((s, index) => (
+							<motion.div
 								key={s.label}
-								href={s.href}
-								target="_blank"
-								className="group relative flex flex-col items-center gap-4 p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:bg-zinc-900 hover:border-zinc-700 transition-all duration-300 md:gap-8 md:py-24 lg:pb-48 md:p-16"
+								variants={cardVariants}
+								whileHover={{
+									y: -8,
+									scale: 1.02,
+									transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+								}}
 							>
-								<span
-									className="absolute w-px h-2/3 bg-gradient-to-b from-zinc-500 via-zinc-500/50 to-transparent group-hover:via-zinc-400"
-									aria-hidden="true"
-								/>
-								<span className="relative z-10 flex items-center justify-center w-12 h-12 text-sm duration-300 border rounded-full text-zinc-400 group-hover:text-zinc-100 group-hover:bg-zinc-800 border-zinc-600 bg-zinc-900 group-hover:border-zinc-500 shadow-lg group-hover:shadow-xl">
-									{s.icon}
-								</span>{" "}
-								<div className="z-10 flex flex-col items-center">
-									<span className="text-xl font-medium duration-300 lg:text-2xl text-zinc-300 group-hover:text-white font-display">
-										{s.handle}
-									</span>
-									<span className="mt-4 text-sm text-center duration-300 text-zinc-500 group-hover:text-zinc-400">
-										{s.label}
-									</span>
-								</div>
-							</Link>
-						))}
-					</div>
+								<Link
+									href={s.href}
+									target="_blank"
+									className="group relative flex flex-col items-center gap-4 p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:bg-zinc-900 hover:border-zinc-600 transition-all duration-300 md:gap-8 md:py-24 lg:pb-48 md:p-16 h-full"
+								>
+									{/* Animated gradient line */}
+									<motion.span
+										className="absolute w-px h-2/3 bg-gradient-to-b from-zinc-500 via-zinc-500/50 to-transparent"
+										aria-hidden="true"
+										initial={{ scaleY: 0, opacity: 0 }}
+										animate={{ scaleY: 1, opacity: 1 }}
+										transition={{ duration: 0.8, delay: 0.4 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+										style={{ originY: 0 }}
+									/>
 
-					{/* Footer Note */}
-					<div className="text-center mt-12 text-sm text-zinc-600">
+									{/* Icon with pulse effect on hover */}
+									<motion.span
+										className="relative z-10 flex items-center justify-center w-12 h-12 text-sm border rounded-full text-zinc-400 group-hover:text-zinc-100 group-hover:bg-zinc-800 border-zinc-600 bg-zinc-900 group-hover:border-zinc-500 shadow-lg group-hover:shadow-xl transition-all duration-300"
+										whileHover={{ scale: 1.1 }}
+										transition={{ type: "spring", stiffness: 400, damping: 20 }}
+									>
+										{s.icon}
+									</motion.span>
+
+									<div className="z-10 flex flex-col items-center">
+										<span className="text-xl font-medium lg:text-2xl text-zinc-300 group-hover:text-white font-display transition-colors duration-300">
+											{s.handle}
+										</span>
+										<span className="mt-4 text-sm text-center text-zinc-500 group-hover:text-zinc-400 transition-colors duration-300">
+											{s.label}
+										</span>
+									</div>
+								</Link>
+							</motion.div>
+						))}
+					</motion.div>
+
+					{/* Footer Note with fade in */}
+					<motion.div
+						className="text-center mt-12 text-sm text-zinc-600"
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ duration: 0.6, delay: 0.8 }}
+					>
 						<p>Response time: Usually within 24 hours</p>
-					</div>
+					</motion.div>
 				</div>
 			</div>
 		</div>
