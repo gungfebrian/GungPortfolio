@@ -1,0 +1,60 @@
+---
+title: SKIPY - 3 DOF Robotic Arm
+description: A 3 DOF robotic arm that enables intuitive motion programming through a teach and repeat web interface, allowing users to control and sequence movements directly from a browser without complex setup.
+date: "2025-05-18"
+published: true
+image: /skipY.png
+tags:
+  - "IoT"
+  - "ESP32"
+  - "C++"
+  - "Robotics"
+  - "Embedded Systems"
+status: "Completed"
+platform: "IoT & Embedded"
+---
+
+# The Mission
+
+For this project, I wanted to explore the fundamentals of robotics and kinematics. I challenged myself to build not just the robot, but also an intuitive way for anyone to control it. The result is SKIPY, a 3 DOF Degrees of Freedom robotic arm that can be programmed through a simple local host web interface.
+
+<div className="my-8">
+  <Image 
+    src="/Gambar/skippy.png" 
+    alt="Monsta Can UI/UX" 
+    width={1920} 
+    height={1080} 
+    className="rounded-xl border border-zinc-800 shadow-2xl" 
+  />
+  <p className="text-center text-sm text-zinc-500 mt-4"></p>
+</div>
+
+---
+
+## Hardware Specs
+
+I engineered the power delivery system to handle high current spikes from the servos, ensuring smooth operation without brownouts.
+
+| Component | Specification | Role |
+| :--- | :--- | :--- |
+| **Microcontroller** | ESP32 | Web Server & Kinematics Engine |
+| **Actuators** | 4x SG90 Servos | 3 DOF Movement + 1 Gripper |
+| **Power Storage** | 2x 18650 Li-ion Batteries | High capacity power source |
+| **Regulation** | XL4006 Step Down | Stable 5V output |
+| **Stability** | 1000µF Capacitor | Smoothing voltage spikes |
+| **Display** | OLED 64x128 | Status & Personality Interface |
+
+---
+
+## Engineering The Logic
+
+SKIPY features a 3-DOF architecture driven by 4 servos: three control the spatial positioning (Base, Shoulder, Elbow) and one actuates the Gripper.
+
+The OLED screen acts as a face, giving the robot personality while providing system status feedback.
+
+### Teach and Repeat
+
+The core of this project was the user experience. I designed a web controller centered around a "teach and repeat" workflow.
+
+* **Intuitive Workflow:** The interface provides actions like Record, Add Point, and Play.
+* **Programming:** A user can program the arm simply by moving it to a position using sliders and saving that point, creating a sequence step by step.

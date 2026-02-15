@@ -1,0 +1,69 @@
+# =====================================
+# Dependencies
+# =====================================
+node_modules/
+.pnp/
+.pnp.js
+
+# =====================================
+# Build / Output
+# =====================================
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+
+# =====================================
+# Environment & Secrets (CRITICAL)
+# =====================================
+.env
+.env.*
+!.env.example
+
+# Certificates / keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Common credential filenames
+*credentials*.json
+*serviceAccount*.json
+apikey*
+secrets.*
+
+# =====================================
+# Logs / Temp / Cache
+# =====================================
+*.log
+*.tmp
+*.cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =====================================
+# OS / Editor
+# =====================================
+.DS_Store
+.idea/
+.vscode/
+
+# =====================================
+# Vercel
+# =====================================
+.vercel
+
+# =====================================
+# TypeScript
+# =====================================
+*.tsbuildinfo
+next-env.d.ts
+
+# =====================================
+# Contentlayer
+# =====================================
+.contentlayer
