@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import RevealTextScroll from '../RevealTextScroll';
 
 const milestones = [
     {
@@ -86,23 +87,28 @@ function Milestone({ milestone, index }: { milestone: typeof milestones[0], inde
                     {milestone.year}
                 </motion.span>
 
-                <motion.h3
-                    className="text-xl md:text-3xl font-bold text-white font-display mb-3"
-                    initial={{ opacity: 0, x: isLeft ? 30 : -30, filter: "blur(6px)" }}
-                    animate={isInView ? { opacity: 1, x: 0, filter: "blur(0px)" } : { opacity: 0, x: isLeft ? 30 : -30, filter: "blur(6px)" }}
-                    transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {milestone.title}
-                </motion.h3>
+                <h3 className="text-xl md:text-3xl font-bold text-white font-display mb-3 min-h-[1.2em]">
+                    <RevealTextScroll
+                        text={milestone.title}
+                        revealStart={0.95}
+                        revealEnd={0.5}
+                        edgePct={0}
+                        effect="typewriter"
+                        className="inline-block"
+                    />
+                </h3>
 
-                <motion.p
-                    className="text-zinc-400 text-base mb-4 leading-relaxed"
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-                    transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {milestone.description}
-                </motion.p>
+                <div className="text-zinc-400 text-base mb-4 leading-relaxed min-h-[3em]">
+                    <RevealTextScroll
+                        text={milestone.description}
+                        revealStart={0.9}
+                        revealEnd={0.4}
+                        edgePct={0}
+                        effect="typewriter"
+                        showCaret
+                        className="inline"
+                    />
+                </div>
 
                 <motion.p
                     className={`text-zinc-300 text-sm italic ${isLeft ? 'border-l-2 md:border-l-0 md:border-r-2 border-zinc-700 pl-4 md:pr-4 md:pl-0' : 'border-l-2 border-zinc-700 pl-4'}`}
@@ -164,6 +170,7 @@ export default function Journey() {
                         transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
                     >
                         My Journey
+
                     </motion.h2>
                     <motion.p
                         className="text-zinc-500 text-sm italic"

@@ -147,7 +147,7 @@ const ColophonPanel = () => (
                 Designed & built with purpose
             </h3>
             <p className="text-zinc-500 text-xs md:text-base max-w-lg mx-auto mb-6 md:mb-8 leading-relaxed">
-                Crafted with Next.js, Framer Motion, and Tailwind CSS. 
+                Crafted with Next.js, Framer Motion, and Tailwind CSS.
             </p>
             <div className="flex items-center justify-center gap-2 md:gap-3 text-zinc-700 text-xs font-mono">
                 <span>©</span>
@@ -252,7 +252,7 @@ const DesktopLayout = () => {
                             The Journey Continues
                         </p>
                         <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white font-display leading-none">
-                            Every project
+                            Every project<br className="md:hidden" /> <b/>
                             tells a <span className="text-zinc-400 ">story</span>
                         </h2>
                     </TextFadeOnScroll>

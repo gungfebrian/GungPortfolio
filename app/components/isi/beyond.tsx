@@ -40,7 +40,7 @@ const experiences = [
             "Maintained Raspberry Pi prototypes and updated technical troubleshooting guides.",
         ],
         icon: Cpu,
-        accent: "from-blue-400/15 to-blue-600/5",
+        accent: "from-emerald-400/15 to-emerald-600/5",
         accentBorder: "rgba(96,165,250,0.25)",
     },
     {
@@ -55,7 +55,7 @@ const experiences = [
             "Executed social impact projects for community engagement.",
         ],
         icon: AIESECLogo,
-        accent: "from-emerald-400/15 to-emerald-600/5",
+        accent: "from-blue-400/15 to-blue-600/5",
         accentBorder: "rgba(52,211,153,0.25)",
     },
     {
@@ -98,6 +98,8 @@ const SwipeCard = ({
         const d = v - index;
         if (d < -1) return 650;
         if (d < 0) return d * -650;
+        // Keep last card at 0 once active, so it doesn't drift up
+        if (index === 3) return 0;
         return d * -30;
     });
 
@@ -168,17 +170,17 @@ const SwipeCard = ({
                     className={`absolute top-0 left-0 right-0 h-24 bg-gradient-to-b ${exp.accent} to-transparent pointer-events-none`}
                 />
 
-                <div className="relative p-6 md:p-10">
+                <div className="relative p-5 md:p-10">
                     {/* Top row: Number + Title + Icon (far right) */}
-                    <div className="flex items-start justify-between mb-6">
+                    <div className="flex items-start justify-between mb-4 md:mb-6">
                         {/* Left: Number + Title info */}
-                        <div className="flex items-start gap-4 flex-1 min-w-0">
+                        <div className="flex items-start gap-3 md:gap-4 flex-1 min-w-0">
                             {/* Number badge */}
-                            <div className="flex flex-col items-center gap-2 pt-1">
-                                <span className="text-3xl md:text-4xl font-black text-zinc-700/60 font-mono leading-none tracking-tighter select-none">
+                            <div className="flex flex-col items-center gap-1.5 md:gap-2 pt-1">
+                                <span className="text-2xl md:text-4xl font-black text-zinc-700/60 font-mono leading-none tracking-tighter select-none">
                                     {exp.num}
                                 </span>
-                                <div className="w-[1px] h-8 bg-gradient-to-b from-zinc-700/40 to-transparent" />
+                                <div className="w-[1px] h-6 md:h-8 bg-gradient-to-b from-zinc-700/40 to-transparent" />
                             </div>
 
                             {/* Title + Org */}
@@ -186,23 +188,23 @@ const SwipeCard = ({
                                 <h3 className="text-lg md:text-2xl font-bold text-zinc-100 font-display leading-tight">
                                     {exp.role}
                                 </h3>
-                                <p className="text-zinc-500 text-sm mt-1">
+                                <p className="text-zinc-500 text-xs md:text-sm mt-0.5 md:mt-1">
                                     {exp.organization}
                                 </p>
-                                <span className="inline-block text-zinc-500 font-mono text-[11px] px-2.5 py-1 bg-zinc-800/60 rounded-md border border-zinc-700/30 mt-2">
+                                <span className="inline-block text-zinc-500 font-mono text-[10px] md:text-[11px] px-2 py-0.5 md:px-2.5 md:py-1 bg-zinc-800/60 rounded-md border border-zinc-700/30 mt-2">
                                     {exp.period}
                                 </span>
                             </div>
                         </div>
 
                         {/* Right: Icon (top-right like reference) */}
-                        <div className="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-zinc-800/50 border border-zinc-700/40 flex items-center justify-center ml-6">
-                            <IconComponent className="w-7 h-7 md:w-8 md:h-8 text-zinc-400" />
+                        <div className="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-zinc-700/40 flex items-center justify-center ml-4 md:ml-6">
+                            <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-zinc-400" />
                         </div>
                     </div>
 
                     {/* Content */}
-                    <div className="pl-12 md:pl-14">
+                    <div className="pl-10 md:pl-14">
                         {exp.description ? (
                             <p className="text-zinc-400 text-sm md:text-base leading-relaxed">
                                 {exp.description}
@@ -261,17 +263,17 @@ const BeyondTheCode = () => {
             <div className="sticky top-0 h-screen flex flex-col items-center px-4 md:px-8">
 
                 {/* ── HEADER — centered above cards, text fade on scroll ── */}
-                <div className="w-full max-w-5xl pt-24 md:pt-32 pb-2 md:pb-4 text-center flex-shrink-0 z-20">
+                <div className="w-full max-w-5xl pt-32 pb-2 md:pb-4 text-center flex-shrink-0 z-20">
                     <TextFadeOnScroll
-                        className="mb-6"
+                        className="mb-4 md:mb-6"
                         revealStart={0.95}
                         revealEnd={0.65}
                         edgePct={30}
                         blur
-                        blurPx={10}
-                        offsetY={30}
+                        blurPx={6}
+                        offsetY={20}
                     >
-                        <h2 className="text-6xl md:text-8xl font-bold text-white tracking-tighter">
+                        <h2 className="text-4xl md:text-8xl font-bold text-white tracking-tighter">
                             Beyond{" "}
                             <span className="text-zinc-500">the</span>{" "}
                             Code

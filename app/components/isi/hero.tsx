@@ -177,9 +177,9 @@ export default function Hero() {
 
             {/* ── Scroll indicator ── */}
             <motion.div
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 z-20"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                className="absolute bottom-6 left-1/2 flex flex-col items-center gap-2.5 z-20"
+                initial={{ opacity: 0, y: 20, x: "-50%" }}
+                animate={{ opacity: 1, y: 0, x: "-50%" }}
                 transition={{ delay: 1.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ opacity: scrollIndOpacity }}
             >
