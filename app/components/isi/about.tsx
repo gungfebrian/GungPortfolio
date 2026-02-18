@@ -49,17 +49,17 @@ const About = () => {
                 <Scene3D />
             </motion.div>
 
-            {/* ── Massive watermark "ABOUT" ── */}
+            {/* ── Massive watermark "GUNG" (Filled style, better fit) ── */}
             <motion.div
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] pointer-events-none select-none"
                 style={{ y: watermarkY }}
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 0.03 }}
+                whileInView={{ opacity: 0.04 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.5, delay: 0.3 }}
             >
-                <span className="text-[28vw] font-display font-black text-white leading-none tracking-tighter whitespace-nowrap">
-                    ABOUT
+                <span className="text-[18vw] md:text-[20vw] font-display font-black text-white leading-none tracking-tighter whitespace-nowrap">
+                    ABCDEFG
                 </span>
             </motion.div>
 

@@ -252,7 +252,7 @@ const DesktopLayout = () => {
                             The Journey Continues
                         </p>
                         <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white font-display leading-none">
-                            Every project<br className="md:hidden" /> <b/>
+                            Every project<br className="md:hidden" /> <b />
                             tells a <span className="text-zinc-400 ">story</span>
                         </h2>
                     </TextFadeOnScroll>
@@ -286,9 +286,8 @@ const MobileLayout = () => (
             <p className="text-zinc-600 text-[10px] uppercase tracking-[0.5em] mb-4">
                 The Journey Continues
             </p>
-            <h2 className="text-3xl font-bold text-white font-display leading-tight">
-                Every project<br />
-                tells a <span className="text-zinc-400 italic">story</span>
+            <h2 className="text-3xl font-bold text-white font-display leading-tight whitespace-nowrap tracking-tighter">
+                Every project tells a <span className="text-zinc-400">story</span>
             </h2>
         </TextFadeOnScroll>
 
