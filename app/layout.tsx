@@ -1,8 +1,8 @@
-import "../global.css";
+import "./globals.css";
 import { Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
-import { Analytics } from "./components/analytics";
+import { Analytics } from "@/components/Analytics";
 import ClientLayout from "./client-layout";
 
 export const metadata: Metadata = {
@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 		default: "Gung Febrian |  Portofolio",
 		template: "%s | Gung Febrian",
 	},
-	description: "Portfolio of Gung Febrian: Computer Engineering Student",
+	description: "Portfolio of Gung Febrian",
 	openGraph: {
 		title: "Gung Febrian",
 		description:
 			"Portfolio of Gung Febrian: Computer Engineering Student",
-		url: "https://gungfebrian.site/", // REMINDER: Update this to your live domain!
-		siteName: "Gung Febrian Portfolio",
+		url: "https://gungfebrian.site/", 
+		siteName: "Gung Portfolio",
 		images: [
 			{
 				url: "/og.png",

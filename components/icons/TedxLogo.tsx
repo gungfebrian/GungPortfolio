@@ -4,7 +4,7 @@ export const TEDxLogo = ({ className }: { className?: string }) => {
     return (
         <div className="w-full h-full flex items-center justify-center p-2">
             <Image
-                src="/Gambar/tedx.png"
+                src="/images/projects/tedx.png"
                 alt="TEDx"
                 width={40}
                 height={40}

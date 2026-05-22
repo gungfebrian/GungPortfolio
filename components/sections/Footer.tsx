@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Github, Linkedin, Instagram, Mail, ArrowRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion';
-import { TextFadeOnScroll } from '@/app/components/TextFadeOnScroll';
+import { TextFadeOnScroll } from '@/components/ui/TextFadeOnScroll';
 
 const socials = [
     { icon: <Github className="w-5 h-5" />, href: "https://github.com/gungfebrian", label: "GitHub" },

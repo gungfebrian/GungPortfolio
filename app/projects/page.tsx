@@ -2,9 +2,9 @@
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { allProjects } from "contentlayer/generated";
-import { Navigation } from "../components/nav";
-import { Card } from "../components/card";
-import { Article } from "./article";
+import { Navigation } from "@/components/Nav";
+import { Card } from "@/components/ui/Card";
+import { Article } from "@/components/ui/Article";
 import { Eye, Cpu, Terminal, Activity, ArrowUp, Search, X } from "lucide-react";
 import { motion } from "framer-motion";
 

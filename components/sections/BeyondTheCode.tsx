@@ -8,10 +8,10 @@ import {
     MotionValue,
 } from "framer-motion";
 import { Cpu } from "lucide-react";
-import { TextFadeOnScroll } from "@/app/components/TextFadeOnScroll";
-import { RealAppleLogo } from "../icons/apple-logo";
-import { TEDxLogo } from "../icons/tedx-logo";
-import { AIESECLogo } from "../icons/aiesec-logo";
+import { TextFadeOnScroll } from "@/components/ui/TextFadeOnScroll";
+import { RealAppleLogo } from "@/components/icons/AppleLogo";
+import { TEDxLogo } from "@/components/icons/TedxLogo";
+import { AIESECLogo } from "@/components/icons/AiesecLogo";
 
 /* ═══════════════════════════════════════════
    DATA

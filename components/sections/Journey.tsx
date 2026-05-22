@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
-import RevealTextScroll from '../RevealTextScroll';
+import RevealTextScroll from '@/components/ui/RevealTextScroll';
 
 const milestones = [
     {

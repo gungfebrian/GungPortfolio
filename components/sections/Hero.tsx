@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import Particles from "../particles";
+import Particles from "@/components/ui/Particles";
 import { ArrowDown } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring, useMotionTemplate } from "framer-motion";
 import { useRef } from "react";

@@ -2,7 +2,7 @@
 import { Github, Mail, Linkedin, Instagram } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Navigation } from "../components/nav";
+import { Navigation } from "@/components/Nav";
 
 const socials = [
 	{

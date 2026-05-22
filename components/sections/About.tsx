@@ -4,10 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { Card } from '../card';
+import { Card } from '@/components/ui/Card';
 import { Download, FolderOpen, ArrowUpRight, Cpu, Activity, Globe } from "lucide-react";
 
-const Scene3D = dynamic(() => import("../3d/Scene3D"), { ssr: false });
+const Scene3D = dynamic(() => import("@/components/3d/Scene3D"), { ssr: false });
 
 const stats = [
     { value: "10+", label: "Projects Shipped" },
@@ -86,7 +86,7 @@ const About = () => {
                         <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
                             <div className="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700">
                                 <Image
-                                    src="/Untitled.png"
+                                    src="/images/profile/Untitled.png"
                                     alt="Gung Febrian"
                                     fill
                                     className="object-cover object-top"

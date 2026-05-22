@@ -18,7 +18,7 @@ import {
   Cpu,
   ArrowUpRight
 } from "lucide-react";
-import { Mdx } from "@/app/components/mdx";
+import { Mdx } from "@/components/ui/Mdx";
 import { ReportView } from "./view";
 
 type Props = {

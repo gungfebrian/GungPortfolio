@@ -9,12 +9,12 @@ import {
   Mail,
   ArrowUp,
 } from "lucide-react";
-import Hero from "./components/isi/hero";
-import About from "./components/isi/about";
-import Journey from "./components/isi/journey";
-import ExecutePipe from "./components/isi/ExecutePipe";
-import BeyondTheCode from "./components/isi/beyond";
-import Footer from "./components/isi/footer";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Journey from "@/components/sections/Journey";
+import ExecutePipe from "@/components/sections/ExecutePipe";
+import BeyondTheCode from "@/components/sections/BeyondTheCode";
+import Footer from "@/components/sections/Footer";
 
 const navigation = [
   { name: "Home", href: "#home", icon: <HomeIcon className="w-5 h-5" /> },
