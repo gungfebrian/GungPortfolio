@@ -67,7 +67,8 @@ export const Project = defineDocumentType(() => ({
 		highlights: {
 			type: "list",
 			of: { type: "string" },
-			description: "Key metrics/achievements (e.g., '300% faster', '95% accuracy')",
+			description:
+				"Key metrics/achievements (e.g., '300% faster', '95% accuracy')",
 		},
 	},
 	computedFields,

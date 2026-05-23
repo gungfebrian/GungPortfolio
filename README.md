@@ -14,10 +14,10 @@ Animations: Framer Motion
 
 Content: Contentlayer 
 
-🏗 Key Projects Showcase
+ Key Projects Showcase
 This repository includes detailed write ups in MDX for my core engineering achievements
 
-⚡️ Running Locally
+ Running Locally
 You can clone and run this project immediately:
 Clone the repository:
 git clone [https://github.com/gungfebrian/GungPortfolio.git](https://github.com/gungfebrian/GungPortfolio.git)

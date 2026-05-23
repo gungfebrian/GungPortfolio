@@ -10,7 +10,12 @@ interface Props {
 	rightLink?: { href: string; label: string };
 }
 
-export const Navigation: React.FC<Props> = ({ showSearch, searchQuery, setSearchQuery, rightLink = { href: "/contact", label: "Contact" } }) => {
+export const Navigation: React.FC<Props> = ({
+	showSearch,
+	searchQuery,
+	setSearchQuery,
+	rightLink = { href: "/contact", label: "Contact" },
+}) => {
 	const ref = useRef<HTMLElement>(null);
 	const [isIntersecting, setIntersecting] = useState(true);
 
@@ -27,16 +32,19 @@ export const Navigation: React.FC<Props> = ({ showSearch, searchQuery, setSearch
 	return (
 		<header ref={ref}>
 			<div
-				className={`fixed inset-x-0 top-0 z-50 backdrop-blur  duration-200 border-b  ${isIntersecting
-					? "bg-zinc-900/0 border-transparent"
-					: "bg-zinc-900/500 border-zinc-800 "
-					}`}
+				className={`fixed inset-x-0 top-0 z-50 backdrop-blur  duration-200 border-b  ${
+					isIntersecting
+						? "bg-zinc-900/0 border-transparent"
+						: "bg-zinc-900/80 border-zinc-800 backdrop-blur-md"
+				}`}
 			>
 				<div className="container flex flex-row-reverse items-center justify-between p-6 mx-auto">
 					<div className="flex justify-between gap-8 items-center">
 						{showSearch && setSearchQuery && (
 							<div className="relative w-full md:w-64 group mr-2 md:mr-4">
-								<label htmlFor="project-search" className="sr-only">Search projects</label>
+								<label htmlFor="project-search" className="sr-only">
+									Search projects
+								</label>
 								<div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
 									<Search className="w-4 h-4 text-zinc-500 group-focus-within:text-zinc-300 transition-colors" />
 								</div>

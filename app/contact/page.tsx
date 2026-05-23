@@ -2,7 +2,7 @@
 import { Github, Mail, Linkedin, Instagram } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Navigation } from "../components/nav";
+import { Navigation } from "@/components/Nav";
 
 const socials = [
 	{
@@ -89,7 +89,11 @@ export default function Contact() {
 							className="text-zinc-500 text-xs sm:text-sm uppercase tracking-[0.3em] mb-3"
 							initial={{ opacity: 0, y: 10 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+							transition={{
+								duration: 0.5,
+								delay: 0.1,
+								ease: [0.22, 1, 0.36, 1],
+							}}
 						>
 							Get in Touch
 						</motion.p>
@@ -97,7 +101,11 @@ export default function Contact() {
 							className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-100 font-display mb-3"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+							transition={{
+								duration: 0.6,
+								delay: 0.15,
+								ease: [0.22, 1, 0.36, 1],
+							}}
 						>
 							Let's Connect
 						</motion.h1>
@@ -105,9 +113,14 @@ export default function Contact() {
 							className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed"
 							initial={{ opacity: 0, y: 15 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+							transition={{
+								duration: 0.6,
+								delay: 0.25,
+								ease: [0.22, 1, 0.36, 1],
+							}}
 						>
-							Open to opportunities, internships, research collaboration. Choose your preferred platform below.
+							Open to opportunities, internships, research collaboration. Choose
+							your preferred platform below.
 						</motion.p>
 					</motion.div>
 
@@ -125,7 +138,7 @@ export default function Contact() {
 								whileHover={{
 									y: -6,
 									scale: 1.02,
-									transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+									transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
 								}}
 							>
 								<Link
@@ -139,7 +152,11 @@ export default function Contact() {
 										aria-hidden="true"
 										initial={{ scaleY: 0, opacity: 0 }}
 										animate={{ scaleY: 1, opacity: 1 }}
-										transition={{ duration: 0.8, delay: 0.4 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+										transition={{
+											duration: 0.8,
+											delay: 0.4 + index * 0.1,
+											ease: [0.22, 1, 0.36, 1],
+										}}
 										style={{ originY: 0 }}
 									/>
 

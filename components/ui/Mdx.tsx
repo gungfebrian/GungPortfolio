@@ -10,17 +10,17 @@ function clsx(...args: any) {
 
 // Custom YouTube Component
 function YouTube({ id }: { id: string }) {
-  return (
-    <div className="relative w-full my-8 overflow-hidden rounded-xl border border-zinc-800 shadow-2xl aspect-video">
-      <iframe
-        src={`https://www.youtube.com/embed/${id}`}
-        title="YouTube video player"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="absolute top-0 left-0 w-full h-full"
-      />
-    </div>
-  );
+	return (
+		<div className="relative w-full my-8 overflow-hidden rounded-xl border border-zinc-800 shadow-2xl aspect-video">
+			<iframe
+				src={`https://www.youtube.com/embed/${id}`}
+				title="YouTube video player"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+				allowFullScreen
+				className="absolute top-0 left-0 w-full h-full"
+			/>
+		</div>
+	);
 }
 
 const components = {
@@ -89,22 +89,28 @@ const components = {
 	),
 	p: ({ className, ...props }) => (
 		<p
-			className={clsx("leading-7 [&:not(:first-child)]:mt-6 text-zinc-400", className)}
+			className={clsx(
+				"leading-7 [&:not(:first-child)]:mt-6 text-zinc-400",
+				className,
+			)}
 			{...props}
 		/>
 	),
-    // Added specific color for bold text so it isn't black
-    strong: ({ className, ...props }) => (
-        <strong
-            className={clsx("font-bold text-zinc-100", className)}
-            {...props}
-        />
-    ),
+	// Added specific color for bold text so it isn't black
+	strong: ({ className, ...props }) => (
+		<strong className={clsx("font-bold text-zinc-100", className)} {...props} />
+	),
 	ul: ({ className, ...props }) => (
-		<ul className={clsx("my-6 ml-6 list-disc text-zinc-400", className)} {...props} />
+		<ul
+			className={clsx("my-6 ml-6 list-disc text-zinc-400", className)}
+			{...props}
+		/>
 	),
 	ol: ({ className, ...props }) => (
-		<ol className={clsx("my-6 ml-6 list-decimal text-zinc-400", className)} {...props} />
+		<ol
+			className={clsx("my-6 ml-6 list-decimal text-zinc-400", className)}
+			{...props}
+		/>
 	),
 	li: ({ className, ...props }) => (
 		<li className={clsx("mt-2 text-zinc-400", className)} {...props} />
@@ -184,7 +190,7 @@ const components = {
 		/>
 	),
 	Image,
-    YouTube,
+	YouTube,
 };
 
 interface MdxProps {
