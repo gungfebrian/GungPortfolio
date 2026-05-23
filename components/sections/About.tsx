@@ -72,9 +72,7 @@ const About = () => {
 				viewport={{ once: true }}
 				transition={{ duration: 1.5, delay: 0.3 }}
 			>
-				<span className="text-[25vw] font-display font-black text-white leading-none tracking-tighter whitespace-nowrap">
-					GUNG
-				</span>
+				
 			</motion.div>
 
 			<div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
