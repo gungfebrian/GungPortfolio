@@ -13,9 +13,8 @@ export const metadata: Metadata = {
 	description: "Portfolio of Gung Febrian",
 	openGraph: {
 		title: "Gung Febrian",
-		description:
-			"Portfolio of Gung Febrian: Computer Engineering Student",
-		url: "https://gungfebrian.site/", 
+		description: "Portfolio of Gung Febrian: Computer Engineering Student",
+		url: "https://gungfebrian.site/",
 		siteName: "Gung Portfolio",
 		images: [
 			{

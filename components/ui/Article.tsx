@@ -38,19 +38,31 @@ export const Article: React.FC<Props> = ({ project, views }) => {
 				}}
 				style={{ transformStyle: "preserve-3d", willChange: "transform" }}
 			>
-
 				{/* Background card */}
-				<div className="absolute inset-0 rounded-[32px] bg-gradient-to-br from-zinc-900/80 to-zinc-900/60 backdrop-blur-xl border-2 border-zinc-800/50 group-hover/article:from-zinc-900/90 group-hover/article:to-zinc-900/70 group-hover/article:border-zinc-700/70 group-hover/article:shadow-2xl group-hover/article:shadow-black/60 transition-all duration-500" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }} />
+				<div
+					className="absolute inset-0 rounded-[32px] bg-gradient-to-br from-zinc-900/80 to-zinc-900/60 backdrop-blur-xl border-2 border-zinc-800/50 group-hover/article:from-zinc-900/90 group-hover/article:to-zinc-900/70 group-hover/article:border-zinc-700/70 group-hover/article:shadow-2xl group-hover/article:shadow-black/60 transition-all duration-500"
+					style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}
+				/>
 
 				{/* Hover glow */}
-				<div className="absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/0 via-white/0 to-white/5 opacity-0 group-hover/article:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }} />
+				<div
+					className="absolute inset-0 rounded-[32px] bg-gradient-to-br from-white/0 via-white/0 to-white/5 opacity-0 group-hover/article:opacity-100 transition-opacity duration-500 pointer-events-none"
+					style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}
+				/>
 
 				{/* Content */}
 				<div className="relative h-full flex flex-col p-8 justify-between">
-
 					{/* Image - cleaner expansion */}
-					<div className="relative w-full h-48 md:h-56 group-hover/article:h-52 md:group-hover/article:h-64 transition-all duration-500" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}>
-						<div className="relative w-full h-full rounded-xl overflow-hidden border-2 border-zinc-700/50 group-hover/article:border-zinc-600/70 transition-all duration-500 shadow-lg group-hover/article:shadow-xl" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}>
+					<div
+						className="relative w-full h-48 md:h-56 group-hover/article:h-52 md:group-hover/article:h-64 transition-all duration-500"
+						style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}
+					>
+						<div
+							className="relative w-full h-full rounded-xl overflow-hidden border-2 border-zinc-700/50 group-hover/article:border-zinc-600/70 transition-all duration-500 shadow-lg group-hover/article:shadow-xl"
+							style={{
+								transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+							}}
+						>
 							{project.image ? (
 								<>
 									<Image
@@ -58,7 +70,9 @@ export const Article: React.FC<Props> = ({ project, views }) => {
 										alt={project.title}
 										fill
 										className="object-cover transition-all duration-700 group-hover/article:scale-105 group-hover/article:brightness-110 group-hover/article:saturate-110"
-										style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}
+										style={{
+											transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+										}}
 									/>
 									<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent transition-opacity duration-400" />
 								</>
@@ -74,19 +88,35 @@ export const Article: React.FC<Props> = ({ project, views }) => {
 							<div className="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-1.5">
 								<Eye className="w-3.5 h-3.5 text-zinc-300" />
 								<span className="text-xs font-medium text-zinc-300">
-									{Intl.NumberFormat("en-US", { notation: "compact" }).format(views)}
+									{Intl.NumberFormat("en-US", { notation: "compact" }).format(
+										views,
+									)}
 								</span>
 							</div>
 
 							{/* Status */}
 							{project.status && (
 								<div className="absolute top-3 left-3">
-									<span className={`
+									<span
+										className={`
 										inline-block px-2.5 py-1.5 rounded-lg text-[10px] font-semibold uppercase tracking-wider border backdrop-blur-md
-										${project.status === 'Completed' ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-200' : ''}
-										${project.status === 'In Progress' ? 'bg-amber-500/20 border-amber-500/30 text-amber-200 animate-pulse' : ''}
-										${project.status === 'Upcoming' ? 'bg-zinc-800/60 border-zinc-700/50 text-zinc-300' : ''}
-									`}>
+										${
+											project.status === "Completed"
+												? "bg-emerald-500/20 border-emerald-500/30 text-emerald-200"
+												: ""
+										}
+										${
+											project.status === "In Progress"
+												? "bg-amber-500/20 border-amber-500/30 text-amber-200 animate-pulse"
+												: ""
+										}
+										${
+											project.status === "Upcoming"
+												? "bg-zinc-800/60 border-zinc-700/50 text-zinc-300"
+												: ""
+										}
+									`}
+									>
 										{project.status}
 									</span>
 								</div>
@@ -96,7 +126,6 @@ export const Article: React.FC<Props> = ({ project, views }) => {
 
 					{/* Text content */}
 					<div className="space-y-3 mt-4">
-
 						{/* Title */}
 						<h2 className="text-2xl font-bold text-zinc-100 group-hover/article:text-white font-display transition-colors duration-300">
 							{project.title}
@@ -111,16 +140,23 @@ export const Article: React.FC<Props> = ({ project, views }) => {
 
 						{/* Highlights */}
 						{project.highlights && project.highlights.length > 0 && (
-							<div className="flex flex-wrap gap-2 opacity-0 max-h-0 group-hover/article:opacity-100 group-hover/article:max-h-20 overflow-hidden transition-all duration-300" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}>
-								{project.highlights.slice(0, 3).map((highlight: string, idx: number) => (
-									<span
-										key={idx}
-										className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-200 font-semibold backdrop-blur-sm"
-									>
-										<TrendingUp className="w-3.5 h-3.5" />
-										{highlight}
-									</span>
-								))}
+							<div
+								className="flex flex-wrap gap-2 opacity-0 max-h-0 group-hover/article:opacity-100 group-hover/article:max-h-20 overflow-hidden transition-all duration-300"
+								style={{
+									transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+								}}
+							>
+								{project.highlights
+									.slice(0, 3)
+									.map((highlight: string, idx: number) => (
+										<span
+											key={idx}
+											className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-200 font-semibold backdrop-blur-sm"
+										>
+											<TrendingUp className="w-3.5 h-3.5" />
+											{highlight}
+										</span>
+									))}
 							</div>
 						)}
 

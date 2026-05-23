@@ -7,4 +7,3 @@ export default function ClientLayout({
 }) {
 	return <>{children}</>;
 }
-
