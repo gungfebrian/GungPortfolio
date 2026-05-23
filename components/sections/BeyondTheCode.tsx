@@ -22,7 +22,7 @@ const experiences = [
 		num: "01",
 		role: "Cohort",
 		organization: "Apple Developer Academy",
-		period: "Upcoming 2026",
+		period: "IOS Developer",
 		description:
 			"Admitted to the Apple Developer Academy program, focusing on end-to-end iOS product development using Swift and SwiftUI. The program emphasizes design thinking, collaboration, and building real-world applications across the full product lifecycle within the Apple ecosystem.",
 		icon: RealAppleLogo,

@@ -24,23 +24,13 @@ const stats = [
 	{ value: "5+", label: "Tech Stacks" },
 ];
 
-const skills = [
-	{
-		icon: Cpu,
-		title: "Engineering & Systems",
-		desc: "End-to-end systems across software, IoT, and data-driven prototypes.",
-	},
-	{
-		icon: Activity,
-		title: "Execution & Discipline",
-		desc: "Measurable progress through shipping, testing, and refinement.",
-	},
-	{
-		icon: Globe,
-		title: "Global Perspective",
-		desc: "Leading and coordinating across diverse, cross-functional teams.",
-	},
-];
+
+const fadeInUp = {
+	initial: { opacity: 0, y: 30, filter: "blur(10px)" },
+	whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
+	viewport: { once: true },
+	transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+};
 
 const About = () => {
 	const sectionRef = useRef<HTMLElement>(null);
@@ -55,327 +45,172 @@ const About = () => {
 		restDelta: 0.001,
 	});
 
-	// Parallax layers — each at different depth
-	const watermarkY = useTransform(smooth, [0, 1], ["10%", "-10%"]);
-	const photoY = useTransform(smooth, [0, 1], ["6%", "-6%"]);
-	const contentY = useTransform(smooth, [0, 1], ["12%", "-12%"]);
-	const statsY = useTransform(smooth, [0, 1], ["18%", "-8%"]);
-	const skillsY = useTransform(smooth, [0, 1], ["15%", "-10%"]);
-	const sceneY = useTransform(smooth, [0, 1], ["3%", "-3%"]);
+	// Subtle Parallax
+	const watermarkY = useTransform(smooth, [0, 1], ["5%", "-5%"]);
+	const photoY = useTransform(smooth, [0, 1], ["3%", "-3%"]);
+	const contentY = useTransform(smooth, [0, 1], ["6%", "-6%"]);
+	const statsY = useTransform(smooth, [0, 1], ["8%", "-4%"]);
+	const sceneY = useTransform(smooth, [0, 1], ["2%", "-2%"]);
 
 	return (
 		<section
 			ref={sectionRef}
 			id="about"
-			className="relative w-full pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden"
+			className="relative w-full pt-40 pb-32 md:pt-56 md:pb-48 overflow-hidden"
 		>
 			{/* 3D Scene */}
-			<motion.div className="absolute inset-0 z-0" style={{ y: sceneY }}>
+			<motion.div className="absolute inset-0 z-0 opacity-40 pointer-events-none" style={{ y: sceneY }}>
 				<Scene3D />
 			</motion.div>
 
-			{/* ── Massive watermark "GUNG" (Filled style, better fit) ── */}
+			{/* ── Watermark ── */}
 			<motion.div
 				className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] pointer-events-none select-none"
 				style={{ y: watermarkY }}
 				initial={{ opacity: 0 }}
-				whileInView={{ opacity: 0.04 }}
+				whileInView={{ opacity: 0.03 }}
 				viewport={{ once: true }}
 				transition={{ duration: 1.5, delay: 0.3 }}
 			>
-				<span className="text-[18vw] md:text-[20vw] font-display font-black text-white leading-none tracking-tighter whitespace-nowrap">
-					ABCDEFG
+				<span className="text-[25vw] font-display font-black text-white leading-none tracking-tighter whitespace-nowrap">
+					GUNG
 				</span>
 			</motion.div>
 
-			<div className="relative z-10 max-w-7xl mx-auto px-4 md:px-12">
+			<div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
 				{/* ═══════════════════════════════════════
-                    ROW 1 — Section label + Photo + Bio
+                    MAIN BIO SECTION
                 ═══════════════════════════════════════ */}
-				<div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-24 md:mb-32">
-					{/* Left column — Photo (5 cols) */}
+				<div className="grid lg:grid-cols-12 gap-16 lg:gap-24 items-center mb-40">
+					{/* Profile Photo */}
 					<motion.div
-						className="lg:col-span-5 relative group"
+						className="lg:col-span-5 relative"
 						style={{ y: photoY }}
-						initial={{ opacity: 0, x: -80, scale: 0.85, filter: "blur(12px)" }}
-						whileInView={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
+						initial={{ opacity: 0, scale: 0.9, x: -20 }}
+						whileInView={{ opacity: 1, scale: 1, x: 0 }}
 						viewport={{ once: true }}
-						transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
 					>
-						{/* Glow */}
-						<div className="absolute -inset-6 bg-gradient-to-br from-white/8 to-zinc-500/10 blur-3xl opacity-0 group-hover:opacity-60 transition-all duration-700" />
-
-						{/* Photo frame */}
-						<div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
-							<div className="absolute inset-0 grayscale group-hover:grayscale-0 transition-all duration-700">
+						<div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden border border-white/10 shadow-3xl shadow-black/80">
+							<div className="absolute inset-0 grayscale contrast-[1.1] hover:grayscale-0 hover:contrast-100 transition-all duration-1000 ease-in-out">
 								<Image
 									src="/images/profile/Untitled.png"
 									alt="Gung Febrian"
 									fill
-									className="object-cover object-top"
+									className="object-cover object-top scale-105 hover:scale-100 transition-transform duration-1000"
 									priority
 								/>
 							</div>
-
-							{/* Overlay gradient */}
-							<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
-
-							{/* Bottom info */}
-							<div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-								<motion.div
-									initial={{ opacity: 0, y: 30, scale: 0.9 }}
-									whileInView={{ opacity: 1, y: 0, scale: 1 }}
+							<div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
+							
+							<div className="absolute bottom-8 left-8">
+								<motion.div 
+									className="flex items-center gap-3 px-4 py-2 bg-black/40 backdrop-blur-md border border-white/10 rounded-full"
+									initial={{ opacity: 0, y: 10 }}
+									whileInView={{ opacity: 1, y: 0 }}
 									viewport={{ once: true }}
-									transition={{
-										duration: 0.8,
-										delay: 0.6,
-										ease: [0.16, 1, 0.3, 1],
-									}}
+									transition={{ delay: 0.6 }}
 								>
-									<p className="text-zinc-400 text-xs uppercase tracking-[0.2em] mb-2">
-										ITS &apos;23 — Computer Engineering
-									</p>
-									<div className="flex items-center gap-3">
-										<div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-										<span className="text-zinc-300 text-sm">
-											Open to opportunities
-										</span>
-									</div>
+									<div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+									<span className="text-zinc-300 text-[10px] uppercase tracking-widest font-bold">
+										Available for projects
+									</span>
 								</motion.div>
 							</div>
-
-							{/* Accent line */}
-							<motion.div
-								className="absolute top-0 left-0 w-[3px] h-full bg-gradient-to-b from-white/60 via-white/20 to-transparent"
-								initial={{ scaleY: 0 }}
-								whileInView={{ scaleY: 1 }}
-								viewport={{ once: true }}
-								transition={{
-									duration: 1.2,
-									delay: 0.4,
-									ease: [0.16, 1, 0.3, 1],
-								}}
-								style={{ transformOrigin: "top" }}
-							/>
 						</div>
-
-						{/* Floating stat badges over photo */}
-						<motion.div
-							className="absolute -right-4 md:-right-8 top-8 z-20"
-							style={{ y: statsY }}
-							initial={{ opacity: 0, scale: 0.3, x: 40, rotate: -10 }}
-							whileInView={{ opacity: 1, scale: 1, x: 0, rotate: 0 }}
-							viewport={{ once: true }}
-							transition={{
-								type: "spring",
-								stiffness: 200,
-								damping: 15,
-								delay: 0.7,
-							}}
-						>
-							<div className="bg-zinc-900/90 backdrop-blur-xl border border-zinc-700/60 rounded-xl px-5 py-4 shadow-2xl shadow-black/50">
-								<div className="text-2xl font-bold text-white font-display">
-									9+
-								</div>
-								<div className="text-[10px] text-zinc-500 uppercase tracking-widest">
-									Projects
-								</div>
-							</div>
-						</motion.div>
-
-						<motion.div
-							className="absolute -right-2 md:-right-6 bottom-24 z-20"
-							style={{ y: statsY }}
-							initial={{ opacity: 0, scale: 0.3, x: 40, rotate: 10 }}
-							whileInView={{ opacity: 1, scale: 1, x: 0, rotate: 0 }}
-							viewport={{ once: true }}
-							transition={{
-								type: "spring",
-								stiffness: 200,
-								damping: 15,
-								delay: 0.9,
-							}}
-						>
-							<div className="bg-zinc-900/90 backdrop-blur-xl border border-zinc-700/60 rounded-xl px-5 py-4 shadow-2xl shadow-black/50">
-								<div className="text-2xl font-bold text-white font-display">
-									2+
-								</div>
-								<div className="text-[10px] text-zinc-500 uppercase tracking-widest">
-									Years
-								</div>
-							</div>
-						</motion.div>
 					</motion.div>
 
-					{/* Right column — Bio (7 cols) */}
-					<motion.div
-						className="lg:col-span-7 flex flex-col justify-center"
-						style={{ y: contentY }}
-					>
-						{/* Section tag */}
+					{/* Bio Content */}
+					<div className="lg:col-span-7 flex flex-col">
 						<motion.div
-							className="flex items-center gap-3 mb-8"
-							initial={{ opacity: 0, x: -40, filter: "blur(4px)" }}
-							whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.7,
-								delay: 0.1,
-								ease: [0.16, 1, 0.3, 1],
-							}}
+							{...fadeInUp}
+							className="flex items-center gap-4 mb-10"
 						>
-							<div className="h-px w-12 bg-zinc-600" />
-							<span className="text-zinc-500 text-xs uppercase tracking-[0.3em] font-medium">
-								About Me
-							</span>
 						</motion.div>
 
-						{/* Title */}
 						<motion.h2
-							className="text-4xl md:text-6xl lg:text-7xl font-bold text-white font-display leading-[0.95] mb-8"
-							initial={{ opacity: 0, y: 60, scale: 0.92, filter: "blur(16px)" }}
-							whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 1.1,
-								delay: 0.2,
-								ease: [0.16, 1, 0.3, 1],
-							}}
+							{...fadeInUp}
+							transition={{ ...fadeInUp.transition, delay: 0.1 }}
+							className="text-5xl md:text-7xl lg:text-8xl font-bold text-white font-display leading-[0.9] tracking-tighter mb-10"
 						>
 							Who is
 							<br />
-							<span className="text-zinc-500">Gung?</span>
+							<span className="text-zinc-600">Gung?</span>
 						</motion.h2>
 
-						{/* Body */}
-						<motion.p
-							className="text-zinc-400 text-base md:text-lg leading-relaxed max-w-xl mb-6"
-							initial={{ opacity: 0, y: 35, filter: "blur(6px)" }}
-							whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.9,
-								delay: 0.35,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-						>
-							I&apos;m a Third year Computer Engineering at Sepuluh Nopember
-							Institute of Technology student that focused on building reliable
-							systems
-						</motion.p>
-						<motion.p
-							className="text-zinc-500 text-base md:text-lg leading-relaxed max-w-xl mb-10"
-							initial={{ opacity: 0, y: 35, filter: "blur(6px)" }}
-							whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.9,
-								delay: 0.45,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-						>
-							at the intersection of software, embedded hardware, and people.
-						</motion.p>
+						<div className="space-y-8 mb-12">
+							<motion.p
+								{...fadeInUp}
+								transition={{ ...fadeInUp.transition, delay: 0.2 }}
+								className="text-zinc-400 text-lg md:text-2xl leading-relaxed max-w-2xl font-medium"
+							>
+								I&apos;m a Third-year Computer Engineering student at Sepuluh Nopember Institute of Technology, specializing in architecting reliable and high-performance systems.
+							</motion.p>
+							<motion.p
+								{...fadeInUp}
+								transition={{ ...fadeInUp.transition, delay: 0.3 }}
+								className="text-zinc-500 text-lg md:text-xl leading-relaxed max-w-xl"
+							>
+								My work sits at the intersection of software precision, embedded hardware robustness, and human-centric coordination.
+							</motion.p>
+						</div>
 
-						{/* CTAs */}
 						<motion.div
-							className="flex flex-wrap gap-4"
-							initial={{ opacity: 0, y: 40, scale: 0.9 }}
-							whileInView={{ opacity: 1, y: 0, scale: 1 }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.9,
-								delay: 0.55,
-								ease: [0.16, 1, 0.3, 1],
-							}}
+							{...fadeInUp}
+							transition={{ ...fadeInUp.transition, delay: 0.4 }}
+							className="flex flex-wrap gap-5"
 						>
-							<motion.div
-								whileHover={{ scale: 1.05 }}
-								whileTap={{ scale: 0.96 }}
+							<Link
+								href="/projects"
+								className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-white text-zinc-950 font-bold text-sm transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl shadow-white/5"
 							>
-								<Link
-									href="/projects"
-									className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-zinc-900 font-semibold text-sm hover:bg-zinc-100 transition-all duration-300 shadow-lg shadow-white/10"
-								>
-									<FolderOpen className="w-4 h-4" />
-									View Projects
-									<ArrowUpRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-								</Link>
-							</motion.div>
-							<motion.div
-								whileHover={{ scale: 1.05 }}
-								whileTap={{ scale: 0.96 }}
+								<FolderOpen className="w-4 h-4" />
+								<span>View Projects</span>
+								<ArrowUpRight className="w-4 h-4 opacity-50 transition-all group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+							</Link>
+							<Link
+								href="/resume.pdf"
+								target="_blank"
+								className="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl border border-zinc-800 text-zinc-400 font-bold text-sm transition-all duration-300 hover:bg-zinc-900 hover:text-white hover:border-zinc-700 hover:scale-105 active:scale-95"
 							>
-								<Link
-									href="/resume.pdf"
-									target="_blank"
-									className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-zinc-700 text-zinc-400 font-medium text-sm hover:text-white hover:border-zinc-500 hover:bg-zinc-900/50 transition-all duration-300"
-								>
-									<Download className="w-4 h-4" />
-									Download CV
-								</Link>
-							</motion.div>
+								<Download className="w-4 h-4" />
+								<span>Download CV</span>
+							</Link>
 						</motion.div>
-					</motion.div>
+					</div>
 				</div>
 
 				{/* ═══════════════════════════════════════
-                    ROW 2 — Skill cards strip (same Card as Beyond the Code)
+                    INTEGRATED STATS STRIP
                 ═══════════════════════════════════════ */}
 				<motion.div
-					className="grid md:grid-cols-3 gap-6"
-					style={{ y: skillsY }}
+					className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-24 py-16 border-y border-white/5 mb-32"
+					style={{ y: statsY }}
+					initial={{ opacity: 0, scaleX: 0 }}
+					whileInView={{ opacity: 1, scaleX: 1 }}
+					viewport={{ once: true }}
+					transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
 				>
-					{skills.map((skill, i) => {
-						const Icon = skill.icon;
-						return (
-							<motion.div
-								key={skill.title}
-								initial={{
-									opacity: 0,
-									y: 60,
-									scale: 0.85,
-									filter: "blur(10px)",
-								}}
-								whileInView={{
-									opacity: 1,
-									y: 0,
-									scale: 1,
-									filter: "blur(0px)",
-								}}
-								viewport={{ once: true }}
-								transition={{
-									type: "spring",
-									stiffness: 100,
-									damping: 18,
-									delay: 0.2 * i,
-								}}
-							>
-								<Card>
-									<div className="p-6 md:p-8">
-										<motion.div
-											className="flex-shrink-0 w-14 h-14 rounded-xl bg-zinc-800/50 border border-zinc-700/50 flex items-center justify-center mb-5"
-											whileHover={{ scale: 1.1, rotate: 8 }}
-											transition={{
-												type: "spring",
-												stiffness: 400,
-												damping: 10,
-											}}
-										>
-											<Icon className="w-6 h-6 text-zinc-300" />
-										</motion.div>
-										<h3 className="text-lg font-bold text-zinc-100 font-display mb-2">
-											{skill.title}
-										</h3>
-										<p className="text-sm text-zinc-500 leading-relaxed">
-											{skill.desc}
-										</p>
-									</div>
-								</Card>
-							</motion.div>
-						);
-					})}
+					{stats.map((stat, i) => (
+						<motion.div 
+							key={i} 
+							className="flex flex-col"
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							transition={{ delay: 0.5 + i * 0.1 }}
+						>
+							<span className="text-4xl md:text-5xl font-bold text-white font-display mb-2">
+								{stat.value}
+							</span>
+							<span className="text-[10px] text-zinc-500 uppercase tracking-[0.3em] font-bold">
+								{stat.label}
+							</span>
+						</motion.div>
+					))}
 				</motion.div>
+
+				
 			</div>
 		</section>
 	);

@@ -123,7 +123,7 @@ export default function Hero() {
 							<motion.span
 								key={i}
 								variants={letterVariants}
-								className="text-[18vw] md:text-[14vw] lg:text-[12vw] font-display font-black leading-[0.8] tracking-[-0.04em] bg-gradient-to-b from-white via-white to-zinc-500 bg-clip-text text-transparent inline-block"
+								className="text-[22vw] md:text-[18vw] lg:text-[15vw] font-display font-black leading-[0.8] tracking-[-0.04em] bg-gradient-to-b from-white via-white to-zinc-500 bg-clip-text text-transparent inline-block"
 							>
 								{letter}
 							</motion.span>
@@ -139,7 +139,7 @@ export default function Hero() {
 							<motion.span
 								key={i}
 								variants={letterVariants}
-								className="text-[18vw] md:text-[14vw] lg:text-[12vw] font-display font-black leading-[0.8] tracking-[-0.04em] bg-gradient-to-b from-white via-white to-zinc-500 bg-clip-text text-transparent inline-block"
+								className="text-[22vw] md:text-[18vw] lg:text-[15vw] font-display font-black leading-[0.8] tracking-[-0.04em] bg-gradient-to-b from-white via-white to-zinc-500 bg-clip-text text-transparent inline-block"
 							>
 								{letter}
 							</motion.span>
@@ -153,16 +153,15 @@ export default function Hero() {
 						animate={{ opacity: 0.12 }}
 						transition={{ duration: 2, delay: 1 }}
 					>
-						<div className="text-[18vw] md:text-[14vw] lg:text-[12vw] font-display font-black leading-[0.8] tracking-[-0.04em] text-white/50">
+						<div className="text-[22vw] md:text-[18vw] lg:text-[15vw] font-display font-black leading-[0.8] tracking-[-0.04em] text-white/50">
 							{firstName}
 						</div>
-						<div className="text-[18vw] md:text-[14vw] lg:text-[12vw] font-display font-black leading-[0.8] tracking-[-0.04em] text-white/50">
+						<div className="text-[22vw] md:text-[18vw] lg:text-[15vw] font-display font-black leading-[0.8] tracking-[-0.04em] text-white/50">
 							{lastName}
 						</div>
 					</motion.div>
 				</motion.div>
 
-			
 				{/* ── CTAs ── */}
 				<motion.div
 					className="flex items-center gap-6 mt-10 md:mt-12"
@@ -221,7 +220,7 @@ export default function Hero() {
 				className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-zinc-800/40 to-transparent z-[1]"
 				initial={{ scaleY: 0 }}
 				animate={{ scaleY: 1 }}
-				transition={{ duration: 1.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+				transition={{ zduration: 1.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
 				style={{ originY: 0 }}
 			/>
 		</section>
