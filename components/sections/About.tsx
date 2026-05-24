@@ -92,7 +92,7 @@ const About = () => {
 						<div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden border border-white/10 shadow-3xl shadow-black/80">
 							<div className="absolute inset-0 grayscale contrast-[1.1] hover:grayscale-0 hover:contrast-100 transition-all duration-1000 ease-in-out">
 								<Image
-									src="/images/profile/Untitled.png"
+									src="/images/profile/pixel.png"
 									alt="Gung Febrian"
 									fill
 									className="object-cover object-top scale-105 hover:scale-100 transition-transform duration-1000"
