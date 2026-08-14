@@ -71,3 +71,6 @@ next-env.d.ts
 
 # Local visual QA captures
 .codex-*.png
+
+# Agent implementation worktrees
+.worktrees/
