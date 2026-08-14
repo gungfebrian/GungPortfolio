@@ -4,6 +4,7 @@ import { Redis } from "@upstash/redis";
 import { ProjectWrapper } from "./wrapper";
 
 export const revalidate = 60;
+export const dynamicParams = false;
 
 type Props = {
 	params: {
