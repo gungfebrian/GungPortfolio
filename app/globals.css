@@ -2006,3 +2006,13 @@ body:has(.portfolio-shell)::after {
     margin-inline: auto;
   }
 }
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .museum-handoff {
+    color: #e8e1d2;
+  }
+
+  .museum-handoff span {
+    color: #b3943e;
+  }
+}
