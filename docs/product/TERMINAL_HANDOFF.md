@@ -15,24 +15,23 @@ Before making changes, read these files in order:
 
 ## Approved Scope
 
-Only work on homepage Chapter 01 and Chapter 02. Do not redesign later sections or routes, and do not publish, until the owner explicitly approves this checkpoint.
+Only work on homepage Chapter 01, Chapter 02, and the newly approved Chapter 03. Do not redesign later sections or routes, and do not publish, until the owner explicitly approves this checkpoint.
 
 ## Current Implementation
 
 - Chapter 01 is an obsidian technical-museum hero with a fragmented Ionic pillar, architectural annotations, strong paper/ink contrast, and scroll-linked parallax.
 - The transition reveals Chapter 02 by changing the visual field from dark obsidian to architectural paper.
-- Chapter 02 is a functional Featured Project Explorer, not a decorative carousel.
-- Selecting an archive-tray card updates the featured title, tools, media, link, and active state.
-- Previous/next controls change the featured project.
+- Chapter 02 is one curated Featured Project Explorer plus a gateway into `/projects`.
 - The central media strip supports horizontal drag/swipe and does not autoplay.
+- Chapter 03 presents `Perceive → Decide → Control → Iterate` as one long-scroll operating-system sequence.
 - Motion must remain purposeful, mechanical, performant, responsive, and compatible with reduced-motion preferences.
 
 ## Next Checkpoint
 
-1. Inspect the current implementation in the browser at desktop and mobile sizes.
-2. Verify the Chapter 01 → Chapter 02 parallax transition and Featured Project Explorer interactions.
-3. Fix only Phase 1 regressions or visual issues.
-4. Stop and request owner approval before proceeding to later homepage sections or publishing.
+1. Implement the approved Greek architectural-plate redesign documented in `docs/superpowers/specs/2026-08-15-greek-museum-three-chapter-design.md`.
+2. Verify the Chapter 01 → Chapter 02 parallax transition, Featured Project Explorer, archive gateway, and Chapter 03 sequence.
+3. Fix only approved Chapters 01–03 regressions or visual issues.
+4. Stop and request owner approval before proceeding to later homepage sections, project-route redesign, or publishing.
 
 ## Preserve Unrelated Owner Changes
 
@@ -57,5 +56,5 @@ Known non-blocking build warnings currently include the extra `//image` field in
 ## Paste into a New Terminal Agent
 
 ```text
-Read AGENTS.md and docs/product/PORTFOLIO_PRD.md, docs/product/AI_CONTEXT.md, docs/product/DESIGN_SYSTEM.md, docs/product/SKILL_PIPELINE.md, and docs/product/TERMINAL_HANDOFF.md. Continue Phase 1 only: homepage Chapter 01 and Chapter 02. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Do not publish or expand to later sections without my approval. Start by checking git status, then run the tests and typecheck before changing anything.
+Read AGENTS.md and docs/product/PORTFOLIO_PRD.md, docs/product/AI_CONTEXT.md, docs/product/DESIGN_SYSTEM.md, docs/product/SKILL_PIPELINE.md, docs/product/TERMINAL_HANDOFF.md, and docs/superpowers/specs/2026-08-15-greek-museum-three-chapter-design.md. Continue the approved Phase 1 extension only: homepage Chapter 01, Chapter 02, and Chapter 03. Preserve components/sections/BeyondTheCode.tsx, pnpm-lock.yaml, and pnpm-workspace.yaml. Do not publish or expand to later sections without my approval. Start by checking git status, then run the tests and typecheck before changing anything.
 ```

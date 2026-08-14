@@ -58,19 +58,24 @@ Carousels and project trays do not autoplay. Visitors decide when to advance, dr
 
 #### Chapter 02 — Selected systems
 
-- Replace the draggable whole-card workbench with a functional Featured Project Explorer.
-- Feature Sea Turtle Photo-ID as the initial selected exhibit.
-- Selecting an archive-tray item updates the featured project without navigation.
-- Allow direct project opening, previous/next selection, and manual media exploration.
-- Present cards as an archive tray with exhibit IDs and disciplines.
+- Present Sea Turtle Photo-ID as one curated featured exhibit.
+- Allow direct project opening and manual media exploration.
+- End with a monumental gateway into `/projects`, framed as the deeper museum collection.
+- Do not duplicate the complete project archive as a homepage tray or carousel.
+
+#### Chapter 03 — Operating system
+
+- Present Gung's engineering loop as `Perceive → Decide → Control → Iterate`.
+- Use one long-scroll architectural sequence rather than four unrelated cards.
+- Connect each principle to truthful engineering practice without inventing project outcomes.
+- End the approved homepage sequence without publishing or redesigning later routes.
 
 #### Future homepage chapters
 
-- Chapter 03 — Operating principles: how Gung approaches sensing, decisions, control, and iteration.
 - Chapter 04 — Current experiments: smaller prototypes, field notes, and work in progress.
 - Chapter 05 — Contact accession: concise invitation and contact routes.
 
-Only Chapters 01–02 are approved for implementation in Phase 1.
+Only Chapters 01–03 are approved for implementation in the Phase 1 extension.
 
 ### 5.2 Projects index `/projects`
 
@@ -109,18 +114,19 @@ Future phase requirements:
 
 ## 6. Phase roadmap
 
-### Phase 1 — Entrance and selected systems
+### Phase 1 — Entrance, selected system, and operating system
 
 Scope:
 
 - Chapter 01 Ionic architectural technical-museum hero.
 - Hero reveal, pillar-depth parallax, and a scroll transition in which the pillar becomes Chapter 02's drafting frame.
-- Chapter 02 workbench and archive carousel integration.
+- Chapter 02 curated featured exhibit and gateway to the full project archive.
+- Chapter 03 operating-system sequence: perceive, decide, control, iterate.
 - Responsive, reduced-motion, accessibility, and build verification.
 
 Exit gate:
 
-- Owner approves desktop hero, mobile hero, transition midpoint, desktop carousel, and mobile carousel.
+- Owner approves desktop hero, mobile hero, transition midpoint, Chapter 02 gateway, and Chapter 03 desktop/mobile sequence.
 
 ### Phase 2 — Archive index
 
@@ -171,7 +177,7 @@ Scope:
 - GSAP runs only in client lifecycle hooks.
 - Use `useGSAP` with component scope and cleanup.
 - Prefer transform and opacity. Avoid animated layout properties where possible.
-- Pin only the Chapter 01 desktop transition.
+- Pin only the Chapter 01 desktop transition and Chapter 03 desktop sequence.
 - Parallax range remains restrained: no element should move far enough to break reading order or induce motion discomfort.
 - No autoplay carousel, cursor hijacking, scroll-jacking, WebGL hero, or continuous idle animation.
 - Call `ScrollTrigger.refresh()` only after meaningful layout or asset changes.
@@ -205,5 +211,5 @@ Scope:
 
 - Work proceeds in phase checkpoints.
 - Local visual QA comes before publication.
-- Phase 1 is not republished until the owner explicitly approves the Chapter 01–02 checkpoint.
+- Phase 1 is not republished until the owner explicitly approves the Chapter 01–03 checkpoint.
 - Later-phase requirements in this PRD are context, not authorization to implement them early.

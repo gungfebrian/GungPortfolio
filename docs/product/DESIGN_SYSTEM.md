@@ -102,6 +102,39 @@ Lets visitors manually scan and open selected project exhibits.
 - Antique-brass action controls.
 - Existing real discipline labels.
 
+The Archive Tray remains the visual language for the `/projects` collection. It
+is no longer rendered as a six-entry rail on the homepage.
+
+## Pattern: Museum Gateway
+
+### Purpose
+
+Turns Chapter 02 from a duplicate project index into a curated threshold leading
+to the deeper `/projects` collection.
+
+### Required elements
+
+- One featured exhibit with truthful media and technical metadata.
+- Direct `Open exhibit` action.
+- Manual media inspection with no autoplay.
+- Monumental `Enter the project archive` link with an architectural doorway frame.
+- Clear focus treatment and a minimum 44px interactive target.
+
+## Pattern: Operating System Plate
+
+### Purpose
+
+Explains the engineering loop as one continuous sequence: perceive, decide,
+control, iterate.
+
+### Required behavior
+
+- Desktop may pin one chapter container while the four states progress.
+- Each state uses typography, one measured line system, and restrained depth.
+- Mobile is unpinned and reads as four stacked editorial plates.
+- Reduced motion exposes all four states without transitional overlap.
+- No additional project claims, metrics, video, canvas, or ambient animation.
+
 ## Change policy
 
 - Phase 1 may refine spacing and type scale after screenshot review.

@@ -9,6 +9,10 @@ Before changing product behavior, page structure, visual design, content, or mot
 
 The portfolio is intentionally built in approval-gated phases. Do not expand into later phases simply because the requirements are already documented.
 
-Current approved scope: **Phase 1 — homepage Chapter 01 and Chapter 02 only.**
+Current approved scope: **Phase 1 extension — homepage Chapter 01, Chapter 02, and Chapter 03 only.**
+
+The owner approved Chapter 03 on August 15, 2026. Chapter 02 is now a single
+featured exhibit plus a gateway to `/projects`; it must not duplicate the full
+project archive as a homepage carousel.
 
 Do not publish or redesign later routes until the current checkpoint is approved by the owner.

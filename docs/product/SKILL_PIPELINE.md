@@ -8,7 +8,7 @@ This project deliberately uses a small pipeline. Each stage owns one kind of dec
 
 Owns composition, hierarchy, typography, palette, architectural language, and the single memorable visual signature.
 
-Output: an approved visual contract for Chapter 01 and Chapter 02.
+Output: an approved visual contract for Chapter 01, Chapter 02, and Chapter 03.
 
 ## 2. Asset production
 
@@ -22,7 +22,7 @@ Output: a versioned project asset under `public/images/artifacts/`.
 
 **Skills treated as one layer:** `gsap-react`, `gsap-scrolltrigger`, `gsap-performance`
 
-Owns React-safe animation lifecycle, the purposeful Chapter 01 to Chapter 02 transition, restrained parallax, and compositor-friendly execution.
+Owns React-safe animation lifecycle, the purposeful Chapter 01 to Chapter 02 transition, Chapter 03's operating-system sequence, restrained parallax, and compositor-friendly execution.
 
 Output: one choreographed transition per chapter, with static reduced-motion and gentle mobile modes.
 
