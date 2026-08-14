@@ -68,6 +68,10 @@ export function OperatingSystemChapter() {
 						.to(step, { autoAlpha: 1, yPercent: 0, duration: 0.46 }, position + 0.08)
 						.to(".operating-system__trace-progress", { scaleX: (index + 1) / steps.length, duration: 0.46 }, position + 0.08);
 				});
+
+				return () => {
+					rootRef.current?.classList.remove("is-motion-ready");
+				};
 			},
 		);
 

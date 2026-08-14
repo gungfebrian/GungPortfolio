@@ -2615,6 +2615,7 @@ body:has(.portfolio-shell)::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .operating-system.is-motion-ready .operating-system__pin,
   .operating-system .operating-system__pin {
     height: auto;
     min-height: 100svh;
