@@ -8,13 +8,13 @@ Status: Phase 1 working contract. Finalize after visual approval.
 
 | Token | Value | Role |
 |---|---:|---|
-| `--archive-cobalt` | `#2947FF` | Museum entrance field and primary identity |
-| `--archive-bone` | `#F1F0E8` | Gallery paper and primary light text |
-| `--archive-carbon` | `#0B0C0C` | Primary dark field and text |
-| `--archive-acid` | `#D8FF3E` | Active state, control, and status accent |
-| `--archive-blueprint` | `#2444D8` | Functional notes on bone surfaces |
+| `--archive-obsidian` | `#07111A` | Museum entrance field and dark exhibit surfaces |
+| `--archive-paper` | `#E8E1D2` | Architectural plate and primary light text |
+| `--archive-ink` | `#111820` | Primary ink and hard contrast |
+| `--archive-brass` | `#B3943E` | Active state, controls, dimension lines, and accession accents |
+| `--archive-drafting` | `#77766F` | Secondary construction lines and metadata |
 
-No additional accent color may be introduced during Phase 1.
+No cobalt, acid lime, or additional accent color may be introduced during the revised Phase 1.
 
 ### Typography
 
@@ -49,12 +49,12 @@ Do not introduce an ornamental classical serif during Phase 1.
 | `--motion-ui` | `320ms` | Hover/selection transitions |
 | `--motion-reveal` | `800ms` | Non-scroll entrance sequence |
 | Scroll scrub | `0.9` | Desktop museum handoff |
-| Maximum bust rotation | `7deg` | Restrained specimen parallax |
-| Maximum bust scale | `1.08` | Depth without distortion |
+| Maximum pillar rotation | `2deg` | Restrained architectural parallax |
+| Maximum pillar scale | `1.06` | Depth without distortion |
 
 Motion easing should feel precise. Avoid elastic and bouncy spring behavior.
 
-## Pattern: Museum Specimen
+## Pattern: Architectural Specimen
 
 ### Purpose
 
@@ -62,7 +62,7 @@ Introduces the archive through one central artifact and structured metadata.
 
 ### Required elements
 
-- Transparent artifact image.
+- Transparent fragmented Ionic pillar image.
 - Collection label.
 - Exhibit ID.
 - Discipline and location.
@@ -72,7 +72,7 @@ Introduces the archive through one central artifact and structured metadata.
 
 ### Accessibility
 
-- Artifact receives meaningful alt text.
+- Architectural artifact receives meaningful alt text.
 - Decorative scan/rule elements use `aria-hidden="true"`.
 - Reading order remains logical without CSS positioning.
 - Reduced-motion state shows all content immediately.
@@ -86,7 +86,9 @@ Lets visitors manually scan and open selected project exhibits.
 ### Required behavior
 
 - Manual horizontal scroll.
-- Previous/next controls.
+- Previous/next controls update the featured project.
+- Selecting a tray item updates the featured project in place.
+- The featured media region supports manual horizontal inspection.
 - Direct project links.
 - Visible focus.
 - 44px minimum controls.
@@ -94,10 +96,10 @@ Lets visitors manually scan and open selected project exhibits.
 
 ### Visual treatment
 
-- Rectangular black image wells.
-- Bone captions.
+- Rectangular obsidian image wells.
+- Architectural-paper captions.
 - Thin catalog rules.
-- Acid-lime action controls.
+- Antique-brass action controls.
 - Existing real discipline labels.
 
 ## Change policy

@@ -6,7 +6,7 @@ This repository contains Gung Febrian's engineering portfolio. Its permanent vis
 
 > Personal digital museum of experiments, machines, and systems.
 
-The work should feel like **Technical Museum × Digital Archive × Experimental Engineering Editorial**.
+The work should feel like **Classical Engineering Archive × Technical Museum × Experimental Engineering Editorial**.
 
 ## Current scope gate
 
@@ -22,8 +22,8 @@ Do not implement later homepage chapters, redesign project details, or rebuild c
 - Editorial first, dashboard second.
 - Asymmetric but grid-controlled.
 - Monumental typography plus small archival metadata.
-- Warm bone white, carbon, deep cobalt, and restrained acid lime.
-- Classical marble is used as a metaphor for craft, not as mythology decoration.
+- Obsidian navy, architectural paper, charcoal ink, and restrained antique brass.
+- Classical architecture is used as a measured technical artifact, not as mythology decoration.
 - Motion is mechanical, curatorial, and instrument-like.
 - Parallax communicates depth and transition.
 
@@ -37,7 +37,7 @@ Do not implement later homepage chapters, redesign project details, or rebuild c
 - Excessive rounded containers.
 - Excessive shadows.
 - Generic icon-dashboard composition.
-- Decorative Greek columns, laurel wreaths, armor, or faux inscriptions.
+- Decorative Greek cosplay, laurel wreaths, armor, or faux inscriptions.
 - Autoplay carousel.
 - Meaningless floating animation.
 
@@ -60,16 +60,12 @@ Avoid empty labels such as `innovative`, `cutting-edge`, `world-class`, and `rev
 
 ## Phase 1 skill pipeline
 
-1. `writing-plans` / `executing-plans` — scope and checkpoints.
-2. `frontend-design` — composition, hierarchy, typography, and distinctive visual decisions.
-3. `design-system` — token and pattern consistency.
-4. `imagegen` — the single marble museum specimen.
-5. `gsap-react` — React-safe lifecycle and cleanup.
-6. `gsap-scrolltrigger` — pinned scroll transition and restrained parallax.
-7. `gsap-performance` — transforms, opacity, limited layers, and no layout thrashing.
-8. `design:accessibility-review` — WCAG-informed review after implementation.
-9. In-app browser testing — responsive, keyboard, motion, and carousel verification.
-10. `sites:sites-hosting` — only after explicit publish approval.
+Use the four-stage contract in `docs/product/SKILL_PIPELINE.md`:
+
+1. `frontend-design` — art direction.
+2. `imagegen` — one Ionic specimen asset.
+3. GSAP React + ScrollTrigger + performance guidance — one motion-engineering layer.
+4. Tests, TypeScript, build, and Playwright — verification.
 
 ## Existing implementation boundaries
 
@@ -86,7 +82,7 @@ Preserve these boundaries during Phase 1. Do not introduce a new state-managemen
 
 Checkpoint A:
 
-- Generated marble artifact.
+- Generated Ionic architectural artifact.
 - Static desktop hero.
 - Static mobile hero.
 

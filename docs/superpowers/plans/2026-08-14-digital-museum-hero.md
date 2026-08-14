@@ -1,5 +1,7 @@
 # Digital Museum Hero Implementation Plan
 
+> **Approved revision — August 15, 2026:** Tasks describing a marble bust, cobalt/acid palette, decorative columns, or whole-card dragging are superseded. Current implementation requirements live in `docs/product/PORTFOLIO_PRD.md`, `docs/product/DESIGN_SYSTEM.md`, and `docs/product/SKILL_PIPELINE.md`: generate a transparent fragmented Ionic pillar, make the pillar become Chapter 02's drafting frame through purposeful parallax, and replace whole-card dragging with a Featured Project Explorer controlled by the archive tray.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the current photo-led Chapter 01 with a high-contrast Greek-marble digital-museum entrance while preserving and visually integrating the existing Chapter 02 carousel.

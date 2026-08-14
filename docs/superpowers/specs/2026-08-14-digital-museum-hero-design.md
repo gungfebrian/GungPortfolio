@@ -1,5 +1,7 @@
 # Digital Museum Hero Design Specification
 
+> **Approved revision — August 15, 2026:** The owner replaced the bust/cobalt direction with the **Ionic Architectural Archive** direction. Any bust, cobalt, acid-lime, decorative-prop, or whole-card-drag detail below is historical and superseded by `docs/product/PORTFOLIO_PRD.md`, `docs/product/DESIGN_SYSTEM.md`, and `docs/product/SKILL_PIPELINE.md`. Chapter 01 now uses a transparent fragmented Ionic pillar; its parts become the drafting frame of Chapter 02. Chapter 02 uses architectural paper, obsidian, charcoal ink, and antique brass. The central element is a functional Featured Project Explorer controlled by the archive tray; users inspect project media rather than dragging the whole card.
+
 ## Objective
 
 Turn Chapter 01 from a personal-profile hero into the entrance to a technical museum and digital archive. Chapter 02 remains the working systems exhibit and carousel; this iteration changes its visual framing, not its data or navigation behavior.

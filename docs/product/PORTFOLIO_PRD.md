@@ -19,7 +19,7 @@ The portfolio must answer three questions quickly:
 
 ## 3. Product position
 
-**Digital Museum of Machines — an archive of systems built to perceive, decide, and act.**
+**Classical Engineering Archive — an archive of systems built to perceive, decide, and act.**
 
 The experience combines the authority of a technical museum, the density of a digital archive, and the personality of an experimental engineering notebook.
 
@@ -39,7 +39,7 @@ Motion is mechanical, archival, and instrument-like. Prefer a strong orchestrate
 
 ### 4.4 Contrast is structural
 
-Use cobalt, carbon, bone white, and acid lime to establish hierarchy. Do not soften the product into beige editorial minimalism or low-contrast gallery styling.
+Use obsidian navy, architectural paper, charcoal ink, and antique brass to establish hierarchy. The light chapter must still hold hard dark contrast; it must not become soft beige editorial minimalism.
 
 ### 4.5 Manual exploration
 
@@ -52,15 +52,16 @@ Carousels and project trays do not autoplay. Visitors decide when to advance, dr
 #### Chapter 01 — Museum entrance
 
 - Establish Gung's name, disciplines, location, and systems thesis.
-- Use one original fragmented white-marble bust as the central museum specimen.
+- Use one original fragmented Ionic architectural specimen as the central museum artifact.
 - Introduce the archive vocabulary and invite the visitor to enter the collection.
 - Transition into Chapter 02 through scroll-controlled GSAP choreography.
 
 #### Chapter 02 — Selected systems
 
-- Preserve the current draggable workbench and horizontal project carousel.
+- Replace the draggable whole-card workbench with a functional Featured Project Explorer.
 - Feature Sea Turtle Photo-ID as the initial selected exhibit.
-- Allow direct project opening, previous/next navigation, and horizontal exploration.
+- Selecting an archive-tray item updates the featured project without navigation.
+- Allow direct project opening, previous/next selection, and manual media exploration.
 - Present cards as an archive tray with exhibit IDs and disciplines.
 
 #### Future homepage chapters
@@ -112,8 +113,8 @@ Future phase requirements:
 
 Scope:
 
-- Chapter 01 Greek-marble technical-museum hero.
-- Hero reveal, parallax, and scroll transition.
+- Chapter 01 Ionic architectural technical-museum hero.
+- Hero reveal, pillar-depth parallax, and a scroll transition in which the pillar becomes Chapter 02's drafting frame.
 - Chapter 02 workbench and archive carousel integration.
 - Responsive, reduced-motion, accessibility, and build verification.
 
