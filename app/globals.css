@@ -2658,3 +2658,122 @@ body:has(.portfolio-shell)::after {
     padding: 48px 0;
   }
 }
+
+/* Task 7 — Fixed chapter museum index */
+.home-shell .museum-chapter-nav {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+  margin-right: clamp(16px, 2vw, 32px);
+  border-left: 1px solid rgb(232 225 210 / 48%);
+  background: transparent;
+}
+
+.home-shell .museum-chapter-nav a {
+  position: relative;
+  display: grid;
+  min-height: 44px;
+  grid-template-columns: 8px auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(10px, 1.2vw, 18px);
+  color: var(--archive-paper);
+  font-size: 0.72rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.home-shell .museum-chapter-nav a + a {
+  border-left: 1px solid rgb(232 225 210 / 30%);
+}
+
+.home-shell .museum-chapter-nav a > span {
+  color: var(--archive-drafting);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.home-shell .museum-chapter-nav a > strong {
+  font-weight: 500;
+}
+
+.home-shell .museum-chapter-nav a[aria-current="location"] {
+  font-weight: 700;
+}
+
+.home-shell .museum-chapter-nav a[aria-current="location"] > span,
+.home-shell .museum-chapter-nav a[aria-current="location"] > strong {
+  font-weight: 700;
+}
+
+.home-shell .museum-chapter-nav a[aria-current="location"]::before {
+  width: 8px;
+  height: 8px;
+  background: var(--archive-brass);
+  content: "";
+}
+
+.home-shell .museum-chapter-nav a:hover,
+.home-shell .museum-chapter-nav a:focus-visible {
+  color: var(--archive-brass);
+}
+
+.home-shell .portfolio-nav-dot {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 899px) {
+  .home-shell .portfolio-nav {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 16px 20px;
+  }
+
+  .home-shell .portfolio-nav-cluster {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .home-shell .museum-chapter-nav {
+    width: 100%;
+    margin: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-right: 1px solid rgb(232 225 210 / 48%);
+  }
+
+  .home-shell .museum-chapter-nav a {
+    width: 44px;
+    flex: 1 1 44px;
+    grid-template-columns: 1fr;
+    place-items: center;
+    padding: 0;
+  }
+
+  .home-shell .museum-chapter-nav a > strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .home-shell .museum-chapter-nav a[aria-current="location"]::before {
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-shell .portfolio-nav-pill a:nth-child(3) {
+    display: flex;
+  }
+}
