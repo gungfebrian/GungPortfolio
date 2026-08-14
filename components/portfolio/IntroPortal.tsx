@@ -28,40 +28,42 @@ export function IntroPortal() {
 
 			const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
 			entrance
-				.from(".archive-specimen-reveal", { clipPath: "inset(100% 0 0 0)", duration: profile === "gentle" ? 0.85 : 1.05 })
-				.from(".archive-pillar-capital", { autoAlpha: 0, y: -54, duration: 0.82 }, "<0.08")
-				.from(".archive-pillar-shaft", { autoAlpha: 0, y: 46, duration: 0.9 }, "<0.02")
-				.from(".archive-pillar-base", { autoAlpha: 0, y: 74, duration: 0.78 }, "<0.04")
-				.from(".archive-rule", { scaleX: 0, transformOrigin: "left", duration: 0.62, stagger: 0.08 }, "<0.12")
-				.from(".archive-catalog-item, .archive-status", { autoAlpha: 0, y: 12, stagger: 0.05, duration: 0.48 }, "<0.1");
+				.from(".museum-intro__title-line", { yPercent: 115, duration: 0.9, stagger: 0.08 })
+				.from(".museum-plate", { clipPath: "inset(100% 0 0)", duration: profile === "gentle" ? 0.8 : 1.05 }, "<0.08")
+				.from(".museum-pillar-segment", { autoAlpha: 0, y: 34, duration: 0.75, stagger: 0.08 }, "<0.2")
+				.from(".museum-guide--horizontal, .museum-dimension--capital", { autoAlpha: 0, scaleX: 0, transformOrigin: "left", duration: 0.5, stagger: 0.05 }, "<0.12")
+				.from(".museum-guide--vertical, .museum-dimension--height", { autoAlpha: 0, scaleY: 0, transformOrigin: "top", duration: 0.5, stagger: 0.05 }, "<")
+				.from(".museum-catalog > div", { autoAlpha: 0, y: 12, duration: 0.42, stagger: 0.05 }, "<0.08");
 
 			if (profile === "gentle") return;
 
-			gsap.timeline({
+			const handoff = gsap.timeline({
 				scrollTrigger: {
 					trigger: rootRef.current,
 					start: "top top",
-					end: "+=155%",
+					end: "+=165%",
 					pin: pinRef.current,
 					scrub: 0.9,
 					anticipatePin: 1,
 				},
-			})
-				.to(".intro-name-top", { xPercent: -17, yPercent: -16 }, 0)
-				.to(".intro-name-bottom", { xPercent: 13, yPercent: 17 }, 0)
-				.to(".archive-pillar-capital", { xPercent: -102, yPercent: 34, rotation: -2, scale: 0.68 }, 0)
-				.to(".archive-pillar-shaft", { xPercent: 116, yPercent: 12, rotation: 1, scale: 0.56 }, 0)
-				.to(".archive-pillar-base", { xPercent: -112, yPercent: -18, rotation: -1, scale: 0.72 }, 0)
-				.to(".archive-catalog-left", { xPercent: -10, yPercent: -14 }, 0)
-				.to(".archive-catalog-right", { xPercent: 8, yPercent: 12 }, 0)
-				.to(".intro-meta, .intro-scroll-cue, .archive-status", { autoAlpha: 0, y: -22 }, 0)
-				.to(".archive-scan-line, .archive-registration", { autoAlpha: 0 }, 0.2)
-				.to(pinRef.current, { backgroundColor: "#e8e1d2" }, 0.48)
-				.to(".intro-name", { color: "#111820" }, 0.48)
-				.to(".archive-specimen-field", { autoAlpha: 0 }, 0.5)
-				.to(".archive-pillar-segment", { autoAlpha: 0.22 }, 0.68)
-				.to(".archive-catalog", { autoAlpha: 0 }, 0.68)
-				.to(".intro-next", { autoAlpha: 1, y: 0 }, 0.74);
+			});
+
+			handoff
+				.to(".museum-intro__title-line--top", { xPercent: -18, yPercent: -14 }, 0)
+				.to(".museum-intro__title-line--bottom", { xPercent: 15, yPercent: 16 }, 0)
+				.to(".museum-guide--horizontal", { xPercent: -9 }, 0)
+				.to(".museum-guide--vertical", { yPercent: 8 }, 0)
+				.to(".museum-catalog--left", { xPercent: -12, yPercent: -10 }, 0)
+				.to(".museum-catalog--right", { xPercent: 10, yPercent: 12 }, 0)
+				.to(".museum-pillar-segment--capital", { xPercent: -112, yPercent: 32, rotation: -2, scale: 0.66 }, 0.08)
+				.to(".museum-pillar-segment--shaft", { xPercent: 118, yPercent: 10, rotation: 1, scale: 0.54 }, 0.08)
+				.to(".museum-pillar-segment--base", { xPercent: -108, yPercent: -18, rotation: -1, scale: 0.7 }, 0.08)
+				.to(".museum-dimension, .museum-datum, .museum-intro__cue", { autoAlpha: 0 }, 0.22)
+				.to(pinRef.current, { backgroundColor: "#e8e1d2" }, 0.5)
+				.to(".museum-intro__title-line", { color: "#111820" }, 0.5)
+				.to(".museum-plate", { autoAlpha: 0 }, 0.58)
+				.to(".museum-catalog, .museum-intro__thesis, .museum-intro__header", { autoAlpha: 0 }, 0.64)
+				.to(".museum-handoff", { autoAlpha: 1, y: 0 }, 0.72);
 		});
 
 		return () => media.revert();
