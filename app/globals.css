@@ -2016,3 +2016,317 @@ body:has(.portfolio-shell)::after {
     color: #b3943e;
   }
 }
+
+/* Chapter 02 — Featured exhibit and museum gateway */
+
+.museum-featured {
+  position: relative;
+  z-index: 3;
+  overflow: clip;
+  border-top: 1px solid #111820;
+  padding-top: 96px;
+  background: #e8e1d2;
+  color: #111820;
+}
+
+.museum-featured .portfolio-hero {
+  min-height: 760px;
+}
+
+.museum-featured .chapter-two-catalog {
+  border-top-color: #111820;
+  color: #111820;
+}
+
+.museum-featured .chapter-two-catalog span,
+.museum-featured .tech-note {
+  color: #b3943e;
+}
+
+.museum-featured .chapter-two-drafting {
+  border-color: rgb(17 24 32 / 16%);
+}
+
+.museum-featured .chapter-two-drafting::before,
+.museum-featured .chapter-two-drafting::after {
+  background: rgb(17 24 32 / 16%);
+}
+
+.museum-featured .workbench-stage {
+  border: 1px solid #b3943e;
+  border-radius: 8px;
+  background: #07111a;
+  color: #e8e1d2;
+  box-shadow: 12px 12px 0 rgb(17 24 32 / 12%);
+}
+
+.museum-featured .workbench-stage-kicker {
+  color: #b3943e;
+}
+
+.museum-featured .workbench-stage-kicker a {
+  border-color: #b3943e;
+  border-radius: 0;
+}
+
+.museum-featured .workbench-stage-kicker a:focus-visible,
+.museum-featured .workbench-stage-footer a:focus-visible {
+  outline: 2px solid #b3943e;
+  outline-offset: 3px;
+}
+
+.museum-featured .workbench-stage-header a {
+  color: #e8e1d2;
+}
+
+.museum-featured .workbench-stage-header p,
+.museum-featured .workbench-stage-header span {
+  color: rgb(232 225 210 / 66%);
+}
+
+.museum-featured .workbench-media {
+  overflow-x: auto;
+  border-color: #b3943e;
+  border-radius: 2px;
+  background: #07111a;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x;
+}
+
+.museum-featured .workbench-media:focus-visible {
+  outline: 3px solid #b3943e;
+  outline-offset: 4px;
+}
+
+.museum-featured .workbench-stage-footer {
+  grid-template-columns: minmax(0, 1fr) auto;
+  color: #b3943e;
+  text-align: left;
+}
+
+.museum-featured .workbench-stage-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #b3943e;
+  padding: 10px 14px;
+  color: #e8e1d2;
+}
+
+.museum-featured .workbench-stage-footer a svg {
+  transition: transform 180ms ease;
+}
+
+.museum-featured .workbench-stage-footer a:hover svg,
+.museum-featured .workbench-stage-footer a:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+.museum-gateway {
+  position: relative;
+  display: grid;
+  min-height: 80svh;
+  margin: 0 clamp(28px, 4vw, 64px) clamp(48px, 7vw, 96px);
+  padding: clamp(28px, 4vw, 56px);
+  grid-template-rows: auto 1fr auto;
+  gap: 32px;
+  align-items: center;
+  isolation: isolate;
+}
+
+.museum-gateway > p {
+  align-self: start;
+  margin: 0;
+  color: #77766f;
+  font: 700 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.museum-gateway__drafting {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.museum-gateway__drafting span {
+  position: absolute;
+  display: block;
+  will-change: transform;
+}
+
+.museum-gateway__drafting-line--vertical:nth-child(1) {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: #111820;
+}
+
+.museum-gateway__drafting-line--vertical:nth-child(3) {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: #b3943e;
+}
+
+.museum-gateway__drafting-line--horizontal:nth-child(2) {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #111820;
+}
+
+.museum-gateway__drafting-line--horizontal:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #b3943e;
+}
+
+.museum-gateway__link {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 44px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+  padding: 16px 0 24px;
+  color: #111820;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(4rem, 10vw, 10rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .82;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.museum-gateway__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #b3943e;
+  content: "";
+  transition: transform 320ms ease;
+}
+
+.museum-gateway__link svg {
+  width: clamp(44px, 7vw, 96px);
+  height: clamp(44px, 7vw, 96px);
+  color: #b3943e;
+  transition: transform 320ms ease;
+}
+
+.museum-gateway__link:hover::after,
+.museum-gateway__link:focus-visible::after {
+  transform: translateX(12px);
+}
+
+.museum-gateway__link:hover svg,
+.museum-gateway__link:focus-visible svg {
+  transform: translateX(12px);
+}
+
+.museum-gateway__link:focus-visible {
+  outline: 2px solid #b3943e;
+  outline-offset: 8px;
+}
+
+.museum-gateway__meta {
+  display: flex;
+  align-self: end;
+  justify-content: space-between;
+  gap: 24px;
+  color: #77766f;
+  font: 700 .58rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 899px) {
+  .museum-featured {
+    padding-top: 82px;
+  }
+
+  .museum-featured .portfolio-hero {
+    min-height: auto;
+    padding-bottom: 64px;
+  }
+
+  .museum-featured .workbench-stage {
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .museum-featured .workbench-stage-footer {
+    gap: 12px;
+  }
+
+  .museum-gateway {
+    min-height: 62svh;
+    margin-right: 20px;
+    margin-bottom: 48px;
+    margin-left: 20px;
+    padding: 32px 20px;
+    gap: 24px;
+  }
+
+  .museum-gateway__link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-content: center;
+    font-size: clamp(4rem, 15vw, 5.5rem);
+  }
+
+  .museum-gateway__link svg {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .museum-featured .workbench-stage-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .museum-featured .workbench-stage-footer a {
+    justify-self: start;
+  }
+
+  .museum-gateway__meta {
+    align-items: flex-end;
+  }
+
+  .museum-gateway__meta span:last-child {
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-featured .workbench-stage,
+  .museum-gateway__drafting span,
+  .museum-gateway__link,
+  .museum-gateway__meta {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .museum-featured .workbench-stage-footer a svg,
+  .museum-gateway__link::after,
+  .museum-gateway__link svg {
+    transition: none;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
@@ -12,15 +12,11 @@ import type { FeaturedExperiment } from "@/lib/portfolio-content";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type HeroWorkbenchProps = {
-	activeIndex: number;
 	project: FeaturedExperiment;
-	onPrevious: () => void;
-	onNext: () => void;
 };
 
-export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: HeroWorkbenchProps) {
+export function HeroWorkbench({ project }: HeroWorkbenchProps) {
 	const rootRef = useRef<HTMLElement>(null);
-	const stageRef = useRef<HTMLDivElement>(null);
 	const mediaRef = useRef<HTMLDivElement>(null);
 	const dragState = useRef({ active: false, pointerX: 0, scrollLeft: 0 });
 
@@ -50,12 +46,6 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 		return () => media.revert();
 	}, { scope: rootRef });
 
-	useGSAP(() => {
-		mediaRef.current?.scrollTo({ left: 0 });
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		gsap.from(".featured-project-content", { autoAlpha: 0, y: 12, duration: 0.38, ease: "power2.out" });
-	}, { scope: stageRef, dependencies: [activeIndex], revertOnUpdate: true });
-
 	const beginMediaDrag = (event: React.PointerEvent<HTMLDivElement>) => {
 		if (!mediaRef.current) return;
 		event.currentTarget.setPointerCapture(event.pointerId);
@@ -75,10 +65,10 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 	};
 
 	return (
-		<section ref={rootRef} className="portfolio-hero" aria-label="Featured systems archive">
+		<section ref={rootRef} className="portfolio-hero" aria-label="Featured exhibit">
 			<header className="chapter-two-catalog">
-				<span>Collection / Applied systems</span>
-				<strong>Archive tray 02</strong>
+				<span>Featured exhibit</span>
+				<strong>GF–001</strong>
 			</header>
 
 			<div className="chapter-two-drafting" aria-hidden="true" />
@@ -89,7 +79,7 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 				<Image src="/images/artifacts/ionic-pillar-specimen-v1.png" alt="" fill sizes="220px" />
 			</div>
 
-			<h2 className="hero-copy hero-copy-left" id="home-title">
+			<h2 className="hero-copy hero-copy-left" id="featured-exhibit-title">
 				<span className="hero-line-mask"><span className="hero-word">I build</span></span>
 				<span className="hero-line-mask"><span className="hero-word">systems</span></span>
 			</h2>
@@ -97,12 +87,12 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 			<div className="hero-copy hero-copy-think"><div className="hero-line-mask"><span className="hero-word">think,</span></div></div>
 			<div className="hero-copy hero-copy-move"><div className="hero-line-mask"><span className="hero-word">and move.</span></div></div>
 
-			<div className="tech-note note-feature">Collection ID<br />GF–{String(activeIndex + 1).padStart(3, "0")}</div>
+			<div className="tech-note note-feature">Collection ID<br />GF–001</div>
 			<div className="tech-note note-identity">System class<br />{project.subtitle}</div>
-			<div className="tech-note note-state">Selected exhibit<br />{String(activeIndex + 1).padStart(2, "0")} / 06</div>
+			<div className="tech-note note-state">Featured exhibit<br />GF–001</div>
 
-			<div ref={stageRef} className="workbench-stage">
-				<div className="featured-project-content" key={project.title}>
+			<div className="workbench-stage">
+				<div className="featured-project-content">
 					<div className="workbench-stage-kicker">
 						<span>Featured project</span>
 						<Link href={project.href} aria-label={`Open ${project.title}`}><ArrowUpRight aria-hidden="true" size={19} /></Link>
@@ -118,7 +108,8 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 					<div
 						ref={mediaRef}
 						className="workbench-media"
-						aria-label={`${project.title} media — drag or swipe to inspect`}
+						tabIndex={0}
+						aria-label={`${project.title} media — scroll, drag, or swipe to inspect`}
 						onPointerDown={beginMediaDrag}
 						onPointerMove={moveMediaDrag}
 						onPointerUp={endMediaDrag}
@@ -126,16 +117,15 @@ export function HeroWorkbench({ activeIndex, project, onPrevious, onNext }: Hero
 					>
 						{project.media.map((image, index) => (
 							<figure key={image} className="workbench-media-frame">
-								<Image src={image} alt={`${project.title} project view ${index + 1}`} fill priority={activeIndex === 0 && index === 0} sizes="(max-width: 899px) 88vw, 640px" />
+								<Image src={image} alt={`${project.title} project view ${index + 1}`} fill priority={index === 0} sizes="(max-width: 899px) 88vw, 640px" />
 								<figcaption>{String(index + 1).padStart(2, "0")} / {String(project.media.length).padStart(2, "0")}</figcaption>
 							</figure>
 						))}
 					</div>
 
 					<div className="workbench-stage-footer">
-						<button type="button" onClick={onPrevious} aria-label="Previous featured project"><ArrowLeft aria-hidden="true" size={17} /></button>
-						<span>Drag media to inspect</span>
-						<button type="button" onClick={onNext} aria-label="Next featured project"><ArrowRight aria-hidden="true" size={17} /></button>
+						<span>Scroll, drag, or swipe to inspect</span>
+						<Link href={project.href}>Open exhibit <ArrowUpRight aria-hidden="true" size={17} /></Link>
 					</div>
 				</div>
 			</div>
