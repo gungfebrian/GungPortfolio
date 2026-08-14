@@ -6,6 +6,18 @@ export type FeaturedExperiment = {
 	placeholder?: boolean;
 };
 
+export const ARCHIVE_HERO_CONTENT = {
+	collection: "ARCHIVE OF APPLIED INTELLIGENCE",
+	artifactId: "GF–A01",
+	discipline: "COMPUTER ENGINEERING / ROBOTICS",
+	location: "BALI, INDONESIA",
+	status: "ACTIVE EXPERIMENT",
+	thesis: "Systems built to perceive, decide, and act.",
+	scrollCue: "Enter the collection",
+	alt: "Fragmented white-marble bust representing engineering craft.",
+	assetPath: "/images/artifacts/marble-maker-bust-v1.png",
+} as const;
+
 export const featuredExperiments: readonly FeaturedExperiment[] = [
 	{
 		title: "Sea Turtle Photo-ID",
