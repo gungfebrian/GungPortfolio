@@ -2699,6 +2699,13 @@ body:has(.portfolio-shell)::after {
   font-weight: 500;
 }
 
+.home-shell .museum-chapter-nav a::before {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  content: "";
+}
+
 .home-shell .museum-chapter-nav a[aria-current="location"] {
   font-weight: 700;
 }
@@ -2709,10 +2716,7 @@ body:has(.portfolio-shell)::after {
 }
 
 .home-shell .museum-chapter-nav a[aria-current="location"]::before {
-  width: 8px;
-  height: 8px;
   background: var(--archive-brass);
-  content: "";
 }
 
 .home-shell .museum-chapter-nav a:hover,
@@ -2764,7 +2768,7 @@ body:has(.portfolio-shell)::after {
     white-space: nowrap;
   }
 
-  .home-shell .museum-chapter-nav a[aria-current="location"]::before {
+  .home-shell .museum-chapter-nav a::before {
     position: absolute;
     left: 50%;
     bottom: 7px;
@@ -2772,8 +2776,8 @@ body:has(.portfolio-shell)::after {
   }
 }
 
-@media (max-width: 560px) {
-  .home-shell .portfolio-nav-pill a:nth-child(3) {
+@media (max-width: 899px) {
+  .home-shell .portfolio-nav-pill > a[href="/contact"]:not(.portfolio-nav-dot) {
     display: flex;
   }
 }
