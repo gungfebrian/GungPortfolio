@@ -23,6 +23,16 @@ export function cycleIndex(current: number, delta: number, length: number) {
 	return (current + delta + length) % length;
 }
 
+export function getCenteredScrollLeft(
+	itemOffset: number,
+	itemWidth: number,
+	containerWidth: number,
+	maxScroll: number,
+) {
+	const centered = itemOffset - (containerWidth - itemWidth) / 2;
+	return Math.min(maxScroll, Math.max(0, centered));
+}
+
 export function matchesProjectQuery(
 	project: SearchableProject,
 	query: string,
