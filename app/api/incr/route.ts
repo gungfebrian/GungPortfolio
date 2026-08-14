@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const redis = Redis.fromEnv();
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
 	if (req.headers.get("Content-Type") !== "application/json") {

@@ -1,0 +1,36 @@
+---
+title: "Botcil / Buddy — AI Body-Doubling Robot"
+description: "A voice-first physical companion that combines an ESP32 edge robot with a Swift desktop brain to support focused work through presence, reminders, and proactive interventions."
+teaser: "A small desk robot that sees, listens, responds, and helps people stay accountable while working alone."
+date: "2026-07-08"
+published: true
+image: /images/projects/ROVER2.png
+tags:
+  - Robotics
+  - IoT
+  - ESP32
+  - Swift
+  - AI
+  - Featured
+status: "In Progress"
+platform: "ESP32 + macOS"
+highlights:
+  - "Low-latency PCM audio over local WebSockets"
+  - "Apple Vision monitoring for posture, phone checks, and presence"
+  - "Expressive OLED face, touch input, voice, and physical gestures"
+---
+
+# A physical presence for focused work
+
+Botcil—also called Buddy—is an AI-powered body-doubling robot for students, remote workers, and freelancers. Instead of waiting behind a screen for a prompt, it lives on the desk and provides a lightweight sense of shared focus.
+
+The system is split into two parts. An **ESP32-S3 edge robot** handles touch, audio, an expressive OLED face, and movement. A **Swift desktop companion** handles behavioral monitoring, realtime voice interaction, reasoning, and productivity integrations. The two communicate over a local WebSocket connection.
+
+## Engineering pivots
+
+- Replaced an unreliable on-device wake-word pipeline with tap-to-talk and voice activity detection
+- Moved from BLE to Wi-Fi WebSockets for stable raw audio streaming
+- Shelved emotion recognition and focused on dependable signals such as prolonged sitting, phone checking, and user presence
+- Added reconnect and watchdog behavior so failed voice turns cannot leave the robot stuck in a thinking state
+
+The current image is a temporary visual stand-in until the final Botcil photography is supplied.

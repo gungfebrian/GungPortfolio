@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
@@ -55,13 +55,22 @@ const calSans = LocalFont({
 	variable: "--font-calsans",
 });
 
+const barlowCondensed = Barlow_Condensed({
+	subsets: ["latin"],
+	weight: ["500", "600", "700"],
+	variable: "--font-barlow-condensed",
+});
+
 export default function RootLayout({
 	children,
 }: {
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
+		<html
+			lang="en"
+			className={[inter.variable, calSans.variable, barlowCondensed.variable].join(" ")}
+		>
 			<head>
 				<Analytics />
 			</head>

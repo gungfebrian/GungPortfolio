@@ -1,0 +1,40 @@
+---
+title: "Sea Turtle Photo-ID"
+description: "An evidence-driven computer vision pipeline that narrows a conservation archive to likely turtle identities while keeping the final decision with a human researcher."
+teaser: "75.6% became 12.5% on replication. Finding why led to a 63.8% recovery and a more honest system."
+date: "2026-08-11"
+published: true
+image: /images/projects/turtle-contact-sheet.png
+tags:
+  - Computer Vision
+  - Metric Learning
+  - Python
+  - Research
+  - Featured
+status: "In Progress"
+platform: "Research prototype"
+highlights:
+  - "Rank-1: 25.0% to 75.6% on close-up photographs"
+  - "Replication exposed a drop to 12.5% on distant photographs"
+  - "Head cropping recovered Rank-1 to 63.8%"
+---
+
+# Replication changed the conclusion
+
+Sea turtles can be identified by the scale pattern on the side of their head. Researchers normally compare each new photograph against an archive by hand. This project explores how far that matching can be automated without training a model on a small wildlife dataset.
+
+The first pipeline improved Rank-1 retrieval from **25.0% to 75.6%**. The same configuration then fell to **12.5%** on a second dataset. That failure became the most important result: the turtle's head occupied a median of only 2.05% of the frame, so resizing destroyed the identifying pattern.
+
+Cropping the head before matching recovered Rank-1 to **63.8%**. The system is presented as a candidate filter—not an automatic decision-maker—so a researcher still verifies the final match.
+
+## What I built
+
+- Frozen global wildlife embeddings for candidate retrieval
+- Local feature matching and geometric verification
+- Year-based evaluation splits that reflect field conditions
+- Paired statistical tests across repeatable experiments
+- A documented record of nine failed methods and why they failed
+
+## Transferable lesson
+
+Resolution was not the real bottleneck. **The subject's share of the frame was.** Replication prevented a strong-looking number from becoming a misleading conclusion.

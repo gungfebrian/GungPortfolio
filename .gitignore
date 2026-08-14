@@ -12,6 +12,7 @@ node_modules/
 out/
 build/
 dist/
+.open-next/
 coverage/
 .turbo/
 
@@ -67,3 +68,6 @@ next-env.d.ts
 # Contentlayer
 # =====================================
 .contentlayer
+
+# Local visual QA captures
+.codex-*.png
