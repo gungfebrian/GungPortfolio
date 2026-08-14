@@ -68,49 +68,52 @@ export function IntroPortal() {
 	}, { scope: rootRef });
 
 	return (
-		<section ref={rootRef} id="about" className="intro-portal" aria-labelledby="intro-title">
-			<div ref={pinRef} className="intro-pin">
-				<div className="intro-meta">
+		<section ref={rootRef} id="entrance" className="museum-intro" aria-labelledby="museum-intro-title">
+			<div ref={pinRef} className="museum-intro__pin">
+				<header className="museum-intro__header">
 					<span>{ARCHIVE_HERO_CONTENT.collection}</span>
-					<span>Collection / 2026</span>
-				</div>
-				<div className="archive-registration" aria-hidden="true">
-					<span className="archive-rule" />
-					<span className="archive-rule" />
-					<i>+</i>
-				</div>
+					<span>GF / Bali / 2026</span>
+				</header>
 
-				<h1 id="intro-title" className="intro-name" aria-label="Gung Febrian">
-					<span className="intro-name-top" aria-hidden="true">Gung</span>
-					<span className="intro-name-bottom" aria-hidden="true">Febrian</span>
+				<h1 id="museum-intro-title" className="museum-intro__title" aria-label="Gung Febrian">
+					<span className="museum-intro__title-mask"><span className="museum-intro__title-line museum-intro__title-line--top" aria-hidden="true">Gung</span></span>
+					<span className="museum-intro__title-mask"><span className="museum-intro__title-line museum-intro__title-line--bottom" aria-hidden="true">Febrian</span></span>
 				</h1>
 
-				<div className="archive-specimen-field" aria-hidden="true" />
-				<figure className="archive-specimen" role="img" aria-label={ARCHIVE_HERO_CONTENT.alt}>
-					<div className="archive-specimen-reveal">
-						{(["capital", "shaft", "base"] as const).map((segment) => (
-							<div key={segment} className={`archive-pillar-segment archive-pillar-${segment}`}>
-								<Image className="archive-specimen-image" src={ARCHIVE_HERO_CONTENT.assetPath} alt="" fill priority sizes="(max-width: 899px) 72vw, 520px" />
-							</div>
-						))}
-						<span className="archive-scan-line" aria-hidden="true" />
+				<div className="museum-plate">
+					<div className="museum-plate__drafting" aria-hidden="true">
+						<span className="museum-guide museum-guide--horizontal" />
+						<span className="museum-guide museum-guide--vertical" />
+						<span className="museum-dimension museum-dimension--height"><i /><b>H / 01</b><i /></span>
+						<span className="museum-dimension museum-dimension--capital"><i /><b>CAP / A</b><i /></span>
+						<span className="museum-datum museum-datum--a">A</span>
+						<span className="museum-datum museum-datum--b">B</span>
 					</div>
-					<figcaption>{ARCHIVE_HERO_CONTENT.artifactId} / Ionic restoration study</figcaption>
-				</figure>
 
-				<dl className="archive-catalog archive-catalog-left">
-					<div className="archive-catalog-item"><dt>Artifact</dt><dd>{ARCHIVE_HERO_CONTENT.artifactId}</dd></div>
-					<div className="archive-catalog-item"><dt>Discipline</dt><dd>{ARCHIVE_HERO_CONTENT.discipline}</dd></div>
+					<figure className="museum-specimen" role="img" aria-label={ARCHIVE_HERO_CONTENT.alt}>
+						<div className="museum-specimen__reveal">
+							{(["capital", "shaft", "base"] as const).map((segment) => (
+								<div key={segment} className={`museum-pillar-segment museum-pillar-segment--${segment}`}>
+									<Image src={ARCHIVE_HERO_CONTENT.assetPath} alt="" fill priority sizes="(max-width: 899px) 76vw, 520px" />
+								</div>
+							))}
+						</div>
+						<figcaption>{ARCHIVE_HERO_CONTENT.artifactId} / Ionic elevation / Scale 1:12</figcaption>
+					</figure>
+				</div>
+
+				<dl className="museum-catalog museum-catalog--left">
+					<div><dt>Artifact</dt><dd>{ARCHIVE_HERO_CONTENT.artifactId}</dd></div>
+					<div><dt>Discipline</dt><dd>{ARCHIVE_HERO_CONTENT.discipline}</dd></div>
 				</dl>
-				<dl className="archive-catalog archive-catalog-right">
-					<div className="archive-catalog-item"><dt>Origin</dt><dd>{ARCHIVE_HERO_CONTENT.location}</dd></div>
-					<div className="archive-catalog-item"><dt>System class</dt><dd>PERCEPTION / CONTROL</dd></div>
+				<dl className="museum-catalog museum-catalog--right">
+					<div><dt>Origin</dt><dd>{ARCHIVE_HERO_CONTENT.location}</dd></div>
+					<div><dt>System class</dt><dd>PERCEPTION / CONTROL</dd></div>
 				</dl>
 
-				<div className="archive-status"><span aria-hidden="true" />{ARCHIVE_HERO_CONTENT.status}</div>
-				<p className="intro-thesis">{ARCHIVE_HERO_CONTENT.thesis}</p>
-				<div className="intro-scroll-cue" aria-hidden="true"><span>{ARCHIVE_HERO_CONTENT.scrollCue}</span><i /></div>
-				<div className="intro-next" aria-hidden="true"><span>Chapter 02</span><strong>Applied systems</strong></div>
+				<p className="museum-intro__thesis">{ARCHIVE_HERO_CONTENT.thesis}</p>
+				<div className="museum-intro__cue" aria-hidden="true"><span>{ARCHIVE_HERO_CONTENT.scrollCue}</span><i /></div>
+				<div className="museum-handoff" aria-hidden="true"><span>Chapter 02</span><strong>Featured exhibit</strong></div>
 			</div>
 		</section>
 	);
