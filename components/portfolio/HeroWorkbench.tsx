@@ -118,6 +118,10 @@ export function HeroWorkbench() {
 
 	return (
 		<section ref={rootRef} className="portfolio-hero" aria-label="I build systems that see, think, and move">
+			<header className="chapter-two-catalog">
+				<span>Collection B / Applied systems</span>
+				<strong>Archive tray 01</strong>
+			</header>
 			<h2 className="hero-copy hero-copy-left" id="home-title">
 				<span className="hero-line-mask"><span className="hero-word">I build</span></span>
 				<span className="hero-line-mask"><span className="hero-word">systems</span></span>

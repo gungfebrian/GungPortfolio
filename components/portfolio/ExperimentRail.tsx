@@ -19,22 +19,26 @@ export function ExperimentRail() {
 	return (
 		<section className="experiment-section" aria-labelledby="selected-experiments">
 			<div className="experiment-heading-row">
-				<h2 id="selected-experiments">Selected experiments</h2>
+				<div className="archive-tray-heading">
+					<span>Collection B / {String(featuredExperiments.length).padStart(2, "0")} entries</span>
+					<h2 id="selected-experiments">Archive tray / selected systems</h2>
+				</div>
 				<div className="rail-controls">
-					<button onClick={() => move(-1)} aria-label="Previous projects">
+					<button type="button" onClick={() => move(-1)} aria-label="Previous projects">
 						<ArrowLeft aria-hidden="true" size={18} />
 					</button>
-					<button onClick={() => move(1)} aria-label="Next projects">
+					<button type="button" onClick={() => move(1)} aria-label="Next projects">
 						<ArrowRight aria-hidden="true" size={18} />
 					</button>
 				</div>
 			</div>
 			<div ref={railRef} className="experiment-rail">
-				{featuredExperiments.map((project) => (
+				{featuredExperiments.map((project, index) => (
 					<Link key={project.title} href={project.href} className="experiment-card">
 						<div className="experiment-card-image">
-							<Image src={project.image} alt="" fill sizes="280px" />
-							{project.placeholder && <span className="asset-note">Temporary image</span>}
+							<Image src={project.image} alt={`${project.title} project preview`} fill sizes="280px" />
+							<span className="exhibit-id">GF–B{String(index + 1).padStart(2, "0")}</span>
+							{project.placeholder && <span className="asset-note">Field image pending</span>}
 						</div>
 						<div className="experiment-card-footer">
 							<div>
