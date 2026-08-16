@@ -1,0 +1,73 @@
+- generic [active] [ref=f4e1]:
+  - text: "screen: xl"
+  - main [ref=f4e2]:
+    - generic "Primary navigation" [ref=f4e3]:
+      - link "Gung Febrian" [ref=f4e4] [cursor=pointer]:
+        - /url: /
+      - navigation "Homepage chapters" [ref=f4e5]:
+        - link "01 Entrance" [ref=f4e6] [cursor=pointer]:
+          - /url: "#entrance"
+          - generic [ref=f4e7]: "01"
+          - strong [ref=f4e8]: Entrance
+        - link "02 Featured exhibit" [ref=f4e9] [cursor=pointer]:
+          - /url: "#featured-exhibit"
+          - generic [ref=f4e10]: "02"
+          - strong [ref=f4e11]: Featured exhibit
+        - link "03 Operating system" [ref=f4e12] [cursor=pointer]:
+          - /url: "#operating-system"
+          - generic [ref=f4e13]: "03"
+          - strong [ref=f4e14]: Operating system
+      - navigation [ref=f4e16]:
+        - link "Projects" [ref=f4e17] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f4e18] [cursor=pointer]:
+          - /url: /contact
+        - link "Contact Gung Febrian" [ref=f4e19] [cursor=pointer]:
+          - /url: /contact
+    - region "Gung Febrian" [ref=f4e21]:
+      - img "Pencil-and-ink Ionic column elevation shown as an engineering archive plate." [ref=f4e27]
+    - region [ref=f4e30]:
+      - region "Featured exhibit" [ref=f4e31]:
+        - generic [ref=f4e32]:
+          - generic [ref=f4e33]: Featured exhibit
+          - strong [ref=f4e34]: GF–001
+        - heading [level=2] [ref=f4e35]
+        - generic [ref=f4e44]:
+          - text: +
+          - generic [ref=f4e45]:
+            - generic [ref=f4e46]:
+              - generic [ref=f4e47]: Featured project
+              - link "Open Sea Turtle Photo-ID" [ref=f4e48] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+            - generic [ref=f4e52]:
+              - generic [ref=f4e53]:
+                - link "Sea Turtle Photo-ID" [ref=f4e54] [cursor=pointer]:
+                  - /url: /projects/sea-turtle-photo-id
+                - paragraph [ref=f4e55]: Computer Vision
+              - generic [ref=f4e56]: Python · PyTorch · OpenCV
+            - generic "Sea Turtle Photo-ID media — scroll, drag, or swipe to inspect" [ref=f4e57]:
+              - figure "01 / 03" [ref=f4e58]:
+                - img "Sea Turtle Photo-ID project view 1"
+              - figure "02 / 03" [ref=f4e60]:
+                - img "Sea Turtle Photo-ID project view 2"
+              - figure "03 / 03" [ref=f4e62]:
+                - img "Sea Turtle Photo-ID project view 3"
+            - generic [ref=f4e64]:
+              - generic [ref=f4e65]: Scroll, drag, or swipe to inspect
+              - link "Open exhibit" [ref=f4e66] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+          - text: +
+      - paragraph [ref=f4e71]: Beyond the selected exhibit
+    - region [ref=f4e72]:
+      - generic [ref=f4e74]:
+        - generic [ref=f4e75]:
+          - generic [ref=f4e76]: Chapter 03 / Operating system
+          - heading "How a system moves from signal to evidence." [level=2] [ref=f4e77]
+        - article [ref=f4e81]:
+          - generic [ref=f4e82]: 01 / 04
+          - paragraph [ref=f4e83]: Signal acquisition
+          - heading "Perceive" [level=3] [ref=f4e84]
+          - paragraph [ref=f4e85]: Turn physical signals into usable observations.
+          - paragraph [ref=f4e86]: Sensors / images / field conditions
+        - generic: GF–SYS / LOOP
+  - alert [ref=f4e87]

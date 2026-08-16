@@ -1,0 +1,64 @@
+- generic [active] [ref=f26e1]:
+  - text: "screen: xl"
+  - main [ref=f26e2]:
+    - generic:
+      - link "Gung Archived Gallery" [ref=f26e3] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary navigation" [ref=f26e4]:
+        - link "Projects" [ref=f26e5] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f26e6] [cursor=pointer]:
+          - /url: /contact
+    - region "Gung Febrian" [ref=f26e7]:
+      - strong [ref=f26e17]: The exhibit
+    - region [ref=f26e18]:
+      - region [ref=f26e19]:
+        - heading "Featured projects" [level=2] [ref=f26e23]: Featuredprojects
+      - region "Exhibit colonnade" [ref=f26e24]:
+        - generic [ref=f26e28]:
+          - button "Show Sea Turtle Photo-ID" [ref=f26e29] [cursor=pointer]
+          - button "Show Botcil / Buddy" [ref=f26e35] [cursor=pointer]
+          - button "Show Replication changed the conclusion." [ref=f26e41] [cursor=pointer]
+          - button "Show Sentinel Avoider" [ref=f26e47] [cursor=pointer]
+          - button "Show Monster Trashcan" [ref=f26e53] [cursor=pointer]
+          - button "Show SKIPY" [ref=f26e59] [cursor=pointer]
+        - generic [ref=f26e65]:
+          - link "Sea Turtle Photo-ID" [ref=f26e66] [cursor=pointer]:
+            - /url: /projects/sea-turtle-photo-id
+          - generic [ref=f26e70]:
+            - button "Previous exhibit" [disabled] [ref=f26e71]
+            - generic [ref=f26e74]: 01 / 06
+            - button "Next exhibit" [ref=f26e75] [cursor=pointer]
+      - link "See every system" [ref=f26e79] [cursor=pointer]:
+        - /url: /projects
+    - region [ref=f26e83]:
+      - generic [ref=f26e84]:
+        - generic [ref=f26e85]:
+          - generic [ref=f26e86]: Chapter 03 / Operating system
+          - heading "How a system moves from signal to evidence." [level=2] [ref=f26e87]
+        - generic [ref=f26e90]:
+          - article [ref=f26e91]:
+            - generic [ref=f26e92]: 01 / 04
+            - paragraph [ref=f26e93]: Signal acquisition
+            - heading "Perceive" [level=3] [ref=f26e94]
+            - paragraph [ref=f26e95]: Turn physical signals into usable observations.
+            - paragraph [ref=f26e96]: Sensors / images / field conditions
+          - article [ref=f26e97]:
+            - generic [ref=f26e98]: 02 / 04
+            - paragraph [ref=f26e99]: Reasoning layer
+            - heading "Decide" [level=3] [ref=f26e100]
+            - paragraph [ref=f26e101]: Reduce uncertainty into an explicit system choice.
+            - paragraph [ref=f26e102]: Models / thresholds / constraints
+          - article [ref=f26e103]:
+            - generic [ref=f26e104]: 03 / 04
+            - paragraph [ref=f26e105]: Action layer
+            - heading "Control" [level=3] [ref=f26e106]
+            - paragraph [ref=f26e107]: Translate decisions into reliable physical or interface action.
+            - paragraph [ref=f26e108]: Motion / feedback / interaction
+          - article [ref=f26e109]:
+            - generic [ref=f26e110]: 04 / 04
+            - paragraph [ref=f26e111]: Evidence loop
+            - heading "Iterate" [level=3] [ref=f26e112]
+            - paragraph [ref=f26e113]: Compare behavior with evidence and refine the system.
+            - paragraph [ref=f26e114]: Observe / test / adjust
+        - generic: GF–SYS / LOOP

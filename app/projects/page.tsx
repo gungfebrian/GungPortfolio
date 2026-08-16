@@ -1,116 +1,52 @@
-"use client";
-
-import { CreativeNav } from "@/components/portfolio/CreativeNav";
-import { matchesProjectQuery } from "@/lib/portfolio";
+import { ArchiveHall } from "@/components/portfolio/ArchiveHall";
+import { DoorwayArrival } from "@/components/portfolio/DoorwayArrival";
+import { MuseumChrome } from "@/components/portfolio/MuseumChrome";
+import type { CatalogProject } from "@/lib/archive";
 import { allProjects } from "contentlayer/generated";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useMemo, useState } from "react";
 
-const filters = ["All", "AI", "Robotics", "Physical Computing"] as const;
-
-function matchesFilter(tags: string[] | undefined, filter: (typeof filters)[number]) {
-	if (filter === "All") return true;
-	const normalized = (tags ?? []).map((tag) => tag.toLowerCase());
-	if (filter === "AI") {
-		return normalized.some((tag) => ["ai", "computer vision", "metric learning", "deep learning"].includes(tag));
-	}
-	if (filter === "Robotics") {
-		return normalized.some((tag) => ["robotics", "hardware", "embedded"].includes(tag));
-	}
-	return normalized.some((tag) => ["iot", "electronics", "esp32", "physical computing"].includes(tag));
-}
+/*
+ * The archive room, reached through the doorway at the end of the homepage.
+ *
+ * The old page carried its own navigation bar with a search field in it. The
+ * museum has no navigation bars — the corner chrome is the same one the
+ * homepage uses, and the search moved into the room, where it belongs: a
+ * catalog control, not a site feature.
+ *
+ * This stays a server component on purpose. `allProjects` carries every
+ * project's compiled MDX body, and reading it from a client component ships all
+ * of that to the browser for a page that only ever renders catalog fields. The
+ * projection below is the whole point: it runs at build time, and the client
+ * receives nine fields per work instead of an entire content library.
+ */
 
 export default function ProjectsPage() {
-	const [searchQuery, setSearchQuery] = useState("");
-	const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");
+	const projects: CatalogProject[] = allProjects
+		.filter((project) => project.published)
+		.map((project) => ({
+			slug: project.slug,
+			title: project.title,
+			description: project.description,
+			teaser: project.teaser,
+			date: project.date,
+			image: project.image,
+			tags: project.tags,
+			status: project.status,
+			platform: project.platform,
+			highlights: project.highlights,
+		}));
 
-	const projects = useMemo(
-		() =>
-			allProjects
-				.filter((project) => project.published)
-				.filter((project) => matchesProjectQuery(project, searchQuery))
-				.filter((project) => matchesFilter(project.tags, activeFilter))
-				.sort((a, b) => {
-					const featuredA = a.tags?.includes("Featured") ? 1 : 0;
-					const featuredB = b.tags?.includes("Featured") ? 1 : 0;
-					if (featuredA !== featuredB) return featuredB - featuredA;
-					return new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime();
-				}),
-		[activeFilter, searchQuery],
-	);
-
+	/*
+	 * Order matters here, and not for stacking — both overlays are `fixed` with
+	 * their own z-index. Next's router refuses to auto-scroll a new route to the
+	 * top when the first element it finds is fixed or sticky, and logs "Skipping
+	 * auto-scroll behavior". With the overlays first, arriving through the door
+	 * dropped you wherever the previous page had been scrolled to.
+	 */
 	return (
-		<main className="portfolio-shell projects-shell">
-			<CreativeNav searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-
-			<section className="projects-intro">
-				<p className="projects-kicker">Engineering log · 2025—2026</p>
-				<h1>
-					Systems built to <span>see, think, and move.</span>
-				</h1>
-				<p className="projects-summary">
-					A working archive across computer vision, software, embedded systems,
-					and robotics. The newest entries are pulled from my current Notion research.
-				</p>
-			</section>
-
-			<div className="project-filter-row" aria-label="Filter projects">
-				{filters.map((filter) => (
-					<button
-						key={filter}
-						onClick={() => setActiveFilter(filter)}
-						aria-pressed={activeFilter === filter}
-					>
-						{filter}
-					</button>
-				))}
-			</div>
-
-			<section className="project-log" aria-live="polite">
-				<div className="project-log-header">
-					<span>{String(projects.length).padStart(2, "0")} systems</span>
-					<span>Newest evidence first</span>
-				</div>
-				{projects.length === 0 ? (
-					<div className="project-empty">
-						<h2>No matching systems.</h2>
-						<button onClick={() => { setSearchQuery(""); setActiveFilter("All"); }}>
-							Clear filters
-						</button>
-					</div>
-				) : (
-					projects.map((project, index) => (
-						<Link key={project.slug} href={`/projects/${project.slug}`} className="project-log-row">
-							<span className="project-log-number">{String(index + 1).padStart(2, "0")}</span>
-							<div className="project-log-title">
-								<span>{project.status}</span>
-								<h2>{project.title}</h2>
-								<p>{project.teaser || project.description}</p>
-							</div>
-							<div className="project-log-image">
-								{project.image ? (
-									<Image
-										src={project.image}
-										alt=""
-										fill
-										priority={index === 0}
-										sizes="260px"
-									/>
-								) : (
-									<div className="project-image-fallback">Image coming later</div>
-								)}
-							</div>
-							<div className="project-log-meta">
-								<span>{project.platform || project.tags?.[0] || "Experiment"}</span>
-								<time>{project.date ? new Date(project.date).getFullYear() : "—"}</time>
-								<ArrowRight aria-hidden="true" size={20} />
-							</div>
-						</Link>
-					))
-				)}
-			</section>
+		<main className="bg-archive-obsidian">
+			<ArchiveHall projects={projects} />
+			<DoorwayArrival />
+			<MuseumChrome />
 		</main>
 	);
 }

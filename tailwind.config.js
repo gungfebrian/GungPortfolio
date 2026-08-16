@@ -33,8 +33,26 @@ module.exports = {
 			fontFamily: {
 				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
 				display: ["var(--font-calsans)"],
+				// Monumental museum type. Documented in docs/museum/DESIGN_SYSTEM.md.
+				condensed: ["var(--font-barlow-condensed)", ...defaultTheme.fontFamily.sans],
+				catalog: [...defaultTheme.fontFamily.mono],
 			},
 			colors: {
+				// Digital Museum palette — the single source of truth for the
+				// museum chapters. See DESIGN_SYSTEM.md before adding to this.
+				archive: {
+					obsidian: "#07111A",
+					gallery: "#F1F0EC",
+					paper: "#E8E1D2",
+					ink: "#111820",
+					brass: "#B3943E",
+					drafting: "#77766F",
+					// Four faces of the shadow-box interior, lit from above right.
+					"mat-left": "#CFC7B4",
+					"mat-right": "#DED6C4",
+					"mat-top": "#E4DCCB",
+					"mat-bottom": "#C4BCA9",
+				},
 				border: "hsl(var(--border))",
 				input: "hsl(var(--input))",
 				ring: "hsl(var(--ring))",

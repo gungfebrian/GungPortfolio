@@ -1,0 +1,313 @@
+"use client";
+
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
+import Link from "next/link";
+import { type MouseEvent, useMemo, useRef, useState } from "react";
+import { type CatalogProject, buildAccessionMap, catalogYear, primaryDiscipline } from "@/lib/archive";
+import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
+import { matchesProjectQuery } from "@/lib/portfolio";
+import { ExaminationOverlay } from "./ExaminationOverlay";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+/*
+ * The archive: the room the homepage doorway opens into.
+ *
+ * It hangs on the owner's gallery wall — warm bone stone, faint drafting lines,
+ * an Ionic column standing at the right edge. You walk out of the doorway's
+ * daylight into a lit room rather than a dark one, and every work is a plate on
+ * a rail with its catalog number beside it, in the order it was accessioned.
+ *
+ * Register plates use OPENING_RATIO, the aspect of the real gilt frame's hole,
+ * so a plate can fly into the frame when a work is examined without distorting
+ * on the way. See lib/museum-frames.ts.
+ *
+ * Clicking a work does not navigate. It brings you up to the object — see
+ * ExaminationOverlay. The row is still a real <a href>, so a modified click and
+ * any crawler get the full exhibit page.
+ *
+ * PLACEHOLDER: works with no photograph fall back to a catalog plate. See
+ * docs/museum/ASSET_INVENTORY.md.
+ */
+
+const DISCIPLINE_FILTERS = ["All", "Computer Vision", "Robotics", "Embedded Systems"] as const;
+type DisciplineFilter = (typeof DISCIPLINE_FILTERS)[number];
+
+const FILTER_TAGS: Record<Exclude<DisciplineFilter, "All">, string[]> = {
+	"Computer Vision": ["computer vision", "ai", "ml kit", "metric learning", "deep learning", "roboflow"],
+	Robotics: ["robotics", "hardware", "embedded", "autonomous navigation"],
+	"Embedded Systems": ["iot", "electronics", "esp32", "physical computing", "embedded systems"],
+};
+
+function matchesDiscipline(tags: string[] | undefined, filter: DisciplineFilter) {
+	if (filter === "All") return true;
+	const normalized = (tags ?? []).map((tag) => tag.toLowerCase());
+	return normalized.some((tag) => FILTER_TAGS[filter].includes(tag));
+}
+
+const UNPHOTOGRAPHED = "/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
+const PLAQUE = "/images/placeholders/plaque-PLACEHOLDER.svg";
+
+export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] }) {
+	const rootRef = useRef<HTMLDivElement>(null);
+	const [query, setQuery] = useState("");
+	const [discipline, setDiscipline] = useState<DisciplineFilter>("All");
+	const [examining, setExamining] = useState<number | null>(null);
+	const [sourceRect, setSourceRect] = useState<DOMRect | null>(null);
+	const returnFocusTo = useRef<HTMLElement | null>(null);
+
+	/* Accession numbers come from the whole collection, so filtering the view
+	 * never renumbers a work. */
+	const accessions = useMemo(() => buildAccessionMap(projects), [projects]);
+
+	const works = useMemo(
+		() =>
+			projects
+				.filter((project) => matchesProjectQuery(project, query))
+				.filter((project) => matchesDiscipline(project.tags, discipline))
+				.sort((a, b) => {
+					const timeA = a.date ? new Date(a.date).getTime() : 0;
+					const timeB = b.date ? new Date(b.date).getTime() : 0;
+					return timeB - timeA;
+				}),
+		[projects, query, discipline],
+	);
+
+	/* Each work settles onto the wall as it comes into view. Scrubbing would be
+	 * wrong here — you walk a gallery wall, you are not carried along it. */
+	useGSAP(
+		() => {
+			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			const hung = gsap.utils.toArray<HTMLElement>('[data-museum="work-row"]');
+			for (const work of hung) {
+				gsap.from(work, {
+					autoAlpha: 0,
+					y: 34,
+					duration: 0.8,
+					ease: "power3.out",
+					scrollTrigger: { trigger: work, start: "top 92%", once: true },
+				});
+			}
+		},
+		{ dependencies: [works.length], scope: rootRef },
+	);
+
+	const examine = (event: MouseEvent<HTMLAnchorElement>, index: number) => {
+		/* Modified clicks belong to the browser: new tab, new window. */
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		event.preventDefault();
+
+		const plate = event.currentTarget.querySelector<HTMLElement>('[data-museum="work-plate"]');
+		setSourceRect(plate?.getBoundingClientRect() ?? null);
+		returnFocusTo.current = event.currentTarget;
+		setExamining(index);
+	};
+
+	const stepBack = () => {
+		setExamining(null);
+		setSourceRect(null);
+		returnFocusTo.current?.focus({ preventScroll: true });
+	};
+
+	return (
+		<div ref={rootRef} className="relative isolate min-h-svh bg-archive-gallery text-archive-ink">
+			{/* The gallery wall. The owner's plate — real stone, real drafting lines,
+			    and the column that tells you which building you are in. */}
+			<div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+				<Image
+					src="/images/Background/bg1.png"
+					alt=""
+					fill
+					sizes="100vw"
+					className="object-cover"
+					priority
+				/>
+			</div>
+
+			<div className="mx-auto w-full max-w-[1280px] px-[6vw] pb-[14vh] pt-[26vh] md:px-[4vw]">
+				{/* ————— The room's one loud moment: how much is in here ————— */}
+				<header data-museum="archive-part" className="mb-[9vh]">
+					<p className="m-0 font-catalog text-[0.66rem] uppercase leading-none tracking-[0.24em] text-archive-brass">
+						Accessioned collection
+					</p>
+					<p
+						aria-live="polite"
+						className="m-0 mt-[2.4vh] flex items-baseline gap-[2.5vmin] font-condensed uppercase leading-[0.78] tracking-[-0.045em]"
+					>
+						<span className="text-[clamp(5rem,18vw,14rem)] font-bold">
+							{String(works.length).padStart(2, "0")}
+						</span>
+						<span className="max-w-[9ch] text-[clamp(1.1rem,3.1vmin,2.4rem)] font-semibold leading-[0.94] text-archive-ink/55">
+							Works on the rail
+						</span>
+					</p>
+				</header>
+
+				{/* ————— Catalog controls ————— */}
+				<div
+					data-museum="archive-part"
+					className="mb-[7vh] flex flex-col gap-[2.4vmin] border-y border-archive-ink/15 py-[2.6vmin] md:flex-row md:items-center md:justify-between"
+				>
+					<div className="flex flex-wrap items-center gap-x-[2.6vmin] gap-y-3" aria-label="Filter by discipline">
+						{DISCIPLINE_FILTERS.map((option) => (
+							<button
+								key={option}
+								type="button"
+								onClick={() => setDiscipline(option)}
+								aria-pressed={discipline === option}
+								className={`min-h-11 border-0 bg-transparent p-0 font-catalog text-[0.68rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass ${
+									discipline === option
+										? "text-archive-brass"
+										: "text-archive-ink/45 hover:text-archive-ink/80"
+								}`}
+							>
+								{option}
+							</button>
+						))}
+					</div>
+
+					<label className="flex min-h-11 items-center gap-[1.6vmin]">
+						<span className="font-catalog text-[0.66rem] uppercase tracking-[0.18em] text-archive-drafting">
+							Search
+						</span>
+						<input
+							type="search"
+							value={query}
+							onChange={(event) => setQuery(event.target.value)}
+							placeholder="Title, material, year"
+							className="w-full min-w-[16ch] border-0 border-b border-archive-ink/25 bg-transparent pb-1 font-catalog text-[0.72rem] uppercase tracking-[0.12em] text-archive-ink placeholder:text-archive-ink/30 focus:border-archive-brass focus:outline-none md:w-[26ch]"
+						/>
+					</label>
+				</div>
+
+				{/*
+				  * The hang.
+				  *
+				  * Not a register and not a card grid: works in real frames, on a
+				  * real wall, each with its own plaque screwed beneath it. Alternate
+				  * pieces hang lower so the wall reads as a curated hang rather than a
+				  * table of contents — a gallery lines up on sight lines, not on a
+				  * baseline.
+				  */}
+				{works.length === 0 ? (
+					<div data-museum="archive-part" className="border-t border-archive-ink/15 py-[12vh] text-center">
+						<h2 className="m-0 font-condensed text-[clamp(2rem,7vmin,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em]">
+							Nothing on this rail
+						</h2>
+						<button
+							type="button"
+							onClick={() => {
+								setQuery("");
+								setDiscipline("All");
+							}}
+							className="mt-[3vmin] min-h-11 border-0 border-b border-archive-brass bg-transparent pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+						>
+							Show the whole collection
+						</button>
+					</div>
+				) : (
+					<ol
+						data-museum="archive-part"
+						className="m-0 grid list-none grid-cols-1 gap-x-[7vmin] gap-y-[9vh] p-0 sm:grid-cols-2 xl:grid-cols-3"
+					>
+						{works.map((work, index) => {
+							const hasPhotograph = Boolean(work.image);
+							return (
+								<li
+									key={work.slug}
+									data-museum="work-row"
+									className="m-0 sm:[&:nth-child(even)]:mt-[7vh] xl:[&:nth-child(even)]:mt-0 xl:[&:nth-child(3n+2)]:mt-[7vh]"
+								>
+									<Link
+										href={`/projects/${work.slug}`}
+										onClick={(event) => examine(event, index)}
+										className="group block no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[1.4vmin] focus-visible:outline-archive-brass"
+									>
+										{/* ——— The work, in its frame ——— */}
+										<div
+											className="relative w-full transition-transform duration-500 group-hover:-translate-y-[0.8vmin]"
+											style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
+										>
+											{/* The picture, sitting in the frame's opening. This is what
+											    flies into the examination frame, which is why it carries
+											    the same measured insets. */}
+											<span
+												data-museum="work-plate"
+												className="absolute block overflow-hidden bg-archive-ink/[0.06] shadow-[0_1vmin_3vmin_rgba(17,24,32,0.28)]"
+												style={{
+													left: FRAME_HORIZONTAL.opening.left,
+													top: FRAME_HORIZONTAL.opening.top,
+													right: FRAME_HORIZONTAL.opening.right,
+													bottom: FRAME_HORIZONTAL.opening.bottom,
+												}}
+											>
+												<Image
+													src={work.image || UNPHOTOGRAPHED}
+													alt=""
+													fill
+													sizes="(max-width: 640px) 86vw, (max-width: 1280px) 42vw, 28vw"
+													className={`transition duration-700 ${
+														hasPhotograph
+															? "object-cover saturate-[0.78] group-hover:saturate-100"
+															: "object-cover opacity-95 group-hover:opacity-100"
+													}`}
+												/>
+											</span>
+
+											{/* The gilt plate, over the picture — its centre is open. */}
+											<Image
+												src={FRAME_HORIZONTAL.src}
+												alt=""
+												aria-hidden="true"
+												fill
+												sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 31vw"
+												className="pointer-events-none object-contain"
+											/>
+										</div>
+
+										{/* ——— Its plaque, on the wall beneath ——— */}
+										<div className="relative isolate mx-auto -mt-[1vmin] w-[74%] px-[2vmin] py-[1.6vmin] text-center">
+											{/* PLACEHOLDER brass plate — see ASSET_INVENTORY. */}
+											<Image
+												src={PLAQUE}
+												alt=""
+												aria-hidden="true"
+												fill
+												sizes="(max-width: 640px) 66vw, 24vw"
+												className="-z-10 object-fill"
+											/>
+											<span className="block font-catalog text-[0.58rem] uppercase leading-none tracking-[0.2em] text-archive-brass">
+												{accessions.get(work.slug)}
+											</span>
+											<span className="mt-[1.2vmin] block font-condensed text-[clamp(0.95rem,1.9vmin,1.35rem)] font-semibold uppercase leading-[1.02] tracking-[-0.01em] text-archive-paper transition-colors group-hover:text-archive-brass">
+												{work.title}
+											</span>
+											<span className="mt-[0.9vmin] block font-catalog text-[0.56rem] uppercase leading-none tracking-[0.16em] text-archive-paper/55">
+												{primaryDiscipline(work)} · {catalogYear(work)}
+											</span>
+										</div>
+									</Link>
+								</li>
+							);
+						})}
+					</ol>
+				)}
+			</div>
+
+			<ExaminationOverlay
+				works={works}
+				index={examining}
+				accessions={accessions}
+				sourceRect={sourceRect}
+				onClose={stepBack}
+				onNavigate={(next) => {
+					setSourceRect(null);
+					setExamining(next);
+				}}
+			/>
+		</div>
+	);
+}

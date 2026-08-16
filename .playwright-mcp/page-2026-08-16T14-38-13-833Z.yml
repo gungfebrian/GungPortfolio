@@ -1,0 +1,41 @@
+- generic [active] [ref=f43e1]:
+  - text: "screen: xl"
+  - generic:
+    - link "Gung Archived Gallery" [ref=f43e2] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary navigation" [ref=f43e3]:
+      - link "Projects" [ref=f43e4] [cursor=pointer]:
+        - /url: /projects
+      - link "Contact" [ref=f43e5] [cursor=pointer]:
+        - /url: /contact
+  - main [ref=f43e8]:
+    - region "Gung Febrian" [ref=f43e9]
+    - region [ref=f43e18]:
+      - region [ref=f43e19]:
+        - heading "Featured projects" [level=2] [ref=f43e24]
+        - generic [ref=f43e25]:
+          - button "Show Sea Turtle Photo-ID" [ref=f43e26] [cursor=pointer]
+          - button "Show Botcil / Buddy" [ref=f43e32] [cursor=pointer]
+          - button "Show Replication changed the conclusion." [ref=f43e38] [cursor=pointer]
+          - button "Show Sentinel Avoider" [ref=f43e44] [cursor=pointer]
+          - button "Show Monster Trashcan" [ref=f43e50] [cursor=pointer]
+          - button "Show SKIPY" [ref=f43e56] [cursor=pointer]
+        - generic [ref=f43e62]:
+          - link "Sea Turtle Photo-ID" [ref=f43e63] [cursor=pointer]:
+            - /url: /projects/sea-turtle-photo-id
+          - generic [ref=f43e67]:
+            - button "Previous exhibit" [disabled] [ref=f43e68]
+            - generic [ref=f43e71]: 01 / 06
+            - button "Next exhibit" [ref=f43e72] [cursor=pointer]
+      - region "See every system" [ref=f43e75]:
+        - link "See every system" [ref=f43e78] [cursor=pointer]:
+          - /url: /projects
+          - heading "See every system" [level=2]
+    - region [ref=f43e85]:
+      - generic [ref=f43e87]:
+        - heading "How a system moves from signal to evidence" [level=2] [ref=f43e88]
+        - article [ref=f43e92]:
+          - paragraph [ref=f43e93]: Signal acquisition
+          - heading "Perceive" [level=3] [ref=f43e94]
+          - paragraph [ref=f43e95]: Turn physical signals into usable observations.
+  - alert [ref=f43e96]

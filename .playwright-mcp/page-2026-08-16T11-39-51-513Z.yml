@@ -1,0 +1,59 @@
+- generic [active] [ref=f2e1]:
+  - text: "screen: xl"
+  - main [ref=f2e2]:
+    - generic:
+      - generic [ref=f2e3]: ARCHIVE OF APPLIED INTELLIGENCE
+      - generic [ref=f2e4]: BALI, INDONESIA — 2026
+      - link "Gung Febrian" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary navigation" [ref=f2e6]:
+        - link "Projects" [ref=f2e7] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f2e8] [cursor=pointer]:
+          - /url: /contact
+    - region "Archive" [ref=f2e9]
+    - region [ref=f2e19]:
+      - region "Featured exhibit" [ref=f2e20]:
+        - generic [ref=f2e21]:
+          - generic [ref=f2e22]: Featured exhibit
+          - strong [ref=f2e23]: GF–001
+        - heading [level=2] [ref=f2e24]
+        - generic [ref=f2e33]:
+          - text: +
+          - generic [ref=f2e34]:
+            - generic [ref=f2e35]:
+              - generic [ref=f2e36]: Featured project
+              - link "Open Sea Turtle Photo-ID" [ref=f2e37] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+            - generic [ref=f2e41]:
+              - generic [ref=f2e42]:
+                - link "Sea Turtle Photo-ID" [ref=f2e43] [cursor=pointer]:
+                  - /url: /projects/sea-turtle-photo-id
+                - paragraph [ref=f2e44]: Computer Vision
+              - generic [ref=f2e45]: Python · PyTorch · OpenCV
+            - generic "Sea Turtle Photo-ID media — scroll, drag, or swipe to inspect" [ref=f2e46]:
+              - figure "01 / 03" [ref=f2e47]:
+                - img "Sea Turtle Photo-ID project view 1"
+              - figure "02 / 03" [ref=f2e49]:
+                - img "Sea Turtle Photo-ID project view 2"
+              - figure "03 / 03" [ref=f2e51]:
+                - img "Sea Turtle Photo-ID project view 3"
+            - generic [ref=f2e53]:
+              - generic [ref=f2e54]: Scroll, drag, or swipe to inspect
+              - link "Open exhibit" [ref=f2e55] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+          - text: +
+      - paragraph [ref=f2e60]: Beyond the selected exhibit
+    - region [ref=f2e61]:
+      - generic [ref=f2e63]:
+        - generic [ref=f2e64]:
+          - generic [ref=f2e65]: Chapter 03 / Operating system
+          - heading "How a system moves from signal to evidence." [level=2] [ref=f2e66]
+        - article [ref=f2e70]:
+          - generic [ref=f2e71]: 01 / 04
+          - paragraph [ref=f2e72]: Signal acquisition
+          - heading "Perceive" [level=3] [ref=f2e73]
+          - paragraph [ref=f2e74]: Turn physical signals into usable observations.
+          - paragraph [ref=f2e75]: Sensors / images / field conditions
+        - generic: GF–SYS / LOOP
+  - alert [ref=f2e76]

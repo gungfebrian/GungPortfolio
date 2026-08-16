@@ -169,7 +169,7 @@ const SwipeCard = ({
 				<div
 					className={`absolute top-0 left-0 right-0 h-24 bg-gradient-to-b ${exp.accent} to-transparent pointer-events-none`}
 				/>
-
+ç
 				<div className="relative p-5 md:p-10">
 					{/* Top row: Number + Title + Icon (far right) */}
 					<div className="flex items-start justify-between mb-4 md:mb-6">

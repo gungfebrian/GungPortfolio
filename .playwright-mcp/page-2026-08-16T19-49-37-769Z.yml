@@ -1,0 +1,49 @@
+- generic [active] [ref=f15e1]:
+  - text: "screen: xl"
+  - main [ref=f15e3]:
+    - generic [ref=f15e5]:
+      - generic [ref=f15e6]:
+        - paragraph [ref=f15e7]: Accessioned collection
+        - paragraph [ref=f15e8]:
+          - generic [ref=f15e9]: "11"
+          - generic [ref=f15e10]: Works on the rail
+      - generic [ref=f15e11]:
+        - generic "Filter by discipline" [ref=f15e12]:
+          - button "All" [pressed] [ref=f15e13] [cursor=pointer]
+          - button "Computer Vision" [ref=f15e14] [cursor=pointer]
+          - button "Robotics" [ref=f15e15] [cursor=pointer]
+          - button "Embedded Systems" [ref=f15e16] [cursor=pointer]
+        - generic [ref=f15e17]:
+          - generic [ref=f15e18]: Search
+          - searchbox "Search" [ref=f15e19]
+      - list [ref=f15e20]:
+        - listitem [ref=f15e21]:
+          - link "GF·2026·11 Sea Turtle Photo-ID Computer Vision · 2026" [ref=f15e22] [cursor=pointer]:
+            - /url: /projects/sea-turtle-photo-id
+            - generic [ref=f15e25]:
+              - generic [ref=f15e27]: GF·2026·11
+              - generic [ref=f15e28]: Sea Turtle Photo-ID
+              - generic [ref=f15e29]: Computer Vision · 2026
+        - listitem [ref=f15e30]:
+          - link "GF·2026·10 Botcil / Buddy — AI Body-Doubling Robot Robotics · 2026" [ref=f15e31] [cursor=pointer]:
+            - /url: /projects/botcil-buddy
+            - generic [ref=f15e34]:
+              - generic [ref=f15e36]: GF·2026·10
+              - generic [ref=f15e37]: Botcil / Buddy — AI Body-Doubling Robot
+              - generic [ref=f15e38]: Robotics · 2026
+        - listitem [ref=f15e39]:
+          - link "GF·2026·09 SignLens - AI Accessibility Interface (Upcoming.....) Interface · 2026" [ref=f15e40] [cursor=pointer]:
+            - /url: /projects/siglens
+            - generic [ref=f15e43]:
+              - generic [ref=f15e45]: GF·2026·09
+              - generic [ref=f15e46]: SignLens - AI Accessibility Interface (Upcoming.....)
+              - generic [ref=f15e47]: Interface · 2026
+    - generic:
+      - link "Gung Archived Gallery" [ref=f15e48] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary navigation" [ref=f15e49]:
+        - link "Projects" [ref=f15e50] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f15e51] [cursor=pointer]:
+          - /url: /contact
+  - alert [ref=f15e52]

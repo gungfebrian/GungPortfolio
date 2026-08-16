@@ -1,3 +1,6 @@
+> **SUPERSEDED — archived 2026-08-17.** Not current. Kept for provenance only.
+> See `docs/museum/README.md` for the live documentation.
+
 # Portfolio frontend audit
 
 Date: 14 August 2026  

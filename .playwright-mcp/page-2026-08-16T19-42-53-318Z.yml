@@ -1,0 +1,36 @@
+- generic [active] [ref=f7e1]:
+  - text: "screen: lg"
+  - main [ref=f7e3]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]:
+        - paragraph [ref=f7e7]: Accessioned collection
+        - paragraph [ref=f7e8]:
+          - generic [ref=f7e9]: "11"
+          - generic [ref=f7e10]: Works on the rail
+      - generic [ref=f7e11]:
+        - generic "Filter by discipline" [ref=f7e12]:
+          - button "All" [pressed] [ref=f7e13] [cursor=pointer]
+          - button "Computer Vision" [ref=f7e14] [cursor=pointer]
+          - button "Robotics" [ref=f7e15] [cursor=pointer]
+          - button "Embedded Systems" [ref=f7e16] [cursor=pointer]
+        - generic [ref=f7e17]:
+          - generic [ref=f7e18]: Search
+          - searchbox "Search" [ref=f7e19]
+      - list [ref=f7e20]:
+        - listitem [ref=f7e21]:
+          - link "GF·2026·11 Sea Turtle Photo-ID Computer Vision · In Progress 2026" [ref=f7e22] [cursor=pointer]:
+            - /url: /projects/sea-turtle-photo-id
+            - generic [ref=f7e23]: GF·2026·11
+            - generic [ref=f7e24]:
+              - generic [ref=f7e25]: Sea Turtle Photo-ID
+              - generic [ref=f7e26]: Computer Vision · In Progress
+            - time [ref=f7e29]: "2026"
+    - generic:
+      - link "Gung Archived Gallery" [ref=f7e30] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary navigation" [ref=f7e31]:
+        - link "Projects" [ref=f7e32] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f7e33] [cursor=pointer]:
+          - /url: /contact
+  - alert [ref=f7e34]

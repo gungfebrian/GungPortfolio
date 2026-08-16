@@ -1,0 +1,230 @@
+- generic [active] [ref=e1]:
+  - navigation "Main menu" [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e6] [cursor=pointer]: London, UK
+      - generic [ref=e7]:
+        - paragraph [ref=e9]: An AI reinterpretation
+        - paragraph [ref=e13]: "2026"
+      - paragraph [ref=e15] [cursor=pointer]: 12:28 (BST, UTC+1)
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - img "The triadic ballet" [ref=e22]
+          - generic [ref=e44]:
+            - heading "THREE" [level=2] [ref=e46]
+            - heading "ACTS" [level=2] [ref=e48]
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - paragraph [ref=e56]: The Triadic Ballet
+              - paragraph [ref=e57]:
+                - generic [ref=e58]: Three acts. Three
+                - generic [ref=e60]: stage Colours. Each act is
+                - generic [ref=e62]: marking another shift in
+                - generic [ref=e64]: register and tone. From the
+                - generic [ref=e66]: playful and comic, toward the
+                - generic [ref=e68]: mysterious and metaphysical.
+            - paragraph [ref=e71]:
+              - generic [ref=e72]: An ai interpretation of
+              - generic [ref=e74]: diverse photographic
+              - generic [ref=e76]: archives from early 1920s and
+              - generic [ref=e78]: beyond.
+          - generic [ref=e80]:
+            - img "The Triadic Ballet Dancers - AI image recreation from 1920s photography" [ref=e82]
+            - paragraph [ref=e83]: (1922)
+      - generic [ref=e84]:
+        - generic [ref=e88]:
+          - img "The Triadic Ballet - AI recreation" [ref=e92]
+          - img "The Triadic Ballet - AI recreation" [ref=e97]
+          - img "The Triadic Ballet - AI recreation" [ref=e102]
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - heading "BurlesquePlayfulness" [level=2] [ref=e106]:
+              - generic [ref=e107]: Burlesque
+              - generic [ref=e109]: Playfulness
+            - heading "ACT 1" [level=2] [ref=e111]
+          - generic [ref=e114]:
+            - paragraph [ref=e116]: (Concept)
+            - paragraph [ref=e118]: Against yellow drop curtains, the first act opens in a spirit of deliberate play. The figures are comic and kinetic, their exaggerated proportions and spinning silhouettes strange and precise in equal measure.
+          - generic [ref=e120]:
+            - generic [ref=e122]:
+              - generic [ref=e123]:
+                - paragraph [ref=e127]: The Triadic Ballet
+                - paragraph [ref=e129]: (AI summary)
+              - generic [ref=e130]:
+                - paragraph [ref=e132]: Colours
+                - paragraph [ref=e134]: Yellow drop curtains
+              - generic [ref=e135]:
+                - paragraph [ref=e137]: Spirit
+                - paragraph [ref=e139]: Deliberate play
+              - generic [ref=e140]:
+                - paragraph [ref=e142]: Form
+                - generic [ref=e144]:
+                  - paragraph [ref=e145]: Comic and kinetic figures
+                  - paragraph [ref=e146]: Exaggerated proportions
+                  - paragraph [ref=e147]: Spinning silhouettes
+            - img "The Triadic Ballet" [ref=e149]
+          - generic [ref=e150]:
+            - generic [ref=e151]:
+              - paragraph [ref=e153]: (01)
+              - generic "In the first act, bodies remain playful and human, while they already enter the world of spatial geometry." [ref=e154]:
+                - generic [ref=e155]: In the first act,
+                - generic [ref=e157]: bodies remain playful and
+                - generic [ref=e159]: human, while they already
+                - generic [ref=e161]: enter the world of spatial
+                - generic [ref=e163]: geometry.
+            - generic "The body of the dancer truly becomes a constructed figure in slow motion." [ref=e166]:
+              - generic [ref=e167]: The body of the dancer truly
+              - generic [ref=e169]: becomes a constructed
+              - generic [ref=e171]: figure in slow motion.
+      - generic [ref=e188]:
+        - generic [ref=e189]:
+          - heading "FORMALCEREMONIAL" [level=2] [ref=e190]:
+            - generic [ref=e191]: FORMAL
+            - generic [ref=e193]: CEREMONIAL
+          - heading "ACT 2" [level=2] [ref=e195]
+        - generic [ref=e198]:
+          - paragraph [ref=e200]: (Concept)
+          - paragraph [ref=e202]: On a rose coloured stage, the tone shifts and the pacing becomes more deliberate. The dancer figures more charged with formality. The act of ordered ceremony, where each costume reads as an inhabited form.
+        - generic [ref=e204]:
+          - generic [ref=e206]:
+            - generic [ref=e207]:
+              - paragraph [ref=e211]: The Triadic Ballet
+              - paragraph [ref=e213]: (AI summary)
+            - generic [ref=e214]:
+              - paragraph [ref=e216]: Colours
+              - paragraph [ref=e218]: Rose coloured stage
+            - generic [ref=e219]:
+              - paragraph [ref=e221]: Spirit
+              - paragraph [ref=e223]: Ordered ceremony
+            - generic [ref=e224]:
+              - paragraph [ref=e226]: Form
+              - generic [ref=e228]:
+                - paragraph [ref=e229]: Contained gesture
+                - paragraph [ref=e230]: Precise movements
+                - paragraph [ref=e231]: Formal pace
+          - generic [ref=e232]: Your browser does not support the video tag.
+        - generic [ref=e235]:
+          - generic [ref=e236]:
+            - paragraph [ref=e238]: (02)
+            - paragraph [ref=e239]:
+              - generic [ref=e240]: The second act
+              - generic [ref=e242]: moves with slow, precise,
+              - generic [ref=e244]: deliberate order.
+          - paragraph [ref=e247]:
+            - generic [ref=e248]: The body becomes ceremonial,
+            - generic [ref=e250]: guided by geometry and
+            - generic [ref=e252]: rhythm.
+      - generic [ref=e259]:
+        - generic [ref=e260]:
+          - heading "MYSTERYGEOMETRY" [level=2] [ref=e261]:
+            - generic [ref=e262]: MYSTERY
+            - generic [ref=e264]: GEOMETRY
+          - heading "ACT 3" [level=2] [ref=e266]
+        - generic [ref=e269]:
+          - paragraph [ref=e271]: (Concept)
+          - paragraph [ref=e273]: The black stage strips everything back. Colour recedes, only form and light remain. The figures grow more remote, suspended between the sculptural and the symbolic, carrying the geometry of the human body toward its furthest abstraction.
+        - generic [ref=e275]:
+          - generic [ref=e277]:
+            - generic [ref=e278]:
+              - paragraph [ref=e282]: The Triadic Ballet
+              - paragraph [ref=e284]: (AI summary)
+            - generic [ref=e285]:
+              - paragraph [ref=e287]: Colours
+              - paragraph [ref=e289]: Black stage
+            - generic [ref=e290]:
+              - paragraph [ref=e292]: Spirit
+              - paragraph [ref=e294]: Mystery
+            - generic [ref=e295]:
+              - paragraph [ref=e297]: Form
+              - generic [ref=e299]:
+                - paragraph [ref=e300]: Abstract geometry
+                - paragraph [ref=e301]: Sculptural figures
+                - paragraph [ref=e302]: Symbolic darkness
+          - generic [ref=e306]:
+            - generic [ref=e307]:
+              - img "The Triadic Ballet - AI recreation" [ref=e308]
+              - paragraph [ref=e310]: The Spin
+            - generic [ref=e311]:
+              - img "The Triadic Ballet - image recreated with AI for educational and design purposes" [ref=e312]
+              - paragraph [ref=e314]: The Spirale
+            - generic [ref=e315]:
+              - img "The Triadic Ballet - AI recreation" [ref=e316]
+              - paragraph [ref=e318]: The Knight
+            - generic [ref=e319]:
+              - img "The Triadic Ballet - image recreated with AI for educational and design purposes" [ref=e320]
+              - paragraph [ref=e322]: The Spin II
+            - generic [ref=e323]:
+              - img "The Triadic Ballet - image recreated with AI for educational and design purposes" [ref=e324]
+              - paragraph [ref=e326]: The Abstrakt
+            - generic [ref=e327]:
+              - img "The Triadic Ballet - AI recreation" [ref=e328]
+              - paragraph [ref=e330]: The Modernists
+            - generic [ref=e331]:
+              - img "The Triadic Ballet - image recreated with AI for educational and design purposes" [ref=e332]
+              - paragraph [ref=e334]: The Infinite
+        - generic [ref=e335]:
+          - generic [ref=e336]:
+            - paragraph [ref=e338]: (03)
+            - paragraph [ref=e339]:
+              - generic [ref=e340]: The final act
+              - generic [ref=e342]: moves into darkness and
+              - generic [ref=e344]: abstraction.
+          - paragraph [ref=e347]:
+            - generic [ref=e348]: The body recedes, leaving only
+            - generic [ref=e350]: form and light.
+      - generic [ref=e352]:
+        - generic [ref=e353]:
+          - generic [ref=e354]:
+            - paragraph [ref=e355]: Disclaimer
+            - paragraph [ref=e356]: The images and video used in this project are AI-generated reconstructions created for educational and design purposes. They are based on historical visual references to Oskar Schlemmer’s Triadic Ballet and should not be read as archival photographs, original Bauhaus documentation, official reproductions.
+          - generic [ref=e358]:
+            - generic [ref=e359]:
+              - paragraph [ref=e360]: Credits
+              - paragraph [ref=e361]: A personal project by Isabelle Cuisset
+              - paragraph [ref=e362]:
+                - text: "Web design & development:"
+                - link "isaWabi" [ref=e363] [cursor=pointer]:
+                  - /url: https://www.isawabi.com/
+              - paragraph [ref=e364]:
+                - text: "Typography:"
+                - link "KH Type by Kurppa Hosk" [ref=e365] [cursor=pointer]:
+                  - /url: https://khtype.com/
+            - generic [ref=e366]:
+              - paragraph [ref=e367]: Creative Web Design Practice
+              - paragraph [ref=e368]:
+                - link "Design Education Series© by Obys" [ref=e369] [cursor=pointer]:
+                  - /url: https://des.obys.agency/
+          - generic [ref=e371]:
+            - generic [ref=e372]:
+              - paragraph [ref=e373]: Social
+              - paragraph [ref=e374]:
+                - link "Instagram" [ref=e375] [cursor=pointer]:
+                  - /url: https://www.instagram.com/isawabi.art_web/
+              - paragraph [ref=e376]:
+                - link "LinkedIn" [ref=e377] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/in/isabelle-cuisset/
+            - generic [ref=e378]:
+              - link [ref=e379] [cursor=pointer]:
+                - /url: /legal-terms
+                - paragraph [ref=e380]: Legal Terms
+              - paragraph [ref=e381]: © 2026
+        - generic [ref=e383]:
+          - img "Tre Triadic Ballet"
+  - generic [ref=e385]:
+    - generic [ref=e387]:
+      - img "The Triadic Ballet - AI recreation" [ref=e389]
+      - img "The Triadic Ballet - AI recreation" [ref=e391]
+      - img "The Triadic Ballet - AI recreation" [ref=e393]
+      - img "The Triadic Ballet - AI recreation" [ref=e395]
+    - generic [ref=e396]:
+      - generic [ref=e397]:
+        - paragraph [ref=e399]: London, UK
+        - paragraph [ref=e401]: 12:28 (BST, UTC+1)
+      - generic [ref=e402]:
+        - paragraph [ref=e404]: The Triadic Ballet
+        - paragraph [ref=e406]: "1922"
+      - generic [ref=e407]:
+        - paragraph [ref=e409]: ©isaWabi
+        - paragraph [ref=e411]: (001)

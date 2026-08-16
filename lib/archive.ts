@@ -1,0 +1,91 @@
+/*
+ * Catalog logic for the archive room.
+ *
+ * A museum labels every object with an accession number, and that number has to
+ * mean something — it is the one piece of metadata a visitor trusts without
+ * checking. These are derived from real facts (the year a system was built, and
+ * its position in the collection ordered by date), never invented, so the same
+ * work always carries the same number.
+ */
+
+export type CatalogProject = {
+	slug: string;
+	title: string;
+	description?: string;
+	teaser?: string;
+	date?: string | Date;
+	image?: string;
+	tags?: string[];
+	status?: string;
+	platform?: string;
+	highlights?: string[];
+};
+
+const DISCIPLINES: readonly { name: string; tags: readonly string[] }[] = [
+	{ name: "Computer Vision", tags: ["computer vision", "ml kit", "metric learning", "deep learning", "roboflow"] },
+	{ name: "Robotics", tags: ["robotics", "autonomous navigation", "3d printing"] },
+	{ name: "Embedded Systems", tags: ["esp32", "embedded systems", "iot", "electronics", "raspberry pi 4"] },
+	{ name: "Interface", tags: ["flutter", "swift", "web", "firebase", "next.js", "react"] },
+];
+
+/**
+ * Canonical collection order: oldest first, so a new project never renumbers an
+ * existing one. Undated works sort last and keep their relative order.
+ */
+export function sortByAccession<T extends CatalogProject>(projects: readonly T[]): T[] {
+	return [...projects].sort((a, b) => {
+		const timeA = a.date ? new Date(a.date).getTime() : Number.POSITIVE_INFINITY;
+		const timeB = b.date ? new Date(b.date).getTime() : Number.POSITIVE_INFINITY;
+		if (Number.isNaN(timeA) || Number.isNaN(timeB)) return 0;
+		if (timeA !== timeB) return timeA - timeB;
+		return a.slug.localeCompare(b.slug);
+	});
+}
+
+/**
+ * `GF·2025·04` — collector's initials, the year the work is dated, and its
+ * two-digit position in the collection. Undated works get `····` for the year
+ * rather than a guess.
+ */
+export function accessionNumber(project: CatalogProject, collectionIndex: number): string {
+	const date = project.date ? new Date(project.date) : null;
+	const year = date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "····";
+	return `GF·${year}·${String(collectionIndex + 1).padStart(2, "0")}`;
+}
+
+/** Accession numbers for a whole collection, keyed by slug. */
+export function buildAccessionMap(projects: readonly CatalogProject[]): Map<string, string> {
+	const map = new Map<string, string>();
+	sortByAccession(projects).forEach((project, index) => {
+		map.set(project.slug, accessionNumber(project, index));
+	});
+	return map;
+}
+
+/**
+ * The single discipline shown on a catalog label. A work usually spans several,
+ * but a label that lists four disciplines has told the visitor nothing — the
+ * full tag list appears under "materials" instead.
+ */
+export function primaryDiscipline(project: CatalogProject): string {
+	const tags = (project.tags ?? []).map((tag) => tag.toLowerCase());
+	for (const discipline of DISCIPLINES) {
+		if (tags.some((tag) => discipline.tags.includes(tag))) return discipline.name;
+	}
+	return project.platform || "Experiment";
+}
+
+/**
+ * Materials, in the museum sense: what the thing is actually made of. `Featured`
+ * is a curatorial flag, not a material, so it never appears on a label.
+ */
+export function materials(project: CatalogProject): string[] {
+	return (project.tags ?? []).filter((tag) => tag.toLowerCase() !== "featured");
+}
+
+/** The year alone, for wall labels. */
+export function catalogYear(project: CatalogProject): string {
+	const date = project.date ? new Date(project.date) : null;
+	if (!date || Number.isNaN(date.getTime())) return "Undated";
+	return String(date.getFullYear());
+}

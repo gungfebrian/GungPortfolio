@@ -1,0 +1,87 @@
+- generic [active] [ref=f12e1]:
+  - text: "screen: xl"
+  - main [ref=f12e2]:
+    - generic:
+      - link "Gung Archived Gallery" [ref=f12e3] [cursor=pointer]:
+        - /url: /
+      - navigation "Primary navigation" [ref=f12e4]:
+        - link "Projects" [ref=f12e5] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=f12e6] [cursor=pointer]:
+          - /url: /contact
+    - region "Archive" [ref=f12e7]:
+      - strong [ref=f12e17]: The exhibit
+    - region [ref=f12e18]:
+      - region "Exhibit" [ref=f12e19]:
+        - heading "Exhibit" [level=2]
+      - region "Featured exhibit" [ref=f12e28]:
+        - generic [ref=f12e29]:
+          - generic [ref=f12e30]: Featured exhibit
+          - strong [ref=f12e31]: GF–001
+        - heading "I build systems" [level=2] [ref=f12e32]:
+          - generic [ref=f12e33]: I build
+          - generic [ref=f12e35]: systems
+        - generic [ref=f12e37]: that see,
+        - generic [ref=f12e40]: think,
+        - generic [ref=f12e43]: and move.
+        - generic [ref=f12e46]: Collection IDGF–001
+        - generic [ref=f12e47]: System classComputer Vision
+        - generic [ref=f12e48]: Featured exhibitGF–001
+        - generic [ref=f12e49]:
+          - text: +
+          - generic [ref=f12e50]:
+            - generic [ref=f12e51]:
+              - generic [ref=f12e52]: Featured project
+              - link "Open Sea Turtle Photo-ID" [ref=f12e53] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+            - generic [ref=f12e57]:
+              - generic [ref=f12e58]:
+                - link "Sea Turtle Photo-ID" [ref=f12e59] [cursor=pointer]:
+                  - /url: /projects/sea-turtle-photo-id
+                - paragraph [ref=f12e60]: Computer Vision
+              - generic [ref=f12e61]: Python · PyTorch · OpenCV
+            - generic "Sea Turtle Photo-ID media — scroll, drag, or swipe to inspect" [ref=f12e62]:
+              - figure "01 / 03" [ref=f12e63]:
+                - img "Sea Turtle Photo-ID project view 1"
+              - figure "02 / 03" [ref=f12e65]:
+                - img "Sea Turtle Photo-ID project view 2"
+              - figure "03 / 03" [ref=f12e67]:
+                - img "Sea Turtle Photo-ID project view 3"
+            - generic [ref=f12e69]:
+              - generic [ref=f12e70]: Scroll, drag, or swipe to inspect
+              - link "Open exhibit" [ref=f12e71] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+          - text: +
+      - link "See every system" [ref=f12e76] [cursor=pointer]:
+        - /url: /projects
+    - region [ref=f12e80]:
+      - generic [ref=f12e81]:
+        - generic [ref=f12e82]:
+          - generic [ref=f12e83]: Chapter 03 / Operating system
+          - heading "How a system moves from signal to evidence." [level=2] [ref=f12e84]
+        - generic [ref=f12e87]:
+          - article [ref=f12e88]:
+            - generic [ref=f12e89]: 01 / 04
+            - paragraph [ref=f12e90]: Signal acquisition
+            - heading "Perceive" [level=3] [ref=f12e91]
+            - paragraph [ref=f12e92]: Turn physical signals into usable observations.
+            - paragraph [ref=f12e93]: Sensors / images / field conditions
+          - article [ref=f12e94]:
+            - generic [ref=f12e95]: 02 / 04
+            - paragraph [ref=f12e96]: Reasoning layer
+            - heading "Decide" [level=3] [ref=f12e97]
+            - paragraph [ref=f12e98]: Reduce uncertainty into an explicit system choice.
+            - paragraph [ref=f12e99]: Models / thresholds / constraints
+          - article [ref=f12e100]:
+            - generic [ref=f12e101]: 03 / 04
+            - paragraph [ref=f12e102]: Action layer
+            - heading "Control" [level=3] [ref=f12e103]
+            - paragraph [ref=f12e104]: Translate decisions into reliable physical or interface action.
+            - paragraph [ref=f12e105]: Motion / feedback / interaction
+          - article [ref=f12e106]:
+            - generic [ref=f12e107]: 04 / 04
+            - paragraph [ref=f12e108]: Evidence loop
+            - heading "Iterate" [level=3] [ref=f12e109]
+            - paragraph [ref=f12e110]: Compare behavior with evidence and refine the system.
+            - paragraph [ref=f12e111]: Observe / test / adjust
+        - generic: GF–SYS / LOOP

@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - text: "screen: xl"
+  - main [ref=e2]:
+    - generic "Primary navigation" [ref=e3]:
+      - link "Gung Febrian" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - navigation "Homepage chapters" [ref=e5]:
+        - link "01 Entrance" [ref=e6] [cursor=pointer]:
+          - /url: "#entrance"
+          - generic [ref=e7]: "01"
+          - strong [ref=e8]: Entrance
+        - link "02 Featured exhibit" [ref=e9] [cursor=pointer]:
+          - /url: "#featured-exhibit"
+          - generic [ref=e10]: "02"
+          - strong [ref=e11]: Featured exhibit
+        - link "03 Operating system" [ref=e12] [cursor=pointer]:
+          - /url: "#operating-system"
+          - generic [ref=e13]: "03"
+          - strong [ref=e14]: Operating system
+      - navigation [ref=e16]:
+        - link "Projects" [ref=e17] [cursor=pointer]:
+          - /url: /projects
+        - link "Contact" [ref=e18] [cursor=pointer]:
+          - /url: /contact
+        - link "Contact Gung Febrian" [ref=e19] [cursor=pointer]:
+          - /url: /contact
+    - region "Gung Febrian" [ref=e21]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - generic [ref=e25]: ARCHIVE OF APPLIED INTELLIGENCE
+          - generic [ref=e26]: GF / Bali / 2026
+        - heading "Gung Febrian" [level=1]:
+          - generic: Gung
+          - generic: Febrian
+        - generic [ref=e27]:
+          - generic [ref=e28]: A
+          - generic [ref=e29]: B
+          - img "Pencil-and-ink Ionic column elevation shown as an engineering archive plate." [ref=e30]:
+            - generic [ref=e32]: GF–A01 / Ionic elevation / Scale 1:12
+        - paragraph [ref=e35]: Systems built to perceive, decide, and act.
+        - generic [ref=e36]: Enter the collection
+    - region [ref=e39]:
+      - region "Featured exhibit" [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: Featured exhibit
+          - strong [ref=e43]: GF–001
+        - heading [level=2] [ref=e44]
+        - generic [ref=e53]:
+          - text: +
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: Featured project
+              - link "Open Sea Turtle Photo-ID" [ref=e57] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+            - generic [ref=e61]:
+              - generic [ref=e62]:
+                - link "Sea Turtle Photo-ID" [ref=e63] [cursor=pointer]:
+                  - /url: /projects/sea-turtle-photo-id
+                - paragraph [ref=e64]: Computer Vision
+              - generic [ref=e65]: Python · PyTorch · OpenCV
+            - generic "Sea Turtle Photo-ID media — scroll, drag, or swipe to inspect" [ref=e66]:
+              - figure "01 / 03" [ref=e67]:
+                - img "Sea Turtle Photo-ID project view 1"
+              - figure "02 / 03" [ref=e69]:
+                - img "Sea Turtle Photo-ID project view 2"
+              - figure "03 / 03" [ref=e71]:
+                - img "Sea Turtle Photo-ID project view 3"
+            - generic [ref=e73]:
+              - generic [ref=e74]: Scroll, drag, or swipe to inspect
+              - link "Open exhibit" [ref=e75] [cursor=pointer]:
+                - /url: /projects/sea-turtle-photo-id
+          - text: +
+      - paragraph [ref=e80]: Beyond the selected exhibit
+    - region [ref=e81]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]: Chapter 03 / Operating system
+          - heading "How a system moves from signal to evidence." [level=2] [ref=e86]
+        - article [ref=e90]:
+          - generic [ref=e91]: 01 / 04
+          - paragraph [ref=e92]: Signal acquisition
+          - heading "Perceive" [level=3] [ref=e93]
+          - paragraph [ref=e94]: Turn physical signals into usable observations.
+          - paragraph [ref=e95]: Sensors / images / field conditions
+        - generic: GF–SYS / LOOP
+  - alert [ref=e96]
