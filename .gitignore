@@ -15,6 +15,7 @@ dist/
 .open-next/
 coverage/
 .turbo/
+output/
 
 # =====================================
 # Environment & Secrets (CRITICAL)
