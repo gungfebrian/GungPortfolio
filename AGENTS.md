@@ -15,4 +15,13 @@ The owner approved Chapter 03 on August 15, 2026. Chapter 02 is now a single
 featured exhibit plus a gateway to `/projects`; it must not duplicate the full
 project archive as a homepage carousel.
 
+New generic UI icons (nav controls, drafting motifs, scroll cues) follow the
+Phosphor standard documented in `docs/product/DESIGN_SYSTEM.md` under Icon
+System. Existing `lucide-react` icons already shipped are not retrofitted.
+
+Before ending a session, update `docs/product/TERMINAL_HANDOFF.md` with the
+current implementation state, what changed, and the next checkpoint — every
+session, not only large ones. This is how the next agent (or the owner)
+picks up context without re-deriving it.
+
 Do not publish or redesign later routes until the current checkpoint is approved by the owner.

@@ -135,6 +135,64 @@ control, iterate.
 - Reduced motion exposes all four states without transitional overlap.
 - No additional project claims, metrics, video, canvas, or ambient animation.
 
+## Icon System
+
+Standard: [Phosphor Icons](https://phosphoricons.com) (`@phosphor-icons/react`)
+for any new, generic UI icon introduced from this point forward — nav
+controls, arrows, scroll cues, close/menu affordances, drafting-motif glyphs
+(ruler, compass, scan).
+
+Weight: `light` or `duotone` at thin stroke width, matching the
+pencil-and-ink linework aesthetic. Pick one weight and use it consistently;
+do not mix weights within one chapter.
+
+Existing `lucide-react` icons already shipped in components (`ArrowRight`,
+`ArrowUpRight`, `ArrowLeft`, `Search`, etc. across `components/portfolio/*`
+and `components/sections/*`) are not retrofitted. Only new icon usage
+adopts Phosphor.
+
+Brand logo components (`components/icons/TedxLogo.tsx`, `AiesecLogo.tsx`,
+`AppleLogo.tsx`) are marks, not generic icons, and are out of scope for
+either icon library.
+
+## Brand Identity
+
+Positioning: "Digital Museum of Machines — an archive of systems built to
+perceive, decide, and act."
+
+Voice: precise, technical, understated. Catalog language (IDs, dimensions,
+discipline, status) carries authority instead of marketing adjectives.
+
+Visual identity pillars: one central architectural specimen per chapter,
+hard obsidian/paper contrast, catalog metadata as a design element rather
+than decoration, restrained brass reserved for the only "active" accents.
+
+Explicit anti-patterns — what keeps the hero from reading as generic
+AI-tool output:
+
+- No gradient-mesh or aurora backgrounds.
+- No glassmorphism or frosted panels.
+- No floating 3D blobs, orbiting icon rings, or stock "abstract tech" renders.
+- No centered-hero-with-particles template.
+- No emoji or decorative flourishes that carry no information.
+- Every drafting line, tick, or label must reference something real (a
+  dimension, an ID, a scale) — never purely ornamental.
+
+## Layout Inspiration
+
+References: [The Triadic Ballet AI](https://www.thetriadicballetai.com/) and
+[Nabil Issa](https://nabilissa.com/).
+
+Borrowed techniques: monumental typography with masked line reveals, one
+dominant central specimen, layered elements moving at different parallax
+rates during a pinned transition, chapter-to-chapter handoffs, static
+typographic passages between orchestrated sequences for pacing.
+
+Explicitly not borrowed: Bauhaus primary-color geometric shapes, video
+backgrounds, `ScrollSmoother`/scroll-hijacking, Simplex Noise, WebGL/canvas —
+already excluded by "Motion implementation constraints" in the three-chapter
+spec; this section records why, it does not loosen those constraints.
+
 ## Change policy
 
 - Phase 1 may refine spacing and type scale after screenshot review.
