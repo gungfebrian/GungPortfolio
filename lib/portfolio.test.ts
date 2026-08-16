@@ -9,6 +9,9 @@ import {
 } from "./portfolio.ts";
 import {
 	ARCHIVE_HERO_CONTENT,
+	HOMEPAGE_CHAPTERS,
+	HOMEPAGE_FEATURED_EXHIBIT,
+	OPERATING_SYSTEM_STEPS,
 	featuredExperiments,
 } from "./portfolio-content.ts";
 
@@ -52,9 +55,39 @@ test("archive hero content uses the approved museum identity", () => {
 	assert.equal(ARCHIVE_HERO_CONTENT.artifactId, "GF–A01");
 	assert.equal(
 		ARCHIVE_HERO_CONTENT.assetPath,
-		"/images/artifacts/ionic-pillar-specimen-v1.png",
+		"/images/artifacts/ionic-elevation-study-v2.png",
 	);
-	assert.match(ARCHIVE_HERO_CONTENT.alt, /Ionic limestone pillar/i);
+	assert.match(ARCHIVE_HERO_CONTENT.alt, /pencil-and-ink Ionic column elevation/i);
+});
+
+test("homepage curates one featured exhibit without duplicating project data", () => {
+	assert.equal(HOMEPAGE_FEATURED_EXHIBIT, featuredExperiments[0]);
+	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.title, "Sea Turtle Photo-ID");
+	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.href, "/projects/sea-turtle-photo-id");
+});
+
+test("homepage chapter navigation targets the approved three chapters", () => {
+	assert.deepEqual(
+		HOMEPAGE_CHAPTERS.map(({ id, href }) => [id, href]),
+		[
+			["01", "#entrance"],
+			["02", "#featured-exhibit"],
+			["03", "#operating-system"],
+		],
+	);
+});
+
+test("operating system follows the approved engineering loop", () => {
+	assert.deepEqual(
+		OPERATING_SYSTEM_STEPS.map(({ id, title }) => [id, title]),
+		[
+			["perceive", "Perceive"],
+			["decide", "Decide"],
+			["control", "Control"],
+			["iterate", "Iterate"],
+		],
+	);
+	assert.equal(new Set(OPERATING_SYSTEM_STEPS.map(({ index }) => index)).size, 4);
 });
 
 test("every featured experiment has inspectable media and technical metadata", () => {

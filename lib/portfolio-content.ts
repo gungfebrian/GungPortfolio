@@ -8,6 +8,21 @@ export type FeaturedExperiment = {
 	placeholder?: boolean;
 };
 
+export type HomepageChapter = {
+	id: "01" | "02" | "03";
+	label: string;
+	href: "#entrance" | "#featured-exhibit" | "#operating-system";
+};
+
+export type OperatingSystemStep = {
+	id: "perceive" | "decide" | "control" | "iterate";
+	index: "01" | "02" | "03" | "04";
+	title: "Perceive" | "Decide" | "Control" | "Iterate";
+	systemLabel: string;
+	statement: string;
+	annotation: string;
+};
+
 export const ARCHIVE_HERO_CONTENT = {
 	collection: "ARCHIVE OF APPLIED INTELLIGENCE",
 	artifactId: "GF–A01",
@@ -16,8 +31,8 @@ export const ARCHIVE_HERO_CONTENT = {
 	status: "ACTIVE EXPERIMENT",
 	thesis: "Systems built to perceive, decide, and act.",
 	scrollCue: "Enter the collection",
-	alt: "Fragmented Ionic limestone pillar restored with restrained brass seams.",
-	assetPath: "/images/artifacts/ionic-pillar-specimen-v1.png",
+	alt: "Pencil-and-ink Ionic column elevation shown as an engineering archive plate.",
+	assetPath: "/images/artifacts/ionic-elevation-study-v2.png",
 } as const;
 
 export const featuredExperiments: readonly FeaturedExperiment[] = [
@@ -92,5 +107,48 @@ export const featuredExperiments: readonly FeaturedExperiment[] = [
 			"/images/projects/skippy.png",
 			"/images/projects/skipY.png",
 		],
+	},
+];
+
+export const HOMEPAGE_FEATURED_EXHIBIT = featuredExperiments[0];
+
+export const HOMEPAGE_CHAPTERS: readonly HomepageChapter[] = [
+	{ id: "01", label: "Entrance", href: "#entrance" },
+	{ id: "02", label: "Featured exhibit", href: "#featured-exhibit" },
+	{ id: "03", label: "Operating system", href: "#operating-system" },
+];
+
+export const OPERATING_SYSTEM_STEPS: readonly OperatingSystemStep[] = [
+	{
+		id: "perceive",
+		index: "01",
+		title: "Perceive",
+		systemLabel: "Signal acquisition",
+		statement: "Turn physical signals into usable observations.",
+		annotation: "Sensors / images / field conditions",
+	},
+	{
+		id: "decide",
+		index: "02",
+		title: "Decide",
+		systemLabel: "Reasoning layer",
+		statement: "Reduce uncertainty into an explicit system choice.",
+		annotation: "Models / thresholds / constraints",
+	},
+	{
+		id: "control",
+		index: "03",
+		title: "Control",
+		systemLabel: "Action layer",
+		statement: "Translate decisions into reliable physical or interface action.",
+		annotation: "Motion / feedback / interaction",
+	},
+	{
+		id: "iterate",
+		index: "04",
+		title: "Iterate",
+		systemLabel: "Evidence loop",
+		statement: "Compare behavior with evidence and refine the system.",
+		annotation: "Observe / test / adjust",
 	},
 ];

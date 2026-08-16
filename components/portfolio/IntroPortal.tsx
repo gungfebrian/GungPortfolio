@@ -17,6 +17,7 @@ export function IntroPortal() {
 	useGSAP(() => {
 		const media = gsap.matchMedia();
 		media.add({
+			desktop: "(min-width: 900px)",
 			compact: "(max-width: 899px)",
 			reducedMotion: "(prefers-reduced-motion: reduce)",
 		}, (context) => {
@@ -28,89 +29,94 @@ export function IntroPortal() {
 
 			const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
 			entrance
-				.from(".archive-specimen-reveal", { clipPath: "inset(100% 0 0 0)", duration: profile === "gentle" ? 0.85 : 1.05 })
-				.from(".archive-pillar-capital", { autoAlpha: 0, y: -54, duration: 0.82 }, "<0.08")
-				.from(".archive-pillar-shaft", { autoAlpha: 0, y: 46, duration: 0.9 }, "<0.02")
-				.from(".archive-pillar-base", { autoAlpha: 0, y: 74, duration: 0.78 }, "<0.04")
-				.from(".archive-rule", { scaleX: 0, transformOrigin: "left", duration: 0.62, stagger: 0.08 }, "<0.12")
-				.from(".archive-catalog-item, .archive-status", { autoAlpha: 0, y: 12, stagger: 0.05, duration: 0.48 }, "<0.1");
+				.from(".museum-intro__title-line", { yPercent: 115, duration: 0.9, stagger: 0.08 })
+				.from(".museum-plate", { clipPath: "inset(100% 0 0)", duration: profile === "gentle" ? 0.8 : 1.05 }, "<0.08")
+				.from(".museum-pillar-segment", { autoAlpha: 0, y: 34, duration: 0.75, stagger: 0.08 }, "<0.2")
+				.from(".museum-guide--horizontal, .museum-dimension--capital", { autoAlpha: 0, scaleX: 0, transformOrigin: "left", duration: 0.5, stagger: 0.05 }, "<0.12")
+				.from(".museum-guide--vertical, .museum-dimension--height", { autoAlpha: 0, scaleY: 0, transformOrigin: "top", duration: 0.5, stagger: 0.05 }, "<")
+				.from(".museum-catalog > div", { autoAlpha: 0, y: 12, duration: 0.42, stagger: 0.05 }, "<0.08");
 
 			if (profile === "gentle") return;
 
-			gsap.timeline({
+			const handoff = gsap.timeline({
 				scrollTrigger: {
 					trigger: rootRef.current,
 					start: "top top",
-					end: "+=155%",
+					end: "+=165%",
 					pin: pinRef.current,
 					scrub: 0.9,
 					anticipatePin: 1,
 				},
-			})
-				.to(".intro-name-top", { xPercent: -17, yPercent: -16 }, 0)
-				.to(".intro-name-bottom", { xPercent: 13, yPercent: 17 }, 0)
-				.to(".archive-pillar-capital", { xPercent: -102, yPercent: 34, rotation: -2, scale: 0.68 }, 0)
-				.to(".archive-pillar-shaft", { xPercent: 116, yPercent: 12, rotation: 1, scale: 0.56 }, 0)
-				.to(".archive-pillar-base", { xPercent: -112, yPercent: -18, rotation: -1, scale: 0.72 }, 0)
-				.to(".archive-catalog-left", { xPercent: -10, yPercent: -14 }, 0)
-				.to(".archive-catalog-right", { xPercent: 8, yPercent: 12 }, 0)
-				.to(".intro-meta, .intro-scroll-cue, .archive-status", { autoAlpha: 0, y: -22 }, 0)
-				.to(".archive-scan-line, .archive-registration", { autoAlpha: 0 }, 0.2)
-				.to(pinRef.current, { backgroundColor: "#e8e1d2" }, 0.48)
-				.to(".intro-name", { color: "#111820" }, 0.48)
-				.to(".archive-specimen-field", { autoAlpha: 0 }, 0.5)
-				.to(".archive-pillar-segment", { autoAlpha: 0.22 }, 0.68)
-				.to(".archive-catalog", { autoAlpha: 0 }, 0.68)
-				.to(".intro-next", { autoAlpha: 1, y: 0 }, 0.74);
+			});
+
+			handoff
+				.to(".museum-intro__title-line--top", { xPercent: -18, yPercent: -14 }, 0)
+				.to(".museum-intro__title-line--bottom", { xPercent: 15, yPercent: 16 }, 0)
+				.to(".museum-guide--horizontal", { xPercent: -9 }, 0)
+				.to(".museum-guide--vertical", { yPercent: 8 }, 0)
+				.to(".museum-catalog--left", { xPercent: -12, yPercent: -10 }, 0)
+				.to(".museum-catalog--right", { xPercent: 10, yPercent: 12 }, 0)
+				.to(".museum-pillar-segment--capital", { xPercent: -112, yPercent: 32, rotation: -2, scale: 0.66 }, 0.08)
+				.to(".museum-pillar-segment--shaft", { xPercent: 118, yPercent: 10, rotation: 1, scale: 0.54 }, 0.08)
+				.to(".museum-pillar-segment--base", { xPercent: -108, yPercent: -18, rotation: -1, scale: 0.7 }, 0.08)
+				.to(".museum-dimension, .museum-datum, .museum-intro__cue", { autoAlpha: 0 }, 0.22)
+				.to(pinRef.current, { backgroundColor: "#e8e1d2" }, 0.5)
+				.to(".museum-intro__title-line", { color: "#111820" }, 0.5)
+				.to(".museum-plate", { autoAlpha: 0 }, 0.58)
+				.to(".museum-catalog, .museum-intro__thesis, .museum-intro__header", { autoAlpha: 0 }, 0.64)
+				.to(".museum-handoff", { autoAlpha: 1, y: 0 }, 0.72);
 		});
 
 		return () => media.revert();
 	}, { scope: rootRef });
 
 	return (
-		<section ref={rootRef} id="about" className="intro-portal" aria-labelledby="intro-title">
-			<div ref={pinRef} className="intro-pin">
-				<div className="intro-meta">
+		<section ref={rootRef} id="entrance" className="museum-intro" aria-labelledby="museum-intro-title">
+			<div ref={pinRef} className="museum-intro__pin">
+				<header className="museum-intro__header">
 					<span>{ARCHIVE_HERO_CONTENT.collection}</span>
-					<span>Collection / 2026</span>
-				</div>
-				<div className="archive-registration" aria-hidden="true">
-					<span className="archive-rule" />
-					<span className="archive-rule" />
-					<i>+</i>
-				</div>
+					<span>GF / Bali / 2026</span>
+				</header>
 
-				<h1 id="intro-title" className="intro-name" aria-label="Gung Febrian">
-					<span className="intro-name-top" aria-hidden="true">Gung</span>
-					<span className="intro-name-bottom" aria-hidden="true">Febrian</span>
+				<h1 id="museum-intro-title" className="museum-intro__title" aria-label="Gung Febrian">
+					<span className="museum-intro__title-mask"><span className="museum-intro__title-line museum-intro__title-line--top" aria-hidden="true">Gung</span></span>
+					<span className="museum-intro__title-mask"><span className="museum-intro__title-line museum-intro__title-line--bottom" aria-hidden="true">Febrian</span></span>
 				</h1>
 
-				<div className="archive-specimen-field" aria-hidden="true" />
-				<figure className="archive-specimen" role="img" aria-label={ARCHIVE_HERO_CONTENT.alt}>
-					<div className="archive-specimen-reveal">
-						{(["capital", "shaft", "base"] as const).map((segment) => (
-							<div key={segment} className={`archive-pillar-segment archive-pillar-${segment}`}>
-								<Image className="archive-specimen-image" src={ARCHIVE_HERO_CONTENT.assetPath} alt="" fill priority sizes="(max-width: 899px) 72vw, 520px" />
-							</div>
-						))}
-						<span className="archive-scan-line" aria-hidden="true" />
+				<div className="museum-plate">
+					<div className="museum-plate__drafting" aria-hidden="true">
+						<span className="museum-guide museum-guide--horizontal" />
+						<span className="museum-guide museum-guide--vertical" />
+						<span className="museum-dimension museum-dimension--height"><i /><b>H / 01</b><i /></span>
+						<span className="museum-dimension museum-dimension--capital"><i /><b>CAP / A</b><i /></span>
+						<span className="museum-datum museum-datum--a">A</span>
+						<span className="museum-datum museum-datum--b">B</span>
 					</div>
-					<figcaption>{ARCHIVE_HERO_CONTENT.artifactId} / Ionic restoration study</figcaption>
-				</figure>
 
-				<dl className="archive-catalog archive-catalog-left">
-					<div className="archive-catalog-item"><dt>Artifact</dt><dd>{ARCHIVE_HERO_CONTENT.artifactId}</dd></div>
-					<div className="archive-catalog-item"><dt>Discipline</dt><dd>{ARCHIVE_HERO_CONTENT.discipline}</dd></div>
+					<figure className="museum-specimen" role="img" aria-label={ARCHIVE_HERO_CONTENT.alt}>
+						<div className="museum-specimen__reveal">
+							{(["capital", "shaft", "base"] as const).map((segment) => (
+								<div key={segment} className={`museum-pillar-segment museum-pillar-segment--${segment}`}>
+									<Image src={ARCHIVE_HERO_CONTENT.assetPath} alt="" fill priority sizes="(max-width: 899px) 76vw, 520px" />
+								</div>
+							))}
+						</div>
+						<figcaption>{ARCHIVE_HERO_CONTENT.artifactId} / Ionic elevation / Scale 1:12</figcaption>
+					</figure>
+				</div>
+
+				<dl className="museum-catalog museum-catalog--left">
+					<div><dt>Artifact</dt><dd>{ARCHIVE_HERO_CONTENT.artifactId}</dd></div>
+					<div><dt>Discipline</dt><dd>{ARCHIVE_HERO_CONTENT.discipline}</dd></div>
 				</dl>
-				<dl className="archive-catalog archive-catalog-right">
-					<div className="archive-catalog-item"><dt>Origin</dt><dd>{ARCHIVE_HERO_CONTENT.location}</dd></div>
-					<div className="archive-catalog-item"><dt>System class</dt><dd>PERCEPTION / CONTROL</dd></div>
+				<dl className="museum-catalog museum-catalog--right">
+					<div><dt>Origin</dt><dd>{ARCHIVE_HERO_CONTENT.location}</dd></div>
+					<div><dt>System class</dt><dd>PERCEPTION / CONTROL</dd></div>
 				</dl>
 
-				<div className="archive-status"><span aria-hidden="true" />{ARCHIVE_HERO_CONTENT.status}</div>
-				<p className="intro-thesis">{ARCHIVE_HERO_CONTENT.thesis}</p>
-				<div className="intro-scroll-cue" aria-hidden="true"><span>{ARCHIVE_HERO_CONTENT.scrollCue}</span><i /></div>
-				<div className="intro-next" aria-hidden="true"><span>Chapter 02</span><strong>Applied systems</strong></div>
+				<p className="museum-intro__thesis">{ARCHIVE_HERO_CONTENT.thesis}</p>
+				<div className="museum-intro__cue" aria-hidden="true"><span>{ARCHIVE_HERO_CONTENT.scrollCue}</span><i /></div>
+				<div className="museum-handoff" aria-hidden="true"><span>Chapter 02</span><strong>Featured exhibit</strong></div>
 			</div>
 		</section>
 	);
