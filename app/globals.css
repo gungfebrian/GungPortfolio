@@ -1757,7 +1757,7 @@ body:has(.portfolio-shell)::after {
 .museum-intro__title-line--bottom { margin-left: auto; margin-right: clamp(20px, 3vw, 48px); }
 .museum-plate { position: absolute; z-index: 5; top: 13%; bottom: 4%; left: 50%; width: min(34vw, 510px); border: 1px solid #b3943e; background: #e8e1d2; color: #111820; transform: translateX(-50%); box-shadow: 12px 12px 0 rgb(0 0 0 / 22%); }
 .museum-specimen { position: absolute; inset: 4% 7% 3%; margin: 0; }
-.museum-specimen__reveal { position: absolute; inset: 0; overflow: hidden; }
+.museum-specimen__reveal { position: absolute; inset: 0; overflow: visible; }
 .museum-pillar-segment { position: absolute; inset: 0; will-change: transform, opacity; }
 .museum-pillar-segment img { object-fit: contain; object-position: center; filter: contrast(1.12); }
 .museum-pillar-segment--capital { clip-path: inset(0 0 72%); }

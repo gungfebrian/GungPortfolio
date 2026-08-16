@@ -17,6 +17,7 @@ export function IntroPortal() {
 	useGSAP(() => {
 		const media = gsap.matchMedia();
 		media.add({
+			desktop: "(min-width: 900px)",
 			compact: "(max-width: 899px)",
 			reducedMotion: "(prefers-reduced-motion: reduce)",
 		}, (context) => {
