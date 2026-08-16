@@ -1748,7 +1748,7 @@ body:has(.portfolio-shell)::after {
 /* Greek Engineering Museum — Chapters 01–03 */
 
 .museum-intro { position: relative; z-index: 2; background: #07111a; }
-.museum-intro__pin { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: #07111a; color: #e8e1d2; }
+.museum-intro__pin { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background-color: #07111a; background-image: linear-gradient(rgb(232 225 210 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(232 225 210 / 6%) 1px, transparent 1px); background-size: 56px 56px; color: #e8e1d2; }
 .museum-intro__header { position: absolute; z-index: 8; top: 112px; right: 32px; left: 32px; display: flex; justify-content: space-between; border-top: 1px solid rgb(232 225 210 / 34%); padding-top: 10px; font: 600 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
 .museum-intro__title { position: absolute; z-index: 2; inset: 20% 0 auto; margin: 0; color: #e8e1d2; font-family: var(--font-barlow-condensed), sans-serif; font-size: clamp(9rem, 22vw, 21rem); font-weight: 600; line-height: .68; letter-spacing: -.075em; text-transform: uppercase; pointer-events: none; }
 .museum-intro__title-mask { display: block; overflow: hidden; }
@@ -1774,6 +1774,12 @@ body:has(.portfolio-shell)::after {
 .museum-datum { position: absolute; z-index: 4; display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #b3943e; border-radius: 50%; color: #111820; font: 600 .5rem/1 ui-monospace, monospace; }
 .museum-datum--a { top: 18%; right: 3%; }
 .museum-datum--b { right: 3%; bottom: 15%; }
+.museum-guide--horizontal-b { top: 74%; }
+.museum-guide--vertical-b { left: 22%; }
+.museum-dimension--shaft { top: 58%; right: 8%; left: 8%; justify-content: space-between; border-bottom: 1px solid #b3943e; }
+.museum-dimension--shaft i { margin-bottom: -3px; }
+.museum-dimension--shaft b { margin-bottom: -14px; padding: 0 5px; background: #e8e1d2; }
+.museum-annotation { position: absolute; z-index: 4; right: 8%; bottom: 5%; color: #77766f; font: 600 .5rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
 
 .museum-dimension i {
   display: block;

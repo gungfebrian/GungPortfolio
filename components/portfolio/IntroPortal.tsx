@@ -32,9 +32,9 @@ export function IntroPortal() {
 				.from(".museum-intro__title-line", { yPercent: 115, duration: 0.9, stagger: 0.08 })
 				.from(".museum-plate", { clipPath: "inset(100% 0 0)", duration: profile === "gentle" ? 0.8 : 1.05 }, "<0.08")
 				.from(".museum-pillar-segment", { autoAlpha: 0, y: 34, duration: 0.75, stagger: 0.08 }, "<0.2")
-				.from(".museum-guide--horizontal, .museum-dimension--capital", { autoAlpha: 0, scaleX: 0, transformOrigin: "left", duration: 0.5, stagger: 0.05 }, "<0.12")
+				.from(".museum-guide--horizontal, .museum-dimension--capital, .museum-dimension--shaft", { autoAlpha: 0, scaleX: 0, transformOrigin: "left", duration: 0.5, stagger: 0.05 }, "<0.12")
 				.from(".museum-guide--vertical, .museum-dimension--height", { autoAlpha: 0, scaleY: 0, transformOrigin: "top", duration: 0.5, stagger: 0.05 }, "<")
-				.from(".museum-catalog > div", { autoAlpha: 0, y: 12, duration: 0.42, stagger: 0.05 }, "<0.08");
+				.from(".museum-catalog > div, .museum-annotation", { autoAlpha: 0, y: 12, duration: 0.42, stagger: 0.05 }, "<0.08");
 
 			if (profile === "gentle") return;
 
@@ -59,7 +59,7 @@ export function IntroPortal() {
 				.to(".museum-pillar-segment--capital", { xPercent: -112, yPercent: 32, rotation: -2, scale: 0.66 }, 0.08)
 				.to(".museum-pillar-segment--shaft", { xPercent: 118, yPercent: 10, rotation: 1, scale: 0.54 }, 0.08)
 				.to(".museum-pillar-segment--base", { xPercent: -108, yPercent: -18, rotation: -1, scale: 0.7 }, 0.08)
-				.to(".museum-dimension, .museum-datum, .museum-intro__cue", { autoAlpha: 0 }, 0.22)
+				.to(".museum-dimension, .museum-datum, .museum-intro__cue, .museum-annotation", { autoAlpha: 0 }, 0.22)
 				.to(pinRef.current, { backgroundColor: "#e8e1d2" }, 0.5)
 				.to(".museum-intro__title-line", { color: "#111820" }, 0.5)
 				.to(".museum-plate", { autoAlpha: 0 }, 0.58)
@@ -86,11 +86,15 @@ export function IntroPortal() {
 				<div className="museum-plate">
 					<div className="museum-plate__drafting" aria-hidden="true">
 						<span className="museum-guide museum-guide--horizontal" />
+						<span className="museum-guide museum-guide--horizontal museum-guide--horizontal-b" />
 						<span className="museum-guide museum-guide--vertical" />
+						<span className="museum-guide museum-guide--vertical museum-guide--vertical-b" />
 						<span className="museum-dimension museum-dimension--height"><i /><b>H / 01</b><i /></span>
 						<span className="museum-dimension museum-dimension--capital"><i /><b>CAP / A</b><i /></span>
+						<span className="museum-dimension museum-dimension--shaft"><i /><b>SHAFT / B</b><i /></span>
 						<span className="museum-datum museum-datum--a">A</span>
 						<span className="museum-datum museum-datum--b">B</span>
+						<span className="museum-annotation">SCALE 1:12</span>
 					</div>
 
 					<figure className="museum-specimen" role="img" aria-label={ARCHIVE_HERO_CONTENT.alt}>
