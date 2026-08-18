@@ -56,7 +56,22 @@ const FLAT_REVEALED =
 	"motion-reduce:relative motion-reduce:inset-auto motion-reduce:visible motion-reduce:opacity-100 motion-reduce:[transform:none]";
 
 // Centred on the opening plane: half the box's own size, pulled back to centre.
-const OPENING = "absolute top-1/2 left-1/2 h-[37vmin] w-[25vmin] -mt-[18.5vmin] -ml-[12.5vmin]";
+/*
+ * The opening in the wall, and the gilt plate that surrounds it.
+ *
+ * This used to be a 37×25vmin hole with a flat ink border — about 225px on a
+ * 1440px screen, a stamp in the middle of an empty wall, and the only frame in
+ * the entire museum that was not the owner's gilt plate. Every other room hangs
+ * work in that frame; the entrance is where the visitor meets it first, so it
+ * had to be that frame too.
+ *
+ * The numbers are derived, not chosen. `Frame1` is 675×1200 with its hole inset
+ * 23.26/28.17/22.81/24.42 percent, so a 40vmin-tall opening implies a
+ * 47.46 × 84.37vmin plate — and because that hole sits slightly below the
+ * plate's centre, the plate is nudged up 1.58vmin so the hole lands dead centre
+ * of the shadow box behind it.
+ */
+const OPENING = "absolute top-1/2 left-1/2 h-[40vmin] w-[25.6vmin] -mt-[20vmin] -ml-[12.8vmin]";
 
 export function IntroPortal() {
 	const rootRef = useRef<HTMLElement>(null);
@@ -79,11 +94,20 @@ export function IntroPortal() {
 			// nothing for GSAP to do but stay out of the way.
 			if (profile !== "immersive") return;
 
+			/*
+			 * The painting is hanging when you arrive. It fades up and does not
+			 * move.
+			 *
+			 * This used to slide `3vmin` upward on load, which read as the frame
+			 * drifting or hovering the moment the page opened — before the visitor
+			 * had done anything. Nothing in this room should move until it is
+			 * scrolled; the whole chapter is built on the idea that *you* travel,
+			 * not the objects.
+			 */
 			gsap.from('[data-museum="frame"]', {
 				autoAlpha: 0,
-				y: "3vmin",
 				duration: 1.1,
-				ease: "power3.out",
+				ease: "power2.out",
 			});
 
 			// One scrub, one camera. Pushing the room forward on z carries the
@@ -135,7 +159,7 @@ export function IntroPortal() {
 				.fromTo('[data-museum="field"]',
 					{ yPercent: 6, scale: 1.14 },
 					{ yPercent: -4, scale: 1, duration: 0.38 }, 0.62)
-				.to('[data-museum="handoff"]', { autoAlpha: 1, y: 0, duration: 0.12 }, 0.86);
+	
 		});
 
 		return () => media.revert();
@@ -150,7 +174,9 @@ export function IntroPortal() {
 		>
 			<div
 				ref={stageRef}
-				className={`relative isolate min-h-svh overflow-hidden bg-archive-gallery text-archive-ink [perspective-origin:50%_50%] [perspective:110vmin] ${FLAT_STAGE}`}
+				data-chapter="entrance"
+			data-chapter-self-pinned=""
+			className={`relative isolate min-h-svh overflow-hidden bg-archive-gallery text-archive-ink [perspective-origin:50%_50%] [perspective:110vmin] ${FLAT_STAGE}`}
 			>
 				<div
 					ref={roomRef}
@@ -166,19 +192,19 @@ export function IntroPortal() {
 					  */}
 					<span
 						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[18.5vmin] -ml-[13vmin] h-[37vmin] w-[26vmin] bg-[linear-gradient(90deg,#9E9784_0%,#CFC7B4_78%,#DCD4C2_100%)] [transform:translate3d(-12.5vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
+						className="absolute top-1/2 left-1/2 -mt-[20vmin] -ml-[13vmin] h-[40vmin] w-[26vmin] bg-[linear-gradient(90deg,#9E9784_0%,#CFC7B4_78%,#DCD4C2_100%)] [transform:translate3d(-12.8vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
 					/>
 					<span
 						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[18.5vmin] -ml-[13vmin] h-[37vmin] w-[26vmin] bg-[linear-gradient(90deg,#E7DFCD_0%,#DED6C4_24%,#ABA491_100%)] [transform:translate3d(12.5vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
+						className="absolute top-1/2 left-1/2 -mt-[20vmin] -ml-[13vmin] h-[40vmin] w-[26vmin] bg-[linear-gradient(90deg,#E7DFCD_0%,#DED6C4_24%,#ABA491_100%)] [transform:translate3d(12.8vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
 					/>
 					<span
 						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.5vmin] h-[26vmin] w-[25vmin] bg-[linear-gradient(180deg,#B3AC99_0%,#E4DCCB_74%,#EFE8D8_100%)] [transform:translate3d(0,-18.5vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
+						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.8vmin] h-[26vmin] w-[25.6vmin] bg-[linear-gradient(180deg,#B3AC99_0%,#E4DCCB_74%,#EFE8D8_100%)] [transform:translate3d(0,-20vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
 					/>
 					<span
 						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.5vmin] h-[26vmin] w-[25vmin] bg-[linear-gradient(180deg,#CFC7B4_0%,#C4BCA9_30%,#8F8877_100%)] [transform:translate3d(0,18.5vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
+						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.8vmin] h-[26vmin] w-[25.6vmin] bg-[linear-gradient(180deg,#CFC7B4_0%,#C4BCA9_30%,#8F8877_100%)] [transform:translate3d(0,20vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
 					/>
 
 					{/* The artwork sits on the back plane of the box. */}
@@ -201,11 +227,29 @@ export function IntroPortal() {
 						/>
 					</div>
 
-					{/* Moulding: a band of ink around the opening, hung with a real shadow. */}
+					{/*
+					  * The frame itself — the owner's gilt plate, sitting on the
+					  * opening plane at z:0 so it grows and sweeps past the viewer as
+					  * the camera pushes through, exactly as a real frame would.
+					  */}
 					<div
 						data-museum="frame"
-						className={`${OPENING} border-[2.5vmin] border-archive-ink shadow-[0_3.5vmin_6vmin_rgba(17,24,32,0.22),inset_0_0_0_1px_rgba(179,148,62,0.7)] max-[899px]:border-[3.5vmin] motion-reduce:border-[3.5vmin] ${FLAT_CHILD} ${FLAT_BOX}`}
-					/>
+						className={`absolute top-1/2 left-1/2 h-[84.37vmin] w-[47.46vmin] -mt-[43.77vmin] -ml-[23.84vmin] ${FLAT_CHILD} ${FLAT_BOX}`}
+					>
+						<span
+							aria-hidden="true"
+							className="absolute inset-[14%] -z-10 bg-[radial-gradient(closest-side,rgba(17,24,32,0.5),transparent)] blur-[3vmin] max-[899px]:hidden motion-reduce:hidden"
+						/>
+						<Image
+							src="/images/Frame/Frame1.png"
+							alt=""
+							aria-hidden="true"
+							fill
+							priority
+							sizes="(max-width: 899px) 78vw, 48vmin"
+							className="pointer-events-none object-contain"
+						/>
+					</div>
 				</div>
 
 				{/*
@@ -252,15 +296,6 @@ export function IntroPortal() {
 					</p>
 				</div>
 
-				<div
-					data-museum="handoff"
-					aria-hidden="true"
-					className={`absolute inset-x-0 bottom-[8%] z-[9] mx-auto grid w-max translate-y-6 gap-1.5 text-center uppercase text-archive-paper opacity-0 ${FLAT_REVEALED}`}
-				>
-					<strong className="font-condensed text-[clamp(1.9rem,5.4vmin,4.4rem)] font-semibold uppercase leading-[0.9] tracking-[-0.035em]">
-						Featured projects
-					</strong>
-				</div>
 			</div>
 		</section>
 	);

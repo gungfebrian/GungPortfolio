@@ -71,3 +71,5 @@ server. Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
 Update the docs in the same pass as the code — **every session, not only large
 ones.** The checklist of which file gets what is at the bottom of
 `docs/museum/README.md`. At minimum, `docs/museum/HANDOFF.md`.
+
+## Imported Claude Cowork project instructions

@@ -360,6 +360,33 @@ because the content wrapper is transformed and a transform becomes the containin
 block for fixed descendants. Site chrome is a sibling of the smooth wrapper in
 `app/page.tsx`.
 
+## The wall
+
+Every room stands on `components/portfolio/GalleryWall.tsx`. It is **one flat
+token colour and nothing else** — no gradient, no vignette, no ceiling glow, and
+currently no wall plate.
+
+- The ground is `archive-obsidian` or `archive-gallery`, applied flat, so what
+  renders is exactly what the palette above documents.
+- **Never build a ground by scrimming a light image.** The previous build
+  composited to `#1D262D`, 22 points off the token on every channel.
+- **Rooms alternate.** No two rooms in a row share a ground. Contrast here is
+  structural, not decorative.
+- If a room needs light, that light belongs to an object in it — a cast shadow,
+  a lamp on an exhibit — never to the background.
+
+## Contrast is not only colour
+
+A room can be one colour throughout and still have hard contrast, through:
+
+- **Scale** — one word at wall-text size against a catalog line at 0.66rem.
+- **Weight** — condensed bold against thin mono.
+- **Density** — a crowded plaque beside a wall with one object on it.
+- **Light** — the lit exhibit against the dimmed ones either side of it.
+
+A layout that is timid in all four is the failure mode, and adding a second
+accent colour is never the fix.
+
 ## Change policy
 
 - Spacing and type scale may be refined after visual review.

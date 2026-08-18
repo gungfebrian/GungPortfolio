@@ -3,37 +3,54 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
 import type { FeaturedExperiment } from "@/lib/portfolio-content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * The colonnade: the exhibits stand on plinths down a hall, and you walk along
- * them.
+ * Chapter 02 — the hall. Rebuilt 2026-08-18 around the owner's idea.
  *
- * Depth here is built twice over.
+ * THE MOVE: THE ROOM SLIDES, NOT THE PICTURES
  *
- * Across the row, each plinth is placed with a real `translate3d`, so the ones
- * either side of you are genuinely further away — smaller, turned toward the
- * centre, dimmer — and moving down the row is a camera move rather than a slide.
+ * Every previous version animated each work to a new position, which is a
+ * carousel — objects rearranging themselves on a stage. The owner's correction
+ * was that the *room* should move: "ruangannya geser ke kiri, bukan paintingnya
+ * yang geser, pillarnya biarkan tetap."
  *
- * Into the room, five layers sit at different distances and are scrubbed by
- * ScrollTrigger at different rates as the section passes: wall, guardian, and
- * floor behind and around the colonnade itself. That is what makes the hall feel
- * like a space you are walking into rather than a picture of one.
+ * So the works are now hung at fixed positions on one wall and never move
+ * relative to each other. Going from 01 to 02 slides the entire room — wall,
+ * hang, floor — one bay to the left. What stays absolutely still is the portico:
+ * the two columns and the entablature you are standing behind.
  *
- * PLACEHOLDER: the wall and floor are procedural SVG, and the plinths are simple
- * boxes. See docs/museum/ASSET_INVENTORY.md.
+ * That difference is the whole depth effect. Parallax is not a layer moving
+ * slowly; it is two things at different distances moving by different amounts.
+ * A fixed foreground against a travelling room reads as *you walking along a
+ * wall*, which is what a gallery actually feels like.
+ *
+ * The works are all the same size, because they are on one flat wall and a wall
+ * does not make one picture bigger. Focus comes from the centre bay, the lamp on
+ * it, and everything else being dimmer.
+ *
+ * PLACEHOLDER: wall, floor, cornice and columns are procedural SVG stand-ins,
+ * and each file states what it should become. See docs/museum/ASSET_INVENTORY.md.
  */
 
-// Scene geometry in vmin, so the hall composes the same at any window size.
-const STEP_X = 33;
-const STEP_Z = 27;
-const TURN = 15;
+/*
+ * One bay of wall, in vmin.
+ *
+ * Sized so you are standing CLOSE — the centre work fills most of the view and
+ * its neighbours are cropped by the viewport edges. A visitor at arm's length
+ * from a painting cannot see the whole wall, and that crop is what says "close"
+ * far more than any amount of scale animation would.
+ */
+const BAY = 72;
+const WORK = 56;
 
 type Props = {
 	exhibits: readonly FeaturedExperiment[];
@@ -41,84 +58,244 @@ type Props = {
 
 export function ExhibitColonnade({ exhibits }: Props) {
 	const rootRef = useRef<HTMLElement>(null);
+	const roomRef = useRef<HTMLOListElement>(null);
+	const flashRef = useRef<HTMLDivElement>(null);
 	const [active, setActive] = useState(0);
+	const [mounted, setMounted] = useState(false);
 	const dragX = useRef<number | null>(null);
+	const leaving = useRef(false);
+	const router = useRouter();
+	const count = exhibits.length;
 
-	const go = useCallback((direction: number) => {
-		setActive((current) => {
-			const next = current + direction;
-			if (next < 0 || next > exhibits.length - 1) return current;
-			return next;
-		});
-	}, [exhibits.length]);
+	useEffect(() => {
+		setMounted(true);
+	}, []);
 
-	// Place every plinth relative to the one you are standing at. Re-runs on each
-	// index change; GSAP tweens from wherever the previous layout left them.
-	useGSAP(() => {
-		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+	/* The exhibit is prefetched so the zoom does not stall on a route load. */
+	useEffect(() => {
+		router.prefetch(exhibits[active].href);
+	}, [router, exhibits, active]);
 
-		for (const node of gsap.utils.toArray<HTMLElement>('[data-museum="plinth"]')) {
-			const offset = Number(node.dataset.index) - active;
-			const distance = Math.abs(offset);
+	/*
+	 * Walking up to the work rather than cutting to its page.
+	 *
+	 * You are already standing close to a large painting; opening it should carry
+	 * that motion forward, not replace it with a new screen. The framed work
+	 * scales past the viewer while the room darkens around it, and the exhibit
+	 * page — which fades its own frame up from `scale: 0.965` — picks the motion
+	 * up on the other side.
+	 */
+	const stepInto = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+		// Modified clicks belong to the browser: new tab, new window.
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-			gsap.to(node, {
-				x: offset * STEP_X * vmin,
-				z: -distance * STEP_Z * vmin,
-				rotationY: -offset * TURN,
-				autoAlpha: distance > 2.5 ? 0 : 1 - distance * 0.22,
-				duration: reduced ? 0 : 0.9,
-				ease: "power3.out",
+		event.preventDefault();
+		if (leaving.current) return;
+		leaving.current = true;
+
+		const frame = rootRef.current?.querySelector<HTMLElement>(
+			`[data-museum="bay"][data-index="${active}"] [data-museum="work-frame"]`,
+		);
+		if (!frame) {
+			router.push(href);
+			return;
+		}
+
+		gsap
+			.timeline({ onComplete: () => router.push(href) })
+			.to(frame, { scale: 2.6, duration: 0.9, ease: "power2.in" }, 0)
+			.to('[data-museum="bay-label"], [data-museum="portico"]', { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 0)
+			.to(flashRef.current, { autoAlpha: 1, duration: 0.5, ease: "power2.in" }, 0.4);
+	};
+
+	const go = useCallback(
+		(direction: number) => setActive((current) => (current + direction + count) % count),
+		[count],
+	);
+
+	/* Slide the room. One tween on one element — the hang inside it is static. */
+	useGSAP(
+		() => {
+			const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+
+			/*
+			 * The room moves at the speed of the click.
+			 *
+			 * This was 1.1s on `power3.inOut`, which spends most of its time easing
+			 * in and out and made every press feel like waiting for a lift. Locking
+			 * scroll until it finished would have made the hall feel *more* sluggish,
+			 * not less — the fix for a slow control is a fast control.
+			 *
+			 * `power2.out` starts at full speed and settles, so the wall is already
+			 * moving on the frame you pressed, and pressing again mid-move is picked
+			 * up by `overwrite` instead of being queued behind it.
+			 */
+			gsap.to(roomRef.current, {
+				x: -active * BAY * vmin,
+				duration: reduced ? 0 : 0.52,
+				ease: "power2.out",
 				overwrite: "auto",
 			});
-			node.style.zIndex = String(100 - Math.round(distance * 10));
-		}
-	}, { scope: rootRef, dependencies: [active] });
 
-	// Walking into the room: each layer travels a different distance across the
-	// same scroll, which is the parallax. Rates are ordered by depth — the wall
-	// barely moves, the floor under your feet moves most.
-	useGSAP(() => {
-		const media = gsap.matchMedia();
-		media.add({ reducedMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
-			const { reducedMotion } = context.conditions as { reducedMotion: boolean };
-			if (reducedMotion) return;
+			for (const bay of gsap.utils.toArray<HTMLElement>('[data-museum="bay"]')) {
+				const lit = Number(bay.dataset.index) === active;
 
-			const scrub = {
-				trigger: rootRef.current,
-				start: "top bottom",
-				end: "bottom top",
-				scrub: 0.9,
-			} as const;
+				/* The lamp is on the bay you are standing in front of. Everything else
+				 * stays in the room, unlit — see docs/museum/DECISIONS.md. */
+				gsap.to(bay, {
+					filter: lit ? "brightness(1.05) saturate(1.05)" : "brightness(0.5) saturate(0.35)",
+					duration: reduced ? 0 : 0.45,
+					ease: "power2.out",
+					overwrite: "auto",
+				});
+				gsap.to(bay.querySelectorAll('[data-museum="bay-light"]'), {
+					autoAlpha: lit ? 1 : 0,
+					duration: reduced ? 0 : 0.45,
+					ease: "power2.out",
+					overwrite: "auto",
+				});
+				gsap.to(bay.querySelector('[data-museum="bay-label"]'), {
+					autoAlpha: lit ? 1 : 0.4,
+					duration: reduced ? 0 : 0.45,
+					ease: "power2.out",
+					overwrite: "auto",
+				});
+			}
+		},
+		{ scope: rootRef, dependencies: [active] },
+	);
 
-			gsap.fromTo('[data-museum="wall"]',
-				{ yPercent: -4, scale: 1.06 },
-				{ yPercent: 4, scale: 1.12, ease: "none", scrollTrigger: scrub });
+	/* Walking into the chapter. The portico is nearest the camera and moves most;
+	 * the room behind it barely moves. */
+	useGSAP(
+		() => {
+			/*
+			 * `gsap.matchMedia().add({ reducedMotion: "(prefers-reduced-motion:
+			 * reduce)" }, ...)` looks like a guard and is a trap: with a single
+			 * condition that does NOT match, GSAP never runs the callback at all. So
+			 * on every machine WITHOUT reduced motion — i.e. almost all of them —
+			 * this entire block silently did nothing, and the parallax it contains
+			 * had never once run.
+			 *
+			 * Query for the state you actually want to animate in.
+			 */
+			const media = gsap.matchMedia();
+			media.add("(prefers-reduced-motion: no-preference)", () => {
 
-			gsap.fromTo('[data-museum="guardian"]',
-				{ yPercent: 16, scale: 0.94 },
-				{ yPercent: -12, scale: 1.04, ease: "none", scrollTrigger: scrub });
+				const scrub = {
+					trigger: rootRef.current,
+					start: "top bottom",
+					end: "bottom top",
+					scrub: 0.9,
+				} as const;
 
-			gsap.fromTo('[data-museum="colonnade"]',
-				{ yPercent: 7 },
-				{ yPercent: -7, ease: "none", scrollTrigger: scrub });
+				gsap.fromTo('[data-museum="room"]', { yPercent: -2 }, { yPercent: 2, ease: "none", scrollTrigger: scrub });
 
-			gsap.fromTo('[data-museum="floor"]',
-				{ yPercent: 22 },
-				{ yPercent: -18, ease: "none", scrollTrigger: scrub });
+				/*
+				 * ENTERING THE HALL — you walk through the columns.
+				 *
+				 * The handoff out of the entrance used to be a plain scroll from one
+				 * section to the next, which is the one moment in the building where
+				 * nothing happened. It is now the same move as Chapter 01: a camera
+				 * pushing forward through an opening.
+				 *
+				 * Only the portico travels. It starts small and distant, grows past
+				 * the viewer as the section arrives, and by the time the hall fills
+				 * the screen you are standing inside the colonnade rather than looking
+				 * at a picture of one. The room behind it barely moves, and that
+				 * difference is the parallax.
+				 *
+				 * Note it scales the PORTICO, never the section. Scaling a whole
+				 * section shrinks its type and its background plates together and
+				 * reads as the page zooming — that was tried and reverted; see
+				 * docs/museum/DECISIONS.md.
+				 */
+				/* Once built, the portico drifts as the nearest layer — this is the
+				 * parallax against the travelling room, not an entrance. */
+				gsap.fromTo(
+					'[data-museum="portico"]',
+					{ yPercent: -3 },
+					{ yPercent: 3, ease: "none", scrollTrigger: scrub },
+				);
 
-			// The room lights as you enter it.
-			gsap.from('[data-museum="colonnade-title"]', {
-				autoAlpha: 0,
-				y: "2.5vmin",
-				duration: 0.8,
-				ease: "power3.out",
-				scrollTrigger: { trigger: rootRef.current, start: "top 72%", once: true },
+				/*
+				 * THE HALL BUILDS ITSELF.
+				 *
+				 * Arriving at a room that is simply already there is the same event as
+				 * scrolling to a section. So the architecture assembles in the order a
+				 * real one is built, and the order carries its own logic: you cannot
+				 * put a lintel on nothing.
+				 *
+				 *   1. the columns rise out of the floor, revealed bottom-to-top;
+				 *   2. the entablature drops onto them once they are standing;
+				 *   3. the ceiling closes over it;
+				 *   4. the picture rail is fixed to the wall;
+				 *   5. the works are hung last.
+				 *
+				 * The columns are revealed with `clipPath` rather than moved, because a
+				 * column that slides up from below is a column falling from the sky —
+				 * revealing it from its base upward reads as one being raised.
+				 */
+				const raising = gsap.timeline({
+					defaults: { ease: "power3.out" },
+					scrollTrigger: {
+						trigger: rootRef.current,
+						start: "top 78%",
+						/*
+						 * The hall rebuilds every time you walk into it, from either
+						 * direction — it is not a one-time reveal. `once: true` meant the
+						 * columns were raised on the first visit and simply stood there
+						 * ever after, so coming back to the room was a different, duller
+						 * event than arriving at it the first time.
+						 *
+						 * enter / leave / enterBack / leaveBack.
+						 */
+						toggleActions: "restart none restart reset",
+					},
+				});
+
+				raising
+					.from('[data-museum="column"]', {
+						clipPath: "inset(100% 0% 0% 0%)",
+						duration: 1.1,
+						stagger: 0.12,
+					}, 0)
+					.from('[data-museum="entablature"]', {
+						yPercent: -120,
+						autoAlpha: 0,
+						duration: 0.75,
+						ease: "power2.out",
+					}, 0.85)
+					.from('[data-museum="ceiling"]', {
+						yPercent: -100,
+						duration: 0.5,
+					}, 1.05)
+					.from('[data-museum="rail"]', {
+						scaleX: 0,
+						transformOrigin: "50% 50%",
+						duration: 0.7,
+					}, 1.2)
+					.from('[data-museum="hang"]', {
+						autoAlpha: 0,
+						y: "4vmin",
+						duration: 0.9,
+					}, 1.35);
+
+				gsap.from('[data-museum="colonnade-title"]', {
+					autoAlpha: 0,
+					y: "2.5vmin",
+					duration: 0.8,
+					ease: "power3.out",
+					scrollTrigger: { trigger: rootRef.current, start: "top 72%", once: true },
+				});
 			});
-		});
 
-		return () => media.revert();
-	}, { scope: rootRef });
+			return () => media.revert();
+		},
+		{ scope: rootRef },
+	);
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
@@ -130,8 +307,6 @@ export function ExhibitColonnade({ exhibits }: Props) {
 		return () => node?.removeEventListener("keydown", onKey as EventListener);
 	}, [go]);
 
-	const current = exhibits[active];
-
 	return (
 		<section
 			ref={rootRef}
@@ -140,8 +315,11 @@ export function ExhibitColonnade({ exhibits }: Props) {
 			tabIndex={0}
 			aria-roledescription="carousel"
 			aria-labelledby="colonnade-title"
-			className="relative isolate min-h-svh overflow-hidden bg-archive-gallery py-[8vh] outline-none focus-visible:ring-2 focus-visible:ring-archive-brass"
-			onPointerDown={(event) => { dragX.current = event.clientX; }}
+			data-chapter="hall"
+			className="relative isolate min-h-svh overflow-hidden bg-archive-obsidian text-archive-paper outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-brass"
+			onPointerDown={(event) => {
+				dragX.current = event.clientX;
+			}}
 			onPointerUp={(event) => {
 				if (dragX.current === null) return;
 				const delta = event.clientX - dragX.current;
@@ -149,140 +327,255 @@ export function ExhibitColonnade({ exhibits }: Props) {
 				dragX.current = null;
 			}}
 		>
-			{/* Layer 1 — the far wall. PLACEHOLDER marble. */}
-			<div data-museum="wall" aria-hidden="true" className="absolute inset-0 -z-30 will-change-transform">
-				<Image
-					src="/images/placeholders/marble-wall-PLACEHOLDER.svg"
-					alt=""
-					fill
-					sizes="100vw"
-					className="object-cover"
+			{/* ═════ The room — everything in here travels together ═════ */}
+			<div data-museum="room" className="absolute inset-0 will-change-transform">
+				{/*
+				  * The wall. Flat obsidian — this room is the dark one.
+				  *
+				  * The building alternates deliberately: the entrance resolves onto
+				  * obsidian, this hall is dark so the gilt frames are the only warm
+				  * thing in it, the curator's room returns to bone, and the door hall
+				  * is light because the light beyond the opening is its whole point.
+				  *
+				  * The tiled marble floor stays gone. It did carry depth, but a
+				  * receding tile grid is the most literal possible way to draw
+				  * perspective and it fought everything else in the room for attention.
+				  * The depth comes from the portico standing still while the room
+				  * travels, which is a stronger cue and costs nothing visually.
+				  */}
+				<div aria-hidden="true" className="absolute inset-0 -z-40 bg-archive-obsidian" />
+
+				{/* The picture rail the works hang from. */}
+				<div
+					data-museum="rail"
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-x-0 top-[28vh] -z-10 h-[0.3vmin] bg-[linear-gradient(180deg,rgba(232,225,210,0.34)_0%,rgba(232,225,210,0.10)_100%)]"
 				/>
-				<div className="absolute inset-0 bg-[radial-gradient(58%_44%_at_50%_26%,rgba(255,255,255,0.82),transparent_72%)]" />
+
+				{/*
+				  * The hang. Fixed positions on the wall — these never move relative to
+				  * one another. This list is the only thing that travels.
+				  */}
+				<ol
+					ref={roomRef}
+					data-museum="hang"
+					className="absolute left-1/2 top-[31vh] m-0 flex list-none items-start p-0 will-change-transform"
+				>
+					{exhibits.map((exhibit, index) => (
+						<li
+							key={exhibit.href + exhibit.title}
+							data-museum="bay"
+							data-index={index}
+							className="relative flex shrink-0 flex-col items-center"
+							style={{
+								width: `${BAY}vmin`,
+								marginLeft: index === 0 ? `-${BAY / 2}vmin` : undefined,
+							}}
+						>
+							{/*
+							  * The light on this bay. Three parts, because one soft circle
+							  * behind a picture is exactly what fake gallery lighting looks
+							  * like:
+							  *
+							  * 1. the beam itself, a narrow trapezoid falling from the rail —
+							  *    light is visible in the air of a dark room;
+							  * 2. the wash it lays on the wall, wider at the bottom than the
+							  *    top because a beam spreads as it falls;
+							  * 3. a tight hot spot right behind the frame.
+							  *
+							  * All additive, which only works because the room is dark — on
+							  * the old bone wall none of this would have registered.
+							  */}
+							<span
+								data-museum="bay-light"
+								aria-hidden="true"
+								className="pointer-events-none invisible absolute -top-[22vmin] left-1/2 -ml-[26vmin] h-[34vmin] w-[52vmin] opacity-0 [background:linear-gradient(to_bottom,rgba(255,246,224,0.16)_0%,rgba(255,246,224,0.05)_58%,transparent_100%)] [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]"
+							/>
+							<span
+								data-museum="bay-light"
+								aria-hidden="true"
+								className="pointer-events-none invisible absolute -top-[10vmin] left-1/2 -ml-[38vmin] h-[76vmin] w-[76vmin] opacity-0 [background:radial-gradient(42%_46%_at_50%_28%,rgba(255,246,224,0.30)_0%,rgba(255,244,218,0.10)_46%,transparent_74%)]"
+							/>
+							<span
+								data-museum="bay-light"
+								aria-hidden="true"
+								className="pointer-events-none invisible absolute top-[2vmin] left-1/2 -ml-[32vmin] h-[38vmin] w-[64vmin] opacity-0 [background:radial-gradient(38%_44%_at_50%_44%,rgba(255,250,236,0.34)_0%,transparent_72%)]"
+							/>
+
+							{/* The work. Same size as every other work — it is one wall. */}
+							<button
+								type="button"
+								data-museum="work-frame"
+								aria-label={`Show ${exhibit.title}`}
+								aria-current={index === active ? "true" : undefined}
+								onClick={() => setActive(index)}
+								className="relative w-[56vmin] cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[1.2vmin] focus-visible:outline-archive-brass"
+								style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
+							>
+								<span
+									aria-hidden="true"
+									className="absolute inset-[8%] -z-10 bg-[radial-gradient(closest-side,rgba(0,0,0,0.85),transparent)] blur-[1.8vmin]"
+								/>
+								<span
+									className="absolute block overflow-hidden bg-archive-paper"
+									style={{
+										left: FRAME_HORIZONTAL.opening.left,
+										top: FRAME_HORIZONTAL.opening.top,
+										right: FRAME_HORIZONTAL.opening.right,
+										bottom: FRAME_HORIZONTAL.opening.bottom,
+									}}
+								>
+									<Image src={exhibit.image} alt="" fill sizes="56vmin" className="object-cover" />
+								</span>
+								<Image
+									src={FRAME_HORIZONTAL.src}
+									alt=""
+									aria-hidden="true"
+									fill
+									sizes="58vmin"
+									className="pointer-events-none object-contain"
+								/>
+							</button>
+
+							{/*
+							  * The label, screwed to the wall directly under its own work.
+							  * It used to be a single plaque parked at the bottom of the
+							  * section, which never looked attached to anything — a wall
+							  * label belongs beneath the picture it describes.
+							  */}
+							<div
+								data-museum="bay-label"
+								className="relative isolate mt-[3vmin] w-[38vmin] px-[2.4vmin] py-[2vmin] text-center"
+							>
+								<Image
+									src="/images/placeholders/plaque-PLACEHOLDER.svg"
+									alt=""
+									aria-hidden="true"
+									fill
+									sizes="38vmin"
+									className="-z-10 object-fill"
+								/>
+								<span className="block font-catalog text-[0.58rem] uppercase leading-none tracking-[0.2em] text-archive-brass">
+									{exhibit.subtitle}
+								</span>
+								<span className="mt-[1vmin] block font-condensed text-[clamp(1.1rem,2.6vmin,1.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-archive-paper">
+									{exhibit.title}
+								</span>
+								{index === active && (
+									<Link
+										href={exhibit.href}
+										onClick={(event) => stepInto(event, exhibit.href)}
+										className="mt-[1.2vmin] inline-block border-b border-archive-brass/70 pb-[0.2vmin] font-catalog text-[0.58rem] uppercase tracking-[0.16em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
+									>
+										Open the exhibit →
+									</Link>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
 			</div>
 
+			{/* ═════ The portico — this never moves ═════ */}
 			{/*
-			  * Layer 2 — the guardian, standing off to one side at the far end of
-			  * the hall. Centred and faint it read as a smudge behind the middle
-			  * plinth; set to the side and given enough presence, it reads as a
-			  * figure standing in the room.
+			  * The portico is in shadow.
+			  *
+			  * It was bone marble at full brightness, which made the foreground the
+			  * brightest thing in the room — the eye landed on architecture instead of
+			  * on the painting, which is exactly backwards.
+			  *
+			  * It is also how this actually looks: you are standing behind a colonnade
+			  * looking into a lit room, so the stone nearest you is backlit and reads
+			  * as a near-silhouette. Darkening it fixes the focus and the physics at
+			  * the same time, and it makes the gilt frame the only warm thing on the
+			  * screen.
 			  */}
 			<div
-				data-museum="guardian"
+				data-museum="portico"
 				aria-hidden="true"
-				className="absolute -z-20 bottom-[16vh] left-[9%] h-[54vh] w-[26vmin] opacity-[0.38] will-change-transform max-[1200px]:left-[3%] max-[899px]:hidden"
+				className="pointer-events-none absolute inset-0 z-[3] will-change-transform [filter:brightness(0.26)_saturate(0.55)_contrast(1.05)]"
 			>
-				<Image
-					src="/images/artifacts/marble-maker-bust-v1.png"
-					alt=""
-					fill
-					sizes="30vmin"
-					className="object-contain object-bottom mix-blend-multiply"
-				/>
+				<div data-museum="ceiling" className="absolute inset-x-0 top-0 h-[7vh] bg-[linear-gradient(to_bottom,#C9C1AE,#E4DCCB)]" />
+				<div data-museum="entablature" className="absolute inset-x-0 top-[7vh] h-[13vh]">
+					<Image src="/images/placeholders/cornice-PLACEHOLDER.svg" alt="" fill sizes="100vw" className="object-fill" />
+				</div>
+				{/*
+				  * The columns carry the entablature, and the geometry is exact rather
+				  * than eyeballed.
+				  *
+				  * The plate is 300×1500 (1:5) and its abacus — the flat slab on top of
+				  * the capital — begins 14.1% down. So the box is given the plate's own
+				  * ratio (`h = 5 × w`) and `object-contain`, which makes the capital
+				  * land at a predictable `0.141 × 135vmin ≈ 19vmin` from the box top.
+				  * The entablature plate carries its own cast shadow in its bottom 19%,
+				  * so the *stone* ends at about `17vh`, not at the element's bottom edge
+				  * at `20vh`. Placing the box at `17vh − 19vmin` therefore lands the
+				  * capital against the underside of the actual stone — touching it,
+				  * with a few pixels of overlap so there is no hairline of daylight
+				  * between a column and the roof it is holding up.
+				  *
+				  * Run full-bleed with `object-cover` the capital fell wherever the crop
+				  * happened to leave it — first hidden behind the entablature, then
+				  * floating well below it. A column that does not appear to hold
+				  * anything up is a decoration.
+				  */}
+				<div data-museum="column" className="absolute top-[calc(17vh-19vmin)] left-[-7vmin] h-[135vmin] w-[27vmin] max-[899px]:hidden">
+					<Image src="/images/placeholders/ionic-column-PLACEHOLDER.svg" alt="" fill sizes="27vmin" className="object-contain object-top" />
+				</div>
+				<div data-museum="column" className="absolute top-[calc(17vh-19vmin)] right-[-7vmin] h-[135vmin] w-[27vmin] max-[899px]:hidden">
+					<Image src="/images/placeholders/ionic-column-PLACEHOLDER.svg" alt="" fill sizes="27vmin" className="object-contain object-top" />
+				</div>
 			</div>
 
-			{/* Layer 3 — the floor you are standing on. PLACEHOLDER marble. */}
-			<div
-				data-museum="floor"
-				aria-hidden="true"
-				className="absolute inset-x-0 -z-10 bottom-[-8vh] h-[46vh] will-change-transform"
-			>
-				<Image
-					src="/images/placeholders/marble-floor-PLACEHOLDER.svg"
-					alt=""
-					fill
-					sizes="100vw"
-					className="object-cover"
-				/>
-			</div>
-
+			{/* ═════ Chrome ═════ */}
 			<h2
 				data-museum="colonnade-title"
 				id="colonnade-title"
-				className="relative z-10 mb-[2vh] text-center font-condensed text-[clamp(1.6rem,4.2vmin,3.4rem)] font-semibold uppercase leading-none tracking-[0.02em] text-archive-ink/45"
+				className="relative z-[4] pt-[22vh] text-center font-catalog text-[0.68rem] font-semibold uppercase leading-none tracking-[0.28em] text-archive-paper/55"
 			>
 				Featured projects
 			</h2>
 
-			{/* Layer 4 — the colonnade itself. */}
-			<div
-				data-museum="colonnade"
-				className="relative grid h-[58vh] place-items-center will-change-transform [perspective-origin:50%_58%] [perspective:120vmin] [transform-style:preserve-3d]"
-			>
-				{exhibits.map((exhibit, index) => (
-					<button
-						key={exhibit.href + exhibit.title}
-						type="button"
-						data-museum="plinth"
-						data-index={index}
-						aria-label={`Show ${exhibit.title}`}
-						aria-current={index === active ? "true" : undefined}
-						onClick={() => setActive(index)}
-						className="absolute bottom-0 flex w-[22vmin] cursor-pointer flex-col items-center border-0 bg-transparent p-0 [transform-style:preserve-3d]"
-					>
-						{/* The exhibit, mounted and standing on the stone. */}
-						<div className="relative h-[20vmin] w-[22vmin] overflow-hidden border-[0.4vmin] border-archive-ink bg-archive-paper shadow-[0_1.4vmin_2.4vmin_rgba(17,24,32,0.28)]">
-							<Image
-								src={exhibit.image}
-								alt=""
-								fill
-								sizes="22vmin"
-								className="object-cover"
-							/>
-						</div>
-
-						{/*
-						  * PLACEHOLDER plinth: a simple box of stone, but lit like one.
-						  * A single left-to-right value ramp across every course reads as
-						  * a cylinder under one light; the repeating hairlines are
-						  * fluting. Real stone replaces this later.
-						  */}
-						<div className="h-[1.4vmin] w-[21vmin] bg-[linear-gradient(90deg,#BDB5A2_0%,#FAF9F6_26%,#EDE7DA_58%,#B6AE9B_100%)]" />
-						<div className="h-[26vmin] w-[16vmin] bg-[repeating-linear-gradient(90deg,rgba(17,24,32,0.07)_0_0.12vmin,transparent_0.12vmin_2.2vmin),linear-gradient(90deg,#B4AC99_0%,#F6F4EF_24%,#E8E1D2_56%,#C7BFAC_82%,#A79F8D_100%)]" />
-						<div className="h-[1.8vmin] w-[19vmin] bg-[linear-gradient(90deg,#B0A895_0%,#F2F0EB_26%,#E0D9CA_60%,#A9A18F_100%)]" />
-						{/* Contact shadow, so the stone meets the floor. */}
-						<div className="mt-[0.3vmin] h-[1.2vmin] w-[24vmin] rounded-[50%] bg-[radial-gradient(closest-side,rgba(17,24,32,0.34),transparent)]" />
-					</button>
-				))}
-			</div>
-
-			{/* One title, large. The rest of the catalog lives on the exhibit page. */}
-			<div className="relative z-10 mt-[3vh] grid place-items-center px-6 text-center">
-				<Link
-					href={current.href}
-					className="group inline-flex items-baseline gap-[0.25em] font-condensed text-[clamp(2rem,8vmin,6rem)] font-bold uppercase leading-[0.92] tracking-[-0.035em] text-archive-ink no-underline"
+			<div className="absolute inset-x-0 bottom-[9vh] z-[4] flex items-center justify-center gap-[3vmin]">
+				<button
+					type="button"
+					onClick={() => go(-1)}
+					aria-label="Previous exhibit"
+					className="grid h-11 w-11 place-items-center border-0 bg-transparent font-condensed text-[1.6rem] leading-none text-archive-paper/45 transition-colors hover:text-archive-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
 				>
-					{current.title}
-					<ArrowUpRight
-						aria-hidden="true"
-						className="h-[0.5em] w-[0.5em] shrink-0 transition-transform group-hover:-translate-y-[0.06em] group-hover:translate-x-[0.06em]"
-					/>
-				</Link>
-
-				<div className="mt-[2.2vh] flex items-center gap-6">
-					<button
-						type="button"
-						onClick={() => go(-1)}
-						disabled={active === 0}
-						aria-label="Previous exhibit"
-						className="grid h-11 w-11 place-items-center rounded-full border border-archive-ink/30 text-archive-ink transition-colors hover:border-archive-brass hover:text-archive-brass disabled:opacity-25"
-					>
-						<ArrowLeft aria-hidden="true" size={18} />
-					</button>
-					<span aria-live="polite" className="font-catalog text-[0.7rem] font-semibold tracking-[0.18em] text-archive-drafting">
-						{String(active + 1).padStart(2, "0")} / {String(exhibits.length).padStart(2, "0")}
-					</span>
-					<button
-						type="button"
-						onClick={() => go(1)}
-						disabled={active === exhibits.length - 1}
-						aria-label="Next exhibit"
-						className="grid h-11 w-11 place-items-center rounded-full border border-archive-ink/30 text-archive-ink transition-colors hover:border-archive-brass hover:text-archive-brass disabled:opacity-25"
-					>
-						<ArrowRight aria-hidden="true" size={18} />
-					</button>
-				</div>
+					<span aria-hidden="true">←</span>
+				</button>
+				<span
+					aria-live="polite"
+					className="min-w-[7ch] text-center font-catalog text-[0.64rem] font-semibold tracking-[0.2em] text-archive-paper/45"
+				>
+					{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+				</span>
+				<button
+					type="button"
+					onClick={() => go(1)}
+					aria-label="Next exhibit"
+					className="grid h-11 w-11 place-items-center border-0 bg-transparent font-condensed text-[1.6rem] leading-none text-archive-paper/45 transition-colors hover:text-archive-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
+				>
+					<span aria-hidden="true">→</span>
+				</button>
 			</div>
+			{/*
+			  * The light that carries the visitor across to the exhibit. Portalled to
+			  * <body> because this section lives inside ScrollSmoother's transformed
+			  * #smooth-content, and a transform becomes the containing block for any
+			  * fixed descendant — rendered in place it would cover the hall, not the
+			  * viewport.
+			  */}
+			{mounted &&
+				createPortal(
+					<div
+						ref={flashRef}
+						aria-hidden="true"
+						className="pointer-events-none invisible fixed inset-0 z-[200] bg-archive-obsidian opacity-0"
+					/>,
+					document.body,
+				)}
 		</section>
 	);
 }

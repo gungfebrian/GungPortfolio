@@ -28,10 +28,11 @@ Placeholder image files live in `public/images/placeholders/`, are all named
 
 | File or code | Standing in as | What it should become |
 |---|---|---|
-| `placeholders/marble-wall-PLACEHOLDER.svg` | Gallery marble wall — procedural SVG, fractal veining under a soft key light | A photographed or rendered marble plate |
-| `placeholders/marble-floor-PLACEHOLDER.svg` | Hall floor — procedural SVG with slab joints converging on the colonnade's vanishing point | A real floor plate matching the wall stone |
+| `placeholders/marble-wall-PLACEHOLDER.svg` | **Currently unused.** Was the hall's back wall until it went obsidian | Only needed again if a light stone room returns |
+| `placeholders/marble-floor-PLACEHOLDER.svg` | **Currently unused.** The tiled floor was deleted — a receding tile grid drew too much attention for the depth it bought | Only needed again if a room shows its floor |
 | `placeholders/unphotographed-work-PLACEHOLDER.svg` | Any project with no `image` in its MDX. A catalog plate with registration marks, a centre cross, a measured edge scale, and the words `NOT YET PHOTOGRAPHED`. Cut to 1138×728 so it fills the frame opening rather than letterboxing | Real documentation photography, per project. **Three works need it today:** SignLens, Hydra, and Sentinel Avoider — see the note below. |
-| Plinths in `ExhibitColonnade.tsx` | Simple stacked boxes: cap, fluted shaft, base, contact shadow, lit left-to-right | Modelled or photographed plinths consistent with the bust's lighting |
+| `placeholders/ionic-column-PLACEHOLDER.svg` | The two columns standing nearest the camera in the hall, cropped by the viewport. Flat vector: Ionic capital with volutes, fluted shaft with a slight entasis, moulded base | **A photographed or rendered Ionic column in real marble**, lit from the upper left to match the hall, cut out with real transparency, roughly 1:6 so it crops at any viewport. It is the nearest thing to the camera, so it needs the most detail of anything in the room — veining, chipped arris edges, visible entasis. A flat vector reads as a cardboard cut-out at this scale. |
+| `placeholders/cornice-PLACEHOLDER.svg` | The entablature capping the hall wall: architrave, dentil course, projecting cornice, and the shadow it throws | **A photographed or rendered marble entablature**, lit from *below* the way a real cornice is (the underside catches bounce off the wall, the top face is in shadow), tiling seamlessly left-to-right to span any viewport. It is the element that tells the visitor the room has a ceiling. |
 | Exhibit images on the plinths | Existing project screenshots reused | Museum-treated exhibit imagery, framed to match the hall |
 | Works on the wall and examination artwork | Existing project screenshots, cropped to the frame's 1.563:1 opening | Museum-treated documentation photography cut to the frame opening |
 | `placeholders/plaque-PLACEHOLDER.svg` | The bronze wall plaque under each work and behind the examination label. Patinated bronze, bevelled, engraved rule | A photographed or rendered bronze plate. **Must stay dark** — light engraving sits on it. Built to stretch, so it carries no round detail; the screws are drawn in the component |
@@ -43,6 +44,12 @@ Placeholder image files live in `public/images/placeholders/`, are all named
 > long-standing `//image` build warning. Content is the owner's, so it has been
 > left alone — deleting the two slashes fixes the picture and the warning at
 > once.
+
+> **Plinths are no longer used anywhere.** The hall stood its framed works on
+> pedestals; paintings hang, objects stand, so they now hang on the wall like
+> they do in the archive and the exhibit room. If a future room ever displays a
+> physical artefact rather than a picture, a plinth plate becomes worth making
+> again — see `DECISIONS.md`.
 
 ## Missing — nothing renders it yet
 

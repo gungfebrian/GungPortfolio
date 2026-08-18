@@ -2,120 +2,87 @@
 
 **Overwrite this file each session. Do not append.** It answers one question:
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
-narrative session logs belong in `archive/`.
+the full session record is in `changelog/17-08-26.md`.
 
-Last updated: 2026-08-17.
+Last updated: 2026-08-18.
 
 ---
 
-## Where things stand
+## The building, in the order you walk it
 
-Homepage Chapters 01–03 are built and working, including the door portal into
-`/projects`. **`/projects` is now the archive room** — rebuilt on 2026-08-17
-after the owner pulled it forward from Phase 2 (`ROADMAP.md` records the scope
-change). Opening a work brings you up to it under gallery light rather than
-navigating away.
+| # | Room | Ground | Component |
+|---|---|---|---|
+| 01 | The entrance — camera pushes through a framed painting onto the name | bone → obsidian | `IntroPortal` |
+| 02 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
+| 03 | Clawdelius Maximoules — the museum's one masterpiece | obsidian | `ClawdeliusMaximoules` |
+| 04 | The door — out into the archive | bone | `ArchiveGateway` |
 
-The archive uses the owner's own art: `bg1.png` for the gallery wall and
-`FrameHorizontal.png` for every frame. Works **hang** on the wall in real frames
-with a bronze plaque beneath each, rather than listing as a register.
+Then `/projects` (the archive wall), `/projects/[slug]` (the showcase), and
+`/contact` (the accession desk). All three are obsidian: they are one vault
+rather than three rooms.
 
-New this session:
+**Two rooms are built and deliberately not rendered**, both tagged `#unactive`
+in their own files with restore instructions:
 
-| File | What it is |
-|---|---|
-| `components/portfolio/ArchiveHall.tsx` | The archive room: live count, catalog controls, the hang |
-| `components/portfolio/ExaminationOverlay.tsx` | Stepping up to a single work |
-| `lib/archive.ts` + `lib/archive.test.ts` | Accession numbers, disciplines, materials (8 tests) |
-| `lib/museum-frames.ts` | The owner's frame plates and their measured openings |
-| `public/images/placeholders/plaque-PLACEHOLDER.svg` | Rough bronze wall plaque |
-| `public/images/placeholders/unphotographed-work-PLACEHOLDER.svg` | Catalog plate for works with no photograph |
-
-`CreativeNav` is no longer rendered anywhere — the search moved into the room and
-the corner chrome is now shared with the homepage.
-
-**Nothing is committed.** Everything is in the working tree on `UpdateV2`.
+- `OperatingSystemChapter` — the signal-to-evidence corridor of Greek gates.
+- `CuratorsNote` — the "who built these" portrait room, whose place the relic
+  currently holds. Its copy is still a draft, not the owner's voice.
 
 ## Verification — last run on this tree
 
 ```bash
 npm test          # 18/18 pass
 npx tsc --noEmit  # clean
-npm run build     # succeeds
+npm run build     # succeeds, all routes prerendered
 ```
 
-Browser-verified at 1440×900 and 390×844: no console errors, no horizontal
-overflow. The examination FLIP was measured starting at exactly the clicked
-plate before growing into the frame — opening to opening. Escape, arrow
-keys, focus trap, focus return, and scroll lock/restore all confirmed working.
+Browser-verified at 1440×900: 0 console errors on every route. Key motion
+confirmed by measurement, not by eye —
 
-Build warnings, all pre-existing and non-blocking: `DYNAMIC_SERVER_USAGE` on
-`/api/views`; the `//image` field in `content/projects/embbed.mdx`; missing
-Upstash env vars; missing `metadataBase`; stale Browserslist data.
+- Hall slides one bay (−414px) while the portico holds at 0.
+- Hall→relic cross-dissolve sums to 1.00 at every sampled point.
+- Relic arrival: `frameX 257 → 0`, `offCentreBy: 0` when centred.
+- Columns overlap the entablature stone by 4px.
+- Examination FLIP starts at exactly the clicked frame's width.
+- Door pushes z 126 → 433 and lands on `/projects`.
 
-> Running `npm run build` kills a running dev server — they share `.next`.
+> `npm run build` kills a running dev server — they share `.next`.
 > Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
-
-## Fixed this session
-
-- **`/projects` first-load JS went 230 kB → 152 kB.** The page was a client
-  component reading `allProjects`, which ships every project's compiled MDX body
-  to the browser. It is a server component now and projects nine catalog fields
-  per work. This was a long-standing issue, not one introduced here.
-- **Arriving at `/projects` no longer lands mid-page.** Next refuses to
-  auto-scroll when the first element of a route is `fixed` — see `DECISIONS.md`.
 
 ## Known problems still open
 
-- **The door is in the wrong place.** `ArchiveGateway` sits inside Chapter 02, so
-  the exit is offered one room before the homepage tour ends. Structural, needs
-  the owner's call — `CONCEPT.md` §6.
-- **The stylistic cut moved one level deeper.** `/projects/[slug]` and
-  `/contact` still use the previous visual language, so a visitor who examines a
-  work and opens its full record leaves the building at that point.
+- **Full-screen chapters is unfinished.** `ChapterHold` pins each room for its
+  turn, which is the first working answer, but snapping was attempted and backed
+  out. See `DECISIONS.md` for the three routes worth trying next.
+- **No GitHub or live links on exhibits.** Only 3 of 12 projects carry
+  `repository:` or `url:` in their MDX frontmatter, and those are placeholders
+  (`your-username/repo-name`, an empty value, and someone else's repo). The
+  exhibit page renders a References list whenever the fields exist — there is
+  simply nothing to render.
 - **`content/projects/embbed.mdx` has `//image:` instead of `image:`** — a
-  two-character typo that hides `sentinel.jpg` behind the unphotographed
-  placeholder and causes the standing build warning. Content is the owner's, so
-  it was left alone.
-- **Three works have no photograph** — SignLens, Hydra, and Sentinel Avoider —
-  and show the "not yet photographed" catalog plate. Chapter 02's stone and
-  plinths are still placeholder too. See `ASSET_INVENTORY.md`.
-- **Only the landscape frame is used.** `Frame1`, `Frame2`, and `Frame 3` are
-  portrait, and every work is currently a landscape screenshot, so putting them
-  in portrait frames would crop badly. They are available the moment portrait
-  artwork exists.
-- **`app/globals.css` still holds dead CSS.** The `.projects-*` and
-  `.project-log-*` rules are now unused too, since `/projects` no longer uses
-  them — but `/contact` and `/projects/[slug]` still depend on parts of the file,
-  so it needs auditing per-route rather than bulk deletion.
-- **The bust's dark vignette** relies on `mix-blend-multiply`, which works on the
-  marble field but fails on darker surfaces. A cut-out with real transparency is
-  the durable fix.
-- **`ScrollSmoother` interacts with anything `position: fixed`.** If a component
-  looks like it "scrolls away" when it should stay put, that is why.
+  two-character typo hiding `sentinel.jpg` and the source of the standing build
+  warning. Content is the owner's, so it was left alone.
+- **Three works have no photograph** — SignLens, Hydra, Sentinel Avoider.
+- **`app/globals.css` still holds dead CSS** from the pre-museum design.
+- **`/api/incr` 500s locally** — Upstash env vars are unset. Pre-existing; the
+  page catches it and shows 0 views.
+- `bg1.png`, the marble wall/floor plates, and two portrait frames are currently
+  unused. See `ASSET_INVENTORY.md`.
 
 ## Next checkpoint
 
-1. Decide whether `/projects/[slug]` comes into the museum language — that is
-   where the cut now sits. **Needs owner approval.**
-2. Decide where the homepage door goes: end of the tour, or where it is.
-3. Replace placeholder stone and plinths when the owner's plates land.
-4. Audit dead CSS in `app/globals.css`, per-route — the projects rules are now
-   safe to remove.
-5. Stop and ask before touching later homepage chapters, `/contact`, or
-   publishing.
-
-## Docs
-
-Restructured 2026-08-17: `docs/product/` is gone, everything is under
-`docs/museum/`, one file per question. See `README.md` in this folder for what
-each file owns. `docs/superpowers/plans/` and `specs/` are historical artefacts
-from earlier directions and should not be followed.
+1. Finish full-screen chapters — pin-based, per `DECISIONS.md`.
+2. Add `repository:` and `url:` to project frontmatter so exhibits carry links.
+3. Rewrite the curator's copy in the owner's own voice, then decide whether that
+   room returns alongside the relic or instead of it.
+4. Audit dead CSS in `app/globals.css`, per-route.
+5. **Nothing is committed.** The whole museum is in the working tree on
+   `UpdateV2`.
 
 ---
 
 ## Paste into a new terminal agent
 
 ```text
-Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: Chapter 01 pushes the camera through a framed painting into an obsidian hero, Chapter 02 is a marble hall of exhibits on plinths with a door out to /projects, Chapter 03 is the operating-system sequence, and /projects is the archive room where works hang in real gilt frames on the owner's gallery wall and clicking one brings you up to it. Approved scope is homepage Chapters 01-03 plus /projects — see docs/museum/ROADMAP.md. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene, fewer and larger text elements. Check docs/museum/DECISIONS.md before changing any motion — several obvious ideas have already been tried and reversed. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Do not publish or expand to /projects/[slug] or /contact without my approval. Start with git status, then tests and typecheck before changing anything.
+Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes the camera through a framed painting onto the name, the hall hangs works on a wall that slides behind a fixed portico, Clawdelius Maximoules is the one masterpiece, and the door leads out to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — a great many obvious ideas have already been tried and reversed, and two silent-failure traps are recorded there (gsap.matchMedia with a non-matching condition, and useGSAP selector scope). Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
 ```

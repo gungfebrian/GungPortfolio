@@ -70,9 +70,11 @@ export function ExaminationOverlay({
 }: Props) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const backdropRef = useRef<HTMLDivElement>(null);
-	const artworkRef = useRef<HTMLDivElement>(null);
+	const frameRef = useRef<HTMLDivElement>(null);
 	const closeRef = useRef<HTMLButtonElement>(null);
 	const mounted = useRef(false);
+	// Distinguishes stepping up to a work from walking on to the next one.
+	const alreadyOpen = useRef(false);
 
 	const open = index !== null;
 	const work = open ? works[index] : null;
@@ -141,19 +143,36 @@ export function ExaminationOverlay({
 	/*
 	 * Stepping up to the work.
 	 *
-	 * The artwork is measured where it will finally sit, then thrown back onto
-	 * the register plate the visitor clicked and allowed to travel forward. The
-	 * frame assembles around it once it has arrived, rather than flying with it,
-	 * because a frame that moves is a picture being carried, not one being hung.
+	 * The whole framed object travels — gilt plate and picture together, as one
+	 * thing. An earlier cut flew the bare picture and assembled the frame around
+	 * it on arrival, which was right when the wall showed unframed thumbnails and
+	 * wrong the moment the wall started hanging real frames: the work you clicked
+	 * was already in a frame, so a frame that materialises afterwards reads as a
+	 * seam. Same object, start to finish.
 	 */
 	useGSAP(
 		() => {
-			if (!open || !artworkRef.current) return;
+			if (!open || !frameRef.current) {
+				alreadyOpen.current = false;
+				return;
+			}
 
 			const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+			/*
+			 * Walking to the next work is not the same move as stepping up to the
+			 * first one. The frame is already hanging in front of you, so re-running
+			 * the arrival made it fade out and back and the label jump — the whole
+			 * room flinched every time you pressed an arrow.
+			 *
+			 * On a walk, the frame does not move at all. Only what is inside it and
+			 * what is written beside it change.
+			 */
+			const walking = alreadyOpen.current;
+			alreadyOpen.current = true;
+
 			gsap.set(rootRef.current, { autoAlpha: 1 });
-			closeRef.current?.focus({ preventScroll: true });
+			if (!walking) closeRef.current?.focus({ preventScroll: true });
 
 			if (reduced) {
 				gsap.set(backdropRef.current, { autoAlpha: 1 });
@@ -164,30 +183,40 @@ export function ExaminationOverlay({
 				return;
 			}
 
+			if (walking) {
+				gsap.timeline({ defaults: { ease: "power2.out" } })
+					.fromTo('[data-museum="artwork"]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0)
+					.fromTo('[data-museum="label-line"]',
+						{ autoAlpha: 0 },
+						{ autoAlpha: 1, duration: 0.38, stagger: 0.035 }, 0.06);
+				return;
+			}
+
 			const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
 
 			timeline.fromTo(backdropRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0);
 
 			/*
-			 * Manual FLIP rather than the Flip plugin: both rectangles are the same
-			 * aspect ratio by construction, so the inverse transform is one uniform
-			 * scale and two offsets. Deterministic, and it never re-crops mid-flight.
+			 * Manual FLIP rather than the Flip plugin: source and destination are
+			 * the same frame plate at the same aspect ratio, so the inverse
+			 * transform is one uniform scale and two offsets. Deterministic, and it
+			 * never re-crops mid-flight.
 			 */
 			if (sourceRect) {
-				const target = artworkRef.current.getBoundingClientRect();
+				const target = frameRef.current.getBoundingClientRect();
 				const scale = target.width === 0 ? 1 : sourceRect.width / target.width;
 				const dx = sourceRect.left + sourceRect.width / 2 - (target.left + target.width / 2);
 				const dy = sourceRect.top + sourceRect.height / 2 - (target.top + target.height / 2);
 
 				timeline.fromTo(
-					artworkRef.current,
+					frameRef.current,
 					{ x: dx, y: dy, scale, autoAlpha: 1 },
-					{ x: 0, y: 0, scale: 1, duration: 0.78, ease: "power3.inOut" },
+					{ x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.inOut" },
 					0,
 				);
 			} else {
 				timeline.fromTo(
-					artworkRef.current,
+					frameRef.current,
 					{ autoAlpha: 0, scale: 0.94 },
 					{ autoAlpha: 1, scale: 1, duration: 0.6 },
 					0,
@@ -198,14 +227,14 @@ export function ExaminationOverlay({
 				.fromTo(
 					'[data-museum="frame-part"]',
 					{ autoAlpha: 0 },
-					{ autoAlpha: 1, duration: 0.4, stagger: 0.04 },
-					0.5,
+					{ autoAlpha: 1, duration: 0.5, stagger: 0.04 },
+					0.42,
 				)
 				.fromTo(
 					'[data-museum="label-line"]',
 					{ autoAlpha: 0, y: 14 },
 					{ autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05 },
-					0.58,
+					0.55,
 				);
 		},
 		{ dependencies: [open, work?.slug], scope: rootRef },
@@ -226,24 +255,22 @@ export function ExaminationOverlay({
 			aria-labelledby="examination-title"
 		>
 			{/* The room goes down so the object can come up. */}
-			<div ref={backdropRef} onClick={onClose} aria-hidden="true" className="absolute inset-0">
-				{/* The same gallery wall you were standing in front of, with the room
-				    light dropped so the work is the brightest thing on screen. */}
-				<Image
-					src="/images/Background/bg1.png"
-					alt=""
-					fill
-					sizes="100vw"
-					className="object-cover"
-				/>
-				<div className="absolute inset-0 bg-archive-obsidian/90" />
-			</div>
+			{/* The room goes down. Flat obsidian, no plate and no gradient — the
+			    wall is one surface everywhere in the building. */}
+			<div
+				ref={backdropRef}
+				onClick={onClose}
+				aria-hidden="true"
+				className="absolute inset-0 bg-archive-obsidian"
+			/>
 
 			<div className="pointer-events-none relative grid h-full w-full place-items-center overflow-y-auto px-[5vw] py-[10vh] md:py-[8vh]">
 				<div className="pointer-events-auto grid w-full max-w-[1180px] items-center gap-[6vmin] md:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)]">
 					{/* ————— The work, hung and lit ————— */}
 					<div
-						className="relative w-full"
+						ref={frameRef}
+						data-museum="framed-work"
+						className="relative w-full will-change-transform"
 						style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
 					>
 						{/* Gallery light washing the wall behind the frame. */}
@@ -260,9 +287,8 @@ export function ExaminationOverlay({
 						  * "tidied up".
 						  */}
 						<div
-							ref={artworkRef}
 							data-museum="artwork"
-							className="absolute overflow-hidden bg-archive-paper shadow-[0_2vmin_6vmin_rgba(0,0,0,0.55)] will-change-transform"
+							className="absolute overflow-hidden bg-archive-paper shadow-[0_2vmin_6vmin_rgba(0,0,0,0.55)]"
 							style={{
 								left: FRAME_HORIZONTAL.opening.left,
 								top: FRAME_HORIZONTAL.opening.top,
@@ -286,7 +312,6 @@ export function ExaminationOverlay({
 
 						{/* The gilt plate, over the picture — its centre is transparent. */}
 						<Image
-							data-museum="frame-part"
 							src={FRAME_HORIZONTAL.src}
 							alt=""
 							aria-hidden="true"

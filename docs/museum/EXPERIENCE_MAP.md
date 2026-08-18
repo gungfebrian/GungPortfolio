@@ -17,8 +17,10 @@ Last verified against the tree: 2026-08-17.
 | — | `MuseumChrome` | Corner chrome, outside the smooth wrapper |
 | — | `SmoothScroll` | Site-wide `ScrollSmoother` wrapper |
 | 1 | `IntroPortal` | The entrance and the arrival |
-| 2 | `SelectedSystemsChapter` → `ExhibitColonnade` + `ArchiveGateway` | The hall and the door |
-| 3 | `OperatingSystemChapter` | Perceive → Decide → Control → Iterate |
+| 2 | `SelectedSystemsChapter` → `ExhibitColonnade` | The hall |
+| 3 | `CuratorsNote` | Who built them |
+| 4 | `ArchiveGateway` | The door out to `/projects` |
+| — | ~~`OperatingSystemChapter`~~ | **`#unactive`** — built, not rendered. Restore by importing it in `app/page.tsx` |
 
 > **Known structural problem:** the door (`ArchiveGateway`) sits inside Chapter
 > 02, so the visitor is shown the exit one room before the tour ends. See
@@ -102,7 +104,8 @@ does not land on blank paper.
 ### What is on screen
 
 A marble hall with exhibits standing on plinths down its length, walked as a
-carousel. Source data is `featuredExperiments` in `lib/portfolio-content.ts`
+carousel. Each work is in the **same gilt frame** the archive wall and the
+exhibit room use, so a piece looks like the same object wherever you meet it. Source data is `featuredExperiments` in `lib/portfolio-content.ts`
 (Sea Turtle Photo-ID, Botcil / Buddy, and others).
 
 ### What moves
@@ -137,7 +140,7 @@ Arrow keys, drag, click-to-focus, and prev/next controls all advance it. An
 | `marble-wall-PLACEHOLDER.svg` | Procedural SVG, fractal veining |
 | `marble-floor-PLACEHOLDER.svg` | Procedural SVG, slab joints converging on the vanishing point |
 | Plinths | Stacked boxes — cap, fluted shaft, base, contact shadow, lit left to right |
-| Exhibit images | Real project screenshots, not museum-treated |
+| Exhibit images | Real project screenshots, in the gilt frame, not museum-treated |
 | `marble-maker-bust-v1.png` | Real, but composited with `mix-blend-multiply` — works on stone, fails on dark surfaces |
 
 ---
@@ -150,7 +153,7 @@ A doorway cut back into the far wall with real thickness — the same shadow-box
 construction as Chapter 01. Opening plane, daylight on a back plane at
 `translateZ(-18vmin)`, and four reveals bridging the depth. Rotating flat panels
 at an angle instead only ever produces slivers; the walls have to actually span
-the depth. The sign over it reads *See every system*.
+the depth. The sign over it reads *See all projects*.
 
 ### What moves
 

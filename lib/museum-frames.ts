@@ -31,6 +31,18 @@ export const FRAME_HORIZONTAL: FramePlate = {
 };
 
 /**
+ * Portrait gilt frame with a crest — used for the curator's own portrait, which
+ * is the only portrait-shaped subject in the building. Its opening is 0.72:1 and
+ * the sitter's cut-out is 997×1334 (0.747:1), close enough that `object-cover`
+ * crops a few pixels of background rather than any of the figure.
+ */
+export const FRAME_PORTRAIT: FramePlate = {
+	src: "/images/Frame/Frame2.png",
+	plateRatio: "736 / 1308",
+	opening: { left: "19.43%", top: "28.52%", right: "19.7%", bottom: "23.93%" },
+};
+
+/**
  * The aspect ratio of `FRAME_HORIZONTAL`'s opening, as a Tailwind-friendly
  * fraction. Both the examination artwork and the archive register plate use it.
  */

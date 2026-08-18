@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER — rough entablature: the horizontal band that caps the hall where
+  the wall meets the ceiling. Architrave, dentil course, and a projecting cornice.
+
+  WHAT THIS SHOULD BECOME
+  A photographed or rendered marble entablature, lit from below the way a real
+  cornice is (the underside catches bounce light off the wall, the top face is in
+  shadow), tiling seamlessly left-to-right so it can span any viewport width. It
+  is the element that tells the visitor the room has a ceiling — without it the
+  hall reads as objects floating on a gradient.
+
+  Stretched horizontally only, so nothing here is round.
+  Tracked in docs/museum/ASSET_INVENTORY.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 190" width="1600" height="190" preserveAspectRatio="none" role="presentation">
+  <defs>
+    <linearGradient id="corniceFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF9F3"/>
+      <stop offset="46%" stop-color="#E8E1D2"/>
+      <stop offset="100%" stop-color="#B4AC99"/>
+    </linearGradient>
+    <linearGradient id="soffit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B8471"/>
+      <stop offset="100%" stop-color="#CFC7B4"/>
+    </linearGradient>
+    <linearGradient id="architrave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DED6C4"/>
+      <stop offset="100%" stop-color="#A79F8D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Projecting cornice, the topmost band. -->
+  <rect x="0" y="0" width="1600" height="46" fill="url(#corniceFace)"/>
+  <rect x="0" y="44" width="1600" height="8" fill="url(#soffit)"/>
+
+  <!-- Dentil course: the row of small blocks under the cornice. -->
+  <rect x="0" y="52" width="1600" height="42" fill="#CFC7B4"/>
+  <g fill="url(#corniceFace)">
+    <rect x="6" y="56" width="26" height="34"/><rect x="46" y="56" width="26" height="34"/>
+    <rect x="86" y="56" width="26" height="34"/><rect x="126" y="56" width="26" height="34"/>
+    <rect x="166" y="56" width="26" height="34"/><rect x="206" y="56" width="26" height="34"/>
+    <rect x="246" y="56" width="26" height="34"/><rect x="286" y="56" width="26" height="34"/>
+    <rect x="326" y="56" width="26" height="34"/><rect x="366" y="56" width="26" height="34"/>
+    <rect x="406" y="56" width="26" height="34"/><rect x="446" y="56" width="26" height="34"/>
+    <rect x="486" y="56" width="26" height="34"/><rect x="526" y="56" width="26" height="34"/>
+    <rect x="566" y="56" width="26" height="34"/><rect x="606" y="56" width="26" height="34"/>
+    <rect x="646" y="56" width="26" height="34"/><rect x="686" y="56" width="26" height="34"/>
+    <rect x="726" y="56" width="26" height="34"/><rect x="766" y="56" width="26" height="34"/>
+    <rect x="806" y="56" width="26" height="34"/><rect x="846" y="56" width="26" height="34"/>
+    <rect x="886" y="56" width="26" height="34"/><rect x="926" y="56" width="26" height="34"/>
+    <rect x="966" y="56" width="26" height="34"/><rect x="1006" y="56" width="26" height="34"/>
+    <rect x="1046" y="56" width="26" height="34"/><rect x="1086" y="56" width="26" height="34"/>
+    <rect x="1126" y="56" width="26" height="34"/><rect x="1166" y="56" width="26" height="34"/>
+    <rect x="1206" y="56" width="26" height="34"/><rect x="1246" y="56" width="26" height="34"/>
+    <rect x="1286" y="56" width="26" height="34"/><rect x="1326" y="56" width="26" height="34"/>
+    <rect x="1366" y="56" width="26" height="34"/><rect x="1406" y="56" width="26" height="34"/>
+    <rect x="1446" y="56" width="26" height="34"/><rect x="1486" y="56" width="26" height="34"/>
+    <rect x="1526" y="56" width="26" height="34"/><rect x="1566" y="56" width="26" height="34"/>
+  </g>
+
+  <!-- Architrave: the plain band the dentils sit on. -->
+  <rect x="0" y="94" width="1600" height="60" fill="url(#architrave)"/>
+  <rect x="0" y="94" width="1600" height="4" fill="#FBF9F3" opacity="0.7"/>
+  <rect x="0" y="128" width="1600" height="3" fill="#111820" opacity="0.10"/>
+
+  <!-- The shadow the cornice throws down the wall beneath it. -->
+  <rect x="0" y="154" width="1600" height="36" fill="#111820" opacity="0.16"/>
+</svg>

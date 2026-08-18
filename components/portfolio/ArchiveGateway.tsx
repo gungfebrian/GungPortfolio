@@ -82,10 +82,18 @@ export function ArchiveGateway() {
 	};
 
 	useGSAP(() => {
+		/*
+		 * `gsap.matchMedia().add({ reducedMotion: "(prefers-reduced-motion:
+		 * reduce)" }, ...)` looks like a guard and is a trap: with a single
+		 * condition that does NOT match, GSAP never runs the callback at all. So
+		 * on every machine WITHOUT reduced motion — i.e. almost all of them —
+		 * this entire block silently did nothing, and the parallax it contains
+		 * had never once run.
+		 *
+		 * Query for the state you actually want to animate in.
+		 */
 		const media = gsap.matchMedia();
-		media.add({ reducedMotion: "(prefers-reduced-motion: reduce)" }, (context) => {
-			const { reducedMotion } = context.conditions as { reducedMotion: boolean };
-			if (reducedMotion) return;
+		media.add("(prefers-reduced-motion: no-preference)", () => {
 
 			const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100;
 
@@ -125,9 +133,23 @@ export function ArchiveGateway() {
 		<section
 			ref={rootRef}
 			aria-labelledby="archive-gateway-title"
+			data-chapter="door"
 			className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-archive-gallery [perspective-origin:50%_50%] [perspective:120vmin]"
 		>
-			{/* The far wall of the hall. PLACEHOLDER marble. */}
+			{/*
+			  * The far wall of the hall — bone stone. PLACEHOLDER marble.
+			  *
+			  * This room stays light. It was tried dark and taken back: the door hall
+			  * is the last room before you leave, and the light beyond the opening is
+			  * the whole point of it.
+			  *
+			  * What made the earlier version read as a flat beige box was never the
+			  * wall — it was that the doorway's reveals were bone as well, so a bone
+			  * opening sat in a bone wall with nothing between them. The reveals are
+			  * in shadow now, which is what the inside of a deep opening actually
+			  * looks like, and that shadow is what lets a light doorway read against a
+			  * light wall.
+			  */}
 			<div aria-hidden="true" className="absolute inset-0 -z-10">
 				<Image
 					src="/images/placeholders/marble-wall-PLACEHOLDER.svg"
@@ -186,13 +208,13 @@ export function ArchiveGateway() {
 					<span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[9vmin] -ml-[21vmin] h-[18vmin] w-[42vmin] bg-[linear-gradient(180deg,#CFC7B4_0%,#8C8574_100%)] [transform:translate3d(0,26vmin,-9vmin)_rotateX(90deg)]" />
 				</div>
 
-				{/* The sign over the door. */}
+				{/* The sign over the door. Plain wayfinding — an exit sign names where it goes, it does not editorialise. */}
 				<h2
 					data-museum="gateway-sign"
 					id="archive-gateway-title"
 					className="pointer-events-none absolute z-10 m-0 max-w-[9ch] text-center font-condensed text-[clamp(2rem,7.6vmin,6rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-archive-ink transition-transform duration-500 group-hover:-translate-y-[0.6vmin]"
 				>
-					See every system
+					See all projects
 				</h2>
 			</Link>
 		</section>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER — rough Ionic column, drawn flat, for the foreground of the hall.
+  Transparent background so it can stand in front of the room.
+
+  WHAT THIS SHOULD BECOME
+  A photographed or rendered Ionic column in real marble, lit from the upper
+  left to match the rest of the hall, cut out with real transparency and tall
+  enough to crop top and bottom at any viewport (roughly 1:6). It sits nearest
+  the camera, so it carries the most detail of anything in the room — veining,
+  chipped arris edges, a visible entasis (the slight outward curve of the
+  shaft). A flat vector column reads as a cardboard cut-out at this scale.
+
+  Tracked in docs/museum/ASSET_INVENTORY.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 1500" width="300" height="1500" preserveAspectRatio="xMidYMid meet" role="presentation">
+  <defs>
+    <!-- One value ramp across the whole column reads as a cylinder under a
+         single light from the upper left. -->
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8E8770"/>
+      <stop offset="22%" stop-color="#F7F4EC"/>
+      <stop offset="52%" stop-color="#E4DCCB"/>
+      <stop offset="78%" stop-color="#BEB6A2"/>
+      <stop offset="100%" stop-color="#7E7765"/>
+    </linearGradient>
+    <linearGradient id="capStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A937B"/>
+      <stop offset="24%" stop-color="#FBF9F3"/>
+      <stop offset="58%" stop-color="#E8E1D2"/>
+      <stop offset="100%" stop-color="#877F6C"/>
+    </linearGradient>
+    <!-- Fluting: evenly spaced hollows down the shaft. -->
+    <pattern id="flutes" width="30" height="10" patternUnits="userSpaceOnUse">
+      <rect width="30" height="10" fill="none"/>
+      <rect x="0" y="0" width="1.6" height="10" fill="#111820" opacity="0.13"/>
+      <rect x="27" y="0" width="1.4" height="10" fill="#FFFFFF" opacity="0.20"/>
+    </pattern>
+  </defs>
+
+  <!-- Base: plinth, torus, scotia. -->
+  <rect x="16" y="1436" width="268" height="64" fill="url(#capStone)"/>
+  <rect x="30" y="1400" width="240" height="40" rx="6" fill="url(#stone)"/>
+  <rect x="44" y="1372" width="212" height="30" fill="url(#capStone)"/>
+
+  <!-- Shaft, with a slight entasis: wider at the base than the neck. -->
+  <path d="M58 1372 L64 300 L236 300 L242 1372 Z" fill="url(#stone)"/>
+  <path d="M58 1372 L64 300 L236 300 L242 1372 Z" fill="url(#flutes)"/>
+
+  <!-- Necking astragal. -->
+  <rect x="60" y="286" width="180" height="16" rx="6" fill="url(#capStone)"/>
+
+  <!-- Ionic capital: echinus and a pair of volutes. -->
+  <rect x="34" y="236" width="232" height="52" fill="url(#capStone)"/>
+  <g fill="none" stroke="#8B8471" stroke-width="7" stroke-linecap="round">
+    <path d="M74 262 a34 34 0 1 0 -0.1 0.6"/>
+    <path d="M226 262 a34 34 0 1 1 0.1 0.6"/>
+  </g>
+  <g fill="none" stroke="#FBF9F3" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M74 262 a26 26 0 1 0 -0.1 0.5"/>
+    <path d="M226 262 a26 26 0 1 1 0.1 0.5"/>
+  </g>
+
+  <!-- Abacus. -->
+  <rect x="22" y="212" width="256" height="28" fill="url(#capStone)"/>
+  <rect x="22" y="212" width="256" height="5" fill="#FDFCF8" opacity="0.8"/>
+</svg>

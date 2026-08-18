@@ -17,6 +17,7 @@ Duplicated facts are how this documentation drifted the first time.
 | 6 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Colour, type, geometry, spacing, motion, icons |
 | 7 | [`ASSET_INVENTORY.md`](ASSET_INVENTORY.md) | What art is real, placeholder, or missing |
 | 8 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | Functional, accessibility, performance, content rules |
+| 9 | [`changelog/`](changelog/) | Dated records of what changed in a session, `dd-mm-yy.md` |
 
 In a hurry: **CONCEPT → ROADMAP → HANDOFF.** That is the concept, the permission,
 and the current state.

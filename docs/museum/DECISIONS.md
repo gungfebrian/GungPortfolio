@@ -151,11 +151,31 @@ advance; it was not needed here.
 Verified: the first frame measured `w:198, cx:1101, cy:1202`, identical to the
 clicked plate, before growing to the frame.
 
-### The frame does not fly with the artwork — 2026-08-17
+### The frame DOES fly with the artwork — reversed 2026-08-17
 
-The work travels; the frame, mat, light, and label assemble around it once it has
-arrived. A frame that moves with the picture reads as a picture being *carried*.
-A frame that appears around a picture that has landed reads as one being *hung*.
+**Was:** the bare picture travelled and the frame, mat, and light assembled
+around it on arrival. The argument was that a frame moving with a picture reads
+as one being *carried* rather than *hung*.
+
+**Why it changed:** that argument only held while the wall showed unframed
+thumbnails. Once the archive started hanging works in real gilt frames, the
+object the visitor clicked was *already framed* — so a picture that flew out of
+its frame and had a new one materialise around it read as a seam. Owner's words:
+*"why the picture pop up first then the frame, can you make it seamless?"*
+
+**Now:** the whole framed unit travels as one object, frame plate and picture
+together, and the gilt is at full opacity from the first frame of the flight.
+Only the light wash and the catalog label fade in behind it.
+
+**What makes it work:** source and destination are the *same frame plate at the
+same aspect ratio*, so the flight is one uniform scale and the picture stays
+locked in its opening throughout. Measured across the flight: the frame starts at
+exactly the wall frame's width and the picture-to-frame ratio holds at `0.474` on
+every sampled frame.
+
+**The general rule this leaves behind:** whatever the visitor clicked is what
+should travel — the whole of it. Match the source element to the destination
+element, not a part of one to the whole of the other.
 
 ### Accession numbers must survive filtering — 2026-08-17
 
@@ -231,6 +251,460 @@ Works now hang on the wall in real frames with a bronze plaque screwed beneath
 each. Alternate pieces hang lower, because a gallery lines up on sight lines
 rather than a baseline, and that stagger is most of what stops a multi-column
 layout reading as a card grid.
+
+### Light a gallery by taking light away — 2026-08-17
+
+The colonnade lights whichever exhibit you are standing at. The first attempt
+added a warm light cone over the chosen work, which did almost nothing: the hall
+is a near-white room, and **you cannot make white brighter**. Additive light only
+reads in a room that is not already at maximum brightness.
+
+What works is the inverse — dim everything else. The unlit plinths drop to
+`brightness(0.82) saturate(0.62)`, the room gained a soft falloff toward its
+corners, and the cone became a supporting detail rather than the whole effect.
+
+Second try laid a translucent dark rectangle over each unlit plinth. That has
+visible straight edges and reads as a grey box, not shadow. **Dim with a
+`filter` on the element**, never with an overlay.
+
+### The guardian bust is gone — 2026-08-17
+
+Owner's call. It had already needed two rescues — moved off-centre when it read
+as a smudge, then composited with `mix-blend-multiply` because its PNG carries a
+dark vignette. A prop that needs that much defending is not earning its place.
+
+### Wayfinding does not repeat the room's own name — 2026-08-17
+
+The entrance ended on the words "Featured projects" and the hall directly below
+opened with the heading "Featured projects" — the same phrase twice with nothing
+between it. That repetition was most of why the handoff felt cheap.
+
+The entrance now points ("Into the hall", with a light rule falling from it) and
+the room announces. A sign points at a room; it does not announce it. The hall
+also arrives out of depth as you scroll into it — scaled back and settling
+forward — so the two chapters read as one move rather than two stacked screens.
+
+### The site was not rendering its own palette — 2026-08-17
+
+The dark rooms were the bone wall plate under a 90% obsidian scrim. That
+composites to **#1D262D** — 22 points off `archive-obsidian` (#07111A) on every
+channel, and squarely the desaturated grey-blue the anti-pattern list rules out.
+`DESIGN_SYSTEM.md` was documenting a colour the site did not render.
+
+**Never build a ground by scrimming a light image.** The ground is the token,
+painted flat. Anything on top of it is texture, in a blend mode that preserves
+hue, or nothing at all.
+
+### No background gradients, anywhere — 2026-08-17
+
+Each dark room had a ceiling glow and a corner vignette, tuned slightly
+differently. Owner's words: *"it make the theme not same like doesnt have
+consitency."* Correct — the wall got lighter or darker depending on which door
+you came through, so no two rooms looked like the same building.
+
+**A wall is one surface.** If a room needs light, that light belongs to an
+object in the room — a cast shadow, a lamp on an exhibit — never painted onto
+the background. The wall plate itself is switched off for now too.
+
+### Rooms alternate; no two in a row share a ground — 2026-08-17
+
+Owner's words: *"blue is mostly what? remember the whity color."* The back half
+of the site had gone dark and stayed dark, which loses the bone white that is
+half the identity.
+
+Contrast in this house is structural. The order is bone entrance, obsidian
+arrival, bone hall, obsidian corridor, bone curator, obsidian archive, bone
+reading room, obsidian desk. **A building that goes dark and stays dark is not a
+museum, it is a theme.**
+
+And contrast is not only colour — it is scale, weight, and density. A room with
+one word at wall-text scale over a quiet catalog line has contrast even when
+everything in it is the same colour.
+
+### A room needs an object in it — 2026-08-17
+
+Chapter 03 was a heading, a scroll-progress bar, and four text blocks that
+swapped places. Owner: *"this page still look like website not anything."*
+
+The diagnosis was concrete: **it was the only room in the building with no
+object in it.** Every other room has a thing — a painting, plinths, a gilt
+frame, a portrait. That one had typography and a loading bar, and a scroll
+progress bar is about as "normal website" as a component gets.
+
+It is now a corridor of Greek post-and-lintel gates at real depths, walked
+through by the same camera push as the entrance. **If a chapter cannot name the
+object you are looking at, it is a page, not a room.**
+
+### The exit goes last — 2026-08-17
+
+`ArchiveGateway` sat inside Chapter 02, so the order was entrance → hall → way
+out → operating system. Everything past the door was effectively unreachable.
+The door is rendered last from `app/page.tsx` now. **Never put the way out in
+the middle of the building.**
+
+### Walking to the next work is not the same move as arriving — 2026-08-17
+
+Pressing an arrow in the examination overlay re-ran the whole opening animation,
+so the frame faded out and back and the label jumped. Owner: *"its glitching
+like being fade up and down."*
+
+The frame is already hanging in front of you on a walk. It now stays completely
+still and only the picture and label crossfade. Measured: frame width and
+opacity constant across the swap.
+
+### A room needs architecture, not just objects — 2026-08-18
+
+The hall had works, plinths and a wall, and still read as "objects on a
+gradient". What was missing was the room's *edges*: a ceiling, a cornice, and a
+join where the wall meets the floor. Without those a visitor has nothing to
+judge scale or distance against, so everything floats.
+
+The other half of it is **occlusion**. The two foreground columns only started
+selling depth once they rendered *in front* of the colonnade — a layer that is
+supposed to be nearest the camera but paints behind everything is just wallpaper.
+
+### The display stand must not outweigh the work — 2026-08-18
+
+Each plinth was a 26vmin column carrying a much smaller picture, so the biggest
+thing in the room was furniture. Plinths are low drums now, sized under the work
+rather than over it. **In a gallery the eye should land on the art; if it lands
+on the pedestal, the pedestal is wrong.**
+
+### `gsap.matchMedia` with one non-matching condition never runs — 2026-08-18
+
+**A silent bug that had been live for days.** This pattern appeared in
+`ExhibitColonnade` and `ArchiveGateway`:
+
+```js
+gsap.matchMedia().add({ reducedMotion: "(prefers-reduced-motion: reduce)" }, (ctx) => {
+  if (ctx.conditions.reducedMotion) return;
+  // ...every parallax tween in the chapter
+});
+```
+
+It reads like a guard. It is a trap: when the only condition does **not** match,
+GSAP never invokes the callback at all. So on every machine *without* reduced
+motion — nearly all of them — the entire block did nothing, and the parallax it
+contained had never once run. Nothing errored, nothing warned; the effects
+simply were not there.
+
+Caught only by measuring: `getComputedStyle(el).transform` came back `"none"` on
+elements that should have been mid-tween.
+
+**Query for the state you want to animate in**, not the state you want to skip:
+
+```js
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => { ... });
+```
+
+**And verify motion by measurement, not by eye.** A tween that never runs looks
+exactly like a tween that finished.
+
+### The foreground must never be the brightest thing — 2026-08-18
+
+The hall's portico was bone marble at full brightness, so the architecture was
+the brightest object on screen and the eye landed on columns instead of on the
+painting. Owner: *"the white pipe is too bright, I need the focus on the
+painting."*
+
+It is now at `brightness(0.26)`, a near-silhouette. That fixes the focus and the
+physics together: you are standing *behind* a colonnade looking into a lit room,
+so the stone nearest you is backlit and should read dark. With it in shadow, the
+gilt frame is the only warm thing on the screen.
+
+**The general rule: whatever is nearest the camera is furthest from the light.**
+A bright foreground reads as a poster of a room; a dark one reads as being in it.
+
+### The curator's room stays bone — the fix was inside the frame — 2026-08-18
+
+The portrait was tried on a dark wall for drama and put back on bone at the
+owner's call, which was right: the room reads better light, and it restores the
+contrast against the obsidian hall before it.
+
+**What was actually wrong was never the wall.** The frame's interior was a bone
+gradient, so on a bone wall the gilt surrounded a hole the same colour as
+everything around it. The ground inside the frame is now a dark umber radial —
+the ground an old-master portrait is actually painted on. The sitter separates,
+the gilt reads as a frame around a picture rather than a decoration on a wall,
+and a soft cast shadow puts it on the surface.
+
+**The lesson:** when a framed object reads badly, check the ground *inside* the
+frame before changing the room around it.
+
+### Fake lighting is one soft circle; real lighting is three parts — 2026-08-18
+
+Owner: *"the lighting its still look fake."* It was — a single soft radial blob
+sitting behind the picture, which is exactly what stock "spotlight" effects look
+like. Light in a room is not a glow around an object.
+
+It is now three separate things, and they only work because the room is dark
+enough for **additive** light to register:
+
+1. **The beam** — a narrow trapezoid falling from the picture rail. Light is
+   visible in the air of a dark room; that visible shaft is most of what sells it.
+2. **The wash on the wall** — wider at the bottom than the top, because a beam
+   spreads as it falls. A symmetrical circle is the giveaway.
+3. **A tight hot spot** right behind the frame.
+
+On the old bone wall none of this would have registered, which is why the fix
+had to wait for the room to go dark.
+
+### Stand close, and let the neighbours crop — 2026-08-18
+
+The hall's works were sized so the whole wall fitted on screen, which reads as
+looking at a photograph *of* a gallery. The bay is now wide enough that the
+centre work fills most of the view and its neighbours are cut off by the viewport
+edges. **A visitor at arm's length from a painting cannot see the whole wall** —
+that crop says "close" far more convincingly than any scale animation.
+
+Measured: the work went from 288px to 504px on a 1440px viewport.
+
+### Opening a work continues the walk — 2026-08-18
+
+Clicking through to an exhibit used to be a plain navigation, which threw away
+all the proximity the hall had just built. The framed work now scales past the
+viewer while the room darkens, then the route changes underneath — and the
+exhibit page fades its own frame up from `scale: 0.965`, so the motion is picked
+up on the other side. Measured: 504 → 522 → 565 → 646 → 781px, then the route
+lands.
+
+Same portal rules as the door: modified clicks fall through, reduced motion
+navigates plainly, and the flash is portalled to `<body>` to escape
+ScrollSmoother's transform.
+
+### The hall went dark, and the tiled floor went away — 2026-08-18
+
+Owner's call, and both halves were right.
+
+**Dark:** gilt on obsidian is the strongest thing this build has produced, and
+the hall was the last light room still fighting it. The bone portico now reads as
+the lit foreground against a dark room, which is more contrast than the
+all-bone version ever had.
+
+**No tiles:** the receding floor grid genuinely carried depth — and it was still
+the wrong tool. A tile grid is the most *literal* way to draw perspective, it
+demands attention out of proportion to what it contributes, and it competed with
+the works for the eye. The portico standing still while the room travels is a
+stronger depth cue and costs nothing visually. **Depth you have to look at is
+worse than depth you simply feel.**
+
+Note this puts two obsidian rooms next to each other — the entrance already
+resolves onto obsidian. That is deliberate: you emerge from the painting into a
+dark hall, and the bone returns at the curator's note and the door.
+
+### Move the room, not the objects — 2026-08-18
+
+The owner's idea, and it is the single best structural call anyone has made on
+this chapter: *"ruangannya geser ke kiri, bukan paintingnya yang geser,
+pillarnya biarkan tetap."*
+
+Every previous version tweened each work to a new position — which is a
+carousel: objects rearranging themselves on a stage. Now the works hang at fixed
+positions on one wall and **never move relative to each other**. Advancing
+slides the entire room one bay left. The portico — two columns and the
+entablature you stand behind — does not move at all.
+
+Measured: the room travels −414px, the portico 0px.
+
+**Why it works:** parallax is not "a layer moving slowly", it is two things at
+different distances moving by *different amounts*. A fixed foreground against a
+travelling room reads as you walking along a wall. One tween on one element
+replaced six, and the depth is better than anything the per-object version
+achieved.
+
+This supersedes the note below about the focused work stepping forward: on a
+flat wall every picture is the same size, because a wall does not enlarge one
+picture. Focus is the centre bay, the lamp on it, and everything else dimmer.
+
+### A label belongs under its own picture — 2026-08-18
+
+The hall had one plaque parked at the bottom of the section. Owner: *"plakatnya
+juga ga terlalu nyambung."* Right — it described whichever work happened to be
+centred but was not attached to anything, so it read as page furniture.
+
+Each work now carries its own plaque screwed to the wall directly beneath it,
+and it travels with the room. Only the centred one carries the way in.
+
+### Singular means bigger, not just brighter — 2026-08-18
+
+The hall lit the focused work and desaturated its neighbours, and it still read
+as "a row of five equals, one of which is lit". Owner: *"still it doesnt have
+the monalisa vibe."*
+
+The missing ingredient was **size**. A museum does not merely light its famous
+picture — it gives it more wall than anything else. Three changes together:
+
+- The focused work steps *forward* out of the line (`FOCUS_Z`), so perspective
+  genuinely enlarges it. Measured: 346px against 212px for its neighbours.
+- Neighbours are pushed much further back (`STEP_Z` 26 → 46).
+- The focused work gets **its own darker panel of wall**, the way the Louvre
+  gives the Mona Lisa a dedicated wall.
+
+### An empty wall is the frame — 2026-08-18
+
+Flanking columns were added to the exhibit room and then removed. With a single
+work and nothing else in the room, the columns framed *empty wall* and turned a
+showcase into a stage set. **The Mona Lisa's wall is bare** — the emptiness is
+what does the work. Columns belong in the hall, where there is a room of things
+for them to be part of.
+
+### Paintings hang; objects stand — 2026-08-18
+
+The hall stood its gilt-framed works on stone plinths. That is a category error,
+and it is what made the room feel subtly wrong even after the architecture was
+right: museums put **sculpture and artefacts** on plinths and **framed work** on
+walls.
+
+The decisive argument was consistency. In `/projects` these works hang on a
+wall. In the exhibit room they hang on a wall. In the hall they stood on
+pedestals — the same object given three treatments, which is precisely the
+problem that putting them all in one frame was meant to solve.
+
+**Now:** the plinths are deleted, and the works hang from a picture rail with
+cast shadows on the wall behind them. Deleting the furniture also solved the
+"stand outweighs the art" problem outright rather than mitigating it.
+
+A plinth becomes correct again only if a room ever displays a physical artefact
+instead of a picture.
+
+### Carousels in this building wrap — 2026-08-18
+
+The hall stopped at both ends, so the first work had nothing standing to its
+left and the room looked half-built. Offsets are measured the short way around
+the ring so it never spins the long way to get to a neighbour.
+
+### Rooms cross-dissolve; they do not cut — 2026-08-18
+
+The hall-to-relic crossing felt cheap even though both rooms stand on the same
+obsidian. The ground was continuous; the *contents* were not. The hall's wall of
+works was still fully lit as the relic's painting arrived at full opacity, so for
+a moment two rooms occupied one screen, and then one of them was simply gone.
+
+They now cross-dissolve over exactly the span between the relic entering the
+viewport and its pin engaging. Measured, the opacities sum to **1.00 at every
+sampled point** — never two rooms at once, never an empty screen.
+
+Two things make it safe to run alongside the pinned arrival:
+
+- It writes **only `autoAlpha`**. The pinned timeline owns `x` and `scale`, so
+  the two triggers never contend for a property.
+- The previous room is queried **off the document, not as a selector string**.
+  `useGSAP`'s `scope` confines selector strings to the component's own root, so
+  targeting the room before it by string silently matched nothing — the relic
+  faded up correctly while the hall stayed at full opacity behind it, which is
+  the exact overlap the tween existed to remove. **A scoped selector that matches
+  nothing fails silently**, the same class of bug as the matchMedia trap above.
+
+### The scroll cue is gone — 2026-08-18
+
+The entrance ended on a small "INTO THE HALL" label. It was reported bad twice,
+and measuring it showed why: at the end of the pinned push it sat 1,057px *above*
+the viewport — it scrolled away with the pinned content and was not on screen at
+the moment it was supposed to be useful. It was also a label rather than an
+affordance: it named a destination without indicating an action.
+
+It is deleted rather than repositioned. The entrance is a scrubbed camera push,
+so the first flick of the wheel already moves the room — **the feedback is the
+motion itself, and a museum does not sign the middle of a room.**
+
+### The hall builds itself, every time — 2026-08-18
+
+Owner's idea: *"i want the animation to be when on the page the hall like
+building itself (the pillar)."* Arriving at a room that is simply already there
+is the same event as scrolling to a section; a room that assembles is an arrival.
+
+The architecture now raises in the order a real one is built, and the order
+carries its own logic — you cannot put a lintel on nothing:
+
+1. the columns rise out of the floor, revealed bottom-to-top;
+2. the entablature drops onto them once they are standing;
+3. the ceiling closes over it;
+4. the picture rail is fixed to the wall;
+5. the works are hung last.
+
+**The columns are revealed with `clipPath`, not moved.** A column that slides up
+from below is a column falling from the sky; revealing it from its base upward
+is one being raised.
+
+**And it is not a one-time reveal.** `once: true` meant the columns went up on
+the first visit and simply stood there ever after, so returning to the room was
+a duller event than arriving at it. It now uses
+`toggleActions: "restart none restart reset"` — the hall rebuilds every time you
+walk into it, from either direction. Verified across two separate entries.
+
+### Which rooms are light and which are dark — 2026-08-18
+
+Settled after several passes, and worth stating plainly because it was changed
+more than once in both directions:
+
+| Room | Ground | Why |
+|---|---|---|
+| Entrance | bone → obsidian | the wall you start on, resolving onto the arrival |
+| **The hall** | **obsidian** | dark so the gilt frames are the only warm thing in it |
+| Curator's note | bone | the human room; the fix there was the dark ground *inside* the frame, not the wall |
+| **The door hall** | **bone** | the light beyond the opening is the entire point of the room |
+| `/projects`, examination, exhibit | obsidian | one continuous vault, not three rooms |
+
+The door hall was briefly taken dark on the theory that a doorway needs to be
+lighter than the room it is in. That theory is sound and the diagnosis was still
+wrong: what made it read as a flat beige box was that the *reveals* were bone as
+well, so a bone opening sat in a bone wall with nothing between them. The room
+stays light.
+
+### Chapter snapping — attempted and backed out — 2026-08-18
+
+**The goal is right and still unmet.** The owner's aim: *"each page is looked at
+at full screen, so not half page half page."* Scrolling freely between rooms
+means most of the time you see the bottom of one and the top of the next, which
+is the single thing that most makes the site read as a web page with sections
+rather than a building with rooms.
+
+**What was tried:** a global `ScrollTrigger.create({ snap })` over the whole
+homepage, snapping to `[data-chapter]` offsets.
+
+**Why it was backed out:** it fought ScrollSmoother for the scroll position and
+yanked the page to the very top from anywhere on the site — every single time,
+including after fixing a `maxScroll` fallback that was returning a lone snap
+point of `0`. A broken scroll is far worse than the problem it was solving.
+
+**What is still true and worth keeping:** every room now carries
+`data-chapter`, which is inert and costs nothing, so the next attempt does not
+have to re-tag anything.
+
+**Routes for the next attempt, in order of likely success:**
+
+1. **Pin each chapter** with ScrollTrigger so a room holds the viewport for its
+   whole duration and the next scrolls in over it. Heavier, but pinning is the
+   thing ScrollSmoother is designed to cooperate with, and it removes the
+   half-and-half state by construction rather than by correcting it afterwards.
+2. `ScrollSmoother`'s own `snapTo` on the smoother instance, rather than a
+   separate ScrollTrigger — one component owning the scroll position instead of
+   two arguing about it.
+3. Drop `ScrollSmoother` on the homepage and use native CSS `scroll-snap`, which
+   cannot work while a transform-based smoother is moving the content.
+
+**Do not** re-attempt a global snap ScrollTrigger alongside ScrollSmoother.
+
+### Entering a room should be a move — 2026-08-18
+
+The handoff from the entrance into the hall was a plain scroll from one section
+to the next: the only place in the building where nothing happened. It is now
+the same move as Chapter 01 — a camera pushing forward through an opening.
+
+Only the **portico** travels: it starts small and distant and grows past the
+viewer (`scale 0.78 → 1.3`) while the room behind it holds still. By the time
+the hall fills the screen you are standing inside the colonnade.
+
+Critically it scales the portico, **never the section**. Scaling a whole section
+shrinks its type and its background together and reads as the page zooming —
+that was tried and reverted earlier in this same chapter.
+
+### No scrollbar — 2026-08-18
+
+A gallery does not show you the mechanism you are walking on. The dark rounded
+bar was the last piece of ordinary browser chrome on screen and is hidden
+site-wide. Scrolling is untouched — wheel, trackpad, keyboard and anchors all
+behave as before. This hides the indicator, not the ability.
 
 ## Route transitions
 

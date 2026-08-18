@@ -10,6 +10,7 @@ import { type CatalogProject, buildAccessionMap, catalogYear, primaryDiscipline 
 import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
 import { matchesProjectQuery } from "@/lib/portfolio";
 import { ExaminationOverlay } from "./ExaminationOverlay";
+import { GalleryWall } from "./GalleryWall";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -100,8 +101,10 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
 		event.preventDefault();
 
-		const plate = event.currentTarget.querySelector<HTMLElement>('[data-museum="work-plate"]');
-		setSourceRect(plate?.getBoundingClientRect() ?? null);
+		/* The whole framed work is what travels, so that is what gets measured —
+		 * frame plate to frame plate, not picture to picture. */
+		const framed = event.currentTarget.querySelector<HTMLElement>('[data-museum="work-frame"]');
+		setSourceRect(framed?.getBoundingClientRect() ?? null);
 		returnFocusTo.current = event.currentTarget;
 		setExamining(index);
 	};
@@ -113,23 +116,12 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 	};
 
 	return (
-		<div ref={rootRef} className="relative isolate min-h-svh bg-archive-gallery text-archive-ink">
-			{/* The gallery wall. The owner's plate — real stone, real drafting lines,
-			    and the column that tells you which building you are in. */}
-			<div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
-				<Image
-					src="/images/Background/bg1.png"
-					alt=""
-					fill
-					sizes="100vw"
-					className="object-cover"
-					priority
-				/>
-			</div>
+		<div ref={rootRef} className="relative isolate min-h-svh bg-archive-obsidian text-archive-paper">
+			<GalleryWall />
 
-			<div className="mx-auto w-full max-w-[1280px] px-[6vw] pb-[14vh] pt-[26vh] md:px-[4vw]">
+			<div className="mx-auto w-full max-w-[1280px] px-[6vw] pb-[14vh] pt-[15vh] md:px-[4vw]">
 				{/* ————— The room's one loud moment: how much is in here ————— */}
-				<header data-museum="archive-part" className="mb-[9vh]">
+				<header data-museum="archive-part" className="mb-[6vh]">
 					<p className="m-0 font-catalog text-[0.66rem] uppercase leading-none tracking-[0.24em] text-archive-brass">
 						Accessioned collection
 					</p>
@@ -140,7 +132,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 						<span className="text-[clamp(5rem,18vw,14rem)] font-bold">
 							{String(works.length).padStart(2, "0")}
 						</span>
-						<span className="max-w-[9ch] text-[clamp(1.1rem,3.1vmin,2.4rem)] font-semibold leading-[0.94] text-archive-ink/55">
+						<span className="max-w-[9ch] text-[clamp(1.1rem,3.1vmin,2.4rem)] font-semibold leading-[0.94] text-archive-paper/55">
 							Works on the rail
 						</span>
 					</p>
@@ -149,7 +141,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 				{/* ————— Catalog controls ————— */}
 				<div
 					data-museum="archive-part"
-					className="mb-[7vh] flex flex-col gap-[2.4vmin] border-y border-archive-ink/15 py-[2.6vmin] md:flex-row md:items-center md:justify-between"
+					className="mb-[5vh] flex flex-col gap-[2.4vmin] border-y border-archive-paper/15 py-[2.6vmin] md:flex-row md:items-center md:justify-between"
 				>
 					<div className="flex flex-wrap items-center gap-x-[2.6vmin] gap-y-3" aria-label="Filter by discipline">
 						{DISCIPLINE_FILTERS.map((option) => (
@@ -161,7 +153,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 								className={`min-h-11 border-0 bg-transparent p-0 font-catalog text-[0.68rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass ${
 									discipline === option
 										? "text-archive-brass"
-										: "text-archive-ink/45 hover:text-archive-ink/80"
+										: "text-archive-paper/45 hover:text-archive-paper/80"
 								}`}
 							>
 								{option}
@@ -178,7 +170,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 							value={query}
 							onChange={(event) => setQuery(event.target.value)}
 							placeholder="Title, material, year"
-							className="w-full min-w-[16ch] border-0 border-b border-archive-ink/25 bg-transparent pb-1 font-catalog text-[0.72rem] uppercase tracking-[0.12em] text-archive-ink placeholder:text-archive-ink/30 focus:border-archive-brass focus:outline-none md:w-[26ch]"
+							className="w-full min-w-[16ch] border-0 border-b border-archive-paper/25 bg-transparent pb-1 font-catalog text-[0.72rem] uppercase tracking-[0.12em] text-archive-paper placeholder:text-archive-paper/30 focus:border-archive-brass focus:outline-none md:w-[26ch]"
 						/>
 					</label>
 				</div>
@@ -193,7 +185,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 				  * baseline.
 				  */}
 				{works.length === 0 ? (
-					<div data-museum="archive-part" className="border-t border-archive-ink/15 py-[12vh] text-center">
+					<div data-museum="archive-part" className="border-t border-archive-paper/15 py-[12vh] text-center">
 						<h2 className="m-0 font-condensed text-[clamp(2rem,7vmin,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em]">
 							Nothing on this rail
 						</h2>
@@ -211,7 +203,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 				) : (
 					<ol
 						data-museum="archive-part"
-						className="m-0 grid list-none grid-cols-1 gap-x-[7vmin] gap-y-[9vh] p-0 sm:grid-cols-2 xl:grid-cols-3"
+						className="relative m-0 grid list-none grid-cols-1 gap-x-[7vmin] gap-y-[9vh] p-0 sm:grid-cols-2 xl:grid-cols-3"
 					>
 						{works.map((work, index) => {
 							const hasPhotograph = Boolean(work.image);
@@ -228,15 +220,24 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 									>
 										{/* ——— The work, in its frame ——— */}
 										<div
+											data-museum="work-frame"
 											className="relative w-full transition-transform duration-500 group-hover:-translate-y-[0.8vmin]"
 											style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
 										>
-											{/* The picture, sitting in the frame's opening. This is what
-											    flies into the examination frame, which is why it carries
-											    the same measured insets. */}
+											{/* The shadow the work casts on the wall behind it. A frame
+											    with no shadow floats; a frame with one is hung. It
+											    deepens on hover, as though the piece leans out. */}
+											<span
+												aria-hidden="true"
+												className="absolute inset-[6%] -z-10 bg-[radial-gradient(closest-side,rgba(4,8,13,0.85),transparent)] blur-[2vmin] transition-all duration-500 group-hover:inset-[3%] group-hover:blur-[2.6vmin]"
+											/>
+											{/* The picture, sitting in the frame's opening. The whole
+											    framed unit is what flies into the examination — frame and
+											    picture together — so these insets only have to hold the
+											    picture in its hole. */}
 											<span
 												data-museum="work-plate"
-												className="absolute block overflow-hidden bg-archive-ink/[0.06] shadow-[0_1vmin_3vmin_rgba(17,24,32,0.28)]"
+												className="absolute block overflow-hidden bg-archive-paper/[0.06] shadow-[0_1vmin_3vmin_rgba(17,24,32,0.28)]"
 												style={{
 													left: FRAME_HORIZONTAL.opening.left,
 													top: FRAME_HORIZONTAL.opening.top,
