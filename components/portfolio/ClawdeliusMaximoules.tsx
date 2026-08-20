@@ -3,10 +3,11 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { FRAME_PORTRAIT } from "@/lib/museum-frames";
-import { GalleryWall } from "./GalleryWall";
+import { getRelicRevealProfile } from "@/lib/portfolio";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -47,122 +48,119 @@ export function ClawdeliusMaximoules() {
 	useGSAP(
 		() => {
 			const media = gsap.matchMedia();
+			const reveal = getRelicRevealProfile();
 
 			/* Query the state to animate in, never the state to skip — a condition
 			 * that does not match never runs its callback. See DECISIONS.md. */
 			media.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
-				/*
-				 * THE ARRIVAL.
-				 *
-				 * The work opens centred and very large — for a moment it is the only
-				 * thing in the building. Then scrolling drives it left into its final
-				 * place, the plaque is screwed to the wall beside it, and the label is
-				 * engraved a line at a time.
-				 *
-				 * The room is pinned for the whole move, so this reads as one
-				 * continuous event happening in front of a stationary visitor rather
-				 * than as things sliding past a scrolling page.
-				 *
-				 * The centring offset is measured from `offsetLeft`, not from
-				 * `getBoundingClientRect`: offsets ignore transforms, so the value is
-				 * the same on every refresh no matter where the tween currently has
-				 * the element. Reading a rect here would compound the transform into
-				 * its own starting value and drift a little further left each resize.
-				 */
 				const centreShift = () => {
 					const frame = frameRef.current;
 					if (!frame) return 0;
-					/*
-					 * Measure with the transform temporarily cleared, then restore it.
-					 *
-					 * `offsetLeft` looked like the transform-proof way to do this and is
-					 * not: it is relative to the nearest positioned ancestor, and once
-					 * the room is pinned that ancestor is not the viewport, so the work
-					 * settled about 100px right of centre. Clearing the transform and
-					 * reading a real rect gives the untransformed viewport position,
-					 * which is exactly what "centre me" needs.
-					 */
-					const previous = frame.style.transform;
+					const previousTransform = frame.style.transform;
 					frame.style.transform = "none";
 					const rect = frame.getBoundingClientRect();
-					frame.style.transform = previous;
+					frame.style.transform = previousTransform;
 					return window.innerWidth / 2 - (rect.left + rect.width / 2);
 				};
 
-				/*
-				 * CROSSING FROM THE HALL.
-				 *
-				 * Both rooms stand on the same obsidian, so the ground is already
-				 * continuous — what made the crossing feel abrupt was the contents.
-				 * The hall's wall of works was still fully lit as the relic's painting
-				 * arrived at full opacity, so two rooms occupied one screen and then
-				 * one of them was simply gone.
-				 *
-				 * They now cross-dissolve over exactly the span between the relic
-				 * entering the viewport and its pin engaging: the hall empties as the
-				 * masterpiece comes up. Nothing cuts, and by the time the room pins,
-				 * the previous room is no longer in it.
-				 *
-				 * This writes only `autoAlpha`; the pinned timeline below owns `x` and
-				 * `scale`, so the two triggers never fight over a property.
-				 */
-				const crossing = {
-					trigger: rootRef.current,
-					start: "top bottom",
-					end: "top top",
-					scrub: 0.6,
-				} as const;
-
-				/*
-				 * Queried off the document, not as a selector string. `useGSAP`'s
-				 * `scope` confines selector strings to this component's root, so
-				 * targeting the previous room by string silently matched nothing —
-				 * the relic faded up correctly while the hall stayed at full opacity
-				 * behind it, which is the exact overlap this was meant to remove.
-				 */
-				const hallLayers = document.querySelectorAll(
-					'[data-chapter="hall"] [data-museum="room"], [data-chapter="hall"] [data-museum="portico"]',
-				);
-				if (hallLayers.length) {
-					gsap.fromTo(hallLayers, { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", scrollTrigger: crossing });
-				}
-
-				gsap.fromTo(frameRef.current,
-					{ autoAlpha: 0 },
-					{ autoAlpha: 1, ease: "none", scrollTrigger: crossing });
-
-				gsap.fromTo('[data-museum="relic-lamp"]',
-					{ autoAlpha: 0 },
-					{ autoAlpha: 1, ease: "none", scrollTrigger: crossing });
+				/* The room begins empty. The lamp establishes the room first, then
+				 * the centered painting resolves under it. */
+				gsap.set(frameRef.current, {
+					x: centreShift,
+					filter: reveal.frameFilter[0],
+					autoAlpha: reveal.frameOpacity[0],
+				});
+				gsap.set('[data-museum="relic-lamp"]', {
+					autoAlpha: reveal.lampOpacity[0],
+				});
+				gsap.set('[data-museum="relic-plate"], [data-museum="relic-line"]', {
+					autoAlpha: reveal.copyOpacity[0],
+				});
+				gsap.set('[data-museum="relic-scroll-cue"]', { autoAlpha: 0 });
 
 				const arrival = gsap.timeline({
 					scrollTrigger: {
 						trigger: rootRef.current,
-						start: "top top",
-						end: "+=120%",
-						pin: pinRef.current,
-						scrub: 0.8,
-						anticipatePin: 1,
-						invalidateOnRefresh: true,
+						start: reveal.arrivalTrigger,
+						once: true,
+						toggleActions: "play none none none",
 					},
 				});
 
 				arrival
-					.fromTo(
-						frameRef.current,
-						{ x: centreShift, scale: 1.16 },
-						{ x: 0, scale: 1, duration: 0.5, ease: "power2.inOut" },
+					.to(
+						'[data-museum="relic-lamp"]',
+						{
+							autoAlpha: reveal.lampOpacity[1],
+							duration: reveal.lampDuration,
+							ease: "power1.inOut",
+						},
 						0,
 					)
-					.fromTo('[data-museum="relic-plate"]', { autoAlpha: 0, x: "4vmin" }, { autoAlpha: 1, x: 0, duration: 0.22 }, 0.44)
-					.fromTo(
-						'[data-museum="relic-line"]',
-						{ autoAlpha: 0, y: "1.6vmin" },
-						{ autoAlpha: 1, y: 0, duration: 0.12, stagger: 0.055, ease: "power2.out" },
-						0.52,
+					.to(
+						frameRef.current,
+						{
+							autoAlpha: reveal.frameOpacity[1],
+							filter: reveal.frameFilter[1],
+							duration: reveal.paintingDuration,
+							ease: "power1.inOut",
+						},
+						reveal.paintingStart,
+					)
+					.to(
+						'[data-museum="relic-scroll-cue"]',
+						{ autoAlpha: 0.52, duration: 0.4, ease: "power2.out" },
+						reveal.scrollCueStart,
 					);
 
-				return () => arrival.kill();
+				/* Once the centered work is established, scrolling composes the
+				 * catalog view: painting left, plaque right. */
+				let cueDismissed = false;
+				const catalog = gsap.timeline({
+					scrollTrigger: {
+						trigger: rootRef.current,
+						start: "top top",
+						end: "+=100%",
+						pin: pinRef.current,
+						scrub: 0.8,
+						anticipatePin: 1,
+						invalidateOnRefresh: true,
+						onUpdate: ({ progress }) => {
+							if (cueDismissed || progress <= 0.01) return;
+							cueDismissed = true;
+							gsap.to('[data-museum="relic-scroll-cue"]', {
+								autoAlpha: 0,
+								duration: 0.2,
+								overwrite: true,
+							});
+						},
+					},
+				});
+
+				catalog
+					.to(frameRef.current, { x: 0, duration: 0.7, ease: "power2.inOut" }, 0)
+					.fromTo(
+						'[data-museum="relic-plate"]',
+						{ autoAlpha: reveal.copyOpacity[0] },
+						{ autoAlpha: reveal.copyOpacity[1], duration: 0.22 },
+						reveal.plateStart,
+					)
+					.fromTo(
+						'[data-museum="relic-line"]',
+						{ autoAlpha: reveal.copyOpacity[0] },
+						{
+							autoAlpha: reveal.copyOpacity[1],
+							duration: 0.12,
+							stagger: 0.055,
+							ease: "power2.out",
+						},
+						reveal.lineStart,
+					);
+
+				return () => {
+					arrival.kill();
+					catalog.kill();
+				};
 			});
 
 			return () => media.revert();
@@ -175,16 +173,27 @@ export function ClawdeliusMaximoules() {
 			ref={rootRef}
 			aria-labelledby="relic-title"
 			data-chapter="relic"
-			/* This room runs its own pinned arrival; ChapterHold must not pin a pin. */
+			/* This room owns its centered-to-catalog scroll composition. */
 			data-chapter-self-pinned=""
-			className="relative isolate bg-archive-obsidian text-archive-paper"
+			className="relative isolate bg-archive-obsidian text-archive-paper min-[900px]:-mt-[100svh] motion-reduce:!mt-0"
 		>
-			<GalleryWall anchor="absolute" />
-
 			<div
 				ref={pinRef}
 				className="relative grid min-h-svh place-items-center overflow-hidden px-[6vw] py-[9vh] md:px-[4vw]"
 			>
+				<button
+					type="button"
+					data-museum="relic-scroll-cue"
+					onClick={() =>
+						window.scrollBy({ top: window.innerHeight * 0.82, behavior: "smooth" })
+					}
+					className="invisible absolute bottom-[3.5vh] left-1/2 z-[4] flex -translate-x-1/2 flex-col items-center gap-1.5 border-0 bg-transparent px-4 py-2 font-catalog text-[0.5rem] uppercase tracking-[0.24em] text-archive-paper opacity-0 transition-colors hover:text-archive-brass focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-archive-brass max-[899px]:hidden motion-reduce:hidden"
+					aria-label="Scroll to reveal the catalog label"
+				>
+					<span>Scroll</span>
+					<ChevronDown aria-hidden="true" size={11} strokeWidth={1.25} />
+				</button>
+
 				{/* The one lamp in the room, on the one thing in the room. */}
 				<div
 					data-museum="relic-lamp"
@@ -202,7 +211,7 @@ export function ClawdeliusMaximoules() {
 					<div
 						ref={frameRef}
 						data-museum="relic-frame"
-						className="relative h-[78vh] max-h-[84vmin] justify-self-center will-change-transform"
+						className="relative h-[78vh] max-h-[84vmin] justify-self-center [will-change:filter]"
 						style={{ aspectRatio: FRAME_PORTRAIT.plateRatio }}
 					>
 						<span
@@ -225,6 +234,7 @@ export function ClawdeliusMaximoules() {
 								sizes="46vmin"
 								className="object-cover object-center"
 								priority
+								unoptimized
 							/>
 						</div>
 						<Image

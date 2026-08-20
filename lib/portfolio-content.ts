@@ -9,9 +9,9 @@ export type FeaturedExperiment = {
 };
 
 export type HomepageChapter = {
-	id: "01" | "02" | "03";
+	id: "01" | "02" | "03" | "04";
 	label: string;
-	href: "#entrance" | "#featured-exhibit" | "#operating-system";
+	href: "#entrance" | "#relic" | "#featured-exhibit" | "#archive-gateway";
 };
 
 export type OperatingSystemStep = {
@@ -22,18 +22,6 @@ export type OperatingSystemStep = {
 	statement: string;
 	annotation: string;
 };
-
-export const ARCHIVE_HERO_CONTENT = {
-	collection: "ARCHIVE OF APPLIED INTELLIGENCE",
-	artifactId: "GF–A01",
-	discipline: "COMPUTER ENGINEERING / ROBOTICS",
-	location: "BALI, INDONESIA",
-	status: "ACTIVE EXPERIMENT",
-	thesis: "Systems built to perceive, decide, and act.",
-	scrollCue: "Enter the collection",
-	alt: "Pencil-and-ink Ionic column elevation shown as an engineering archive plate.",
-	assetPath: "/images/artifacts/ionic-elevation-study-v2.png",
-} as const;
 
 export const featuredExperiments: readonly FeaturedExperiment[] = [
 	{
@@ -112,11 +100,12 @@ export const featuredExperiments: readonly FeaturedExperiment[] = [
 
 export const HOMEPAGE_FEATURED_EXHIBIT = featuredExperiments[0];
 
-export const HOMEPAGE_CHAPTERS: readonly HomepageChapter[] = [
-	{ id: "01", label: "Entrance", href: "#entrance" },
-	{ id: "02", label: "Featured exhibit", href: "#featured-exhibit" },
-	{ id: "03", label: "Operating system", href: "#operating-system" },
-];
+export const HOMEPAGE_ROOM_ORDER = [
+	"entrance",
+	"relic",
+	"featured-exhibit",
+	"archive-gateway",
+] as const;
 
 export const OPERATING_SYSTEM_STEPS: readonly OperatingSystemStep[] = [
 	{

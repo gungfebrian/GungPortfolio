@@ -122,7 +122,7 @@ Rotating a flat panel to an angle only ever produces a sliver.
 ## Pattern: Shadow Box
 
 The construction that gives a frame or a doorway real thickness. Used by the
-Chapter 01 frame and the Chapter 02 gateway, and the only technique in this
+Chapter 01 frame and the exit gateway, and the only technique in this
 project that produces believable depth.
 
 ### Required elements
@@ -132,32 +132,36 @@ project that produces believable depth.
 - **Four faces bridging the two**, each rotated `90deg` and translated so it
   spans the full depth. Not flat panels tilted to an angle; those render as
   slivers.
-- Front-to-back gradients on the four faces, consistent with a single light
-  source, so the interior reads as a lit cavity once the camera is inside it.
+- Tonal separation on the four faces, consistent with a single light source,
+  so the interior reads as a cavity once the camera is inside it. Chapter 01
+  uses blue-black token surfaces with directional brightness; a gradient is not
+  required.
 
 ### Accessibility
 
-- The artwork gets meaningful alt text; every structural face is `aria-hidden`.
+- Any artwork gets meaningful alt text; every structural face is `aria-hidden`.
 - Reading order stays logical without the 3D positioning — this matters more here
   than usual, because the visual order is a transform.
 - Below `900px` and under `prefers-reduced-motion`, the scene flattens to a
   static stacked layout with perspective off and everything visible immediately.
 
-## Pattern: Entrance Specimen
+## Pattern: Entrance Aperture
 
 ### Purpose
 
-Opens the site on a single object and withholds everything else, so the arrival
-after the push carries the weight. See `CONCEPT.md`.
+Opens the site on a single framed recess and withholds everything else, so the
+first holding after the push carries the weight. See `CONCEPT.md`.
 
 ### Required
 
-- **One** artefact on the wall, and nothing else. No name, no metadata, no scroll
-  cue, no navigation.
-- The frame is a Shadow Box, not an image with a border.
+- **One** aperture on the wall, and nothing else. No image, name, metadata, or
+  scroll cue.
+- The frame is the existing gilt `Frame1.png` plate around a Shadow Box.
 - The push is straight down the centre line, eased `power3.out`, all lengths in
   `vmin`.
-- Identity lands *after* the push, at wall-text scale, on obsidian.
+- The aperture and four cavity faces use one uninterrupted
+  `archive-obsidian`; the gilt plate provides the contrast.
+- The push hands directly to the standalone masterpiece room.
 
 ### Deliberately not required
 

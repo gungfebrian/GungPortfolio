@@ -4,7 +4,7 @@ Room by room: what is on screen, what moves, which component owns it, and what
 is still a stand-in. This is the bridge between `CONCEPT.md` (why) and the code
 (how).
 
-Last verified against the tree: 2026-08-17.
+Last verified against the tree: 2026-08-20.
 
 ---
 
@@ -16,15 +16,15 @@ Last verified against the tree: 2026-08-17.
 |---|---|---|
 | — | `MuseumChrome` | Corner chrome, outside the smooth wrapper |
 | — | `SmoothScroll` | Site-wide `ScrollSmoother` wrapper |
-| 1 | `IntroPortal` | The entrance and the arrival |
-| 2 | `SelectedSystemsChapter` → `ExhibitColonnade` | The hall |
-| 3 | `CuratorsNote` | Who built them |
+| 1 | `IntroPortal` | The black-framed entrance aperture |
+| 2 | `ClawdeliusMaximoules` | The standalone masterpiece room |
+| 3 | `SelectedSystemsChapter` → `ExhibitColonnade` | The hall |
 | 4 | `ArchiveGateway` | The door out to `/projects` |
 | — | ~~`OperatingSystemChapter`~~ | **`#unactive`** — built, not rendered. Restore by importing it in `app/page.tsx` |
 
-> **Known structural problem:** the door (`ArchiveGateway`) sits inside Chapter
-> 02, so the visitor is shown the exit one room before the tour ends. See
-> `CONCEPT.md` §6.
+The rendered order comes from `HOMEPAGE_ROOM_ORDER` in
+`lib/portfolio-content.ts`; its regression test prevents the relic from drifting
+back behind the hall.
 
 ---
 
@@ -47,17 +47,17 @@ its containing block and scroll it away with the page.
 
 ### What is on screen
 
-Opens on a cool bone-white wall holding one framed drawing and nothing else — no
-name, no metadata, no scroll cue. The frame is a genuine 3D shadow box, not a
-flat image with a border:
+Opens on a cool bone-white wall holding one gilt portrait frame and
+nothing else — no image, name, metadata, or scroll cue. It is a genuine 3D
+shadow box behind the existing frame plate:
 
-- Opening plane at `z: 0` — `37vmin × 25vmin`.
-- Artwork recessed `translateZ(-26vmin)` behind it.
-- Four mat walls bridging the two planes, each carrying a front-to-back
-  gradient so the interior reads as a lit cavity once you are inside it.
+- `Frame1.png` at `z: 0` around a `25.6vmin × 40vmin` opening.
+- An empty `archive-obsidian` back plane at `translateZ(-26vmin)`.
+- Four obsidian faces bridge the depth. All five interior surfaces use the same
+  colour so the recess reads as one continuous room.
 
-The mat tones are one surface under a single light from above right, and must
-stay in that order of value — see `DESIGN_SYSTEM.md`.
+The recess must stay one uninterrupted obsidian surface — no white interior or
+contrasting side tones.
 
 ### What moves
 
@@ -67,7 +67,7 @@ A scrubbed `ScrollTrigger` pushes the camera straight down the centre line.
 |---|---:|---|
 | `PERSPECTIVE` | `110` (vmin) | Scene perspective; also set in the stage class |
 | `CAMERA_PUSH` | `98` (vmin) | Distance travelled on `z` |
-| Shadow-box depth | `26vmin` | Opening plane to artwork plane |
+| Shadow-box depth | `26vmin` | Opening plane to back plane |
 
 Eased `power3.out`, because apparent size under perspective is `P / (P − z)` —
 a linear `z` crawls then explodes. Every length is `vmin` and the push is a
@@ -75,73 +75,98 @@ function-based GSAP value re-read on `invalidateOnRefresh`, so the composition
 is identical at any window size.
 
 Late in the push the wall cuts to obsidian (fast, at ~50% through, so it never
-passes through half-lit grey), the frame and mat fade, and the arrival lands:
-`GUNG FEBRIAN` at `clamp(4.2rem, 17.5vw, 17rem)`, the statement under it, and a
-handoff cue reading *Featured projects*.
+passes through half-lit grey), then the frame and cavity faces fade. The next
+room is the standalone Clawdelius holding; there is no identity title card
+between them.
 
 **The camera does not drift sideways.** An earlier pass added lateral drift to
-make the parallax obvious; it threw the specimen off-centre and read as unsteady.
-See `DECISIONS.md`. The depth reads from the mat walls sweeping outward on their
+make the parallax obvious; it threw the aperture off-centre and read as unsteady.
+See `DECISIONS.md`. The depth reads from the cavity faces sweeping outward on their
 own.
 
 ### Fallbacks
 
-Below `900px` and under `prefers-reduced-motion`, the scene flattens to a static
-stacked layout via the shared `FLAT_STAGE` / `FLAT_ROOM` / `FLAT_CHILD` /
-`FLAT_BOX` / `FLAT_REVEALED` class constants — perspective off, obsidian
-background, everything visible immediately.
+Below `900px` and under `prefers-reduced-motion`, the scene flattens via the
+shared fallback classes — perspective off, obsidian background, gilt frame and
+opening visible immediately.
 
 ### Assets
 
-`public/images/artifacts/ionic-elevation-study-v2.png` — real, and the only real
-specimen in the building. Scaled `1.38` past its own internal margin so the zoom
-does not land on blank paper.
+`public/images/Frame/Frame1.png` supplies the gilt entrance frame. The Ionic
+study remains on disk but is unused.
 
 ---
 
-## Chapter 02 — the hall — `ExhibitColonnade.tsx`
+## Chapter 02 — the masterpiece — `ClawdeliusMaximoules.tsx`
 
 ### What is on screen
 
-A marble hall with exhibits standing on plinths down its length, walked as a
-carousel. Each work is in the **same gilt frame** the archive wall and the
-exhibit room use, so a piece looks like the same object wherever you meet it. Source data is `featuredExperiments` in `lib/portfolio-content.ts`
-(Sea Turtle Photo-ID, Botcil / Buddy, and others).
+Clawdelius Maximoules hangs alone on obsidian beside its catalog plate. It stays
+a standalone room immediately after the entrance.
 
 ### What moves
 
-Each plinth is placed with a real `translate3d`, so neighbours are genuinely
-further away rather than merely scaled:
+The room overlaps the entrance by one viewport and sits behind its final
+obsidian stage. At the end of the portal push, that stage fades away instead of
+scrolling a section edge upward, so Clawdelius already fills the viewport. A
+time-based timeline then reveals the lamp from opacity `0 → 1`; after that
+finishes, the centered framed work fades and brightens from
+`brightness(0.22) saturate(0.55)` to full light while centered. A second,
+scrubbed timeline then moves the painting left into its catalog position and
+reveals the plate on the right. A tiny bottom-center scroll cue appears only
+after lighting finishes, can advance the view when clicked, and fades over the
+first moment of the catalog scroll. Reduced motion and compact layouts show the
+finished composition immediately without the cue.
+
+---
+
+## Chapter 03 — the hall — `ExhibitColonnade.tsx`
+
+### What is on screen
+
+A dark gallery wall behind a fixed, shadowed portico. Every project hangs at a
+fixed position on the same picture rail in the **same gilt landscape frame**
+used by the archive. Each bay has a bronze label and three light layers: beam,
+wall wash, and hot spot. Source data is `featuredExperiments` in
+`lib/portfolio-content.ts` (Sea Turtle Photo-ID, Botcil / Buddy, and others).
+
+The foreground portico uses two `ionic-column-PLACEHOLDER.svg` plates and one
+`cornice-PLACEHOLDER.svg`. There is no marble wall, floor, guardian, or plinth.
+
+### What moves
+
+The works never move relative to one another. One tween translates the entire
+hang by one bay; the foreground portico stays fixed, so the relationship reads
+as walking along a wall rather than rearranging cards:
 
 | Constant | Value | Meaning |
 |---|---:|---|
-| `STEP_X` | `33` (vmin) | Lateral spacing per position |
-| `STEP_Z` | `27` (vmin) | Depth per position |
-| `TURN` | `15` (deg) | Rotation toward the centre per position |
+| `BAY` | `72` (vmin) | Distance the room travels per selection |
+| `WORK` | `56` (vmin) | Shared width of every framed work |
 
-Opacity falls off with distance; past `2.5` steps a plinth is hidden entirely.
-Movement is `power3.out` at `0.9s` with `overwrite: "auto"`, and `0s` under
-reduced motion.
+Movement is `power2.out` at `0.52s` with `overwrite: "auto"`, and `0s` under
+reduced motion. The active bay resolves to
+`brightness(1.05) saturate(1.05)` with all three lights visible; inactive bays
+settle at `brightness(0.5) saturate(0.35)` with their lights off.
 
-Five parallax layers scrub behind it, ordered by depth — wall, guardian,
-colonnade, floor — each moving at its own rate. **Depth reads because near
-layers sweep faster than far ones**, which is why the plinths turn toward the
-centre instead of only shrinking.
+On entry the columns reveal from their bases, the entablature and ceiling
+settle, then the rail and hang appear. During scroll the room and portico drift
+slightly at different rates. The portico remains the stable foreground layer
+during bay navigation.
 
 ### Interaction
 
 Arrow keys, drag, click-to-focus, and prev/next controls all advance it. An
 `aria-live` counter announces position. Nothing advances on its own.
 
-### Assets — mostly placeholder
+### Assets
 
 | Element | Status |
 |---|---|
-| `marble-wall-PLACEHOLDER.svg` | Procedural SVG, fractal veining |
-| `marble-floor-PLACEHOLDER.svg` | Procedural SVG, slab joints converging on the vanishing point |
-| Plinths | Stacked boxes — cap, fluted shaft, base, contact shadow, lit left to right |
-| Exhibit images | Real project screenshots, in the gilt frame, not museum-treated |
-| `marble-maker-bust-v1.png` | Real, but composited with `mix-blend-multiply` — works on stone, fails on dark surfaces |
+| `ionic-column-PLACEHOLDER.svg` | Two procedural foreground columns |
+| `cornice-PLACEHOLDER.svg` | Procedural entablature spanning the viewport |
+| Exhibit images | Real project screenshots in `FrameHorizontal.png`, not museum-treated |
+| `plaque-PLACEHOLDER.svg` | Stretchable bronze plate beneath each work |
 
 ---
 

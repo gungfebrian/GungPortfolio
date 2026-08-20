@@ -819,3 +819,38 @@ pkill -f "next dev"; rm -rf .next; npm run dev
 ```
 
 This has cost time in three separate sessions. Build last, or accept the restart.
+
+### The first holding replaces the identity landing — 2026-08-20
+
+Owner's call: the `GUNG FEBRIAN` arrival card is gone. The entrance now pushes
+through its frame directly into a standalone Clawdelius Maximoules room, which
+moved ahead of the hall. It is neither embedded into `IntroPortal` nor repeated
+later. This supersedes **“The arrival names the person, not the concept.”**
+
+The entrance itself is now an aperture rather than a specimen: the Ionic image
+was removed from the render. The owner restored the existing gilt `Frame1.png`
+around the opening on 2026-08-21. Its back plane and all four cavity faces share
+one uninterrupted `archive-obsidian` colour.
+
+### Light first, catalog layout on scroll — 2026-08-20
+
+The centred-to-left arrival read as a swipe after the relic became the first
+room beyond the entrance. The room now shares the entrance's final obsidian
+ground and begins empty. The room overlaps the entrance by `100svh`; at the end
+of the camera push the entrance stage fades out, revealing Clawdelius already
+at the viewport top instead of letting a section boundary rise from the bottom.
+The arrival trigger uses `top 1px` so ScrollSmoother's sub-pixel settling still
+crosses it without another wheel input. A
+time-based arrival reveals the lamp from `0 → 1`, then fades and brightens the
+painting at the center. After that arrival, a subtle
+bottom-center scroll cue appears; a scrubbed catalog composition then moves the
+painting left and reveals the plaque on the right. Lighting does not depend on
+scroll; layout does.
+
+One timeline owns both filter and lamp opacity. A first attempt split the light
+across a pre-entry ScrollTrigger and the pinned timeline; the completed first
+trigger kept writing its midpoint value and prevented the second from ever
+reaching full brightness. Measured after the fix at 1200×750: frame x remained
+`283.35px` throughout. This supersedes the hall-to-relic cross-dissolve and
+centred-frame arrival, because the hall now follows the relic instead of
+preceding it.

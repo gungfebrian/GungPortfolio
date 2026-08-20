@@ -5,13 +5,21 @@ import { IntroPortal } from "@/components/portfolio/IntroPortal";
 import { MuseumChrome } from "@/components/portfolio/MuseumChrome";
 import { SelectedSystemsChapter } from "@/components/portfolio/SelectedSystemsChapter";
 import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
+import { HOMEPAGE_ROOM_ORDER } from "@/lib/portfolio-content";
+
+const HOMEPAGE_ROOMS = {
+	entrance: IntroPortal,
+	relic: ClawdeliusMaximoules,
+	"featured-exhibit": SelectedSystemsChapter,
+	"archive-gateway": ArchiveGateway,
+} as const;
 
 /*
  * The building, in the order you walk it.
  *
- *   01  the entrance    through the painting, onto the name
- *   02  the hall        the featured works, lit one at a time
- *   03  the relic       Clawdelius Maximoules, alone and roped off
+ *   01  the entrance    through the black-framed blue aperture
+ *   02  the relic       Clawdelius Maximoules, alone and roped off
+ *   03  the hall        the featured works, lit one at a time
  *   04  the door        out into the archive
  *
  * The door used to sit inside Chapter 02, which offered the exit two rooms
@@ -35,11 +43,11 @@ export default function Home() {
 			<MuseumChrome />
 			<ChapterHold />
 			<SmoothScroll>
-				<main className="portfolio-shell home-shell">
-					<IntroPortal />
-					<SelectedSystemsChapter />
-					<ClawdeliusMaximoules />
-					<ArchiveGateway />
+				<main className="portfolio-shell home-shell !bg-archive-obsidian">
+					{HOMEPAGE_ROOM_ORDER.map((roomId) => {
+						const Room = HOMEPAGE_ROOMS[roomId];
+						return <Room key={roomId} />;
+					})}
 				</main>
 			</SmoothScroll>
 		</>

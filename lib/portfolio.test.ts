@@ -5,12 +5,12 @@ import {
 	cycleIndex,
 	getCenteredScrollLeft,
 	getIntroMotionProfile,
+	getRelicRevealProfile,
 	matchesProjectQuery,
 } from "./portfolio.ts";
 import {
-	ARCHIVE_HERO_CONTENT,
-	HOMEPAGE_CHAPTERS,
 	HOMEPAGE_FEATURED_EXHIBIT,
+	HOMEPAGE_ROOM_ORDER,
 	OPERATING_SYSTEM_STEPS,
 	featuredExperiments,
 } from "./portfolio-content.ts";
@@ -50,14 +50,37 @@ test("getIntroMotionProfile keeps mobile motion gentle and desktop motion immers
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: false }), "immersive");
 });
 
-test("archive hero content uses the approved museum identity", () => {
-	assert.equal(ARCHIVE_HERO_CONTENT.collection, "ARCHIVE OF APPLIED INTELLIGENCE");
-	assert.equal(ARCHIVE_HERO_CONTENT.artifactId, "GF–A01");
-	assert.equal(
-		ARCHIVE_HERO_CONTENT.assetPath,
-		"/images/artifacts/ionic-elevation-study-v2.png",
+test("Clawdelius lights in the center, then scrolls into its catalog position", () => {
+	const profile = getRelicRevealProfile();
+	assert.equal(profile.mode, "autoplay-light-then-scroll-layout");
+	assert.equal(profile.arrivalTrigger, "top 1px");
+	assert.deepEqual(profile.framePosition, ["center", "catalog-left"]);
+});
+
+test("Clawdelius starts blank, then reveals its lamp before the painting", () => {
+	const profile = getRelicRevealProfile();
+	assert.deepEqual(profile.frameOpacity, [0, 1]);
+	assert.deepEqual(profile.copyOpacity, [0, 1]);
+	assert.deepEqual(profile.frameFilter, [
+		"brightness(0.22) saturate(0.55)",
+		"brightness(1) saturate(1)",
+	]);
+	assert.deepEqual(profile.lampOpacity, [0, 1]);
+	assert.equal(profile.lampDuration, 0.8);
+	assert.equal(profile.paintingStart, 0.82);
+	assert.equal(profile.paintingDuration, 0.9);
+	assert.ok(profile.paintingStart >= profile.lampDuration);
+	assert.equal(profile.scrollCueStart, 1.78);
+	assert.ok(
+		profile.scrollCueStart >= profile.paintingStart + profile.paintingDuration,
 	);
-	assert.match(ARCHIVE_HERO_CONTENT.alt, /pencil-and-ink Ionic column elevation/i);
+});
+
+test("Clawdelius reveals the catalog copy during the scroll layout", () => {
+	const profile = getRelicRevealProfile();
+	assert.equal(profile.plateStart, 0.35);
+	assert.equal(profile.lineStart, 0.45);
+	assert.ok(profile.lineStart >= profile.plateStart);
 });
 
 test("homepage curates one featured exhibit without duplicating project data", () => {
@@ -66,15 +89,13 @@ test("homepage curates one featured exhibit without duplicating project data", (
 	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.href, "/projects/sea-turtle-photo-id");
 });
 
-test("homepage chapter navigation targets the approved three chapters", () => {
-	assert.deepEqual(
-		HOMEPAGE_CHAPTERS.map(({ id, href }) => [id, href]),
-		[
-			["01", "#entrance"],
-			["02", "#featured-exhibit"],
-			["03", "#operating-system"],
-		],
-	);
+test("homepage hands the entrance directly to the standalone relic room", () => {
+	assert.deepEqual(HOMEPAGE_ROOM_ORDER, [
+		"entrance",
+		"relic",
+		"featured-exhibit",
+		"archive-gateway",
+	]);
 });
 
 test("operating system follows the approved engineering loop", () => {

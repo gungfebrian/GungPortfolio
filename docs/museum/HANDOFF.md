@@ -2,9 +2,9 @@
 
 **Overwrite this file each session. Do not append.** It answers one question:
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
-the full session record is in `changelog/17-08-26.md`.
+dated session records live in `changelog/`.
 
-Last updated: 2026-08-18.
+Last updated: 2026-08-21.
 
 ---
 
@@ -12,9 +12,9 @@ Last updated: 2026-08-18.
 
 | # | Room | Ground | Component |
 |---|---|---|---|
-| 01 | The entrance — camera pushes through a framed painting onto the name | bone → obsidian | `IntroPortal` |
-| 02 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
-| 03 | Clawdelius Maximoules — the museum's one masterpiece | obsidian | `ClawdeliusMaximoules` |
+| 01 | The entrance — camera pushes through a gilt-framed blue aperture | bone → obsidian | `IntroPortal` |
+| 02 | Clawdelius Maximoules — centered light reveal, then scrolls left beside its plaque | obsidian | `ClawdeliusMaximoules` |
+| 03 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
 | 04 | The door — out into the archive | bone | `ArchiveGateway` |
 
 Then `/projects` (the archive wall), `/projects/[slug]` (the showcase), and
@@ -31,20 +31,25 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 18/18 pass
+npm test          # 20/20 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
 
-Browser-verified at 1440×900: 0 console errors on every route. Key motion
-confirmed by measurement, not by eye —
+Browser-verified at 1200×750 desktop and 390×844 mobile with 0 console errors.
+This session's motion was confirmed by measurement, not by eye —
 
-- Hall slides one bay (−414px) while the portico holds at 0.
-- Hall→relic cross-dissolve sums to 1.00 at every sampled point.
-- Relic arrival: `frameX 257 → 0`, `offCentreBy: 0` when centred.
-- Columns overlap the entablature stone by 4px.
-- Examination FLIP starts at exactly the clicked frame's width.
-- Door pushes z 126 → 433 and lands on `/projects`.
+- At the portal handoff, the entrance is fully transparent and the relic room
+  sits at the viewport top; the centered frame's midpoint is `600px` at
+  1200×750, with lamp and painting visible while plaque remains hidden.
+- Relic starts lighting as soon as it enters from the portal: empty room → lamp
+  → centered painting → subtle scroll cue. The next downward scroll moves the
+  painting left and reveals its plaque on the right.
+- After the cue/downward scroll, the frame reaches `x: 283.35px`, the plaque is
+  visible, and the cue is hidden.
+- The compact entrance opening measures smaller than and centred within its
+  frame. Its recess is one continuous obsidian colour inside the existing gilt
+  `Frame1.png`; the earlier striped cavity is gone.
 
 > `npm run build` kills a running dev server — they share `.next`.
 > Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
@@ -66,8 +71,8 @@ confirmed by measurement, not by eye —
 - **`app/globals.css` still holds dead CSS** from the pre-museum design.
 - **`/api/incr` 500s locally** — Upstash env vars are unset. Pre-existing; the
   page catches it and shows 0 views.
-- `bg1.png`, the marble wall/floor plates, and two portrait frames are currently
-  unused. See `ASSET_INVENTORY.md`.
+- `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
+  are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
 
 ## Next checkpoint
 
@@ -84,5 +89,5 @@ confirmed by measurement, not by eye —
 ## Paste into a new terminal agent
 
 ```text
-Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes the camera through a framed painting onto the name, the hall hangs works on a wall that slides behind a fixed portico, Clawdelius Maximoules is the one masterpiece, and the door leads out to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — a great many obvious ideas have already been tried and reversed, and two silent-failure traps are recorded there (gsap.matchMedia with a non-matching condition, and useGSAP selector scope). Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
+Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes through a gilt-framed blue aperture directly into the standalone Clawdelius room on one continuous obsidian ground; a time-based arrival reveals its lamp and centered painting, then scroll moves the painting left and reveals its plaque. The hall follows, then the door leads to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — obvious ideas have already been tried and reversed, and silent-failure traps are recorded there. Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
 ```

@@ -19,45 +19,46 @@ room around them, and with the confidence not to explain itself in the first
 five seconds. A museum does not greet you with a banner reading *Welcome to the
 Museum*. It gives you a room and trusts you.
 
-That trust is the whole idea. **The site withholds.** It opens without a name, a
-job title, or a menu. It makes you walk in before it tells you whose building
-this is. Every design argument on this project eventually comes back to the same
+That trust is the whole idea. **The site withholds.** It opens without a job
+title or introductory claim. It makes you walk in before it gives you a catalog
+label. Every design argument on this project eventually comes back to the same
 question: *does this respect the visitor enough to stay quiet?*
 
 ## 2. The visit
 
 Written as a visitor experiences it, not as it is built.
 
-**You arrive facing a wall.** Cool white, evenly lit, and hanging on it a single
-framed drawing — an architectural elevation, pencil and ink. Nothing tells you
-whose site this is. There is no navigation, no headline, no scroll indicator
-begging you downward. Just a room with one object in it, and the mild social
-pressure of a gallery: you look at the picture, because it is the only thing
+**You arrive facing a wall.** Cool white, evenly lit, and cut by a single black
+frame around a blue-black recess. There is no headline or scroll indicator
+begging you downward. Just a room with one opening in it, and the mild social
+pressure of a gallery: you look through the frame, because it is the only thing
 there.
 
-**Then the painting starts getting bigger.** Not sliding, not fading — growing,
-the way a picture grows when you walk toward it. The frame's moulding drifts
-past the edges of your vision. The mat walls sweep outward. For a moment the
+**Then the opening starts getting bigger.** Not sliding, not fading — growing,
+the way an aperture grows when you walk toward it. The frame's moulding drifts
+past the edges of your vision. The cavity faces sweep outward. For a moment the
 opening is larger than the screen and you understand what is happening: *you are
-not looking at the painting, you are going through it.* The painting is a door.
+not looking at an image, you are going through an opening.* The frame is a
+threshold.
 
-**You come out in the dark.** The white wall is gone. On a deep obsidian field,
-at wall-text scale, is the only name the site has bothered to give you:
-**GUNG FEBRIAN**. This is the arrival, and it is the first moment the site
-speaks. It lands harder than a header ever could, because you had to travel to
-get it.
+**You come out in the dark.** The white wall is gone and the same blue-black
+ground continues without a new backdrop. The room is empty at first. As you
+continue, its lamp appears; only after the light is established does Clawdelius
+Maximoules resolve beneath it in the center. On the next scroll the painting
+moves left and its catalog plate appears on the right. The first thing the
+building gives you is a holding, not an introduction.
 
-**You walk into the collection.** A marble hall, lit from above. A stone
-guardian stands off to one side. Exhibits stand on plinths down the length of
-the hall, and you move along them one at a time — the one you're facing is
-whole, at full scale; the ones beside it are genuinely further away, turned
-toward you, smaller, dimmer. It behaves like walking a gallery, not like
-flicking a carousel. Nothing advances on its own. You decide when to move.
+**You walk into the collection.** A dark hall, lit from above. Works hang at
+fixed intervals along one wall while a shadowed portico stands between you and
+them. You move one bay at a time: the wall travels behind the columns, while
+every framed work keeps its place and scale. It behaves like walking a gallery,
+not like rearranging a carousel. Nothing advances on its own. You decide when
+to move.
 
 **At the end of the hall there is a door**, cut back into the wall with real
 depth, daylight past it. Walking through it is not a page transition — the door
 passes you, the light beyond fills everything, and you open your eyes in the
-archive. You came in through a painting and you leave through a door.
+archive. You came in through a framed aperture and you leave through a door.
 
 **And there is a room about how the machine thinks** — Perceive, Decide,
 Control, Iterate — where each stage arrives out of the depth, faces you, and
@@ -68,7 +69,7 @@ passes on. The engineering loop as a procession rather than four cards.
 These are in-fiction laws. They are not style preferences, and breaking one
 breaks the illusion for the whole visit.
 
-1. **The painting is a door.** Depth is never faked with layers tuned to look
+1. **The frame is a threshold.** Depth is never faked with layers tuned to look
    deep. There is a real camera, in a real perspective scene, travelling a real
    distance. If depth is decorative, cut it.
 2. **You never see a menu on the wall.** Galleries do not hang navigation next
@@ -92,7 +93,8 @@ Rooms have emotional jobs, not just content.
 
 | Room | Its job | It has failed when |
 |---|---|---|
-| **The entrance** | Disorientation resolving into arrival. Withhold, then land the name hard. | It explains itself. A visitor who reads a job title before travelling has been robbed of the trip. |
+| **The entrance** | Disorientation resolving into arrival. Withhold, then pass through the dark aperture. | It explains itself. A visitor who reads a job title before travelling has been robbed of the trip. |
+| **The masterpiece** | Establish the collection through one fully catalogued work, revealed by light. | The work slides into place or shares attention with another subject. |
 | **The hall** | The collection, one piece at a time, at full scale. Breadth without a grid. | It becomes a list. Six things visible at once is a portfolio, not a gallery. |
 | **The doorway** | The promise that there is more, and more depth to it. | It reads as a button. A "View all projects" link on an empty field is a caption, not an exit. |
 | **The operating system** | How the machine thinks. The one room that argues rather than shows. | It turns into four bullet points wearing a serif. |
@@ -125,22 +127,17 @@ change can be perfectly on-palette and still destroy the idea.
 Honest gaps in the concept as built. These are not bugs — they are places where
 the idea is not finished.
 
-- **The door is in the wrong place.** The exit to `/projects` currently sits
-  *between* the hall and the operating-system room, so the visitor is offered a
-  way out one room before the tour ends. Structurally, the door should be last —
-  you should not be shown the exit halfway through the building. Moving it is a
-  concept fix, not a code fix, and needs the owner's call.
 - **The museum now stops one level deeper.** `/projects` became the archive room
   on 2026-08-17, so the door leads somewhere that belongs. But
   `/projects/[slug]` and `/contact` still use the previous visual language —
   so the cut moved rather than closed. A visitor who examines a work and then
   opens its full record leaves the building at that point.
-- **Only one room has a real subject.** The entrance has its Ionic elevation
-  drawing. The hall's marble, plinths, and exhibit imagery are stand-ins. A
-  museum with one real object and several boxes is a museum under construction —
-  which is honest, but not finished. See `ASSET_INVENTORY.md`.
-- **What is the visitor's reward for reaching the end?** The operating-system
-  room currently ends the sequence. A museum usually ends somewhere — a last
-  room, a signature, a way to say something to the curator. Chapter 04
+- **The entrance is now intentionally empty.** Its framed aperture is
+  architecture rather than an exhibit. Clawdelius is real, while several hall
+  surfaces and works remain stand-ins. The building is still under construction;
+  see `ASSET_INVENTORY.md`.
+- **What is the visitor's reward for reaching the end?** The door currently ends
+  the sequence. A museum usually ends somewhere — a last room, a signature, a
+  way to say something to the curator. Chapter 04
   (experiments) and Chapter 05 (contact) are sketched in `ROADMAP.md` but
   unapproved.

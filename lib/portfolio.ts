@@ -18,6 +18,27 @@ export function getIntroMotionProfile({
 	return compact ? ("gentle" as const) : ("immersive" as const);
 }
 
+export function getRelicRevealProfile() {
+	return {
+		mode: "autoplay-light-then-scroll-layout" as const,
+		arrivalTrigger: "top 1px" as const,
+		framePosition: ["center", "catalog-left"] as const,
+		frameOpacity: [0, 1] as const,
+		copyOpacity: [0, 1] as const,
+		frameFilter: [
+			"brightness(0.22) saturate(0.55)",
+			"brightness(1) saturate(1)",
+		] as const,
+		lampOpacity: [0, 1] as const,
+		lampDuration: 0.8,
+		paintingStart: 0.82,
+		paintingDuration: 0.9,
+		scrollCueStart: 1.78,
+		plateStart: 0.35,
+		lineStart: 0.45,
+	};
+}
+
 export function cycleIndex(current: number, delta: number, length: number) {
 	if (length <= 0) return 0;
 	return (current + delta + length) % length;
