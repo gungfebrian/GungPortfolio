@@ -12,8 +12,10 @@ node_modules/
 out/
 build/
 dist/
+.open-next/
 coverage/
 .turbo/
+output/
 
 # =====================================
 # Environment & Secrets (CRITICAL)
@@ -67,3 +69,15 @@ next-env.d.ts
 # Contentlayer
 # =====================================
 .contentlayer
+
+# Local visual QA captures
+.codex-*.png
+
+# Agent implementation worktrees
+.worktrees/
+
+
+
+# Agent browser-test output and screenshots
+.playwright-mcp/
+CODEX SS/

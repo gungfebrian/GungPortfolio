@@ -1,0 +1,93 @@
+# Handoff — current state
+
+**Overwrite this file each session. Do not append.** It answers one question:
+*if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
+dated session records live in `changelog/`.
+
+Last updated: 2026-08-21.
+
+---
+
+## The building, in the order you walk it
+
+| # | Room | Ground | Component |
+|---|---|---|---|
+| 01 | The entrance — camera pushes through a gilt-framed blue aperture | bone → obsidian | `IntroPortal` |
+| 02 | Clawdelius Maximoules — centered light reveal, then scrolls left beside its plaque | obsidian | `ClawdeliusMaximoules` |
+| 03 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
+| 04 | The door — out into the archive | bone | `ArchiveGateway` |
+
+Then `/projects` (the archive wall), `/projects/[slug]` (the showcase), and
+`/contact` (the accession desk). All three are obsidian: they are one vault
+rather than three rooms.
+
+**Two rooms are built and deliberately not rendered**, both tagged `#unactive`
+in their own files with restore instructions:
+
+- `OperatingSystemChapter` — the signal-to-evidence corridor of Greek gates.
+- `CuratorsNote` — the "who built these" portrait room, whose place the relic
+  currently holds. Its copy is still a draft, not the owner's voice.
+
+## Verification — last run on this tree
+
+```bash
+npm test          # 20/20 pass
+npx tsc --noEmit  # clean
+npm run build     # succeeds, all routes prerendered
+```
+
+Browser-verified at 1200×750 desktop and 390×844 mobile with 0 console errors.
+This session's motion was confirmed by measurement, not by eye —
+
+- At the portal handoff, the entrance is fully transparent and the relic room
+  sits at the viewport top; the centered frame's midpoint is `600px` at
+  1200×750, with lamp and painting visible while plaque remains hidden.
+- Relic starts lighting as soon as it enters from the portal: empty room → lamp
+  → centered painting → subtle scroll cue. The next downward scroll moves the
+  painting left and reveals its plaque on the right.
+- After the cue/downward scroll, the frame reaches `x: 283.35px`, the plaque is
+  visible, and the cue is hidden.
+- The compact entrance opening measures smaller than and centred within its
+  frame. Its recess is one continuous obsidian colour inside the existing gilt
+  `Frame1.png`; the earlier striped cavity is gone.
+
+> `npm run build` kills a running dev server — they share `.next`.
+> Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
+
+## Known problems still open
+
+- **Full-screen chapters is unfinished.** `ChapterHold` pins each room for its
+  turn, which is the first working answer, but snapping was attempted and backed
+  out. See `DECISIONS.md` for the three routes worth trying next.
+- **No GitHub or live links on exhibits.** Only 3 of 12 projects carry
+  `repository:` or `url:` in their MDX frontmatter, and those are placeholders
+  (`your-username/repo-name`, an empty value, and someone else's repo). The
+  exhibit page renders a References list whenever the fields exist — there is
+  simply nothing to render.
+- **`content/projects/embbed.mdx` has `//image:` instead of `image:`** — a
+  two-character typo hiding `sentinel.jpg` and the source of the standing build
+  warning. Content is the owner's, so it was left alone.
+- **Three works have no photograph** — SignLens, Hydra, Sentinel Avoider.
+- **`app/globals.css` still holds dead CSS** from the pre-museum design.
+- **`/api/incr` 500s locally** — Upstash env vars are unset. Pre-existing; the
+  page catches it and shows 0 views.
+- `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
+  are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
+
+## Next checkpoint
+
+1. Finish full-screen chapters — pin-based, per `DECISIONS.md`.
+2. Add `repository:` and `url:` to project frontmatter so exhibits carry links.
+3. Rewrite the curator's copy in the owner's own voice, then decide whether that
+   room returns alongside the relic or instead of it.
+4. Audit dead CSS in `app/globals.css`, per-route.
+5. **Nothing is committed.** The whole museum is in the working tree on
+   `UpdateV2`.
+
+---
+
+## Paste into a new terminal agent
+
+```text
+Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes through a gilt-framed blue aperture directly into the standalone Clawdelius room on one continuous obsidian ground; a time-based arrival reveals its lamp and centered painting, then scroll moves the painting left and reveals its plaque. The hall follows, then the door leads to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — obvious ideas have already been tried and reversed, and silent-failure traps are recorded there. Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
+```

@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {
+	accessionNumber,
+	buildAccessionMap,
+	catalogYear,
+	materials,
+	primaryDiscipline,
+	sortByAccession,
+} from "./archive.ts";
+
+const collection = [
+	{ slug: "newer", title: "Newer", date: "2026-07-08", tags: ["Robotics", "ESP32", "Featured"] },
+	{ slug: "oldest", title: "Oldest", date: "2025-03-11", tags: ["IoT"] },
+	{ slug: "middle", title: "Middle", date: "2025-11-01", tags: ["Computer Vision", "Python"] },
+	{ slug: "undated", title: "Undated", tags: ["Flutter"] },
+];
+
+test("sortByAccession orders oldest first so numbers never shift", () => {
+	assert.deepEqual(
+		sortByAccession(collection).map((project) => project.slug),
+		["oldest", "middle", "newer", "undated"],
+	);
+});
+
+test("accessionNumber encodes the real year and catalog position", () => {
+	assert.equal(accessionNumber(collection[1], 0), "GF·2025·01");
+	assert.equal(accessionNumber(collection[0], 9), "GF·2026·10");
+});
+
+test("accessionNumber refuses to guess a year it does not have", () => {
+	assert.equal(accessionNumber(collection[3], 3), "GF······04");
+});
+
+test("buildAccessionMap assigns one stable number per slug", () => {
+	const map = buildAccessionMap(collection);
+	assert.equal(map.get("oldest"), "GF·2025·01");
+	assert.equal(map.get("middle"), "GF·2025·02");
+	assert.equal(map.get("newer"), "GF·2026·03");
+	assert.equal(map.size, 4);
+});
+
+test("primaryDiscipline picks one discipline rather than listing every tag", () => {
+	assert.equal(primaryDiscipline(collection[2]), "Computer Vision");
+	assert.equal(primaryDiscipline(collection[0]), "Robotics");
+	assert.equal(primaryDiscipline(collection[1]), "Embedded Systems");
+});
+
+test("primaryDiscipline falls back to platform, then to a truthful default", () => {
+	assert.equal(primaryDiscipline({ slug: "x", title: "X", platform: "Mobile Application" }), "Mobile Application");
+	assert.equal(primaryDiscipline({ slug: "x", title: "X" }), "Experiment");
+});
+
+test("materials drops the curatorial Featured flag", () => {
+	assert.deepEqual(materials(collection[0]), ["Robotics", "ESP32"]);
+});
+
+test("catalogYear reports Undated instead of inventing a date", () => {
+	assert.equal(catalogYear(collection[0]), "2026");
+	assert.equal(catalogYear(collection[3]), "Undated");
+});

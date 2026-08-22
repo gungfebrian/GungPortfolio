@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER — stands in for a work whose artwork has not been photographed.
+
+  Deliberately not a broken-image icon or a grey box: a museum that has not
+  photographed an object still prints a card for it, with registration marks and
+  the object's absence stated plainly.
+
+  Sized 1138x728 — the aspect of the gilt frame's opening (see
+  lib/museum-frames.ts) — so it fills the frame instead of letterboxing inside
+  it. If the frame plate ever changes, re-cut this to match.
+
+  ROUGH. Replace per-project with real museum-treated documentation photography.
+  Tracked in docs/museum/ASSET_INVENTORY.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 728" width="1138" height="728" role="img" aria-label="Work not yet photographed">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#E4DCCB"/>
+      <stop offset="55%" stop-color="#DAD1BE"/>
+      <stop offset="100%" stop-color="#C7BDA7"/>
+    </linearGradient>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1138" height="728" fill="url(#plate)"/>
+  <rect width="1138" height="728" filter="url(#tooth)" opacity="0.6"/>
+
+  <!-- Registration marks: the frame the object would have been squared against. -->
+  <g stroke="#5F5E57" stroke-width="2" fill="none" opacity="0.85">
+    <path d="M74 74 H164 M74 74 V164"/>
+    <path d="M1064 74 H974 M1064 74 V164"/>
+    <path d="M74 654 H164 M74 654 V564"/>
+    <path d="M1064 654 H974 M1064 654 V564"/>
+  </g>
+
+  <!-- Centre cross, at the point the object would have been centred on. -->
+  <g stroke="#5F5E57" stroke-width="2" opacity="0.5">
+    <path d="M569 268 V330"/>
+    <path d="M538 299 H600"/>
+    <circle cx="569" cy="299" r="46" fill="none"/>
+  </g>
+
+  <text x="569" y="432" text-anchor="middle" fill="#3F3E38"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="34" letter-spacing="9">NOT YET PHOTOGRAPHED</text>
+  <text x="569" y="480" text-anchor="middle" fill="#5F5E57" opacity="0.8"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="22" letter-spacing="6">PLACEHOLDER PLATE</text>
+
+  <!-- Measured edge scale: a real 100-unit rule across the plate. -->
+  <g stroke="#5F5E57" stroke-width="2" opacity="0.45">
+    <path d="M74 596 H1064"/>
+    <path d="M74 586 V606 M239 590 V602 M404 590 V602 M569 580 V612 M734 590 V602 M899 590 V602 M1064 586 V606"/>
+  </g>
+</svg>

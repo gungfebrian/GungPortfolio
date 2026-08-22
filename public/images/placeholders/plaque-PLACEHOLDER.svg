@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER — rough brass museum wall plaque, the plate the catalog label is
+  engraved on.
+
+  Built to be STRETCHED: it is used with preserveAspectRatio="none" because the
+  label's height depends on how much text a work carries. Everything here is
+  therefore a vertical gradient or a straight edge — no circles, no corner
+  ornament — so stretching it distorts nothing. The screw heads are drawn in the
+  component at a fixed size for the same reason.
+
+  ROUGH. Replace with a photographed or rendered brass plate.
+  Tracked in docs/museum/ASSET_INVENTORY.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" preserveAspectRatio="none" role="presentation">
+  <defs>
+    <!-- Patinated bronze, not polished brass. A wall plate is read, so it has
+         to stay dark enough for light engraving to hold contrast against it. -->
+    <linearGradient id="brass" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#2A2513"/>
+      <stop offset="18%" stop-color="#3E361B"/>
+      <stop offset="42%" stop-color="#2C2614"/>
+      <stop offset="70%" stop-color="#382F18"/>
+      <stop offset="100%" stop-color="#1E1A0D"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0%" stop-color="#C6A84E" stop-opacity="0.10"/>
+      <stop offset="34%" stop-color="#C6A84E" stop-opacity="0.02"/>
+      <stop offset="62%" stop-color="#C6A84E" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#C6A84E" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="400" height="260" fill="url(#brass)"/>
+  <rect width="400" height="260" fill="url(#sheen)"/>
+  <rect width="400" height="260" filter="url(#grain)" opacity="0.6"/>
+
+  <!-- Bevel: a lit top and left edge, a shadowed bottom and right. -->
+  <path d="M0 0 H400 V3 H0 Z" fill="#E8E1D2" opacity="0.22"/>
+  <path d="M0 0 V260 H3 V0 Z" fill="#E8E1D2" opacity="0.14"/>
+  <path d="M0 257 H400 V260 H0 Z" fill="#000000" opacity="0.34"/>
+  <path d="M397 0 V260 H400 V0 Z" fill="#000000" opacity="0.26"/>
+
+  <!-- Engraved inner rule, the line a real plate is scored with. -->
+  <rect x="11" y="11" width="378" height="238" fill="none" stroke="#000000" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="12" y="12" width="378" height="238" fill="none" stroke="#E8E1D2" stroke-opacity="0.12" stroke-width="1"/>
+</svg>
