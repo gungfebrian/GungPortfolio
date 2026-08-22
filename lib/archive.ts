@@ -34,9 +34,10 @@ const DISCIPLINES: readonly { name: string; tags: readonly string[] }[] = [
  */
 export function sortByAccession<T extends CatalogProject>(projects: readonly T[]): T[] {
 	return [...projects].sort((a, b) => {
-		const timeA = a.date ? new Date(a.date).getTime() : Number.POSITIVE_INFINITY;
-		const timeB = b.date ? new Date(b.date).getTime() : Number.POSITIVE_INFINITY;
-		if (Number.isNaN(timeA) || Number.isNaN(timeB)) return 0;
+		const parsedTimeA = a.date ? new Date(a.date).getTime() : Number.NaN;
+		const parsedTimeB = b.date ? new Date(b.date).getTime() : Number.NaN;
+		const timeA = Number.isNaN(parsedTimeA) ? Number.POSITIVE_INFINITY : parsedTimeA;
+		const timeB = Number.isNaN(parsedTimeB) ? Number.POSITIVE_INFINITY : parsedTimeB;
 		if (timeA !== timeB) return timeA - timeB;
 		return a.slug.localeCompare(b.slug);
 	});

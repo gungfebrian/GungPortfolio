@@ -24,6 +24,19 @@ test("sortByAccession orders oldest first so numbers never shift", () => {
 	);
 });
 
+test("sortByAccession treats invalid dates as undated without blocking valid sorting", () => {
+	const projects = [
+		{ slug: "invalid", title: "Invalid", date: "not-a-date" },
+		{ slug: "newer", title: "Newer", date: "2026-04-02" },
+		{ slug: "older", title: "Older", date: "2024-01-15" },
+	];
+
+	assert.deepEqual(
+		sortByAccession(projects).map((project) => project.slug),
+		["older", "newer", "invalid"],
+	);
+});
+
 test("accessionNumber encodes the real year and catalog position", () => {
 	assert.equal(accessionNumber(collection[1], 0), "GF·2025·01");
 	assert.equal(accessionNumber(collection[0], 9), "GF·2026·10");
