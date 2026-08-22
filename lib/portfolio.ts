@@ -51,7 +51,8 @@ export function getCenteredScrollLeft(
 	maxScroll: number,
 ) {
 	const centered = itemOffset - (containerWidth - itemWidth) / 2;
-	return Math.min(maxScroll, Math.max(0, centered));
+	const upperBound = Math.max(0, maxScroll);
+	return Math.min(upperBound, Math.max(0, centered));
 }
 
 export function matchesProjectQuery(

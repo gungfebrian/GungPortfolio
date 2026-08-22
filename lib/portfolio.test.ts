@@ -32,6 +32,10 @@ test("getCenteredScrollLeft moves only the horizontal rail and clamps its bounds
 	assert.equal(getCenteredScrollLeft(1200, 240, 800, 900), 900);
 });
 
+test("getCenteredScrollLeft never returns a negative offset", () => {
+	assert.equal(getCenteredScrollLeft(120, 240, 800, -20), 0);
+});
+
 test("matchesProjectQuery searches title, description, tags, and year", () => {
 	const project = {
 		title: "Sea Turtle Photo-ID",
