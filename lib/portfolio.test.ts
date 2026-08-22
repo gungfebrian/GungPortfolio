@@ -21,6 +21,11 @@ test("cycleIndex wraps carousel navigation in both directions", () => {
 	assert.equal(cycleIndex(2, 1, 6), 3);
 });
 
+test("cycleIndex wraps jumps larger than the collection", () => {
+	assert.equal(cycleIndex(1, 14, 6), 3);
+	assert.equal(cycleIndex(1, -14, 6), 5);
+});
+
 test("getCenteredScrollLeft moves only the horizontal rail and clamps its bounds", () => {
 	assert.equal(getCenteredScrollLeft(500, 240, 800, 900), 220);
 	assert.equal(getCenteredScrollLeft(20, 240, 800, 900), 0);

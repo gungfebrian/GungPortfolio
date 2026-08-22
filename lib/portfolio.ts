@@ -41,7 +41,7 @@ export function getRelicRevealProfile() {
 
 export function cycleIndex(current: number, delta: number, length: number) {
 	if (length <= 0) return 0;
-	return (current + delta + length) % length;
+	return ((current + delta) % length + length) % length;
 }
 
 export function getCenteredScrollLeft(
