@@ -50,6 +50,17 @@ test("matchesProjectQuery searches title, description, tags, and year", () => {
 	assert.equal(matchesProjectQuery(project, "robotics"), false);
 });
 
+test("matchesProjectQuery matches spaced terms across project metadata", () => {
+	const project = {
+		title: "Sea Turtle Photo-ID",
+		description: "Evidence-driven computer vision for conservation teams.",
+		tags: ["Metric Learning"],
+	};
+
+	assert.equal(matchesProjectQuery(project, "  turtle   metric  "), true);
+	assert.equal(matchesProjectQuery(project, "turtle robotics"), false);
+});
+
 test("getIntroMotionProfile removes pinned motion when reduced motion is requested", () => {
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: true }), "static");
 });

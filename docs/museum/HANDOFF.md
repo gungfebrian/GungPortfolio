@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-08-21.
+Last updated: 2026-08-22.
 
 ---
 
@@ -31,13 +31,17 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 20/20 pass
+npm test          # 24/24 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
 
-Browser-verified at 1200×750 desktop and 390×844 mobile with 0 console errors.
-This session's motion was confirmed by measurement, not by eye —
+Archive utilities now treat invalid dates as undated, wrap carousel jumps of
+any size, clamp scroll offsets to non-negative bounds, and match multi-term
+queries across project metadata despite irregular query spacing.
+
+The prior motion session was browser-verified at 1200×750 desktop and 390×844
+mobile with 0 console errors. Motion was confirmed by measurement, not by eye —
 
 - At the portal handoff, the entrance is fully transparent and the relic room
   sits at the viewport top; the centered frame's midpoint is `600px` at
@@ -81,8 +85,8 @@ This session's motion was confirmed by measurement, not by eye —
 3. Rewrite the curator's copy in the owner's own voice, then decide whether that
    room returns alongside the relic or instead of it.
 4. Audit dead CSS in `app/globals.css`, per-route.
-5. **Nothing is committed.** The whole museum is in the working tree on
-   `UpdateV2`.
+5. `main` is the active branch and is synced to `origin/main`. The local
+   `components/portfolio/Screenshot/` directory remains untracked owner work.
 
 ---
 

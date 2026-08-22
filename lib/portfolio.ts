@@ -59,8 +59,8 @@ export function matchesProjectQuery(
 	project: SearchableProject,
 	query: string,
 ) {
-	const normalized = query.trim().toLowerCase();
-	if (!normalized) return true;
+	const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+	if (terms.length === 0) return true;
 
 	const date = project.date ? new Date(project.date) : null;
 	const searchable = [
@@ -72,5 +72,5 @@ export function matchesProjectQuery(
 		.join(" ")
 		.toLowerCase();
 
-	return searchable.includes(normalized);
+	return terms.every((term) => searchable.includes(term));
 }
