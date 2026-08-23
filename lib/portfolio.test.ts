@@ -61,6 +61,21 @@ test("matchesProjectQuery matches spaced terms across project metadata", () => {
 	assert.equal(matchesProjectQuery(project, "turtle robotics"), false);
 });
 
+test("matchesProjectQuery searches extended catalog metadata", () => {
+	const project = {
+		title: "Botcil Buddy",
+		teaser: "A desk companion for focused work.",
+		platform: "ESP32 and macOS",
+		status: "In Progress",
+		highlights: ["Local wake-word detection"],
+	};
+
+	assert.equal(matchesProjectQuery(project, "companion"), true);
+	assert.equal(matchesProjectQuery(project, "macos"), true);
+	assert.equal(matchesProjectQuery(project, "progress"), true);
+	assert.equal(matchesProjectQuery(project, "wake-word"), true);
+});
+
 test("getIntroMotionProfile removes pinned motion when reduced motion is requested", () => {
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: true }), "static");
 });

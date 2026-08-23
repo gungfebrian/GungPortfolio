@@ -1,8 +1,12 @@
 type SearchableProject = {
 	title: string;
 	description?: string;
+	teaser?: string;
 	tags?: string[];
 	date?: string | Date;
+	status?: string;
+	platform?: string;
+	highlights?: string[];
 };
 
 type IntroMotionPreferences = {
@@ -66,7 +70,11 @@ export function matchesProjectQuery(
 	const searchable = [
 		project.title,
 		project.description ?? "",
+		project.teaser ?? "",
 		...(project.tags ?? []),
+		project.status ?? "",
+		project.platform ?? "",
+		...(project.highlights ?? []),
 		date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "",
 	]
 		.join(" ")

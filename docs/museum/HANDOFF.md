@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-08-22.
+Last updated: 2026-08-23.
 
 ---
 
@@ -31,14 +31,16 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 24/24 pass
+npm test          # 28/28 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
 
 Archive utilities now treat invalid dates as undated, wrap carousel jumps of
 any size, clamp scroll offsets to non-negative bounds, and match multi-term
-queries across project metadata despite irregular query spacing.
+queries despite irregular spacing. Undated works retain their source order;
+discipline and material tags are whitespace-safe; search also covers teaser,
+platform, status, and highlights.
 
 The prior motion session was browser-verified at 1200×750 desktop and 390×844
 mobile with 0 console errors. Motion was confirmed by measurement, not by eye —
