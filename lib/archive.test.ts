@@ -89,6 +89,17 @@ test("materials drops the curatorial Featured flag", () => {
 	assert.deepEqual(materials(collection[0]), ["Robotics", "ESP32"]);
 });
 
+test("materials trims labels and drops blank or padded Featured tags", () => {
+	assert.deepEqual(
+		materials({
+			slug: "x",
+			title: "X",
+			tags: ["  Robotics  ", " Featured ", "", "   ", "ESP32"],
+		}),
+		["Robotics", "ESP32"],
+	);
+});
+
 test("catalogYear reports Undated instead of inventing a date", () => {
 	assert.equal(catalogYear(collection[0]), "2026");
 	assert.equal(catalogYear(collection[3]), "Undated");

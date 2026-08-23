@@ -82,7 +82,9 @@ export function primaryDiscipline(project: CatalogProject): string {
  * is a curatorial flag, not a material, so it never appears on a label.
  */
 export function materials(project: CatalogProject): string[] {
-	return (project.tags ?? []).filter((tag) => tag.toLowerCase() !== "featured");
+	return (project.tags ?? [])
+		.map((tag) => tag.trim())
+		.filter((tag) => tag.length > 0 && tag.toLowerCase() !== "featured");
 }
 
 /** The year alone, for wall labels. */
