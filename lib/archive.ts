@@ -39,6 +39,7 @@ export function sortByAccession<T extends CatalogProject>(projects: readonly T[]
 		const timeA = Number.isNaN(parsedTimeA) ? Number.POSITIVE_INFINITY : parsedTimeA;
 		const timeB = Number.isNaN(parsedTimeB) ? Number.POSITIVE_INFINITY : parsedTimeB;
 		if (timeA !== timeB) return timeA - timeB;
+		if (!Number.isFinite(timeA)) return 0;
 		return a.slug.localeCompare(b.slug);
 	});
 }

@@ -37,6 +37,19 @@ test("sortByAccession treats invalid dates as undated without blocking valid sor
 	);
 });
 
+test("sortByAccession preserves the input order of undated works", () => {
+	const projects = [
+		{ slug: "z-invalid", title: "Invalid", date: "not-a-date" },
+		{ slug: "a-undated", title: "Undated" },
+		{ slug: "dated", title: "Dated", date: "2025-02-03" },
+	];
+
+	assert.deepEqual(
+		sortByAccession(projects).map((project) => project.slug),
+		["dated", "z-invalid", "a-undated"],
+	);
+});
+
 test("accessionNumber encodes the real year and catalog position", () => {
 	assert.equal(accessionNumber(collection[1], 0), "GF·2025·01");
 	assert.equal(accessionNumber(collection[0], 9), "GF·2026·10");
