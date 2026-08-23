@@ -70,7 +70,7 @@ export function buildAccessionMap(projects: readonly CatalogProject[]): Map<stri
  * full tag list appears under "materials" instead.
  */
 export function primaryDiscipline(project: CatalogProject): string {
-	const tags = (project.tags ?? []).map((tag) => tag.toLowerCase());
+	const tags = (project.tags ?? []).map((tag) => tag.trim().toLowerCase());
 	for (const discipline of DISCIPLINES) {
 		if (tags.some((tag) => discipline.tags.includes(tag))) return discipline.name;
 	}

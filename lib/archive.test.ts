@@ -73,6 +73,13 @@ test("primaryDiscipline picks one discipline rather than listing every tag", () 
 	assert.equal(primaryDiscipline(collection[1]), "Embedded Systems");
 });
 
+test("primaryDiscipline ignores surrounding whitespace in tags", () => {
+	assert.equal(
+		primaryDiscipline({ slug: "x", title: "X", tags: ["  Robotics  "] }),
+		"Robotics",
+	);
+});
+
 test("primaryDiscipline falls back to platform, then to a truthful default", () => {
 	assert.equal(primaryDiscipline({ slug: "x", title: "X", platform: "Mobile Application" }), "Mobile Application");
 	assert.equal(primaryDiscipline({ slug: "x", title: "X" }), "Experiment");
