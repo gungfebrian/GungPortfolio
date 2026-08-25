@@ -6,14 +6,17 @@ import { Analytics } from "@/components/Analytics";
 import ClientLayout from "./client-layout";
 
 export const metadata: Metadata = {
+	metadataBase: new URL("https://gungfebrian.site"),
 	title: {
-		default: "Gung Febrian |  Portofolio",
+		default: "Gung Febrian | Portfolio",
 		template: "%s | Gung Febrian",
 	},
-	description: "Portfolio of Gung Febrian",
+	description:
+		"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.",
 	openGraph: {
 		title: "Gung Febrian",
-		description: "Portfolio of Gung Febrian: Computer Engineering Student",
+		description:
+			"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.",
 		url: "https://gungfebrian.site/",
 		siteName: "Gung Portfolio",
 		images: [
