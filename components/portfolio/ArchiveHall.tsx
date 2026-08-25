@@ -216,6 +216,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 									<Link
 										href={`/projects/${work.slug}`}
 										onClick={(event) => examine(event, index)}
+										aria-label={`Examine ${work.title}`}
 										className="group block no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[1.4vmin] focus-visible:outline-archive-brass"
 									>
 										{/* ——— The work, in its frame ——— */}
@@ -245,9 +246,9 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 													bottom: FRAME_HORIZONTAL.opening.bottom,
 												}}
 											>
-												<Image
-													src={work.image || UNPHOTOGRAPHED}
-													alt=""
+													<Image
+														src={work.image || UNPHOTOGRAPHED}
+														alt={`${work.title} — documentation photograph`}
 													fill
 													sizes="(max-width: 640px) 86vw, (max-width: 1280px) 42vw, 28vw"
 													className={`transition duration-700 ${

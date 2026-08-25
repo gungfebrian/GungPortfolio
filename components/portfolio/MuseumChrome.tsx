@@ -30,7 +30,7 @@ export function MuseumChrome() {
 				href="/"
 				aria-label={atEntrance ? "Gung Archived Gallery" : "Back to the entrance"}
 				aria-current={atEntrance ? "page" : undefined}
-				className={`${CORNER} top-5 left-5 flex items-center gap-2 sm:top-7 sm:left-7`}
+				className={`${CORNER} group top-5 left-5 flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass sm:top-7 sm:left-7`}
 			>
 				{atEntrance ? (
 					"Gung Archived Gallery"
@@ -53,14 +53,14 @@ export function MuseumChrome() {
 				<Link
 					href="/projects"
 					aria-current={pathname?.startsWith("/projects") ? "page" : undefined}
-					className="hover:text-archive-brass"
+					className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
 				>
 					Projects
 				</Link>
 				<Link
 					href="/contact"
 					aria-current={pathname === "/contact" ? "page" : undefined}
-					className="hover:text-archive-brass"
+					className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
 				>
 					Contact
 				</Link>

@@ -60,6 +60,24 @@ the background. `CreativeNav` still serves `/projects`.
 
 ## Motion and 3D
 
+### The archive exit is a door, not a title card — 2026-08-26
+
+**Was:** the homepage exit was a flat framed card with a heading. It announced
+the archive, but it did not give the visitor a believable architectural cue for
+how to leave the museum.
+
+**Now:** `ArchiveGateway` is a tall threshold built from the same shadow-box
+geometry as the entrance: a recessed daylight plane, four depth faces, a front
+architrave, and a projecting sill. A hinged leaf with inset panels and a brass
+handle is left ajar on desktop; the collection label sits beside the opening.
+The leaf opens farther and the threshold advances on click, then routes to the
+archive. Compact and reduced-motion profiles keep the link static and native.
+
+**Why:** the cue must survive both a recruiter skimming the page and a visitor
+using a phone. The geometry is procedural and responsive rather than a generated
+image, which keeps the door sharp at every viewport and consistent with the
+existing museum palette.
+
 ### Do not drift the camera sideways in Chapter 01 — 2026-08-16
 
 **Tried:** the push travelled only down the centre line, so real depth read as a

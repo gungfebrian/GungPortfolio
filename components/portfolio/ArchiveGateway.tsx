@@ -8,22 +8,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { getGatewayMotionProfile } from "@/lib/portfolio";
 import { markWalkedThroughDoor } from "@/lib/museum-transition";
+import { MuseumShadowBoxFaces } from "./MuseumShadowBoxFaces";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
  * The way out, and the bookend of the whole homepage.
  *
- * Chapter 01 pushes the camera *through* a framed painting to get you inside.
- * This is the same move in reverse and at the end: a doorway cut into the far
- * wall of the hall, with light past it, that you walk toward as you scroll. The
- * jambs are built the way the shadow box was — four faces bridging the opening
- * plane and the light beyond — so the door has real thickness instead of being
- * a bright rectangle.
- *
- * It used to be a line of text on an empty field, which asked the visitor to
- * leave a museum through a caption.
+ * This is a threshold rather than a framed title card: a dark opening is cut
+ * into the wall, four faces bridge its real depth, daylight sits beyond it,
+ * and a door leaf is left ajar so the visitor can read the space before the
+ * label. The light carries the visitor through to the archive route.
  *
  * PLACEHOLDER: the wall is procedural SVG marble. See
  * docs/museum/ASSET_INVENTORY.md.
@@ -32,6 +29,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function ArchiveGateway() {
 	const rootRef = useRef<HTMLElement>(null);
 	const doorRef = useRef<HTMLDivElement>(null);
+	const leafRef = useRef<HTMLDivElement>(null);
 	const flashRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
 	const [mounted, setMounted] = useState(false);
@@ -39,42 +37,38 @@ export function ArchiveGateway() {
 
 	useEffect(() => {
 		setMounted(true);
-		// The walk-through only feels instant if the route is already in memory
-		// by the time the light fills the screen.
 		router.prefetch("/projects");
 	}, [router]);
 
-	/*
-	 * Walking through, rather than cutting to the next page.
-	 *
-	 * The door has real depth, so the exit is the same camera move as the
-	 * entrance: push the opening past the viewer while the daylight beyond it
-	 * grows to take the whole screen. The navigation fires under the white, and
-	 * /projects opens back out of that same light, so the two routes read as one
-	 * continuous threshold.
-	 */
 	const walkThrough = (event: MouseEvent<HTMLAnchorElement>) => {
-		// Modified clicks belong to the browser: new tab, new window, download.
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-		// Reduced motion navigates plainly; the <Link> default is exactly right.
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+		const profile = getGatewayMotionProfile({
+			compact: window.innerWidth < 900,
+			reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+		});
+		if (profile.mode !== "immersive") return;
 
 		event.preventDefault();
 		if (leaving.current) return;
 		leaving.current = true;
 
 		const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
-
 		gsap.timeline({
 			onComplete: () => {
 				markWalkedThroughDoor();
 				router.push("/projects");
 			},
 		})
-			.to(doorRef.current, { z: 92 * vmin, duration: 0.9, ease: "power2.in" }, 0)
+			.to(leafRef.current, { rotateY: -92, duration: 0.72, ease: "power2.in" }, 0)
+			.to(doorRef.current, {
+				z: profile.departure.endZVmin * vmin,
+				duration: profile.departure.duration,
+				ease: "power2.in",
+			}, 0)
 			.to('[data-museum="gateway-sign"]', {
 				autoAlpha: 0,
-				scale: 1.45,
+				y: "-2vmin",
 				duration: 0.45,
 				ease: "power2.in",
 			}, 0)
@@ -82,24 +76,21 @@ export function ArchiveGateway() {
 	};
 
 	useGSAP(() => {
-		/*
-		 * `gsap.matchMedia().add({ reducedMotion: "(prefers-reduced-motion:
-		 * reduce)" }, ...)` looks like a guard and is a trap: with a single
-		 * condition that does NOT match, GSAP never runs the callback at all. So
-		 * on every machine WITHOUT reduced motion — i.e. almost all of them —
-		 * this entire block silently did nothing, and the parallax it contains
-		 * had never once run.
-		 *
-		 * Query for the state you actually want to animate in.
-		 */
-		const media = gsap.matchMedia();
-		media.add("(prefers-reduced-motion: no-preference)", () => {
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const compact = window.innerWidth < 900;
+		const profile = getGatewayMotionProfile({ compact, reducedMotion });
 
+		if (profile.mode !== "immersive") {
+			gsap.set(doorRef.current, { z: 0 });
+			gsap.set(leafRef.current, { rotateY: profile.approach.leafFromDeg });
+			gsap.set('[data-museum="daylight"]', { autoAlpha: 1, scale: 1 });
+			return;
+		}
+
+		const media = gsap.matchMedia();
+		media.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
 			const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100;
 
-			// Walking up to the door. The approach is deliberately shorter than
-			// Chapter 01's — this is an exit, not an entrance, and it should not
-			// hold the visitor hostage on the way out.
 			gsap.timeline({
 				scrollTrigger: {
 					trigger: rootRef.current,
@@ -111,18 +102,27 @@ export function ArchiveGateway() {
 				defaults: { ease: "none" },
 			})
 				.fromTo(doorRef.current,
-					{ z: () => -26 * vmin() },
-					{ z: () => 14 * vmin(), duration: 1 }, 0)
+					{ z: () => profile.approach.startZVmin * vmin() },
+					{ z: () => profile.approach.endZVmin * vmin(), duration: 1 },
+					0,
+				)
+				.fromTo(leafRef.current,
+					{ rotateY: profile.approach.leafFromDeg },
+					{ rotateY: profile.approach.leafToDeg, duration: 1 },
+					0,
+				)
 				.fromTo('[data-museum="daylight"]',
-					{ autoAlpha: 0.45, scale: 0.9 },
-					{ autoAlpha: 1, scale: 1.25, duration: 1 }, 0);
+					{ autoAlpha: 0.48, scale: 0.9 },
+					{ autoAlpha: 1, scale: 1.16, duration: 1 },
+					0,
+				);
 
 			gsap.from('[data-museum="gateway-sign"]', {
 				autoAlpha: 0,
-				y: "3vmin",
+				y: "2vmin",
 				duration: 0.9,
 				ease: "power3.out",
-				scrollTrigger: { trigger: rootRef.current, start: "top 70%", once: true },
+				scrollTrigger: { trigger: rootRef.current, start: "top 72%", once: true },
 			});
 		});
 
@@ -134,22 +134,8 @@ export function ArchiveGateway() {
 			ref={rootRef}
 			aria-labelledby="archive-gateway-title"
 			data-chapter="door"
-			className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-archive-gallery [perspective-origin:50%_50%] [perspective:120vmin]"
+			className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-archive-gallery [perspective-origin:50%_50%] [perspective:120vmin] max-[899px]:[perspective:none]"
 		>
-			{/*
-			  * The far wall of the hall — bone stone. PLACEHOLDER marble.
-			  *
-			  * This room stays light. It was tried dark and taken back: the door hall
-			  * is the last room before you leave, and the light beyond the opening is
-			  * the whole point of it.
-			  *
-			  * What made the earlier version read as a flat beige box was never the
-			  * wall — it was that the doorway's reveals were bone as well, so a bone
-			  * opening sat in a bone wall with nothing between them. The reveals are
-			  * in shadow now, which is what the inside of a deep opening actually
-			  * looks like, and that shadow is what lets a light doorway read against a
-			  * light wall.
-			  */}
 			<div aria-hidden="true" className="absolute inset-0 -z-10">
 				<Image
 					src="/images/placeholders/marble-wall-PLACEHOLDER.svg"
@@ -158,21 +144,14 @@ export function ArchiveGateway() {
 					sizes="100vw"
 					className="object-cover"
 				/>
-				<div className="absolute inset-x-0 bottom-0 h-[34vh] bg-[linear-gradient(to_top,rgba(17,24,32,0.15),transparent)]" />
+				<div className="absolute inset-x-0 bottom-0 h-[34vh] bg-gradient-to-t from-archive-ink/20 to-transparent" />
 			</div>
 
-			{/*
-			  * The light that carries you across. It is portalled to <body> on
-			  * purpose: this section lives inside ScrollSmoother's transformed
-			  * `#smooth-content`, and a transform makes itself the containing
-			  * block for fixed children, so a flash rendered here would be pinned
-			  * to the hall instead of covering the viewport.
-			  */}
 			{mounted && createPortal(
 				<div
 					ref={flashRef}
 					aria-hidden="true"
-					className="pointer-events-none invisible fixed inset-0 z-[200] bg-[#F7F4EA] opacity-0"
+					className="pointer-events-none invisible fixed inset-0 z-[200] bg-archive-gallery opacity-0"
 				/>,
 				document.body,
 			)}
@@ -181,41 +160,76 @@ export function ArchiveGateway() {
 				href="/projects"
 				onClick={walkThrough}
 				aria-labelledby="archive-gateway-title"
-				className="group relative grid place-items-center [transform-style:preserve-3d]"
+				className="group relative block h-[80vmin] w-[min(84vw,78vmin)] [transform-style:preserve-3d] max-[899px]:h-[79vh] max-[899px]:w-[88vw]"
 			>
-				{/*
-				  * The doorway, cut back into the wall. Same construction as the
-				  * shadow box in Chapter 01: an opening plane at z:0, the light
-				  * on a back plane 18vmin behind it, and four reveals bridging
-				  * the two. Rotating flat panels at an angle instead only ever
-				  * produces slivers — the walls have to actually span the depth.
-				  */}
 				<div
 					ref={doorRef}
-					className="relative h-[52vmin] w-[42vmin] will-change-transform [transform-style:preserve-3d] max-[899px]:h-[44vmin] max-[899px]:w-[62vw]"
+					data-museum="gateway-opening"
+					className="absolute left-1/2 top-1/2 h-[clamp(25rem,68vmin,38rem)] w-[clamp(12rem,32vmin,22rem)] -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d] will-change-transform max-[899px]:top-[40%] max-[899px]:h-[min(58vh,31rem)] max-[899px]:w-[min(50vw,13rem)]"
 				>
-					{/* Daylight on the back plane. */}
 					<div
 						data-museum="daylight"
 						aria-hidden="true"
-						className="absolute inset-0 bg-[radial-gradient(66%_54%_at_50%_56%,#FFFFFF_0%,#F7F4EA_46%,#DCD4C3_100%)] will-change-transform [transform:translateZ(-18vmin)]"
+						className="absolute inset-0 bg-gradient-to-br from-archive-gallery via-archive-paper to-archive-mat-top shadow-[0_0_10vmin_rgba(241,240,236,0.55)] will-change-transform [transform:translateZ(-18vmin)]"
 					/>
 
-					{/* Four reveals bridging the wall face and the light beyond. */}
-					<span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[26vmin] -ml-[9vmin] h-[52vmin] w-[18vmin] bg-[linear-gradient(90deg,#9B947F_0%,#D6CEBC_100%)] [transform:translate3d(-21vmin,0,-9vmin)_rotateY(90deg)]" />
-					<span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[26vmin] -ml-[9vmin] h-[52vmin] w-[18vmin] bg-[linear-gradient(90deg,#E9E2D2_0%,#A79F8B_100%)] [transform:translate3d(21vmin,0,-9vmin)_rotateY(90deg)]" />
-					<span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[9vmin] -ml-[21vmin] h-[18vmin] w-[42vmin] bg-[linear-gradient(180deg,#9E9782_0%,#E2DACA_100%)] [transform:translate3d(0,-26vmin,-9vmin)_rotateX(90deg)]" />
-					<span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[9vmin] -ml-[21vmin] h-[18vmin] w-[42vmin] bg-[linear-gradient(180deg,#CFC7B4_0%,#8C8574_100%)] [transform:translate3d(0,26vmin,-9vmin)_rotateX(90deg)]" />
+					<MuseumShadowBoxFaces
+						width="100%"
+						height="100%"
+						depth="18vmin"
+						dataMuseum="gateway-reveal"
+						faceClassNames={{
+							left: "bg-gradient-to-r from-archive-drafting to-archive-mat-left",
+							right: "bg-gradient-to-r from-archive-mat-right to-archive-paper",
+							top: "bg-gradient-to-b from-archive-drafting to-archive-mat-top",
+							bottom: "bg-gradient-to-b from-archive-mat-bottom to-archive-ink/55",
+						}}
+					/>
+
+					{/* Front architrave: the hard edge makes the opening read as a cut in the wall. */}
+					<span aria-hidden="true" className="absolute inset-x-0 top-0 z-[3] h-[1.8vmin] bg-archive-mat-top shadow-[0_0.5vmin_1.2vmin_rgba(17,24,32,0.28)] [transform:translateZ(1vmin)]" />
+					<span aria-hidden="true" className="absolute inset-y-0 left-0 z-[3] w-[1.8vmin] bg-archive-mat-left [transform:translateZ(1vmin)]" />
+					<span aria-hidden="true" className="absolute inset-y-0 right-0 z-[3] w-[1.8vmin] bg-archive-mat-right [transform:translateZ(1vmin)]" />
+
+					{/* The leaf is the unmistakable door cue: flat, hinged, and slightly ajar. */}
+					<div
+						ref={leafRef}
+						data-museum="gateway-leaf"
+						aria-hidden="true"
+						className="absolute inset-y-[1.8vmin] left-[1.8vmin] z-[4] w-[78%] origin-left bg-archive-paper shadow-[1.2vmin_0_2.5vmin_rgba(17,24,32,0.35)] [transform:translateZ(1.4vmin)_rotateY(-18deg)] [transform-style:preserve-3d] will-change-transform"
+					>
+						<span className="absolute inset-[4.5vmin] border border-archive-ink/20" />
+						<span className="absolute inset-x-[7vmin] top-[9vmin] bottom-[9vmin] border border-archive-ink/15" />
+						<span
+							data-museum="gateway-handle"
+							className="absolute right-[3.5vmin] top-[58%] h-[1.3vmin] w-[1.3vmin] -translate-y-1/2 rounded-full border-[0.25vmin] border-archive-ink/25 bg-archive-brass shadow-[0_0.3vmin_0.6vmin_rgba(17,24,32,0.3)]"
+						/>
+					</div>
+
+					{/* The threshold projects toward the visitor instead of ending at a flat line. */}
+					<span
+						data-museum="gateway-sill"
+						aria-hidden="true"
+						className="absolute bottom-[-3vmin] left-1/2 z-[5] h-[5vmin] w-[calc(100%+4vmin)] -translate-x-1/2 bg-gradient-to-b from-archive-mat-top to-archive-mat-bottom shadow-[0_1vmin_1.8vmin_rgba(17,24,32,0.22)] [transform:translateZ(3vmin)_rotateX(78deg)] [transform-origin:50%_top]"
+					/>
 				</div>
 
-				{/* The sign over the door. Plain wayfinding — an exit sign names where it goes, it does not editorialise. */}
-				<h2
+				<div
 					data-museum="gateway-sign"
-					id="archive-gateway-title"
-					className="pointer-events-none absolute z-10 m-0 max-w-[9ch] text-center font-condensed text-[clamp(2rem,7.6vmin,6rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] text-archive-ink transition-transform duration-500 group-hover:-translate-y-[0.6vmin]"
+					className="pointer-events-none absolute left-[calc(50%+24vmin)] top-1/2 z-10 -translate-y-1/2 max-w-[16rem] transition-transform duration-500 group-hover:-translate-y-[calc(50%+0.6vmin)] max-[899px]:left-1/2 max-[899px]:top-auto max-[899px]:bottom-0 max-[899px]:w-full max-[899px]:-translate-x-1/2 max-[899px]:translate-y-0 max-[899px]:text-center"
 				>
-					See all projects
-				</h2>
+					<p className="m-0 font-catalog text-[0.62rem] uppercase tracking-[0.24em] text-archive-brass">
+						Archive / Collection
+					</p>
+					<h2
+						id="archive-gateway-title"
+						className="m-0 mt-[1.3vmin] font-condensed text-[clamp(2.7rem,6.8vmin,5.8rem)] font-bold uppercase leading-[0.82] tracking-[-0.045em] text-archive-ink"
+					>
+						See all
+						<br />
+						Projects
+					</h2>
+				</div>
 			</Link>
 		</section>
 	);

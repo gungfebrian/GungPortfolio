@@ -28,7 +28,7 @@ Placeholder image files live in `public/images/placeholders/`, are all named
 
 | File or code | Standing in as | What it should become |
 |---|---|---|
-| `placeholders/marble-wall-PLACEHOLDER.svg` | **Currently unused.** Was the hall's back wall until it went obsidian | Only needed again if a light stone room returns |
+| `placeholders/marble-wall-PLACEHOLDER.svg` | `ArchiveGateway` wall behind the archive threshold | Replace with a more dimensional stone surface only if the doorway needs a physical wall asset |
 | `placeholders/marble-floor-PLACEHOLDER.svg` | **Currently unused.** The tiled floor was deleted — a receding tile grid drew too much attention for the depth it bought | Only needed again if a room shows its floor |
 | `placeholders/unphotographed-work-PLACEHOLDER.svg` | Any project with no `image` in its MDX. A catalog plate with registration marks, a centre cross, a measured edge scale, and the words `NOT YET PHOTOGRAPHED`. Cut to 1138×728 so it fills the frame opening rather than letterboxing | Real documentation photography, per project. **Three works need it today:** SignLens, Hydra, and Sentinel Avoider — see the note below. |
 | `placeholders/ionic-column-PLACEHOLDER.svg` | The two columns standing nearest the camera in the hall, cropped by the viewport. Flat vector: Ionic capital with volutes, fluted shaft with a slight entasis, moulded base | **A photographed or rendered Ionic column in real marble**, lit from the upper left to match the hall, cut out with real transparency, roughly 1:6 so it crops at any viewport. It is the nearest thing to the camera, so it needs the most detail of anything in the room — veining, chipped arris edges, visible entasis. A flat vector reads as a cardboard cut-out at this scale. |
@@ -71,3 +71,7 @@ Placeholder image files live in `public/images/placeholders/`, are all named
   `public/images/placeholders/`, name it `*-PLACEHOLDER.svg`, and say
   `PLACEHOLDER` in the comment where it is used. An empty div is not a
   placeholder — it is a missing room.
+
+The archive doorway is intentionally not a raster placeholder. Its leaf,
+recess, sill, daylight, and label are authored as responsive CSS/3D geometry,
+so the threshold remains crisp and proportionate on mobile.
