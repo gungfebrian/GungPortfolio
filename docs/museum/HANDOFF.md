@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-08-23.
+Last updated: 2026-08-26.
 
 ---
 
@@ -15,7 +15,7 @@ Last updated: 2026-08-23.
 | 01 | The entrance — camera pushes through a gilt-framed blue aperture | bone → obsidian | `IntroPortal` |
 | 02 | Clawdelius Maximoules — centered light reveal, then scrolls left beside its plaque | obsidian | `ClawdeliusMaximoules` |
 | 03 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
-| 04 | The door — out into the archive | bone | `ArchiveGateway` |
+| 04 | The door — a tall hinged threshold with sill and daylight beyond | bone | `ArchiveGateway` |
 
 Then `/projects` (the archive wall), `/projects/[slug]` (the showcase), and
 `/contact` (the accession desk). All three are obsidian: they are one vault
@@ -31,7 +31,7 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 28/28 pass
+npm test          # 31/31 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
@@ -56,6 +56,17 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
 - The compact entrance opening measures smaller than and centred within its
   frame. Its recess is one continuous obsidian colour inside the existing gilt
   `Frame1.png`; the earlier striped cavity is gone.
+- The archive exit now reads as a real door: recessed daylight, four depth
+  faces, a hinged leaf with inset panels and brass handle, a projecting sill,
+  and a separate collection label. Desktop scroll opens the leaf and brings the
+  threshold forward; compact and reduced-motion modes stay still and remain a
+  normal link.
+- The door was verified at 1200×750 and 390×844. The measured gateway link has
+  no horizontal overflow at either size, and the desktop click-through reaches
+  `/projects` after the threshold animation.
+- `/projects` now exposes meaningful exhibit link names and documentation-image
+  alt text. The site title and metadata describe the actual computer vision,
+  robotics, embedded-systems, and interface work.
 
 > `npm run build` kills a running dev server — they share `.next`.
 > Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
@@ -79,6 +90,9 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
   page catches it and shows 0 views.
 - `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
   are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
+- The new doorway is deliberately procedural rather than a generated raster
+  asset. The existing museum tokens and shared `MuseumShadowBoxFaces` geometry
+  give it a sharper, more authored result at mobile widths.
 
 ## Next checkpoint
 
@@ -87,8 +101,9 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
 3. Rewrite the curator's copy in the owner's own voice, then decide whether that
    room returns alongside the relic or instead of it.
 4. Audit dead CSS in `app/globals.css`, per-route.
-5. `main` is the active branch and is synced to `origin/main`. The local
-   `components/portfolio/Screenshot/` directory remains untracked owner work.
+5. Merge `codex/portfolio-quality-pass` to `main` after the final verification
+   pass. The local `components/portfolio/Screenshot/` directory is preserved
+   owner work.
 
 ---
 
