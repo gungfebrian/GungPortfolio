@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useRef } from "react";
 import { getIntroMotionProfile } from "@/lib/portfolio";
+import { MuseumShadowBoxFaces } from "./MuseumShadowBoxFaces";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -161,25 +162,23 @@ export function IntroPortal() {
 					className={`absolute inset-0 z-[5] [transform-style:preserve-3d] will-change-transform ${FLAT_ROOM}`}
 				>
 					{/* The entire recess uses one blue so it reads as a single room. */}
-					<span
-						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[20vmin] -ml-[13vmin] h-[40vmin] w-[26vmin] bg-archive-obsidian [transform:translate3d(-12.8vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
-					/>
-					<span
-						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[20vmin] -ml-[13vmin] h-[40vmin] w-[26vmin] bg-archive-obsidian [transform:translate3d(12.8vmin,0,-13vmin)_rotateY(90deg)] max-[899px]:hidden motion-reduce:hidden"
-					/>
-					<span
-						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.8vmin] h-[26vmin] w-[25.6vmin] bg-archive-obsidian [transform:translate3d(0,-20vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
-					/>
-					<span
-						data-museum="mat"
-						className="absolute top-1/2 left-1/2 -mt-[13vmin] -ml-[12.8vmin] h-[26vmin] w-[25.6vmin] bg-archive-obsidian [transform:translate3d(0,20vmin,-13vmin)_rotateX(90deg)] max-[899px]:hidden motion-reduce:hidden"
+					<MuseumShadowBoxFaces
+						width="25.6vmin"
+						height="40vmin"
+						depth="26vmin"
+						dataMuseum="mat"
+						className="max-[899px]:hidden motion-reduce:hidden"
+						faceClassNames={{
+							left: "bg-archive-obsidian",
+							right: "bg-archive-obsidian",
+							top: "bg-archive-obsidian",
+							bottom: "bg-archive-obsidian",
+						}}
 					/>
 
 					{/* The empty blue back plane is the destination. */}
 					<div
+						data-museum="opening"
 						className={`${OPENING} overflow-hidden bg-archive-obsidian [transform:translateZ(-26vmin)] ${FLAT_ARTWORK}`}
 					/>
 
