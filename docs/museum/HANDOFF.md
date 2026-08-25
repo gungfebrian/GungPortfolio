@@ -101,9 +101,9 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye â€
 3. Rewrite the curator's copy in the owner's own voice, then decide whether that
    room returns alongside the relic or instead of it.
 4. Audit dead CSS in `app/globals.css`, per-route.
-5. Merge `codex/portfolio-quality-pass` to `main` after the final verification
-   pass. The local `components/portfolio/Screenshot/` directory is preserved
-   owner work.
+5. `main` contains the quality pass and is synced to `origin/main`. The local
+   `.playwright-cli/` directory is generated browser cache and remains
+   intentionally untracked; preserved screenshot work is committed.
 
 ---
 
