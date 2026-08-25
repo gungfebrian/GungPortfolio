@@ -91,7 +91,7 @@ test("gateway removes camera travel when reduced motion is requested", () => {
 		getGatewayMotionProfile({ compact: false, reducedMotion: true }),
 		{
 			mode: "static",
-			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -56, leafToDeg: -56 },
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -36, leafToDeg: -36 },
 			departure: { endZVmin: 0, duration: 0 },
 		},
 	);
@@ -103,19 +103,18 @@ test("gateway gives mobile a complete gentle composition without a scrub", () =>
 	assert.deepEqual(profile.approach, {
 		startZVmin: 0,
 		endZVmin: 0,
-		leafFromDeg: -42,
-		leafToDeg: -42,
+		leafFromDeg: -32,
+		leafToDeg: -32,
 	});
 });
 
-test("gateway desktop approaches and passes through a real threshold", () => {
+test("gateway desktop approaches and passes through the threshold without an aggressive swing", () => {
 	const profile = getGatewayMotionProfile({ compact: false, reducedMotion: false });
-	assert.equal(profile.mode, "immersive");
-	assert.ok(profile.approach.startZVmin < 0);
-	assert.ok(profile.approach.endZVmin > profile.approach.startZVmin);
-	assert.ok(profile.approach.leafToDeg < profile.approach.leafFromDeg);
-	assert.ok(profile.departure.endZVmin > profile.approach.endZVmin);
-	assert.ok(profile.departure.duration > 0);
+	assert.deepEqual(profile, {
+		mode: "immersive",
+		approach: { startZVmin: -18, endZVmin: 8, leafFromDeg: -12, leafToDeg: -44 },
+		departure: { endZVmin: 82, duration: 1.05 },
+	});
 });
 
 test("Clawdelius lights in the center, then scrolls into its catalog position", () => {

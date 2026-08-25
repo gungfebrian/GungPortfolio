@@ -78,6 +78,13 @@ using a phone. The geometry is procedural and responsive rather than a generated
 image, which keeps the door sharp at every viewport and consistent with the
 existing museum palette.
 
+**Follow-up:** the first dimensional cut was too stark: near-white surfaces,
+hard shadows, an oversized black label, and a transform conflict that pushed the
+sill toward the viewport edge. The current treatment uses warm plaster light,
+two quiet inset panels, a smaller catalog label, gentler leaf angles and camera
+travel, and a sill positioned by physical edges rather than competing transform
+utilities. Keep that restraint if the threshold changes again.
+
 ### Do not drift the camera sideways in Chapter 01 — 2026-08-16
 
 **Tried:** the push travelled only down the centre line, so real depth read as a

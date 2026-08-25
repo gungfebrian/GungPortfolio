@@ -45,21 +45,21 @@ export function getGatewayMotionProfile({
 	if (reducedMotion) {
 		return {
 			mode: "static",
-			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -56, leafToDeg: -56 },
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -36, leafToDeg: -36 },
 			departure: { endZVmin: 0, duration: 0 },
 		};
 	}
 	if (compact) {
 		return {
 			mode: "gentle",
-			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -42, leafToDeg: -42 },
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -32, leafToDeg: -32 },
 			departure: { endZVmin: 0, duration: 0 },
 		};
 	}
 	return {
 		mode: "immersive",
-		approach: { startZVmin: -24, endZVmin: 10, leafFromDeg: -18, leafToDeg: -58 },
-		departure: { endZVmin: 94, duration: 0.9 },
+		approach: { startZVmin: -18, endZVmin: 8, leafFromDeg: -12, leafToDeg: -44 },
+		departure: { endZVmin: 82, duration: 1.05 },
 	};
 }
 

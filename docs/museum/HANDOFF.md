@@ -57,13 +57,15 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
   frame. Its recess is one continuous obsidian colour inside the existing gilt
   `Frame1.png`; the earlier striped cavity is gone.
 - The archive exit now reads as a real door: recessed daylight, four depth
-  faces, a hinged leaf with inset panels and brass handle, a projecting sill,
-  and a separate collection label. Desktop scroll opens the leaf and brings the
-  threshold forward; compact and reduced-motion modes stay still and remain a
-  normal link.
-- The door was verified at 1200×750 and 390×844. The measured gateway link has
-  no horizontal overflow at either size, and the desktop click-through reaches
-  `/projects` after the threshold animation.
+  faces, a hinged two-panel leaf with brass handle, a contained stone sill, and
+  a separate collection label. Its follow-up material pass replaced the stark
+  white/black treatment with layered warm plaster light, gentler shadows,
+  quieter typography, and less aggressive camera and leaf movement. Compact and
+  reduced-motion modes stay still and remain a normal link.
+- The door was verified at 1200×750, 768×1024, and 390×844. The measured gateway
+  has no horizontal overflow at any size. Native compact navigation and the
+  desktop walk-through both reach `/projects`; browser QA reported 0 console
+  errors.
 - `/projects` now exposes meaningful exhibit link names and documentation-image
   alt text. The site title and metadata describe the actual computer vision,
   robotics, embedded-systems, and interface work.
