@@ -14,12 +14,53 @@ type IntroMotionPreferences = {
 	reducedMotion: boolean;
 };
 
+type GatewayMotionPreferences = {
+	compact: boolean;
+	reducedMotion: boolean;
+};
+
+export type GatewayMotionProfile = {
+	mode: "static" | "gentle" | "immersive";
+	approach: {
+		startZVmin: number;
+		endZVmin: number;
+		leafFromDeg: number;
+		leafToDeg: number;
+	};
+	departure: { endZVmin: number; duration: number };
+};
+
 export function getIntroMotionProfile({
 	compact,
 	reducedMotion,
 }: IntroMotionPreferences) {
 	if (reducedMotion) return "static" as const;
 	return compact ? ("gentle" as const) : ("immersive" as const);
+}
+
+export function getGatewayMotionProfile({
+	compact,
+	reducedMotion,
+}: GatewayMotionPreferences): GatewayMotionProfile {
+	if (reducedMotion) {
+		return {
+			mode: "static",
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -56, leafToDeg: -56 },
+			departure: { endZVmin: 0, duration: 0 },
+		};
+	}
+	if (compact) {
+		return {
+			mode: "gentle",
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -42, leafToDeg: -42 },
+			departure: { endZVmin: 0, duration: 0 },
+		};
+	}
+	return {
+		mode: "immersive",
+		approach: { startZVmin: -24, endZVmin: 10, leafFromDeg: -18, leafToDeg: -58 },
+		departure: { endZVmin: 94, duration: 0.9 },
+	};
 }
 
 export function getRelicRevealProfile() {

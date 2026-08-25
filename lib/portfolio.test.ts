@@ -4,6 +4,7 @@ import test from "node:test";
 import {
 	cycleIndex,
 	getCenteredScrollLeft,
+	getGatewayMotionProfile,
 	getIntroMotionProfile,
 	getRelicRevealProfile,
 	matchesProjectQuery,
@@ -83,6 +84,38 @@ test("getIntroMotionProfile removes pinned motion when reduced motion is request
 test("getIntroMotionProfile keeps mobile motion gentle and desktop motion immersive", () => {
 	assert.equal(getIntroMotionProfile({ compact: true, reducedMotion: false }), "gentle");
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: false }), "immersive");
+});
+
+test("gateway removes camera travel when reduced motion is requested", () => {
+	assert.deepEqual(
+		getGatewayMotionProfile({ compact: false, reducedMotion: true }),
+		{
+			mode: "static",
+			approach: { startZVmin: 0, endZVmin: 0, leafFromDeg: -56, leafToDeg: -56 },
+			departure: { endZVmin: 0, duration: 0 },
+		},
+	);
+});
+
+test("gateway gives mobile a complete gentle composition without a scrub", () => {
+	const profile = getGatewayMotionProfile({ compact: true, reducedMotion: false });
+	assert.equal(profile.mode, "gentle");
+	assert.deepEqual(profile.approach, {
+		startZVmin: 0,
+		endZVmin: 0,
+		leafFromDeg: -42,
+		leafToDeg: -42,
+	});
+});
+
+test("gateway desktop approaches and passes through a real threshold", () => {
+	const profile = getGatewayMotionProfile({ compact: false, reducedMotion: false });
+	assert.equal(profile.mode, "immersive");
+	assert.ok(profile.approach.startZVmin < 0);
+	assert.ok(profile.approach.endZVmin > profile.approach.startZVmin);
+	assert.ok(profile.approach.leafToDeg < profile.approach.leafFromDeg);
+	assert.ok(profile.departure.endZVmin > profile.approach.endZVmin);
+	assert.ok(profile.departure.duration > 0);
 });
 
 test("Clawdelius lights in the center, then scrolls into its catalog position", () => {
