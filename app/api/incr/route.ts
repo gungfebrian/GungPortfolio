@@ -1,7 +1,5 @@
 import { Redis } from "@upstash/redis";
-import { NextRequest, NextResponse } from "next/server";
-
-const redis = Redis.fromEnv();
+import { NextRequest, NextResponse } from "next/server.js";
 
 export const runtime = "nodejs";
 
@@ -18,6 +16,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 	if (!slug) {
 		return new NextResponse("Slug not found", { status: 400 });
 	}
+	if (
+		!process.env.UPSTASH_REDIS_REST_URL ||
+		!process.env.UPSTASH_REDIS_REST_TOKEN
+	) {
+		return new NextResponse(null, { status: 202 });
+	}
+
+	const redis = Redis.fromEnv();
 	const ip = req.ip;
 	if (ip) {
 		// Hash the IP in order to not store it directly in your db.
