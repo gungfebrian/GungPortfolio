@@ -17,7 +17,7 @@ remember to replace.
 | `public/images/projects/*` | mixed | `/projects` and Chapter 03 hall frames | Real project screenshots. Not museum-treated. |
 | `public/images/Background/bg1.png` | 1672×941 | The `/projects` archive wall, and the dimmed backdrop when examining | Owner's gallery wall — warm bone stone, drafting lines, an Ionic column at the right edge. |
 | `public/images/Frame/FrameHorizontal.png` | 1200×675 | Every work in the archive, and the examination frame | Gilt landscape frame with a transparent centre. **Opening is 1.563:1 and off-centre** — insets measured in `lib/museum-frames.ts`. |
-| `public/images/Frame/Frame1.png` | 675×1200 | `IntroPortal` | Gilt portrait entrance frame, opening 0.64:1. |
+| `public/images/Frame/Frame1.png` | 675×1200 | — | Unused since the Chapter 01 entrance switched to a simple black rectangular border on 2026-09-03. |
 | `public/images/Frame/Frame2.png` | 736×1308 | `ClawdeliusMaximoules` via `FRAME_PORTRAIT` | Gilt portrait frame with a crest, opening 0.72:1. |
 | `public/images/Frame/Frame 3.png` | 635×900 | — | Engraved caryatid/griffin frame, line art rather than gilt. Unused. |
 
