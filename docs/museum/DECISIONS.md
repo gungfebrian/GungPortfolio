@@ -879,3 +879,41 @@ reaching full brightness. Measured after the fix at 1200×750: frame x remained
 `283.35px` throughout. This supersedes the hall-to-relic cross-dissolve and
 centred-frame arrival, because the hall now follows the relic instead of
 preceding it.
+
+### The entrance frame is a plain black rectangle — 2026-09-03
+
+Owner's call: Chapter 01 no longer presents the ornate gold `Frame1.png`, even
+with a black filter. The entrance now uses a simple rectangular
+`archive-ink` border around the same opening. The aperture, cavity depth, and
+scroll motion remain unchanged; only the frame silhouette and material changed.
+
+### A black rectangle still needs to be an object — 2026-09-03
+
+The first plain-border pass had the correct restraint but read as a flat UI
+outline beside the dimensional cavity. The silhouette stays rectangular and
+ebonized, but the surround now has four concentric construction steps: a
+drafting-steel outer edge, broad black rail, recessed obsidian cove, and a
+hairline brass slip at the aperture. The slip is not a return to the gilt frame;
+it is narrow enough to disappear at room distance and reveal itself on approach,
+quietly connecting the threshold to the gold masterpiece beyond.
+
+The frame no longer fades in on load. It is present when the wall appears and
+does not move until the visitor scrolls, bringing Chapter 01 back into agreement
+with the rule that the building holds still and the visitor travels.
+
+### Depth belongs to the cavity, not the entrance rail — 2026-09-03
+
+The stepped ebonized pass added a `1.5vmin` surround, four nested borders, a
+brass slip, and `drop-shadow-xl`. It looked constructed while still, but every
+layer and its shadow enlarged under perspective, becoming heavy bands that
+overlapped the view during the camera push.
+
+The surround is now a `0.75vmin` ink-black rail between two quiet drafting
+hairlines. The brass slip and drop shadow are gone because the real shadow-box
+faces already carry the depth. Once its horizontal rails have passed outside
+the viewport, the remaining sides fade before the wall turns dark, so the
+visitor passes it cleanly rather than watching it become an overlay.
+
+Compact and reduced-motion fallbacks keep the light entrance wall rather than
+jumping straight to obsidian. Without camera travel, the black surround vanished
+into the old dark fallback and left only construction hairlines visible.
