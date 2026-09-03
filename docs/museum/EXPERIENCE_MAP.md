@@ -47,11 +47,13 @@ its containing block and scroll it away with the page.
 
 ### What is on screen
 
-Opens on a cool bone-white wall holding one gilt portrait frame and
+Opens on a cool bone-white wall holding one ebonized portrait frame and
 nothing else — no image, name, metadata, or scroll cue. It is a genuine 3D
-shadow box behind the existing frame plate:
+shadow box behind a restrained ebonized surround:
 
-- `Frame1.png` at `z: 0` around a `25.6vmin × 40vmin` opening.
+- A slim `0.75vmin` surround at `z: 0` around a
+  `25.6vmin × 40vmin` opening: an `archive-ink` rail between two drafting
+  hairlines, with no scalable shadow.
 - An empty `archive-obsidian` back plane at `translateZ(-26vmin)`.
 - Four obsidian faces bridge the depth. All five interior surfaces use the same
   colour so the recess reads as one continuous room.
@@ -74,10 +76,11 @@ a linear `z` crawls then explodes. Every length is `vmin` and the push is a
 function-based GSAP value re-read on `invalidateOnRefresh`, so the composition
 is identical at any window size.
 
-Late in the push the wall cuts to obsidian (fast, at ~50% through, so it never
-passes through half-lit grey), then the frame and cavity faces fade. The next
-room is the standalone Clawdelius holding; there is no identity title card
-between them.
+After the frame's top and bottom have cleared the viewport, its remaining side
+rails fade before perspective can turn them into heavy edge bands. The wall then
+cuts to obsidian (fast, at ~50% through, so it never passes through half-lit
+grey), followed by the cavity faces. The next room is the standalone Clawdelius
+holding; there is no identity title card between them.
 
 **The camera does not drift sideways.** An earlier pass added lateral drift to
 make the parallax obvious; it threw the aperture off-centre and read as unsteady.
@@ -87,13 +90,13 @@ own.
 ### Fallbacks
 
 Below `900px` and under `prefers-reduced-motion`, the scene flattens via the
-shared fallback classes — perspective off, obsidian background, gilt frame and
-opening visible immediately.
+shared fallback classes — perspective off, the light entrance wall retained,
+and the ebonized frame and opening visible immediately.
 
 ### Assets
 
-`public/images/Frame/Frame1.png` supplies the gilt entrance frame. The Ionic
-study remains on disk but is unused.
+The entrance frame is procedural and uses no image asset. `Frame1.png` and the
+Ionic study remain on disk but are unused.
 
 ---
 
