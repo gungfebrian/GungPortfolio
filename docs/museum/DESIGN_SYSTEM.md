@@ -156,11 +156,17 @@ first holding after the push carries the weight. See `CONCEPT.md`.
 
 - **One** aperture on the wall, and nothing else. No image, name, metadata, or
   scroll cue.
-- The frame is the existing gilt `Frame1.png` plate around a Shadow Box.
+- The frame is a slim `0.75vmin` ebonized rectangle around the Shadow Box: an
+  `archive-ink` rail between two quiet drafting hairlines. It has no drop shadow
+  or brass slip; the cavity behind it supplies the physical depth.
 - The push is straight down the centre line, eased `power3.out`, all lengths in
   `vmin`.
 - The aperture and four cavity faces use one uninterrupted
-  `archive-obsidian`; the gilt plate provides the contrast.
+  `archive-obsidian`; the ebonized surround provides hard contrast against the
+  cool gallery wall.
+- Once its top and bottom have cleared the viewport, the rail fades before the
+  wall cuts to obsidian so perspective cannot magnify the remaining sides into
+  overlapping edge bands.
 - The push hands directly to the standalone masterpiece room.
 
 ### Deliberately not required
