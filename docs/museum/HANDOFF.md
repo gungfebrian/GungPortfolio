@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-08-26.
+Last updated: 2026-09-03.
 
 ---
 
@@ -12,7 +12,7 @@ Last updated: 2026-08-26.
 
 | # | Room | Ground | Component |
 |---|---|---|---|
-| 01 | The entrance — camera pushes through a gilt-framed blue aperture | bone → obsidian | `IntroPortal` |
+| 01 | The entrance — camera pushes through an ebonized blue aperture | bone → obsidian | `IntroPortal` |
 | 02 | Clawdelius Maximoules — centered light reveal, then scrolls left beside its plaque | obsidian | `ClawdeliusMaximoules` |
 | 03 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
 | 04 | The door — a tall hinged threshold with sill and daylight beyond | bone | `ArchiveGateway` |
@@ -54,8 +54,18 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
 - After the cue/downward scroll, the frame reaches `x: 283.35px`, the plaque is
   visible, and the cue is hidden.
 - The compact entrance opening measures smaller than and centred within its
-  frame. Its recess is one continuous obsidian colour inside the existing gilt
-  `Frame1.png`; the earlier striped cavity is gone.
+  slim ebonized frame. An ink-black rail between two drafting hairlines keeps
+  the rectangle precise without restoring the ornate gilt silhouette. Once the
+  horizontal rails clear the viewport, the remaining sides fade before the wall
+  cuts dark, preventing perspective-scaled overlap. Its
+  recess is one continuous obsidian colour; the earlier gilt plate and striped
+  cavity are gone. The entrance is fully still until the visitor scrolls.
+  Compact and reduced-motion fallbacks retain the light wall so the surround
+  does not disappear into the recess.
+- Project detail pages treat view counting as optional in local development.
+  When Upstash credentials are absent, `/api/incr` accepts the view request
+  with `202` instead of throwing an invalid `/pipeline` URL and surfacing a
+  browser-console error.
 - The archive exit now reads as a real door: recessed daylight, four depth
   faces, a hinged two-panel leaf with brass handle, a contained stone sill, and
   a separate collection label. Its follow-up material pass replaced the stark
@@ -112,5 +122,5 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
 ## Paste into a new terminal agent
 
 ```text
-Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes through a gilt-framed blue aperture directly into the standalone Clawdelius room on one continuous obsidian ground; a time-based arrival reveals its lamp and centered painting, then scroll moves the painting left and reveals its plaque. The hall follows, then the door leads to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — obvious ideas have already been tried and reversed, and silent-failure traps are recorded there. Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
+Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes through an ebonized blue aperture directly into the standalone Clawdelius room on one continuous obsidian ground; a time-based arrival reveals its lamp and centered painting, then scroll moves the painting left and reveals its plaque. The hall follows, then the door leads to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — obvious ideas have already been tried and reversed, and silent-failure traps are recorded there. Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
 ```
