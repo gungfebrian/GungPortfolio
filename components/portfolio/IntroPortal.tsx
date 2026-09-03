@@ -3,7 +3,6 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { useRef } from "react";
 import { getIntroMotionProfile } from "@/lib/portfolio";
 import { MuseumShadowBoxFaces } from "./MuseumShadowBoxFaces";
@@ -36,11 +35,11 @@ const CAMERA_PUSH = 98;
 const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100;
 
 // Below 900px, and whenever motion is reduced, the camera push is replaced by
-// the composition it would have arrived at: obsidian field and a small hung
-// frame. Shared here so the two fallbacks cannot drift apart.
+// a still view of the entrance wall. Keeping the wall light preserves the
+// ebonized frame's silhouette when camera travel is unavailable.
 const FLAT_STAGE =
-	"max-[899px]:static max-[899px]:grid max-[899px]:content-center max-[899px]:justify-items-center max-[899px]:gap-9 max-[899px]:px-4 max-[899px]:pt-24 max-[899px]:pb-28 max-[899px]:[perspective:none] max-[899px]:bg-archive-obsidian max-[899px]:text-archive-paper " +
-	"motion-reduce:static motion-reduce:grid motion-reduce:content-center motion-reduce:justify-items-center motion-reduce:gap-10 motion-reduce:px-6 motion-reduce:pt-28 motion-reduce:pb-32 motion-reduce:[perspective:none] motion-reduce:bg-archive-obsidian motion-reduce:text-archive-paper";
+	"max-[899px]:static max-[899px]:grid max-[899px]:content-center max-[899px]:justify-items-center max-[899px]:gap-9 max-[899px]:px-4 max-[899px]:pt-24 max-[899px]:pb-28 max-[899px]:[perspective:none] max-[899px]:bg-archive-gallery max-[899px]:text-archive-ink " +
+	"motion-reduce:static motion-reduce:grid motion-reduce:content-center motion-reduce:justify-items-center motion-reduce:gap-10 motion-reduce:px-6 motion-reduce:pt-28 motion-reduce:pb-32 motion-reduce:[perspective:none] motion-reduce:bg-archive-gallery motion-reduce:text-archive-ink";
 
 const FLAT_ROOM =
 	"max-[899px]:relative max-[899px]:inset-auto max-[899px]:h-[60vmin] max-[899px]:w-[41.2vmin] max-[899px]:min-h-[230px] max-[899px]:min-w-[158px] max-[899px]:[transform-style:flat] " +
@@ -49,8 +48,11 @@ const FLAT_ROOM =
 const FLAT_ARTWORK = "max-[899px]:[transform:none] motion-reduce:[transform:none]";
 
 // Centred on the opening plane: half the box's own size, pulled back to centre.
-/* The opening and its black architectural frame share one centre line. */
 const OPENING = "absolute top-1/2 left-1/2 h-[40vmin] w-[25.6vmin] -mt-[20vmin] -ml-[12.8vmin]";
+
+// The ebonized surround adds 0.75vmin per side to the opening. It stays slim
+// because perspective magnifies the rail along with the room during the push.
+const FRAME = "absolute top-1/2 left-1/2 h-[41.5vmin] w-[27.1vmin] -mt-[20.75vmin] -ml-[13.55vmin]";
 
 export function IntroPortal() {
 	const rootRef = useRef<HTMLElement>(null);
@@ -72,22 +74,6 @@ export function IntroPortal() {
 			// The flat fallbacks already render their finished state, so there is
 			// nothing for GSAP to do but stay out of the way.
 			if (profile !== "immersive") return;
-
-			/*
-			 * The architectural frame is hanging when you arrive. It fades up and does not
-			 * move.
-			 *
-			 * This used to slide `3vmin` upward on load, which read as the frame
-			 * drifting or hovering the moment the page opened — before the visitor
-			 * had done anything. Nothing in this room should move until it is
-			 * scrolled; the whole chapter is built on the idea that *you* travel,
-			 * not the objects.
-			 */
-			gsap.from('[data-museum="frame"]', {
-				autoAlpha: 0,
-				duration: 1.1,
-				ease: "power2.out",
-			});
 
 			// One scrub, one camera. Pushing the room forward on z carries the
 			// viewer through the opening; the cavity faces rush past because
@@ -126,8 +112,11 @@ export function IntroPortal() {
 				// the viewer on their own while the aperture stays dead centre.
 				// The gallery light only cuts once the moulding is past the
 				// viewer — the wall never sits at a muddy half-lit grey.
+				// The rail leaves before the wall cuts dark. Keeping a physical
+				// border visible any longer lets perspective enlarge it into edge
+				// bands, which reads as an overlay instead of passing a threshold.
+				.to('[data-museum="frame"]', { autoAlpha: 0, duration: 0.08 }, 0.34)
 				.to(stageRef.current, { backgroundColor: "var(--archive-obsidian)", duration: 0.12 }, 0.5)
-				.to('[data-museum="frame"]', { autoAlpha: 0, duration: 0.08 }, 0.52)
 				.to('[data-museum="mat"]', { autoAlpha: 0, duration: 0.1 }, 0.56)
 				.to(roomRef.current, { autoAlpha: 0, duration: 0.08 }, 0.64)
 				// The next room already fills the same viewport behind this stage.
@@ -182,24 +171,25 @@ export function IntroPortal() {
 						className={`${OPENING} overflow-hidden bg-archive-obsidian [transform:translateZ(-26vmin)] ${FLAT_ARTWORK}`}
 					/>
 
-					{/* The existing gilt frame surrounds the continuous blue recess. */}
+					{/*
+					  The entrance frame is a slim ebonized rail. The cavity behind it
+					  supplies the physical depth, so the frame itself stays restrained.
+					*/}
 					<div
 						data-museum="frame"
-						className="absolute top-1/2 left-1/2 h-[84.37vmin] w-[47.46vmin] -mt-[43.77vmin] -ml-[23.84vmin] max-[899px]:top-0 max-[899px]:left-0 max-[899px]:m-0 max-[899px]:h-full max-[899px]:w-full motion-reduce:top-0 motion-reduce:left-0 motion-reduce:m-0 motion-reduce:h-full motion-reduce:w-full"
+						className={`${FRAME} pointer-events-none will-change-opacity`}
 					>
 						<span
 							aria-hidden="true"
-							className="absolute inset-[14%] -z-10 bg-archive-ink/40 blur-[3vmin] max-[899px]:hidden motion-reduce:hidden"
+							className="absolute inset-0 border-[0.08vmin] border-archive-drafting/55"
 						/>
-						<Image
-							src="/images/Frame/Frame1.png"
-							alt=""
+						<span
 							aria-hidden="true"
-							fill
-							priority
-							unoptimized
-							sizes="(max-width: 899px) 42vmin, 48vmin"
-							className="pointer-events-none object-contain"
+							className="absolute inset-[0.08vmin] border-[0.57vmin] border-archive-ink"
+						/>
+						<span
+							aria-hidden="true"
+							className="absolute inset-[0.65vmin] border-[0.1vmin] border-archive-drafting/35"
 						/>
 					</div>
 				</div>
