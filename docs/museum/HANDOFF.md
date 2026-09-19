@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-09-03.
+Last updated: 2026-09-19.
 
 ---
 
@@ -31,10 +31,14 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 31/31 pass
+npm test          # 37/37 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
+
+Focused post-audit corrections: the compact corner chrome no longer overlaps at
+320px; the homepage no longer repeats Sea Turtle; incorrect project copy/alt
+text was corrected; and below-fold relic images no longer preload.
 
 Archive utilities now treat invalid dates as undated, wrap carousel jumps of
 any size, clamp scroll offsets to non-negative bounds, and match multi-term

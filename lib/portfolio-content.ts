@@ -50,18 +50,6 @@ export const featuredExperiments: readonly FeaturedExperiment[] = [
 		placeholder: true,
 	},
 	{
-		title: "Replication changed the conclusion.",
-		subtitle: "Research tooling",
-		href: "/projects/sea-turtle-photo-id",
-		image: "/images/projects/graph.png",
-		tools: ["Python", "Evaluation", "Reproducibility"],
-		media: [
-			"/images/projects/graph.png",
-			"/images/projects/histerisis.png",
-			"/images/projects/detect.png",
-		],
-	},
-	{
 		title: "Sentinel Avoider",
 		subtitle: "Embedded systems",
 		href: "/projects/embbed",

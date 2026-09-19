@@ -233,7 +233,6 @@ export function ClawdeliusMaximoules() {
 								fill
 								sizes="46vmin"
 								className="object-cover object-center"
-								priority
 								unoptimized
 							/>
 						</div>
@@ -244,7 +243,6 @@ export function ClawdeliusMaximoules() {
 							fill
 							sizes="50vmin"
 							className="pointer-events-none object-contain"
-							priority
 						/>
 					</div>
 

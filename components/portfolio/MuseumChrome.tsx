@@ -33,7 +33,10 @@ export function MuseumChrome() {
 				className={`${CORNER} group top-5 left-5 flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass sm:top-7 sm:left-7`}
 			>
 				{atEntrance ? (
-					"Gung Archived Gallery"
+					<>
+						<span className="max-[359px]:hidden">Gung Archived Gallery</span>
+						<span className="hidden max-[359px]:inline">Gung</span>
+					</>
 				) : (
 					<>
 						<span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">
@@ -48,7 +51,7 @@ export function MuseumChrome() {
 
 			<nav
 				aria-label="Primary navigation"
-				className={`${CORNER} top-5 right-5 flex gap-5 sm:top-7 sm:right-7`}
+				className={`${CORNER} top-5 right-5 flex gap-5 max-[359px]:gap-3 sm:top-7 sm:right-7`}
 			>
 				<Link
 					href="/projects"
