@@ -4,7 +4,22 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-09-03.
+Last updated: 2026-09-19.
+
+## Production readiness inspection
+
+The owner requested a comprehensive production-readiness pass covering UI, UX,
+logic, assets, and documentation. The read-only inspection is complete. A
+narrow post-audit correction pass is authorised: responsive corner chrome,
+duplicate homepage curation, inaccurate project alt/copy, and below-fold image
+preloads only. Findings and acceptance checks live in
+[`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).
+
+Fresh baseline: 37 tests pass, TypeScript passes, and the production build
+succeeds with only the existing Browserslist data warning. The focused mobile
+check at 320×568 confirms the compact corner chrome no longer overlaps. The
+owner's protected files and existing untracked `.playwright-cli/` directory were
+preserved.
 
 ---
 
@@ -31,7 +46,7 @@ in their own files with restore instructions:
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 31/31 pass
+npm test          # 32/32 pass
 npx tsc --noEmit  # clean
 npm run build     # succeeds, all routes prerendered
 ```
@@ -93,13 +108,12 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye �
   (`your-username/repo-name`, an empty value, and someone else's repo). The
   exhibit page renders a References list whenever the fields exist — there is
   simply nothing to render.
-- **`content/projects/embbed.mdx` has `//image:` instead of `image:`** — a
-  two-character typo hiding `sentinel.jpg` and the source of the standing build
-  warning. Content is the owner's, so it was left alone.
-- **Three works have no photograph** — SignLens, Hydra, Sentinel Avoider.
+- **Two works have no photograph** — SignLens and Hydra. Sentinel has a real
+  photograph and its frontmatter is valid.
 - **`app/globals.css` still holds dead CSS** from the pre-museum design.
-- **`/api/incr` 500s locally** — Upstash env vars are unset. Pre-existing; the
-  page catches it and shows 0 views.
+- **View counting is only partly hardened.** `/api/incr` accepts valid views
+  without Redis, but malformed requests and configured-service failures remain
+  unhandled. `/api/views` still errors without Redis. See the readiness checklist.
 - `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
   are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
 - The new doorway is deliberately procedural rather than a generated raster

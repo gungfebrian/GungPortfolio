@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { archiveFilterUrl, readArchiveFilters } from "./archive-filters.ts";
+
+test("archive links restore encoded search and validate discipline", () => {
+	assert.deepEqual(
+		readArchiveFilters("?q=ESP32+%26+vision&discipline=Computer+Vision"),
+		{
+			query: "ESP32 & vision",
+			discipline: "Computer Vision",
+		},
+	);
+	assert.deepEqual(readArchiveFilters("?discipline=Unknown"), {
+		query: "",
+		discipline: "All",
+	});
+});
+
+test("reset removes only archive filters and keeps other URL state", () => {
+	assert.equal(
+		archiveFilterUrl(
+			"https://example.com/projects?q=robot&discipline=Robotics&ref=portfolio#collection",
+			"",
+			"All",
+		),
+		"/projects?ref=portfolio#collection",
+	);
+	const path = archiveFilterUrl(
+		"https://example.com/projects",
+		"C++ & cameras",
+		"Computer Vision",
+	);
+	assert.deepEqual(readArchiveFilters(path.slice(path.indexOf("?"))), {
+		query: "C++ & cameras",
+		discipline: "Computer Vision",
+	});
+});

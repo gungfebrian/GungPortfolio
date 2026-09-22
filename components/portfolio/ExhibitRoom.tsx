@@ -6,7 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { type CatalogProject, catalogYear, materials, primaryDiscipline } from "@/lib/archive";
+import {
+	type CatalogProject,
+	catalogYear,
+	materials,
+	primaryDiscipline,
+} from "@/lib/archive";
 import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
 import { GalleryWall } from "./GalleryWall";
 
@@ -42,7 +47,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * docs/museum/ASSET_INVENTORY.md.
  */
 
-const UNPHOTOGRAPHED = "/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
+const UNPHOTOGRAPHED =
+	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
 const PLAQUE = "/images/placeholders/plaque-PLACEHOLDER.svg";
 
 const SCREWS = [
@@ -63,38 +69,66 @@ type Props = {
 	children: React.ReactNode;
 };
 
-export function ExhibitRoom({ work, accession, views, next, references, children }: Props) {
-	const rootRef = useRef<HTMLDivElement>(null);
+export function ExhibitRoom({
+	work,
+	accession,
+	views,
+	next,
+	references,
+	children,
+}: Props) {
+	const rootRef = useRef<HTMLElement>(null);
 	const tags = materials(work);
 	const hasPhotograph = Boolean(work.image);
 
 	useGSAP(
 		() => {
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+			const media = gsap.matchMedia();
+			media.add("(prefers-reduced-motion: no-preference)", () => {
+				// The lights come up on a work that is already hanging. It settles; it
+				// does not fly in — you have just travelled here.
+				gsap
+					.timeline({ defaults: { ease: "power3.out" } })
+					.from(
+						'[data-museum="exhibit-frame"]',
+						{ autoAlpha: 0, scale: 0.965, duration: 1.1 },
+						0.1,
+					)
+					.from(
+						'[data-museum="exhibit-lamp"]',
+						{ autoAlpha: 0, duration: 1.2 },
+						0.35,
+					)
+					.from(
+						'[data-museum="exhibit-label"]',
+						{ autoAlpha: 0, y: "2vmin", duration: 0.9 },
+						0.5,
+					);
 
-			// The lights come up on a work that is already hanging. It settles; it
-			// does not fly in — you have just travelled here.
-			gsap
-				.timeline({ defaults: { ease: "power3.out" } })
-				.from('[data-museum="exhibit-frame"]', { autoAlpha: 0, scale: 0.965, duration: 1.1 }, 0.1)
-				.from('[data-museum="exhibit-lamp"]', { autoAlpha: 0, duration: 1.2 }, 0.35)
-				.from('[data-museum="exhibit-label"]', { autoAlpha: 0, y: "2vmin", duration: 0.9 }, 0.5);
-
-			for (const panel of gsap.utils.toArray<HTMLElement>('[data-museum="wall-text"]')) {
-				gsap.from(panel, {
-					autoAlpha: 0,
-					y: 28,
-					duration: 0.7,
-					ease: "power3.out",
-					scrollTrigger: { trigger: panel, start: "top 88%", once: true },
-				});
-			}
+				for (const panel of gsap.utils.toArray<HTMLElement>(
+					'[data-museum="wall-text"]',
+				)) {
+					gsap.from(panel, {
+						autoAlpha: 0,
+						y: 28,
+						duration: 0.7,
+						ease: "power3.out",
+						scrollTrigger: { trigger: panel, start: "top 88%", once: true },
+					});
+				}
+			});
+			return () => media.revert();
 		},
-		{ scope: rootRef },
+		{ scope: rootRef, dependencies: [work.slug], revertOnUpdate: true },
 	);
 
 	return (
-		<div ref={rootRef} className="relative isolate bg-archive-obsidian text-archive-paper">
+		<main
+			ref={rootRef}
+			id="main-content"
+			tabIndex={-1}
+			className="relative isolate bg-archive-obsidian text-archive-paper focus:outline-none"
+		>
 			<GalleryWall />
 
 			{/* ═════ The showcase ═════ */}
@@ -158,7 +192,14 @@ export function ExhibitRoom({ work, accession, views, next, references, children
 						data-museum="exhibit-label"
 						className="relative isolate mt-[3vh] w-[52vmin] max-w-[92vw] px-[3vmin] py-[2.6vmin] text-center max-[899px]:w-[88vw]"
 					>
-						<Image src={PLAQUE} alt="" aria-hidden="true" fill sizes="52vmin" className="-z-10 object-fill" />
+						<Image
+							src={PLAQUE}
+							alt=""
+							aria-hidden="true"
+							fill
+							sizes="52vmin"
+							className="-z-10 object-fill"
+						/>
 						{SCREWS.map((position) => (
 							<span
 								key={position}
@@ -174,7 +215,8 @@ export function ExhibitRoom({ work, accession, views, next, references, children
 							{work.title}
 						</h1>
 						<p className="m-0 mt-[1.4vmin] font-catalog text-[0.6rem] uppercase leading-relaxed tracking-[0.16em] text-archive-paper/60">
-							{primaryDiscipline(work)} · {catalogYear(work)} · {work.status ?? "Completed"}
+							{primaryDiscipline(work)} · {catalogYear(work)} ·{" "}
+							{work.status ?? "Completed"}
 						</p>
 					</div>
 				</div>
@@ -202,17 +244,25 @@ export function ExhibitRoom({ work, accession, views, next, references, children
 						<dt className="text-archive-paper/40">Year</dt>
 						<dd className="m-0 text-archive-paper/85">{catalogYear(work)}</dd>
 						<dt className="text-archive-paper/40">Discipline</dt>
-						<dd className="m-0 text-archive-paper/85">{primaryDiscipline(work)}</dd>
+						<dd className="m-0 text-archive-paper/85">
+							{primaryDiscipline(work)}
+						</dd>
 						<dt className="text-archive-paper/40">Condition</dt>
-						<dd className="m-0 text-archive-paper/85">{work.status ?? "Completed"}</dd>
+						<dd className="m-0 text-archive-paper/85">
+							{work.status ?? "Completed"}
+						</dd>
 						{tags.length > 0 && (
 							<>
 								<dt className="text-archive-paper/40">Materials</dt>
-								<dd className="m-0 text-archive-paper/85">{tags.join(" · ")}</dd>
+								<dd className="m-0 text-archive-paper/85">
+									{tags.join(" · ")}
+								</dd>
 							</>
 						)}
 						<dt className="text-archive-paper/40">Viewings</dt>
-						<dd className="m-0 text-archive-paper/85">{views.toLocaleString()}</dd>
+						<dd className="m-0 text-archive-paper/85">
+							{views.toLocaleString()}
+						</dd>
 					</dl>
 				</div>
 
@@ -232,12 +282,18 @@ export function ExhibitRoom({ work, accession, views, next, references, children
 					</ul>
 				)}
 
-				<div data-museum="wall-text" className="exhibit-wall-text mt-[8vh] max-w-[68ch]">
+				<div
+					data-museum="wall-text"
+					className="exhibit-wall-text mt-[8vh] max-w-[68ch]"
+				>
 					{children}
 				</div>
 
 				{references.length > 0 && (
-					<ul data-museum="wall-text" className="m-0 mt-[6vh] grid list-none gap-3 p-0">
+					<ul
+						data-museum="wall-text"
+						className="m-0 mt-[6vh] grid list-none gap-3 p-0"
+					>
 						{references.map((reference) => (
 							<li key={reference.href}>
 								<a
@@ -281,6 +337,6 @@ export function ExhibitRoom({ work, accession, views, next, references, children
 					)}
 				</div>
 			</div>
-		</div>
+		</main>
 	);
 }

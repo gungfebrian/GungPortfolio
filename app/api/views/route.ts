@@ -5,11 +5,20 @@ import { allProjects } from "contentlayer/generated";
 export const revalidate = 60;
 
 export async function GET() {
+	const slugs = allProjects
+		.filter((project) => project.published)
+		.map((project) => project.slug);
+	const fallback = Object.fromEntries(slugs.map((slug) => [slug, 0]));
+	if (
+		!process.env.UPSTASH_REDIS_REST_URL ||
+		!process.env.UPSTASH_REDIS_REST_TOKEN
+	) {
+		return NextResponse.json(fallback);
+	}
 	try {
 		const redis = Redis.fromEnv();
 
 		// Get all project slugs
-		const slugs = allProjects.map((p) => p.slug);
 
 		// Create keys for Redis
 		const keys = slugs.map((slug) => ["pageviews", "projects", slug].join(":"));
@@ -29,7 +38,7 @@ export async function GET() {
 
 		return NextResponse.json(views);
 	} catch (error) {
-		console.error("Failed to fetch views:", error);
-		return NextResponse.json({}, { status: 500 });
+		console.warn("Project view totals unavailable");
+		return NextResponse.json(fallback);
 	}
 }

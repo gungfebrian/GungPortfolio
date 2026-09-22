@@ -10,6 +10,8 @@ export const ReportView: React.FC<{ slug: string }> = ({ slug }) => {
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify({ slug }),
+		}).catch(() => {
+			// View counting is optional; offline visitors can still read the exhibit.
 		});
 	}, [slug]);
 

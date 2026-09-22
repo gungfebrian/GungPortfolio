@@ -26,14 +26,20 @@ export function MuseumChrome() {
 
 	return (
 		<div className="pointer-events-none fixed inset-0 z-50 mix-blend-difference text-white">
+			<a href="#main-content" className="pointer-events-auto sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-20 focus:z-10 focus:bg-archive-obsidian focus:px-4 focus:py-3 focus:text-archive-paper focus:outline focus:outline-2 focus:outline-archive-brass">
+				Skip to content
+			</a>
 			<Link
 				href="/"
 				aria-label={atEntrance ? "Gung Archived Gallery" : "Back to the entrance"}
-				aria-current={atEntrance ? "page" : undefined}
-				className={`${CORNER} group top-5 left-5 flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass sm:top-7 sm:left-7`}
-			>
-				{atEntrance ? (
-					"Gung Archived Gallery"
+			aria-current={atEntrance ? "page" : undefined}
+			className={`${CORNER} group top-2 left-5 flex min-h-11 items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass sm:top-4 sm:left-7`}
+		>
+			{atEntrance ? (
+				<>
+					<span className="max-[359px]:hidden">Gung Archived Gallery</span>
+					<span className="hidden max-[359px]:inline">Gung</span>
+				</>
 				) : (
 					<>
 						<span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">
@@ -48,19 +54,19 @@ export function MuseumChrome() {
 
 			<nav
 				aria-label="Primary navigation"
-				className={`${CORNER} top-5 right-5 flex gap-5 sm:top-7 sm:right-7`}
+			className={`${CORNER} top-2 right-5 flex gap-5 max-[359px]:gap-3 sm:top-4 sm:right-7`}
 			>
 				<Link
 					href="/projects"
 					aria-current={pathname?.startsWith("/projects") ? "page" : undefined}
-					className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
+					className="inline-flex min-h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
 				>
 					Projects
 				</Link>
 				<Link
 					href="/contact"
 					aria-current={pathname === "/contact" ? "page" : undefined}
-					className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
+					className="inline-flex min-h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass hover:text-archive-brass"
 				>
 					Contact
 				</Link>

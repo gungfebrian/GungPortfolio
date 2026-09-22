@@ -43,7 +43,8 @@ gsap.registerPlugin(useGSAP);
  * docs/museum/ASSET_INVENTORY.md.
  */
 
-const UNPHOTOGRAPHED = "/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
+const UNPHOTOGRAPHED =
+	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
 
 const CONTROL =
 	"pointer-events-auto grid h-11 w-11 place-items-center rounded-none border border-archive-paper/25 " +
@@ -56,6 +57,7 @@ type Props = {
 	index: number | null;
 	accessions: Map<string, string>;
 	sourceRect: DOMRect | null;
+	returnFocusTo: HTMLElement | null;
 	onClose: () => void;
 	onNavigate: (nextIndex: number) => void;
 };
@@ -65,6 +67,7 @@ export function ExaminationOverlay({
 	index,
 	accessions,
 	sourceRect,
+	returnFocusTo,
 	onClose,
 	onNavigate,
 }: Props) {
@@ -87,11 +90,35 @@ export function ExaminationOverlay({
 	useEffect(() => {
 		if (!open) return;
 		const previous = document.body.style.overflow;
+		const previousRootOverflow = document.documentElement.style.overflow;
+		const previousPadding = document.body.style.paddingRight;
+		const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+		if (scrollbar > 0)
+			document.body.style.paddingRight = `${
+				parseFloat(getComputedStyle(document.body).paddingRight) + scrollbar
+			}px`;
 		document.body.style.overflow = "hidden";
+		document.documentElement.style.overflow = "hidden";
+		const background = Array.from(document.body.children).filter(
+			(element): element is HTMLElement =>
+				element instanceof HTMLElement && element !== rootRef.current,
+		);
+		const inert = background.map((element) => element.inert);
+		background.forEach((element) => {
+			element.inert = true;
+		});
+		closeRef.current?.focus({ preventScroll: true });
 		return () => {
+			background.forEach((element, index) => {
+				element.inert = inert[index];
+			});
 			document.body.style.overflow = previous;
+			document.body.style.paddingRight = previousPadding;
+			document.documentElement.style.overflow = previousRootOverflow;
+			if (returnFocusTo?.isConnected)
+				returnFocusTo.focus({ preventScroll: true });
 		};
-	}, [open]);
+	}, [open, returnFocusTo]);
 
 	/*
 	 * Keyboard: escape leaves, arrows walk the collection, and tab is trapped so
@@ -123,7 +150,10 @@ export function ExaminationOverlay({
 			if (focusable.length === 0) return;
 			const first = focusable[0];
 			const last = focusable[focusable.length - 1];
-			if (event.shiftKey && document.activeElement === first) {
+			if (!rootRef.current.contains(document.activeElement)) {
+				event.preventDefault();
+				first.focus();
+			} else if (event.shiftKey && document.activeElement === first) {
 				event.preventDefault();
 				last.focus();
 			} else if (!event.shiftKey && document.activeElement === last) {
@@ -157,87 +187,119 @@ export function ExaminationOverlay({
 				return;
 			}
 
-			const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const media = gsap.matchMedia();
+			media.add(
+				{
+					reduced: "(prefers-reduced-motion: reduce)",
+					motion: "(prefers-reduced-motion: no-preference)",
+				},
+				(context) => {
+					if (!frameRef.current) return;
+					const reduced = context.conditions?.reduced;
 
-			/*
-			 * Walking to the next work is not the same move as stepping up to the
-			 * first one. The frame is already hanging in front of you, so re-running
-			 * the arrival made it fade out and back and the label jump — the whole
-			 * room flinched every time you pressed an arrow.
-			 *
-			 * On a walk, the frame does not move at all. Only what is inside it and
-			 * what is written beside it change.
-			 */
-			const walking = alreadyOpen.current;
-			alreadyOpen.current = true;
+					/*
+					 * Walking to the next work is not the same move as stepping up to the
+					 * first one. The frame is already hanging in front of you, so re-running
+					 * the arrival made it fade out and back and the label jump — the whole
+					 * room flinched every time you pressed an arrow.
+					 *
+					 * On a walk, the frame does not move at all. Only what is inside it and
+					 * what is written beside it change.
+					 */
+					const walking = alreadyOpen.current;
+					alreadyOpen.current = true;
 
-			gsap.set(rootRef.current, { autoAlpha: 1 });
-			if (!walking) closeRef.current?.focus({ preventScroll: true });
+					gsap.set(rootRef.current, { autoAlpha: 1 });
+					if (!walking) closeRef.current?.focus({ preventScroll: true });
 
-			if (reduced) {
-				gsap.set(backdropRef.current, { autoAlpha: 1 });
-				gsap.set('[data-museum="frame-part"], [data-museum="label-line"]', {
-					autoAlpha: 1,
-					clearProps: "transform",
-				});
-				return;
-			}
+					if (reduced) {
+						gsap.set(backdropRef.current, { autoAlpha: 1 });
+						gsap.set('[data-museum="frame-part"], [data-museum="label-line"]', {
+							autoAlpha: 1,
+							clearProps: "transform",
+						});
+						return;
+					}
 
-			if (walking) {
-				gsap.timeline({ defaults: { ease: "power2.out" } })
-					.fromTo('[data-museum="artwork"]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0)
-					.fromTo('[data-museum="label-line"]',
+					if (walking) {
+						gsap
+							.timeline({ defaults: { ease: "power2.out" } })
+							.fromTo(
+								'[data-museum="artwork"]',
+								{ autoAlpha: 0 },
+								{ autoAlpha: 1, duration: 0.4 },
+								0,
+							)
+							.fromTo(
+								'[data-museum="label-line"]',
+								{ autoAlpha: 0 },
+								{ autoAlpha: 1, duration: 0.38, stagger: 0.035 },
+								0.06,
+							);
+						return;
+					}
+
+					const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+					timeline.fromTo(
+						backdropRef.current,
 						{ autoAlpha: 0 },
-						{ autoAlpha: 1, duration: 0.38, stagger: 0.035 }, 0.06);
-				return;
-			}
+						{ autoAlpha: 1, duration: 0.45 },
+						0,
+					);
 
-			const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
+					/*
+					 * Manual FLIP rather than the Flip plugin: source and destination are
+					 * the same frame plate at the same aspect ratio, so the inverse
+					 * transform is one uniform scale and two offsets. Deterministic, and it
+					 * never re-crops mid-flight.
+					 */
+					if (sourceRect) {
+						const target = frameRef.current.getBoundingClientRect();
+						const scale =
+							target.width === 0 ? 1 : sourceRect.width / target.width;
+						const dx =
+							sourceRect.left +
+							sourceRect.width / 2 -
+							(target.left + target.width / 2);
+						const dy =
+							sourceRect.top +
+							sourceRect.height / 2 -
+							(target.top + target.height / 2);
 
-			timeline.fromTo(backdropRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45 }, 0);
+						timeline.fromTo(
+							frameRef.current,
+							{ x: dx, y: dy, scale, autoAlpha: 1 },
+							{ x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.inOut" },
+							0,
+						);
+					} else {
+						timeline.fromTo(
+							frameRef.current,
+							{ autoAlpha: 0, scale: 0.94 },
+							{ autoAlpha: 1, scale: 1, duration: 0.6 },
+							0,
+						);
+					}
 
-			/*
-			 * Manual FLIP rather than the Flip plugin: source and destination are
-			 * the same frame plate at the same aspect ratio, so the inverse
-			 * transform is one uniform scale and two offsets. Deterministic, and it
-			 * never re-crops mid-flight.
-			 */
-			if (sourceRect) {
-				const target = frameRef.current.getBoundingClientRect();
-				const scale = target.width === 0 ? 1 : sourceRect.width / target.width;
-				const dx = sourceRect.left + sourceRect.width / 2 - (target.left + target.width / 2);
-				const dy = sourceRect.top + sourceRect.height / 2 - (target.top + target.height / 2);
-
-				timeline.fromTo(
-					frameRef.current,
-					{ x: dx, y: dy, scale, autoAlpha: 1 },
-					{ x: 0, y: 0, scale: 1, duration: 0.8, ease: "power3.inOut" },
-					0,
-				);
-			} else {
-				timeline.fromTo(
-					frameRef.current,
-					{ autoAlpha: 0, scale: 0.94 },
-					{ autoAlpha: 1, scale: 1, duration: 0.6 },
-					0,
-				);
-			}
-
-			timeline
-				.fromTo(
-					'[data-museum="frame-part"]',
-					{ autoAlpha: 0 },
-					{ autoAlpha: 1, duration: 0.5, stagger: 0.04 },
-					0.42,
-				)
-				.fromTo(
-					'[data-museum="label-line"]',
-					{ autoAlpha: 0, y: 14 },
-					{ autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05 },
-					0.55,
-				);
+					timeline
+						.fromTo(
+							'[data-museum="frame-part"]',
+							{ autoAlpha: 0 },
+							{ autoAlpha: 1, duration: 0.5, stagger: 0.04 },
+							0.42,
+						)
+						.fromTo(
+							'[data-museum="label-line"]',
+							{ autoAlpha: 0, y: 14 },
+							{ autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05 },
+							0.55,
+						);
+				},
+			);
+			return () => media.revert();
 		},
-		{ dependencies: [open, work?.slug], scope: rootRef },
+		{ dependencies: [open, work?.slug], scope: rootRef, revertOnUpdate: true },
 	);
 
 	if (!mounted.current || !open || !work) return null;
@@ -264,13 +326,18 @@ export function ExaminationOverlay({
 				className="absolute inset-0 bg-archive-obsidian"
 			/>
 
-			<div className="pointer-events-none relative grid h-full w-full place-items-center overflow-y-auto px-[5vw] py-[10vh] md:py-[8vh]">
+			<div
+				onClick={(event) => {
+					if (event.target === event.currentTarget) onClose();
+				}}
+				className="relative grid h-full w-full items-start justify-items-center overflow-y-auto overscroll-contain px-[5vw] pb-28 pt-24 md:items-center md:pb-28 md:pt-24"
+			>
 				<div className="pointer-events-auto grid w-full max-w-[1180px] items-center gap-[6vmin] md:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)]">
 					{/* ————— The work, hung and lit ————— */}
 					<div
 						ref={frameRef}
 						data-museum="framed-work"
-						className="relative w-full will-change-transform"
+						className="relative w-full"
 						style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
 					>
 						{/* Gallery light washing the wall behind the frame. */}
@@ -281,11 +348,11 @@ export function ExaminationOverlay({
 						/>
 
 						{/*
-						  * The picture sits in the frame's hole, not inside a border. The
-						  * insets are measured off the plate's alpha channel — the opening
-						  * is off-centre, so they are not symmetric and must not be
-						  * "tidied up".
-						  */}
+						 * The picture sits in the frame's hole, not inside a border. The
+						 * insets are measured off the plate's alpha channel — the opening
+						 * is off-centre, so they are not symmetric and must not be
+						 * "tidied up".
+						 */}
 						<div
 							data-museum="artwork"
 							className="absolute overflow-hidden bg-archive-paper shadow-[0_2vmin_6vmin_rgba(0,0,0,0.55)]"
@@ -324,17 +391,17 @@ export function ExaminationOverlay({
 
 					{/* ————— The catalog label, engraved on the wall plaque ————— */}
 					{/*
-					  * `isolate` is load-bearing. The plaque sits at `-z-10` so the label
-					  * paints on top of it, and without a stacking context here that
-					  * negative index escapes to the dialog and puts the plate behind the
-					  * backdrop, where it is invisible.
-					  */}
+					 * `isolate` is load-bearing. The plaque sits at `-z-10` so the label
+					 * paints on top of it, and without a stacking context here that
+					 * negative index escapes to the dialog and puts the plate behind the
+					 * backdrop, where it is invisible.
+					 */}
 					<div className="relative isolate px-[3.4vmin] py-[3.6vmin]">
 						{/*
-						  * PLACEHOLDER brass plate. Stretched to whatever height the label
-						  * needs, which is why the SVG carries no round detail — see
-						  * public/images/placeholders/plaque-PLACEHOLDER.svg.
-						  */}
+						 * PLACEHOLDER brass plate. Stretched to whatever height the label
+						 * needs, which is why the SVG carries no round detail — see
+						 * public/images/placeholders/plaque-PLACEHOLDER.svg.
+						 */}
 						<Image
 							data-museum="frame-part"
 							src="/images/placeholders/plaque-PLACEHOLDER.svg"
@@ -382,13 +449,19 @@ export function ExaminationOverlay({
 							<dt className="text-archive-drafting">Year</dt>
 							<dd className="m-0 text-archive-paper/85">{catalogYear(work)}</dd>
 							<dt className="text-archive-drafting">Discipline</dt>
-							<dd className="m-0 text-archive-paper/85">{primaryDiscipline(work)}</dd>
+							<dd className="m-0 text-archive-paper/85">
+								{primaryDiscipline(work)}
+							</dd>
 							<dt className="text-archive-drafting">Condition</dt>
-							<dd className="m-0 text-archive-paper/85">{work.status ?? "Completed"}</dd>
+							<dd className="m-0 text-archive-paper/85">
+								{work.status ?? "Completed"}
+							</dd>
 							{tags.length > 0 && (
 								<>
 									<dt className="text-archive-drafting">Materials</dt>
-									<dd className="m-0 text-archive-paper/85">{tags.join(" · ")}</dd>
+									<dd className="m-0 text-archive-paper/85">
+										{tags.join(" · ")}
+									</dd>
 								</>
 							)}
 						</dl>
@@ -406,7 +479,10 @@ export function ExaminationOverlay({
 								className="mt-[2.4vmin] grid list-none gap-2 p-0 font-catalog text-[0.66rem] uppercase tracking-[0.14em] text-archive-paper/60"
 							>
 								{work.highlights.map((highlight) => (
-									<li key={highlight} className="border-t border-archive-paper/20 pt-2">
+									<li
+										key={highlight}
+										className="border-t border-archive-paper/20 pt-2"
+									>
 										{highlight}
 									</li>
 								))}
@@ -416,7 +492,7 @@ export function ExaminationOverlay({
 						<Link
 							data-museum="label-line"
 							href={`/projects/${work.slug}`}
-							className="mt-[3.4vmin] inline-flex items-center gap-3 border-b border-archive-brass pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+							className="mt-[3.4vmin] inline-flex min-h-11 items-center gap-3 border-b border-archive-brass pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
 						>
 							Open the full exhibit
 							<span aria-hidden="true">→</span>
@@ -426,7 +502,7 @@ export function ExaminationOverlay({
 			</div>
 
 			{/* ————— Room controls ————— */}
-			<div className="pointer-events-none absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 sm:bottom-8">
+			<div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-3 bg-archive-obsidian py-5 sm:py-7">
 				<button
 					type="button"
 					onClick={() => onNavigate((index - 1 + works.length) % works.length)}
@@ -439,7 +515,8 @@ export function ExaminationOverlay({
 					aria-live="polite"
 					className="pointer-events-none m-0 min-w-[7ch] text-center font-catalog text-[0.66rem] uppercase tracking-[0.16em] text-archive-paper/55"
 				>
-					{String(index + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
+					{String(index + 1).padStart(2, "0")} /{" "}
+					{String(works.length).padStart(2, "0")}
 				</p>
 				<button
 					type="button"

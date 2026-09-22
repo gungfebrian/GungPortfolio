@@ -41,14 +41,15 @@ export default function Home() {
 			  * corner labels to the page instead of the viewport.
 			  */}
 			<MuseumChrome />
-			<ChapterHold />
 			<SmoothScroll>
-				<main className="portfolio-shell home-shell !bg-archive-obsidian">
+				<main id="main-content" tabIndex={-1} className="portfolio-shell home-shell !bg-archive-obsidian focus:outline-none">
+					<h1 className="sr-only">Gung Febrian — engineering portfolio</h1>
 					{HOMEPAGE_ROOM_ORDER.map((roomId) => {
 						const Room = HOMEPAGE_ROOMS[roomId];
 						return <Room key={roomId} />;
 					})}
 				</main>
+				<ChapterHold />
 			</SmoothScroll>
 		</>
 	);

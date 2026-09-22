@@ -2,7 +2,6 @@
 
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { GalleryWall } from "@/components/portfolio/GalleryWall";
@@ -22,10 +21,26 @@ gsap.registerPlugin(useGSAP);
  */
 
 const ROUTES = [
-	{ label: "Email", handle: "guefef17@gmail.com", href: "mailto:guefef17@gmail.com" },
-	{ label: "LinkedIn", handle: "gungfebrian", href: "https://linkedin.com/in/gungfebrian" },
-	{ label: "GitHub", handle: "gungfebrian", href: "https://github.com/gungfebrian" },
-	{ label: "Instagram", handle: "@gunkfebrian", href: "https://instagram.com/gunkfebrian" },
+	{
+		label: "Email",
+		handle: "guefef17@gmail.com",
+		href: "mailto:guefef17@gmail.com",
+	},
+	{
+		label: "LinkedIn",
+		handle: "gungfebrian",
+		href: "https://linkedin.com/in/gungfebrian",
+	},
+	{
+		label: "GitHub",
+		handle: "gungfebrian",
+		href: "https://github.com/gungfebrian",
+	},
+	{
+		label: "Instagram",
+		handle: "@gunkfebrian",
+		href: "https://instagram.com/gunkfebrian",
+	},
 ];
 
 export default function ContactPage() {
@@ -33,14 +48,17 @@ export default function ContactPage() {
 
 	useGSAP(
 		() => {
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-			gsap.from('[data-museum="accession-part"]', {
-				autoAlpha: 0,
-				y: 26,
-				duration: 0.8,
-				stagger: 0.08,
-				ease: "power3.out",
+			const media = gsap.matchMedia();
+			media.add("(prefers-reduced-motion: no-preference)", () => {
+				gsap.from('[data-museum="accession-part"]', {
+					autoAlpha: 0,
+					y: 26,
+					duration: 0.8,
+					stagger: 0.08,
+					ease: "power3.out",
+				});
 			});
+			return () => media.revert();
 		},
 		{ scope: rootRef },
 	);
@@ -48,8 +66,10 @@ export default function ContactPage() {
 	return (
 		<>
 			<main
+				id="main-content"
+				tabIndex={-1}
 				ref={rootRef}
-				className="relative isolate min-h-svh bg-archive-obsidian text-archive-paper"
+				className="relative isolate min-h-svh bg-archive-obsidian text-archive-paper focus:outline-none"
 			>
 				<GalleryWall />
 
@@ -72,9 +92,9 @@ export default function ContactPage() {
 						data-museum="accession-part"
 						className="mt-[3vh] max-w-[52ch] font-sans text-[clamp(1rem,1.8vmin,1.2rem)] leading-[1.6] text-archive-paper/65"
 					>
-						If something here is worth building on — a system, a collaboration, a
-						problem that needs perceiving, deciding, and acting — this is the desk
-						it comes to.
+						If something here is worth building on — a system, a collaboration,
+						a problem that needs perceiving, deciding, and acting — this is the
+						desk it comes to.
 					</p>
 
 					<ul
@@ -85,16 +105,30 @@ export default function ContactPage() {
 							<li key={route.href} className="border-b border-archive-paper/15">
 								<a
 									href={route.href}
-									target={route.href.startsWith("mailto:") ? undefined : "_blank"}
-									rel={route.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+									aria-label={`${route.label}: ${route.handle}${
+										route.href.startsWith("mailto:")
+											? ""
+											: " (opens in a new tab)"
+									}`}
+									target={
+										route.href.startsWith("mailto:") ? undefined : "_blank"
+									}
+									rel={
+										route.href.startsWith("mailto:")
+											? undefined
+											: "noopener noreferrer"
+									}
 									className="group flex min-h-11 flex-col gap-[0.6vmin] py-[2.6vmin] no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass sm:flex-row sm:items-baseline sm:justify-between"
 								>
-									<span className="font-catalog text-[0.66rem] uppercase tracking-[0.2em] text-archive-paper/45">
+									<span className="font-catalog text-[0.66rem] uppercase tracking-[0.2em] text-archive-paper/65">
 										{route.label}
 									</span>
-									<span className="font-condensed text-[clamp(1.4rem,4vmin,2.8rem)] font-semibold uppercase leading-[0.96] tracking-[-0.025em] text-archive-paper transition-colors group-hover:text-archive-brass">
+									<span className="min-w-0 break-words font-condensed text-[clamp(1.4rem,4vmin,2.8rem)] font-semibold uppercase leading-[0.96] tracking-[-0.025em] text-archive-paper transition-colors group-hover:text-archive-brass">
 										{route.handle}
-										<span aria-hidden="true" className="ml-[0.4em] text-archive-brass">
+										<span
+											aria-hidden="true"
+											className="ml-[0.4em] text-archive-brass"
+										>
 											↗
 										</span>
 									</span>

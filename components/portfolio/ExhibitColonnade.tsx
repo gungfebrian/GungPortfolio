@@ -10,6 +10,7 @@ import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
 import type { FeaturedExperiment } from "@/lib/portfolio-content";
+import { cycleIndex } from "@/lib/portfolio";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -62,7 +63,8 @@ export function ExhibitColonnade({ exhibits }: Props) {
 	const flashRef = useRef<HTMLDivElement>(null);
 	const [active, setActive] = useState(0);
 	const [mounted, setMounted] = useState(false);
-	const dragX = useRef<number | null>(null);
+	const dragStart = useRef<{ x: number; y: number } | null>(null);
+	const dragged = useRef(false);
 	const leaving = useRef(false);
 	const router = useRouter();
 	const count = exhibits.length;
@@ -85,7 +87,8 @@ export function ExhibitColonnade({ exhibits }: Props) {
 	 * page — which fades its own frame up from `scale: 0.965` — picks the motion
 	 * up on the other side.
 	 */
-	const stepInto = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+	const { contextSafe } = useGSAP({ scope: rootRef });
+	const stepInto = contextSafe((event: MouseEvent<HTMLAnchorElement>, href: string) => {
 		// Modified clicks belong to the browser: new tab, new window.
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -107,12 +110,33 @@ export function ExhibitColonnade({ exhibits }: Props) {
 			.to(frame, { scale: 2.6, duration: 0.9, ease: "power2.in" }, 0)
 			.to('[data-museum="bay-label"], [data-museum="portico"]', { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 0)
 			.to(flashRef.current, { autoAlpha: 1, duration: 0.5, ease: "power2.in" }, 0.4);
-	};
+	});
 
 	const go = useCallback(
-		(direction: number) => setActive((current) => (current + direction + count) % count),
+		(direction: number) => setActive((current) => cycleIndex(current, direction, count)),
 		[count],
 	);
+
+	// CSS bays resize with vmin; their translated parent must do the same even
+	// when the visitor has not selected another work. Native touch stays native.
+	useEffect(() => {
+		let frame = 0;
+		const align = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(() => {
+				gsap.killTweensOf(roomRef.current, "x");
+				gsap.set(roomRef.current, { x: -active * BAY * Math.min(window.innerWidth, window.innerHeight) / 100 });
+			});
+		};
+		const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+		window.addEventListener("resize", align);
+		preference.addEventListener("change", align);
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener("resize", align);
+			preference.removeEventListener("change", align);
+		};
+	}, [active]);
 
 	/* Slide the room. One tween on one element — the hang inside it is static. */
 	useGSAP(
@@ -182,13 +206,13 @@ export function ExhibitColonnade({ exhibits }: Props) {
 			 * Query for the state you actually want to animate in.
 			 */
 			const media = gsap.matchMedia();
-			media.add("(prefers-reduced-motion: no-preference)", () => {
+			media.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
 
 				const scrub = {
 					trigger: rootRef.current,
 					start: "top bottom",
 					end: "bottom top",
-					scrub: 0.9,
+					scrub: true,
 				} as const;
 
 				gsap.fromTo('[data-museum="room"]', { yPercent: -2 }, { yPercent: 2, ease: "none", scrollTrigger: scrub });
@@ -299,8 +323,11 @@ export function ExhibitColonnade({ exhibits }: Props) {
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
-			if (event.key === "ArrowRight") go(1);
-			if (event.key === "ArrowLeft") go(-1);
+			if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+			if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+				event.preventDefault();
+				go(event.key === "ArrowRight" ? 1 : -1);
+			}
 		};
 		const node = rootRef.current;
 		node?.addEventListener("keydown", onKey as EventListener);
@@ -318,13 +345,26 @@ export function ExhibitColonnade({ exhibits }: Props) {
 			data-chapter="hall"
 			className="relative isolate min-h-svh overflow-hidden bg-archive-obsidian text-archive-paper outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-brass"
 			onPointerDown={(event) => {
-				dragX.current = event.clientX;
+				if (!event.isPrimary || event.button !== 0) return;
+				dragged.current = false;
+				dragStart.current = { x: event.clientX, y: event.clientY };
 			}}
 			onPointerUp={(event) => {
-				if (dragX.current === null) return;
-				const delta = event.clientX - dragX.current;
-				if (Math.abs(delta) > 60) go(delta < 0 ? 1 : -1);
-				dragX.current = null;
+				if (dragStart.current === null) return;
+				const delta = event.clientX - dragStart.current.x;
+				const vertical = event.clientY - dragStart.current.y;
+				if (Math.abs(delta) > 60 && Math.abs(delta) > Math.abs(vertical) * 1.5) {
+					dragged.current = true;
+					go(delta < 0 ? 1 : -1);
+				}
+				dragStart.current = null;
+			}}
+			onPointerCancel={() => { dragStart.current = null; }}
+			onClickCapture={(event) => {
+				if (!dragged.current) return;
+				event.preventDefault();
+				event.stopPropagation();
+				dragged.current = false;
 			}}
 		>
 			{/* ═════ The room — everything in here travels together ═════ */}
@@ -408,6 +448,7 @@ export function ExhibitColonnade({ exhibits }: Props) {
 								data-museum="work-frame"
 								aria-label={`Show ${exhibit.title}`}
 								aria-current={index === active ? "true" : undefined}
+								tabIndex={index === active ? 0 : -1}
 								onClick={() => setActive(index)}
 								className="relative w-[56vmin] cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[1.2vmin] focus-visible:outline-archive-brass"
 								style={{ aspectRatio: FRAME_HORIZONTAL.plateRatio }}
@@ -465,7 +506,7 @@ export function ExhibitColonnade({ exhibits }: Props) {
 									<Link
 										href={exhibit.href}
 										onClick={(event) => stepInto(event, exhibit.href)}
-										className="mt-[1.2vmin] inline-block border-b border-archive-brass/70 pb-[0.2vmin] font-catalog text-[0.58rem] uppercase tracking-[0.16em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
+										className="mt-[1.2vmin] inline-flex min-h-11 items-center border-b border-archive-brass/70 pb-[0.2vmin] font-catalog text-[0.65rem] uppercase tracking-[0.12em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
 									>
 										Open the exhibit →
 									</Link>

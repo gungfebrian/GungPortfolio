@@ -3,7 +3,6 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
@@ -11,6 +10,7 @@ import { createPortal } from "react-dom";
 import { getGatewayMotionProfile } from "@/lib/portfolio";
 import { markWalkedThroughDoor } from "@/lib/museum-transition";
 import { MuseumShadowBoxFaces } from "./MuseumShadowBoxFaces";
+import { GalleryWall } from "./GalleryWall";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -40,7 +40,9 @@ export function ArchiveGateway() {
 		router.prefetch("/projects");
 	}, [router]);
 
-	const walkThrough = (event: MouseEvent<HTMLAnchorElement>) => {
+	const approachRef = useRef<gsap.core.Timeline | null>(null);
+	const { contextSafe } = useGSAP({ scope: rootRef });
+	const walkThrough = contextSafe((event: MouseEvent<HTMLAnchorElement>) => {
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
 
 		const profile = getGatewayMotionProfile({
@@ -52,6 +54,8 @@ export function ArchiveGateway() {
 		event.preventDefault();
 		if (leaving.current) return;
 		leaving.current = true;
+		approachRef.current?.scrollTrigger?.disable(false);
+		gsap.killTweensOf([doorRef.current, leafRef.current]);
 
 		const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
 		gsap.timeline({
@@ -73,30 +77,30 @@ export function ArchiveGateway() {
 				ease: "power2.inOut",
 			}, 0)
 			.to(flashRef.current, { autoAlpha: 1, duration: 0.65, ease: "power2.inOut" }, 0.48);
-	};
+	});
 
 	useGSAP(() => {
-		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const compact = window.innerWidth < 900;
-		const profile = getGatewayMotionProfile({ compact, reducedMotion });
-
-		if (profile.mode !== "immersive") {
-			gsap.set(doorRef.current, { z: 0 });
-			gsap.set(leafRef.current, { rotateY: profile.approach.leafFromDeg });
-			gsap.set('[data-museum="daylight"]', { autoAlpha: 1, scale: 1 });
-			return;
-		}
-
 		const media = gsap.matchMedia();
-		media.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
+		media.add({
+			desktop: "(min-width: 900px)",
+			compact: "(max-width: 899px)",
+			reducedMotion: "(prefers-reduced-motion: reduce)",
+		}, (context) => {
+			const profile = getGatewayMotionProfile(context.conditions as { compact: boolean; reducedMotion: boolean });
+			if (profile.mode !== "immersive") {
+				gsap.set(doorRef.current, { z: 0 });
+				gsap.set(leafRef.current, { rotateY: profile.approach.leafFromDeg });
+				gsap.set('[data-museum="daylight"]', { autoAlpha: 1, scale: 1 });
+				return;
+			}
 			const vmin = () => Math.min(window.innerWidth, window.innerHeight) / 100;
 
-			gsap.timeline({
+			approachRef.current = gsap.timeline({
 				scrollTrigger: {
 					trigger: rootRef.current,
 					start: "top 85%",
 					end: "bottom bottom",
-					scrub: 1,
+					scrub: true,
 					invalidateOnRefresh: true,
 				},
 				defaults: { ease: "none" },
@@ -134,20 +138,9 @@ export function ArchiveGateway() {
 			ref={rootRef}
 			aria-labelledby="archive-gateway-title"
 			data-chapter="door"
-			className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-archive-paper [perspective-origin:50%_50%] [perspective:120vmin] max-[899px]:[perspective:none]"
+			className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-archive-gallery [perspective-origin:50%_50%] [perspective:120vmin] max-[899px]:[perspective:none] motion-reduce:[perspective:none]"
 		>
-			<div aria-hidden="true" className="absolute inset-0 -z-10">
-				<Image
-					src="/images/placeholders/marble-wall-PLACEHOLDER.svg"
-					alt=""
-					fill
-					sizes="100vw"
-					className="object-cover opacity-55 mix-blend-multiply"
-				/>
-				<div className="absolute inset-0 bg-gradient-radial from-archive-gallery/90 via-archive-paper/40 to-archive-mat-left/55" />
-				<div className="absolute inset-0 bg-gradient-to-r from-archive-mat-left/25 via-transparent to-archive-mat-right/30" />
-				<div className="absolute inset-x-0 bottom-0 h-[30vh] bg-gradient-to-t from-archive-mat-bottom/70 via-archive-mat-right/20 to-transparent" />
-			</div>
+			<GalleryWall tone="light" anchor="absolute" />
 
 			{mounted && createPortal(
 				<div

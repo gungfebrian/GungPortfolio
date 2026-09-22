@@ -67,8 +67,15 @@ export function ChapterHold() {
 					invalidateOnRefresh: true,
 				}),
 			);
+			// Pins were created by several React components. Refresh in document
+			// order after all layout effects, including downstream chapter pins.
+			const refresh = requestAnimationFrame(() => {
+				ScrollTrigger.sort();
+				ScrollTrigger.refresh();
+			});
 
 			return () => {
+				cancelAnimationFrame(refresh);
 				for (const trigger of triggers) trigger.kill();
 			};
 		});

@@ -3,6 +3,13 @@ import { DoorwayArrival } from "@/components/portfolio/DoorwayArrival";
 import { MuseumChrome } from "@/components/portfolio/MuseumChrome";
 import type { CatalogProject } from "@/lib/archive";
 import { allProjects } from "contentlayer/generated";
+import { pageMetadata } from "@/lib/site-metadata";
+
+export const metadata = pageMetadata(
+	"Project archive",
+	"Explore Gung Febrian’s collection of computer vision, robotics, and embedded systems projects.",
+	"/projects",
+);
 
 /*
  * The archive room, reached through the doorway at the end of the homepage.
@@ -43,7 +50,7 @@ export default function ProjectsPage() {
 	 * dropped you wherever the previous page had been scrolled to.
 	 */
 	return (
-		<main className="bg-archive-obsidian">
+		<main id="main-content" tabIndex={-1} className="bg-archive-obsidian focus:outline-none">
 			<ArchiveHall projects={projects} />
 			<DoorwayArrival />
 			<MuseumChrome />

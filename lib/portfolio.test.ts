@@ -154,6 +154,10 @@ test("homepage curates one featured exhibit without duplicating project data", (
 	assert.equal(HOMEPAGE_FEATURED_EXHIBIT, featuredExperiments[0]);
 	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.title, "Sea Turtle Photo-ID");
 	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.href, "/projects/sea-turtle-photo-id");
+	assert.equal(
+		new Set(featuredExperiments.map(({ href }) => href)).size,
+		featuredExperiments.length,
+	);
 });
 
 test("homepage hands the entrance directly to the standalone relic room", () => {

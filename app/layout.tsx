@@ -4,9 +4,11 @@ import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import ClientLayout from "./client-layout";
+import { SITE_URL } from "@/lib/site-metadata";
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://gungfebrian.site"),
+	metadataBase: new URL(SITE_URL),
+	alternates: { canonical: "/" },
 	title: {
 		default: "Gung Febrian | Portfolio",
 		template: "%s | Gung Febrian",
@@ -19,13 +21,6 @@ export const metadata: Metadata = {
 			"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.",
 		url: "https://gungfebrian.site/",
 		siteName: "Gung Portfolio",
-		images: [
-			{
-				url: "/og.png",
-				width: 1920,
-				height: 1080,
-			},
-		],
 		locale: "en-US",
 		type: "website",
 	},
@@ -41,8 +36,9 @@ export const metadata: Metadata = {
 		},
 	},
 	twitter: {
-		title: "Gung Febrian | Hybrid Engineering",
+		title: "Gung Febrian | Portfolio",
 		card: "summary_large_image",
+		images: [`${SITE_URL}/opengraph-image`],
 	},
 	icons: {
 		shortcut: "/favicon.png",
@@ -72,7 +68,11 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={[inter.variable, calSans.variable, barlowCondensed.variable].join(" ")}
+			className={[
+				inter.variable,
+				calSans.variable,
+				barlowCondensed.variable,
+			].join(" ")}
 		>
 			<head>
 				<Analytics />

@@ -1,0 +1,31 @@
+export const DISCIPLINE_FILTERS = [
+	"All",
+	"Computer Vision",
+	"Robotics",
+	"Embedded Systems",
+] as const;
+export type DisciplineFilter = typeof DISCIPLINE_FILTERS[number];
+
+export function readArchiveFilters(search: string) {
+	const params = new URLSearchParams(search);
+	return {
+		query: params.get("q") ?? "",
+		discipline:
+			DISCIPLINE_FILTERS.find(
+				(option) => option === params.get("discipline"),
+			) ?? "All",
+	};
+}
+
+export function archiveFilterUrl(
+	href: string,
+	query: string,
+	discipline: DisciplineFilter,
+) {
+	const url = new URL(href);
+	if (query) url.searchParams.set("q", query);
+	else url.searchParams.delete("q");
+	if (discipline !== "All") url.searchParams.set("discipline", discipline);
+	else url.searchParams.delete("discipline");
+	return `${url.pathname}${url.search}${url.hash}`;
+}

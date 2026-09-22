@@ -5,9 +5,20 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
-import { type MouseEvent, useMemo, useRef, useState } from "react";
-import { type CatalogProject, buildAccessionMap, catalogYear, primaryDiscipline } from "@/lib/archive";
+import { type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+	type CatalogProject,
+	buildAccessionMap,
+	catalogYear,
+	primaryDiscipline,
+} from "@/lib/archive";
 import { FRAME_HORIZONTAL } from "@/lib/museum-frames";
+import {
+	DISCIPLINE_FILTERS,
+	type DisciplineFilter,
+	archiveFilterUrl,
+	readArchiveFilters,
+} from "@/lib/archive-filters";
 import { matchesProjectQuery } from "@/lib/portfolio";
 import { ExaminationOverlay } from "./ExaminationOverlay";
 import { GalleryWall } from "./GalleryWall";
@@ -34,31 +45,72 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * docs/museum/ASSET_INVENTORY.md.
  */
 
-const DISCIPLINE_FILTERS = ["All", "Computer Vision", "Robotics", "Embedded Systems"] as const;
-type DisciplineFilter = (typeof DISCIPLINE_FILTERS)[number];
-
 const FILTER_TAGS: Record<Exclude<DisciplineFilter, "All">, string[]> = {
-	"Computer Vision": ["computer vision", "ai", "ml kit", "metric learning", "deep learning", "roboflow"],
+	"Computer Vision": [
+		"computer vision",
+		"ai",
+		"ml kit",
+		"metric learning",
+		"deep learning",
+		"roboflow",
+	],
 	Robotics: ["robotics", "hardware", "embedded", "autonomous navigation"],
-	"Embedded Systems": ["iot", "electronics", "esp32", "physical computing", "embedded systems"],
+	"Embedded Systems": [
+		"iot",
+		"electronics",
+		"esp32",
+		"physical computing",
+		"embedded systems",
+	],
 };
 
-function matchesDiscipline(tags: string[] | undefined, filter: DisciplineFilter) {
+function matchesDiscipline(
+	tags: string[] | undefined,
+	filter: DisciplineFilter,
+) {
 	if (filter === "All") return true;
-	const normalized = (tags ?? []).map((tag) => tag.toLowerCase());
+	const normalized = (tags ?? []).map((tag) => tag.trim().toLowerCase());
 	return normalized.some((tag) => FILTER_TAGS[filter].includes(tag));
 }
 
-const UNPHOTOGRAPHED = "/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
+const UNPHOTOGRAPHED =
+	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
 const PLAQUE = "/images/placeholders/plaque-PLACEHOLDER.svg";
 
-export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] }) {
+export function ArchiveHall({
+	projects,
+}: { projects: readonly CatalogProject[] }) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const [query, setQuery] = useState("");
 	const [discipline, setDiscipline] = useState<DisciplineFilter>("All");
 	const [examining, setExamining] = useState<number | null>(null);
 	const [sourceRect, setSourceRect] = useState<DOMRect | null>(null);
 	const returnFocusTo = useRef<HTMLElement | null>(null);
+
+	useEffect(() => {
+		const restore = () => {
+			const filters = readArchiveFilters(window.location.search);
+			setQuery(filters.query);
+			setDiscipline(filters.discipline);
+			setExamining(null);
+		};
+		restore();
+		window.addEventListener("popstate", restore);
+		return () => window.removeEventListener("popstate", restore);
+	}, []);
+
+	const updateFilters = (
+		nextQuery: string,
+		nextDiscipline: DisciplineFilter,
+	) => {
+		setQuery(nextQuery);
+		setDiscipline(nextDiscipline);
+		window.history.replaceState(
+			window.history.state,
+			"",
+			archiveFilterUrl(window.location.href, nextQuery, nextDiscipline),
+		);
+	};
 
 	/* Accession numbers come from the whole collection, so filtering the view
 	 * never renumbers a work. */
@@ -81,29 +133,43 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 	 * wrong here — you walk a gallery wall, you are not carried along it. */
 	useGSAP(
 		() => {
-			if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-			const hung = gsap.utils.toArray<HTMLElement>('[data-museum="work-row"]');
-			for (const work of hung) {
-				gsap.from(work, {
-					autoAlpha: 0,
-					y: 34,
-					duration: 0.8,
-					ease: "power3.out",
-					scrollTrigger: { trigger: work, start: "top 92%", once: true },
-				});
-			}
+			const media = gsap.matchMedia();
+			media.add("(prefers-reduced-motion: no-preference)", () => {
+				const hung = gsap.utils.toArray<HTMLElement>(
+					'[data-museum="work-row"]',
+				);
+				for (const work of hung) {
+					gsap.from(work, {
+						autoAlpha: 0,
+						y: 34,
+						duration: 0.8,
+						ease: "power3.out",
+						scrollTrigger: { trigger: work, start: "top 92%", once: true },
+					});
+				}
+			});
+			return () => media.revert();
 		},
-		{ dependencies: [works.length], scope: rootRef },
+		{ dependencies: [works], scope: rootRef, revertOnUpdate: true },
 	);
 
 	const examine = (event: MouseEvent<HTMLAnchorElement>, index: number) => {
 		/* Modified clicks belong to the browser: new tab, new window. */
-		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		if (
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey ||
+			event.button !== 0
+		)
+			return;
 		event.preventDefault();
 
 		/* The whole framed work is what travels, so that is what gets measured —
 		 * frame plate to frame plate, not picture to picture. */
-		const framed = event.currentTarget.querySelector<HTMLElement>('[data-museum="work-frame"]');
+		const framed = event.currentTarget.querySelector<HTMLElement>(
+			'[data-museum="work-frame"]',
+		);
 		setSourceRect(framed?.getBoundingClientRect() ?? null);
 		returnFocusTo.current = event.currentTarget;
 		setExamining(index);
@@ -112,16 +178,19 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 	const stepBack = () => {
 		setExamining(null);
 		setSourceRect(null);
-		returnFocusTo.current?.focus({ preventScroll: true });
 	};
 
 	return (
-		<div ref={rootRef} className="relative isolate min-h-svh bg-archive-obsidian text-archive-paper">
+		<div
+			ref={rootRef}
+			className="relative isolate min-h-svh bg-archive-obsidian text-archive-paper"
+		>
 			<GalleryWall />
 
 			<div className="mx-auto w-full max-w-[1280px] px-[6vw] pb-[14vh] pt-[15vh] md:px-[4vw]">
 				{/* ————— The room's one loud moment: how much is in here ————— */}
 				<header data-museum="archive-part" className="mb-[6vh]">
+					<h1 className="sr-only">Project archive</h1>
 					<p className="m-0 font-catalog text-[0.66rem] uppercase leading-none tracking-[0.24em] text-archive-brass">
 						Accessioned collection
 					</p>
@@ -141,19 +210,23 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 				{/* ————— Catalog controls ————— */}
 				<div
 					data-museum="archive-part"
-					className="mb-[5vh] flex flex-col gap-[2.4vmin] border-y border-archive-paper/15 py-[2.6vmin] md:flex-row md:items-center md:justify-between"
+					className="mb-[5vh] flex flex-col flex-wrap gap-[2.4vmin] border-y border-archive-paper/15 py-[2.6vmin] md:flex-row md:items-center md:justify-between"
 				>
-					<div className="flex flex-wrap items-center gap-x-[2.6vmin] gap-y-3" aria-label="Filter by discipline">
+					<div
+						role="group"
+						className="flex flex-wrap items-center gap-x-[2.6vmin] gap-y-3"
+						aria-label="Filter by discipline"
+					>
 						{DISCIPLINE_FILTERS.map((option) => (
 							<button
 								key={option}
 								type="button"
-								onClick={() => setDiscipline(option)}
+								onClick={() => updateFilters(query, option)}
 								aria-pressed={discipline === option}
 								className={`min-h-11 border-0 bg-transparent p-0 font-catalog text-[0.68rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass ${
 									discipline === option
 										? "text-archive-brass"
-										: "text-archive-paper/45 hover:text-archive-paper/80"
+										: "text-archive-paper/65 hover:text-archive-paper/80"
 								}`}
 							>
 								{option}
@@ -168,32 +241,45 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 						<input
 							type="search"
 							value={query}
-							onChange={(event) => setQuery(event.target.value)}
+							onChange={(event) =>
+								updateFilters(event.target.value, discipline)
+							}
 							placeholder="Title, material, year"
-							className="w-full min-w-[16ch] border-0 border-b border-archive-paper/25 bg-transparent pb-1 font-catalog text-[0.72rem] uppercase tracking-[0.12em] text-archive-paper placeholder:text-archive-paper/30 focus:border-archive-brass focus:outline-none md:w-[26ch]"
+							className="w-full min-w-0 border-0 border-b border-archive-paper/25 bg-transparent py-2 font-catalog text-base tracking-[0.04em] text-archive-paper placeholder:text-archive-paper/60 focus:border-archive-brass focus:outline-none md:w-[22ch]"
 						/>
 					</label>
+					{(query || discipline !== "All") && (
+						<button
+							type="button"
+							onClick={() => updateFilters("", "All")}
+							className="min-h-11 shrink-0 font-catalog text-xs uppercase tracking-widest text-archive-brass underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-archive-brass"
+						>
+							Reset filters
+						</button>
+					)}
 				</div>
 
 				{/*
-				  * The hang.
-				  *
-				  * Not a register and not a card grid: works in real frames, on a
-				  * real wall, each with its own plaque screwed beneath it. Alternate
-				  * pieces hang lower so the wall reads as a curated hang rather than a
-				  * table of contents — a gallery lines up on sight lines, not on a
-				  * baseline.
-				  */}
+				 * The hang.
+				 *
+				 * Not a register and not a card grid: works in real frames, on a
+				 * real wall, each with its own plaque screwed beneath it. Alternate
+				 * pieces hang lower so the wall reads as a curated hang rather than a
+				 * table of contents — a gallery lines up on sight lines, not on a
+				 * baseline.
+				 */}
 				{works.length === 0 ? (
-					<div data-museum="archive-part" className="border-t border-archive-paper/15 py-[12vh] text-center">
+					<div
+						data-museum="archive-part"
+						className="border-t border-archive-paper/15 py-[12vh] text-center"
+					>
 						<h2 className="m-0 font-condensed text-[clamp(2rem,7vmin,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em]">
 							Nothing on this rail
 						</h2>
 						<button
 							type="button"
 							onClick={() => {
-								setQuery("");
-								setDiscipline("All");
+								updateFilters("", "All");
 							}}
 							className="mt-[3vmin] min-h-11 border-0 border-b border-archive-brass bg-transparent pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
 						>
@@ -246,9 +332,9 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 													bottom: FRAME_HORIZONTAL.opening.bottom,
 												}}
 											>
-													<Image
-														src={work.image || UNPHOTOGRAPHED}
-														alt={`${work.title} — documentation photograph`}
+												<Image
+													src={work.image || UNPHOTOGRAPHED}
+													alt={`${work.title} — documentation photograph`}
 													fill
 													sizes="(max-width: 640px) 86vw, (max-width: 1280px) 42vw, 28vw"
 													className={`transition duration-700 ${
@@ -304,6 +390,7 @@ export function ArchiveHall({ projects }: { projects: readonly CatalogProject[] 
 				index={examining}
 				accessions={accessions}
 				sourceRect={sourceRect}
+				returnFocusTo={returnFocusTo.current}
 				onClose={stepBack}
 				onNavigate={(next) => {
 					setSourceRect(null);

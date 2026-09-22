@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
@@ -122,7 +123,7 @@ export function ClawdeliusMaximoules() {
 						start: "top top",
 						end: "+=100%",
 						pin: pinRef.current,
-						scrub: 0.8,
+						scrub: true,
 						anticipatePin: 1,
 						invalidateOnRefresh: true,
 						onUpdate: ({ progress }) => {
@@ -138,7 +139,7 @@ export function ClawdeliusMaximoules() {
 				});
 
 				catalog
-					.to(frameRef.current, { x: 0, duration: 0.7, ease: "power2.inOut" }, 0)
+					.fromTo(frameRef.current, { x: centreShift }, { x: 0, duration: 0.7, ease: "power2.inOut" }, 0)
 					.fromTo(
 						'[data-museum="relic-plate"]',
 						{ autoAlpha: reveal.copyOpacity[0] },
@@ -184,9 +185,12 @@ export function ClawdeliusMaximoules() {
 				<button
 					type="button"
 					data-museum="relic-scroll-cue"
-					onClick={() =>
-						window.scrollBy({ top: window.innerHeight * 0.82, behavior: "smooth" })
-					}
+					onClick={() => {
+						const smoother = ScrollSmoother.get();
+						const target = window.scrollY + window.innerHeight * 0.82;
+						if (smoother) smoother.scrollTo(target, true);
+						else window.scrollTo({ top: target, behavior: "smooth" });
+					}}
 					className="invisible absolute bottom-[3.5vh] left-1/2 z-[4] flex -translate-x-1/2 flex-col items-center gap-1.5 border-0 bg-transparent px-4 py-2 font-catalog text-[0.5rem] uppercase tracking-[0.24em] text-archive-paper opacity-0 transition-colors hover:text-archive-brass focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-archive-brass max-[899px]:hidden motion-reduce:hidden"
 					aria-label="Scroll to reveal the catalog label"
 				>
@@ -201,7 +205,7 @@ export function ClawdeliusMaximoules() {
 					className="pointer-events-none absolute inset-x-0 top-0 h-[78vh] bg-[radial-gradient(24%_72%_at_50%_0%,rgba(255,246,224,0.24)_0%,rgba(255,246,224,0.07)_44%,transparent_78%)]"
 				/>
 
-				<div className="relative z-[2] grid w-full max-w-[1240px] items-center gap-[5vmin] md:grid-cols-[minmax(0,1.5fr)_minmax(0,0.5fr)]">
+				<div className="relative z-[2] grid w-full max-w-[1240px] items-center gap-[5vmin] min-[900px]:grid-cols-[minmax(0,1.5fr)_minmax(0,0.5fr)]">
 					{/*
 					  * The holding. Sized by height, not width — a portrait plate
 					  * constrained by its column width can never out-measure a label
@@ -233,8 +237,6 @@ export function ClawdeliusMaximoules() {
 								fill
 								sizes="46vmin"
 								className="object-cover object-center"
-								priority
-								unoptimized
 							/>
 						</div>
 						<Image
@@ -244,14 +246,13 @@ export function ClawdeliusMaximoules() {
 							fill
 							sizes="50vmin"
 							className="pointer-events-none object-contain"
-							priority
 						/>
 					</div>
 
 					{/* ——— The label. Played entirely straight. ——— */}
 					<div
 						data-museum="relic-plate"
-						className="relative isolate w-full max-w-[36vmin] justify-self-start px-[2.6vmin] py-[2.6vmin]"
+						className="relative isolate w-full max-w-[36vmin] justify-self-start px-[2.6vmin] py-[2.6vmin] max-[899px]:max-w-lg max-[899px]:justify-self-center max-[899px]:p-6"
 					>
 						<Image
 							src="/images/placeholders/plaque-PLACEHOLDER.svg"

@@ -84,7 +84,7 @@ export function IntroPortal() {
 					start: "top top",
 					end: "+=220%",
 					pin: stageRef.current,
-					scrub: 1,
+					scrub: true,
 					anticipatePin: 1,
 					invalidateOnRefresh: true,
 				},

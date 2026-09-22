@@ -28,28 +28,36 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother);
  *      the accessible behaviour, and wrapping it would override that.
  */
 
-export function SmoothScroll({ children }: { children: ReactNode }) {
+// Rendered before the rooms so its layout effect creates the smoother before
+// their ScrollTriggers. Parent layout effects run after child layout effects.
+function SmootherSetup() {
 	useGSAP(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-		const smoother = ScrollSmoother.create({
+		const media = gsap.matchMedia();
+		media.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
+			const smoother = ScrollSmoother.create({
 			wrapper: "#smooth-wrapper",
 			content: "#smooth-content",
-			// About a fifth of a second of catch-up: enough to take the steps off
-			// the wheel without the page feeling like it is sliding on ice.
+			// This is the only catch-up layer; chapter scrubs follow it directly.
 			smooth: 1.1,
 			// Touch devices already scroll smoothly and expect their own inertia.
 			smoothTouch: 0,
-			normalizeScroll: true,
+			normalizeScroll: false,
 			ignoreMobileResize: true,
+			});
+			return () => smoother.kill();
 		});
-
-		return () => smoother.kill();
+		return () => media.revert();
 	});
+	return null;
+}
 
+export function SmoothScroll({ children }: { children: ReactNode }) {
 	return (
 		<div id="smooth-wrapper">
-			<div id="smooth-content">{children}</div>
+			<div id="smooth-content">
+				<SmootherSetup />
+				{children}
+			</div>
 		</div>
 	);
 }

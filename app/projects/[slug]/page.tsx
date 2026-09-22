@@ -3,6 +3,7 @@ import { allProjects } from "contentlayer/generated";
 import { Redis } from "@upstash/redis";
 import { buildAccessionMap, sortByAccession } from "@/lib/archive";
 import { ProjectWrapper } from "./wrapper";
+import { pageMetadata } from "@/lib/site-metadata";
 
 export const revalidate = 60;
 export const dynamicParams = false;
@@ -21,9 +22,23 @@ export async function generateStaticParams(): Promise<Props["params"][]> {
 		}));
 }
 
+export function generateMetadata({ params }: Props) {
+	const project = allProjects.find(
+		(project) => project.published && project.slug === params.slug,
+	);
+	if (!project) notFound();
+	return pageMetadata(
+		project.title,
+		project.description,
+		`/projects/${project.slug}`,
+	);
+}
+
 export default async function PostPage({ params }: Props) {
 	const slug = params?.slug;
-	const project = allProjects.find((project) => project.slug === slug);
+	const project = allProjects.find(
+		(project) => project.published && project.slug === slug,
+	);
 
 	if (!project) {
 		notFound();
@@ -31,9 +46,15 @@ export default async function PostPage({ params }: Props) {
 
 	let views = 0;
 	try {
-		const redis = Redis.fromEnv();
-		views =
-			(await redis.get<number>(["pageviews", "projects", slug].join(":"))) ?? 0;
+		if (
+			process.env.UPSTASH_REDIS_REST_URL &&
+			process.env.UPSTASH_REDIS_REST_TOKEN
+		) {
+			const redis = Redis.fromEnv();
+			views =
+				(await redis.get<number>(["pageviews", "projects", slug].join(":"))) ??
+				0;
+		}
 	} catch (e) {
 		console.warn("Redis connection failed, defaulting views to 0");
 	}
