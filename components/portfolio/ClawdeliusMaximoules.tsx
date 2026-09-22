@@ -237,6 +237,7 @@ export function ClawdeliusMaximoules() {
 								fill
 								sizes="46vmin"
 								className="object-cover object-center"
+								unoptimized
 							/>
 						</div>
 						<Image
