@@ -80,4 +80,5 @@ next-env.d.ts
 
 # Agent browser-test output and screenshots
 .playwright-mcp/
+.playwright-cli/
 CODEX SS/

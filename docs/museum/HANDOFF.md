@@ -18,8 +18,8 @@ preloads only. Findings and acceptance checks live in
 Fresh baseline: 37 tests pass, TypeScript passes, and the production build
 succeeds with only the existing Browserslist data warning. The focused mobile
 check at 320×568 confirms the compact corner chrome no longer overlaps. The
-owner's protected files and existing untracked `.playwright-cli/` directory were
-preserved.
+owner's protected files were preserved. The generated `.playwright-cli/`
+browser cache is now ignored.
 
 ---
 
