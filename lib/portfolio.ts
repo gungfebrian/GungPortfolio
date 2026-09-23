@@ -118,7 +118,7 @@ export function matchesProjectQuery(
 		project.status ?? "",
 		project.platform ?? "",
 		...(project.highlights ?? []),
-		date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "",
+		date && !Number.isNaN(date.getTime()) ? String(date.getUTCFullYear()) : "",
 	].join(" "));
 
 	return terms.every((term) => searchable.includes(term));

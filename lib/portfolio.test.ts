@@ -82,6 +82,12 @@ test("archive search finds accented names without typing accents", () => {
 	assert.equal(matchesProjectQuery({ title: "Cafe Robot" }, "café"), true);
 });
 
+test("year searches agree with the catalog year at timezone boundaries", () => {
+	const project = { title: "Boundary", date: "2025-01-01T00:30:00+08:00" };
+	assert.equal(matchesProjectQuery(project, "2024"), true);
+	assert.equal(matchesProjectQuery(project, "2025"), false);
+});
+
 test("getIntroMotionProfile removes pinned motion when reduced motion is requested", () => {
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: true }), "static");
 });
