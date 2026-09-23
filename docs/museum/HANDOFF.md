@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-09-22.
+Last updated: 2026-09-23.
 
 ## Production readiness inspection
 
@@ -15,8 +15,11 @@ duplicate homepage curation, inaccurate project alt/copy, and below-fold image
 preloads only. Findings and acceptance checks live in
 [`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).
 
-Fresh baseline: 37 tests pass, TypeScript passes, and the production build
-succeeds with only the existing Browserslist data warning. The focused mobile
+The catalog now uses UTC years consistently for labels and search, stable
+same-date accession ordering, clean platform/material labels, forgiving filter
+URLs, and accent-insensitive search. Invalid view totals fall back to zero.
+Verification on the current tree: 44 tests pass, TypeScript passes, and the
+production build succeeds with the existing Browserslist data warning. The focused mobile
 check at 320Ã—568 confirms the compact corner chrome no longer overlaps. The
 owner's protected files were preserved. The generated `.playwright-cli/`
 browser cache is now ignored.
@@ -115,9 +118,8 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye â€
 - **Two works have no photograph** â€” SignLens and Hydra. Sentinel has a real
   photograph and its frontmatter is valid.
 - **`app/globals.css` still holds dead CSS** from the pre-museum design.
-- **View counting is only partly hardened.** `/api/incr` accepts valid views
-  without Redis, but malformed requests and configured-service failures remain
-  unhandled. `/api/views` still errors without Redis. See the readiness checklist.
+- **View counting is optional.** Both API routes fall back when Redis is absent
+  or unavailable. Live counting still needs service-backed verification.
 - `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
   are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
 - The new doorway is deliberately procedural rather than a generated raster
@@ -131,9 +133,8 @@ mobile with 0 console errors. Motion was confirmed by measurement, not by eye â€
 3. Rewrite the curator's copy in the owner's own voice, then decide whether that
    room returns alongside the relic or instead of it.
 4. Audit dead CSS in `app/globals.css`, per-route.
-5. `main` contains the quality pass and is synced to `origin/main`. The local
-   `.playwright-cli/` directory is generated browser cache and remains
-   intentionally untracked; preserved screenshot work is committed.
+5. Keep the generated `.playwright-cli/` browser cache ignored; preserve the
+   owner's protected files when integrating future changes.
 
 ---
 

@@ -3,6 +3,19 @@ type ViewStore = {
 	increment: (key: string) => Promise<unknown>;
 };
 
+/** Keep optional view counts predictable when storage returns a bad value. */
+export function projectViewTotals(
+	slugs: readonly string[],
+	values: readonly (number | null)[],
+): Record<string, number> {
+	return Object.fromEntries(
+		slugs.map((slug, index) => {
+			const value = values[index];
+			return [slug, typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : 0];
+		}),
+	);
+}
+
 /** Optional analytics must never interrupt the exhibit journey. */
 export async function recordProjectView(
 	request: Request,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { recordProjectView } from "./project-views.ts";
+import { projectViewTotals, recordProjectView } from "./project-views.ts";
 
 const slugs = ["sea-turtle-photo-id"];
 const request = (body: string, contentType = "application/json") =>
@@ -9,6 +9,13 @@ const request = (body: string, contentType = "application/json") =>
 		headers: { "Content-Type": contentType },
 		body,
 	});
+
+test("view totals use zero for missing or invalid stored counts", () => {
+	assert.deepEqual(
+		projectViewTotals(["first", "second", "third", "fourth"], [3, null, -1, Number.NaN]),
+		{ first: 3, second: 0, third: 0, fourth: 0 },
+	);
+});
 
 test("view recording accepts an existing work without Redis", async () => {
 	const response = await recordProjectView(
