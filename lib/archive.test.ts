@@ -90,6 +90,8 @@ test("primaryDiscipline ignores surrounding whitespace in tags", () => {
 
 test("primaryDiscipline falls back to platform, then to a truthful default", () => {
 	assert.equal(primaryDiscipline({ slug: "x", title: "X", platform: "Mobile Application" }), "Mobile Application");
+	assert.equal(primaryDiscipline({ slug: "x", title: "X", platform: "  Web  " }), "Web");
+	assert.equal(primaryDiscipline({ slug: "x", title: "X", platform: "  " }), "Experiment");
 	assert.equal(primaryDiscipline({ slug: "x", title: "X" }), "Experiment");
 });
 

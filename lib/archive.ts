@@ -74,7 +74,7 @@ export function primaryDiscipline(project: CatalogProject): string {
 	for (const discipline of DISCIPLINES) {
 		if (tags.some((tag) => discipline.tags.includes(tag))) return discipline.name;
 	}
-	return project.platform || "Experiment";
+	return project.platform?.trim() || "Experiment";
 }
 
 /**
