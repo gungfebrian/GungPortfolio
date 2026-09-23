@@ -50,6 +50,14 @@ test("sortByAccession preserves the input order of undated works", () => {
 	);
 });
 
+test("same-date accessions use a locale-independent slug order", () => {
+	const projects = [
+		{ slug: "a", title: "Lowercase", date: "2025-03-11" },
+		{ slug: "B", title: "Uppercase", date: "2025-03-11" },
+	];
+	assert.deepEqual(sortByAccession(projects).map(({ slug }) => slug), ["B", "a"]);
+});
+
 test("accessionNumber encodes the real year and catalog position", () => {
 	assert.equal(accessionNumber(collection[1], 0), "GF·2025·01");
 	assert.equal(accessionNumber(collection[0], 9), "GF·2026·10");
