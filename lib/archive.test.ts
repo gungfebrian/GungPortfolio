@@ -104,3 +104,9 @@ test("catalogYear reports Undated instead of inventing a date", () => {
 	assert.equal(catalogYear(collection[0]), "2026");
 	assert.equal(catalogYear(collection[3]), "Undated");
 });
+
+test("catalog years follow the date's UTC year at timezone boundaries", () => {
+	const project = { slug: "boundary", title: "Boundary", date: "2025-01-01T00:30:00+08:00" };
+	assert.equal(catalogYear(project), "2024");
+	assert.equal(accessionNumber(project, 0), "GF·2024·01");
+});

@@ -51,7 +51,7 @@ export function sortByAccession<T extends CatalogProject>(projects: readonly T[]
  */
 export function accessionNumber(project: CatalogProject, collectionIndex: number): string {
 	const date = project.date ? new Date(project.date) : null;
-	const year = date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "····";
+	const year = date && !Number.isNaN(date.getTime()) ? String(date.getUTCFullYear()) : "····";
 	return `GF·${year}·${String(collectionIndex + 1).padStart(2, "0")}`;
 }
 
@@ -91,5 +91,5 @@ export function materials(project: CatalogProject): string[] {
 export function catalogYear(project: CatalogProject): string {
 	const date = project.date ? new Date(project.date) : null;
 	if (!date || Number.isNaN(date.getTime())) return "Undated";
-	return String(date.getFullYear());
+	return String(date.getUTCFullYear());
 }
