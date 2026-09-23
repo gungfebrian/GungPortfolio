@@ -8,11 +8,12 @@ export type DisciplineFilter = typeof DISCIPLINE_FILTERS[number];
 
 export function readArchiveFilters(search: string) {
 	const params = new URLSearchParams(search);
+	const requestedDiscipline = params.get("discipline")?.trim().toLowerCase();
 	return {
 		query: params.get("q") ?? "",
 		discipline:
 			DISCIPLINE_FILTERS.find(
-				(option) => option === params.get("discipline"),
+				(option) => option.toLowerCase() === requestedDiscipline,
 			) ?? "All",
 	};
 }

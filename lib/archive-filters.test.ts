@@ -14,6 +14,7 @@ test("archive links restore encoded search and validate discipline", () => {
 		query: "",
 		discipline: "All",
 	});
+	assert.equal(readArchiveFilters("?discipline=+robotics+").discipline, "Robotics");
 });
 
 test("reset removes only archive filters and keeps other URL state", () => {
