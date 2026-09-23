@@ -24,7 +24,7 @@ export function archiveFilterUrl(
 	discipline: DisciplineFilter,
 ) {
 	const url = new URL(href);
-	if (query) url.searchParams.set("q", query);
+	if (query.trim()) url.searchParams.set("q", query.trim());
 	else url.searchParams.delete("q");
 	if (discipline !== "All") url.searchParams.set("discipline", discipline);
 	else url.searchParams.delete("discipline");

@@ -36,3 +36,14 @@ test("reset removes only archive filters and keeps other URL state", () => {
 		discipline: "Computer Vision",
 	});
 });
+
+test("blank searches do not linger in shareable archive URLs", () => {
+	assert.equal(
+		archiveFilterUrl("https://example.com/projects?q=old&ref=home", "   ", "All"),
+		"/projects?ref=home",
+	);
+	assert.equal(
+		archiveFilterUrl("https://example.com/projects", "  sea turtle  ", "All"),
+		"/projects?q=sea+turtle",
+	);
+});
