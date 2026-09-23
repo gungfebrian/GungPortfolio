@@ -110,6 +110,13 @@ test("materials trims labels and drops blank or padded Featured tags", () => {
 	);
 });
 
+test("materials list each tag only once regardless of casing", () => {
+	assert.deepEqual(
+		materials({ slug: "x", title: "X", tags: [" ESP32 ", "esp32", "Robotics", "robotics"] }),
+		["ESP32", "Robotics"],
+	);
+});
+
 test("catalogYear reports Undated instead of inventing a date", () => {
 	assert.equal(catalogYear(collection[0]), "2026");
 	assert.equal(catalogYear(collection[3]), "Undated");
