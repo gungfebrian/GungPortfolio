@@ -77,6 +77,11 @@ test("matchesProjectQuery searches extended catalog metadata", () => {
 	assert.equal(matchesProjectQuery(project, "wake-word"), true);
 });
 
+test("archive search finds accented names without typing accents", () => {
+	assert.equal(matchesProjectQuery({ title: "Café Robot" }, "cafe"), true);
+	assert.equal(matchesProjectQuery({ title: "Cafe Robot" }, "café"), true);
+});
+
 test("getIntroMotionProfile removes pinned motion when reduced motion is requested", () => {
 	assert.equal(getIntroMotionProfile({ compact: false, reducedMotion: true }), "static");
 });

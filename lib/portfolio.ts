@@ -104,11 +104,13 @@ export function matchesProjectQuery(
 	project: SearchableProject,
 	query: string,
 ) {
-	const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+	const normalize = (value: string) =>
+		value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+	const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
 	if (terms.length === 0) return true;
 
 	const date = project.date ? new Date(project.date) : null;
-	const searchable = [
+	const searchable = normalize([
 		project.title,
 		project.description ?? "",
 		project.teaser ?? "",
@@ -117,9 +119,7 @@ export function matchesProjectQuery(
 		project.platform ?? "",
 		...(project.highlights ?? []),
 		date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "",
-	]
-		.join(" ")
-		.toLowerCase();
+	].join(" "));
 
 	return terms.every((term) => searchable.includes(term));
 }
