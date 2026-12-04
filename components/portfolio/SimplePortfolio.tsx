@@ -1285,21 +1285,18 @@ export function SimplePortfolio({
 								className="scroll-mt-6 lg:col-span-7"
 							>
 								<div className="flex h-full flex-col justify-between px-1 py-2 lg:px-2 lg:py-4">
-									{/* Desktop Inline Liquid-Glass Capsule Bar (non-floating, anchored in Hero left column) */}
-									<nav
-										aria-label="Primary navigation"
-										className="hidden lg:block"
-									>
-										<GlassPill
-											as="div"
-											className="h-[52px] w-full max-w-[600px]"
-											contentClassName="w-full justify-between gap-2 px-2.5"
-										>
-											<div className="flex min-w-0 items-center gap-2.5 pl-1.5">
+									{/* Desktop Top Strip: Separate Liquid-Glass Capsules (left) + Original Sun/Moon Switch (right) */}
+									<div className="hidden items-center justify-between gap-3 lg:flex">
+										<div className="flex min-w-0 items-center gap-2.5">
+											<GlassPill
+												as="div"
+												className="h-10"
+												contentClassName="gap-2.5 px-3.5"
+											>
 												<GfMark className="h-[18px] w-8 shrink-0 text-[#121212] dark:text-white" />
 												<span
 													aria-hidden="true"
-													className="h-4 w-px shrink-0 bg-black/15 dark:bg-white/15"
+													className="h-3.5 w-px shrink-0 bg-black/15 dark:bg-white/15"
 												/>
 												<div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 													<span className="relative flex h-2 w-2 shrink-0">
@@ -1325,105 +1322,94 @@ export function SimplePortfolio({
 															: "--:--"}
 													</span>
 												</div>
-											</div>
+											</GlassPill>
 
-											<div className="flex items-center gap-0.5">
-												{[
-													{ label: "Work", targetId: "mobile-work" },
-													{
-														label: "Experience",
-														targetId: "mobile-experience",
-													},
-													{ label: "Contact", targetId: "mobile-contact" },
-												].map((item) => (
-													<button
-														key={item.targetId}
-														type="button"
-														onClick={() => {
-															document
-																.getElementById(item.targetId)
-																?.scrollIntoView({
-																	behavior: reducedMotion ? "auto" : "smooth",
-																	block: "start",
-																});
-														}}
-														className="cursor-pointer rounded-full px-3 py-1.5 text-[13px] font-medium text-[#555555] transition-colors hover:bg-black/[0.06] hover:text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
-													>
-														{item.label}
-													</button>
-												))}
-											</div>
+											<nav aria-label="Section links">
+												<GlassPill
+													as="div"
+													className="h-10"
+													contentClassName="gap-0.5 px-1.5"
+												>
+													{[
+														{ label: "Work", targetId: "mobile-work" },
+														{
+															label: "Experience",
+															targetId: "mobile-experience",
+														},
+													].map((item) => (
+														<button
+															key={item.targetId}
+															type="button"
+															onClick={() => {
+																document
+																	.getElementById(item.targetId)
+																	?.scrollIntoView({
+																		behavior: reducedMotion ? "auto" : "smooth",
+																		block: "start",
+																	});
+															}}
+															className="cursor-pointer rounded-full px-3 py-1 text-[13px] font-medium text-[#555555] transition-colors hover:bg-black/[0.06] hover:text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
+														>
+															{item.label}
+														</button>
+													))}
+												</GlassPill>
+											</nav>
+										</div>
 
-											<div className="flex items-center gap-1.5">
+										<button
+											type="button"
+											role="switch"
+											aria-checked={isDark}
+											aria-label={
+												isDark ? "Switch to light mode" : "Switch to night mode"
+											}
+											onClick={toggleDark}
+											className="shrink-0 cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+										>
+											<GlassPill
+												as="span"
+												className="h-10 w-[76px]"
+												contentClassName="relative h-full w-full p-0"
+											>
+												<motion.span
+													aria-hidden="true"
+													className="pointer-events-none absolute left-[5px] top-[5px] z-0 h-[30px] w-[30px] rounded-full bg-white shadow-md"
+													initial={false}
+													animate={{ x: isDark ? 36 : 0 }}
+													transition={
+														reducedMotion
+															? { duration: 0 }
+															: { type: "spring", stiffness: 500, damping: 24 }
+													}
+												/>
 												<span
 													aria-hidden="true"
-													className="h-4 w-px shrink-0 bg-black/15 dark:bg-white/15"
-												/>
-												<button
-													type="button"
-													role="switch"
-													aria-checked={isDark}
-													aria-label={
-														isDark
-															? "Switch to light mode"
-															: "Switch to dark mode"
-													}
-													onClick={toggleDark}
-													className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#121212] transition-colors hover:bg-black/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-white dark:hover:bg-white/10"
+													className={`pointer-events-none absolute left-[5px] top-[5px] z-10 flex h-[30px] w-[30px] items-center justify-center transition-colors duration-200 ${
+														isDark ? "text-[#9E9E9E]" : "text-[#121212]"
+													}`}
 												>
-													<AnimatePresence mode="wait" initial={false}>
-														{isDark ? (
-															<motion.span
-																key="hero-capsule-sun"
-																initial={
-																	reducedMotion
-																		? false
-																		: { rotate: -90, opacity: 0, scale: 0.7 }
-																}
-																animate={{ rotate: 0, opacity: 1, scale: 1 }}
-																exit={
-																	reducedMotion
-																		? undefined
-																		: { rotate: 90, opacity: 0, scale: 0.7 }
-																}
-																transition={{ duration: 0.18 }}
-																className="flex items-center justify-center"
-															>
-																<Sun
-																	className="h-4 w-4"
-																	strokeWidth={1.75}
-																	aria-hidden="true"
-																/>
-															</motion.span>
-														) : (
-															<motion.span
-																key="hero-capsule-moon"
-																initial={
-																	reducedMotion
-																		? false
-																		: { rotate: 90, opacity: 0, scale: 0.7 }
-																}
-																animate={{ rotate: 0, opacity: 1, scale: 1 }}
-																exit={
-																	reducedMotion
-																		? undefined
-																		: { rotate: -90, opacity: 0, scale: 0.7 }
-																}
-																transition={{ duration: 0.18 }}
-																className="flex items-center justify-center"
-															>
-																<Moon
-																	className="h-4 w-4"
-																	strokeWidth={1.75}
-																	aria-hidden="true"
-																/>
-															</motion.span>
-														)}
-													</AnimatePresence>
-												</button>
-											</div>
-										</GlassPill>
-									</nav>
+													<Sun
+														className="h-3.5 w-3.5"
+														strokeWidth={1.75}
+														aria-hidden="true"
+													/>
+												</span>
+												<span
+													aria-hidden="true"
+													className={`pointer-events-none absolute right-[5px] top-[5px] z-10 flex h-[30px] w-[30px] items-center justify-center transition-colors duration-200 ${
+														isDark ? "text-[#121212]" : "text-[#666666]"
+													}`}
+												>
+													<Moon
+														className="h-3.5 w-3.5"
+														strokeWidth={1.75}
+														aria-hidden="true"
+													/>
+												</span>
+											</GlassPill>
+										</button>
+									</div>
 
 									{/* Center Hero Display — 3 crisp lines, zero orphan */}
 									<div className="my-5 lg:my-8">
