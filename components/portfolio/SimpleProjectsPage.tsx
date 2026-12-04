@@ -29,7 +29,7 @@ const PROJECT_FILTERS = [
 
 type ProjectFilter = typeof PROJECT_FILTERS[number];
 
-const VERIFIED_CARD_SLUGS = new Set(["ada-penyu", "botcil-buddy"]);
+const VERIFIED_CARD_SLUGS = new Set(["ada-penyu"]);
 
 function matchesFilter(
 	project: CatalogProject,

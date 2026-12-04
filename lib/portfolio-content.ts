@@ -242,7 +242,13 @@ export const SIMPLE_EXPERIENCE = [
 			"Engineered AdaPenyu across macOS (MapKit + Uber H3 indexing) and iOS (BLE field sync + photo matching), field-tested with marine biologists on Nikoi & Cempedak Islands.",
 			"Built WordCatch (Apple Vision OCR + SwiftData + AVSpeechSynthesizer) and an on-device Core ML spam classifier reaching 99.04% NB / 97.72% MaxEnt NLModel accuracy.",
 		],
-		relatedSlugs: ["ada-penyu", "word-catch", "on-device-spam-check", "dodoro"],
+		relatedSlugs: [
+			"ada-penyu",
+			"botcil-buddy",
+			"word-catch",
+			"on-device-spam-check",
+			"dodoro",
+		],
 	},
 	{
 		role: "Laboratory Assistant",

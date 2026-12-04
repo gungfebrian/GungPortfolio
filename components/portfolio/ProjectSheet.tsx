@@ -49,7 +49,6 @@ const DARK_BACKDROP_IMAGES = new Set(["/images/projects/ROVER2.png"]);
 
 const VERIFIED_SHEET_SLUGS = new Set([
 	"ada-penyu",
-	"botcil-buddy",
 	"dodoro",
 	"on-device-spam-check",
 ]);

@@ -1732,14 +1732,20 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#18181B] ring-1 ring-black/10 dark:bg-[#141416] dark:ring-white/10">
-										<Image
-											src="/images/projects/ROVER2.png"
-											alt="Botcil / Buddy AI desk companion robot on dark studio mat"
-											fill
-											sizes="(max-width: 1024px) 92vw, 400px"
-											className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
+									<span className="relative flex min-h-[256px] w-full flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#141417] ring-1 ring-black/10 dark:bg-[#101013] dark:ring-white/10">
+										<span
+											aria-hidden="true"
+											className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px]"
 										/>
+										<span className="relative z-10 flex flex-col items-center gap-3.5 transition-transform duration-300 group-hover:scale-[1.03]">
+											<span className="flex h-[84px] w-[140px] items-center justify-center gap-5 rounded-[22px] bg-[#09090B] shadow-[0_14px_34px_rgba(0,0,0,0.55)] ring-1 ring-white/15">
+												<span className="h-6 w-3.5 rounded-full bg-[#60A5FA] shadow-[0_0_16px_rgba(96,165,250,0.75)]" />
+												<span className="h-6 w-3.5 rounded-full bg-[#60A5FA] shadow-[0_0_16px_rgba(96,165,250,0.75)]" />
+											</span>
+											<span className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
+												ESP32-S3 · OLED Companion
+											</span>
+										</span>
 									</span>
 
 									<span className="mt-4 block min-w-0">
