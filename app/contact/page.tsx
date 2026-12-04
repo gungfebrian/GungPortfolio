@@ -23,8 +23,8 @@ gsap.registerPlugin(useGSAP);
 const ROUTES = [
 	{
 		label: "Email",
-		handle: "guefef17@gmail.com",
-		href: "mailto:guefef17@gmail.com",
+		handle: "gunkfebrian@gmail.com",
+		href: "mailto:gunkfebrian@gmail.com",
 	},
 	{
 		label: "LinkedIn",

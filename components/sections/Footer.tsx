@@ -29,7 +29,7 @@ const socials = [
 	},
 	{
 		icon: <Mail className="w-5 h-5" />,
-		href: "mailto:guefef17@gmail.com",
+		href: "mailto:gunkfebrian@gmail.com",
 		label: "Email",
 	},
 ];

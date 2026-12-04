@@ -100,7 +100,7 @@ Desktop 3-Column Bento (max-w-[1440px], gap-8, neighbor-repulsion physics)
 Below Bento (compact, scroll-revealed):
   1. More projects — 3 cards initially + filter pills + "Show all (17)" glass pill
   2. Experience. — 4 crisp rows with scroll-linked vertical progress rail + bespoke SVG emblems
-  3. Minimal footer — guefef17@gmail.com + 3 circular glass icon pills
+  3. Minimal footer — gunkfebrian@gmail.com + 3 circular glass icon pills
 ```
 
 **Why this beats both previous versions:**

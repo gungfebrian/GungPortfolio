@@ -1078,10 +1078,10 @@ export function SimplePortfolio({
 
 	const handleCopyEmail = useCallback(async () => {
 		try {
-			await navigator.clipboard.writeText("guefef17@gmail.com");
+			await navigator.clipboard.writeText("gunkfebrian@gmail.com");
 		} catch {
 			const input = document.createElement("textarea");
-			input.value = "guefef17@gmail.com";
+			input.value = "gunkfebrian@gmail.com";
 			input.style.position = "fixed";
 			input.style.opacity = "0";
 			document.body.appendChild(input);
@@ -1452,7 +1452,7 @@ export function SimplePortfolio({
 												ariaLabel={
 													copiedEmail
 														? "Email copied to clipboard"
-														: "Copy email address guefef17@gmail.com"
+														: "Copy email address gunkfebrian@gmail.com"
 												}
 												className="h-12"
 												contentClassName="px-4 text-[13px] font-medium"
@@ -2399,11 +2399,11 @@ export function SimplePortfolio({
 								aria-label={
 									copiedEmail
 										? "Email copied to clipboard"
-										: "Copy email guefef17@gmail.com"
+										: "Copy email gunkfebrian@gmail.com"
 								}
 								className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1 text-[20px] font-semibold leading-[1.25] tracking-[-0.025em] text-[#121212] transition-colors hover:text-[#0071E3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0071E3] dark:text-white dark:hover:text-[#60A5FA] sm:text-[24px]"
 							>
-								<span>guefef17@gmail.com</span>
+								<span>gunkfebrian@gmail.com</span>
 								{copiedEmail && (
 									<span className="inline-flex items-center gap-1 rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
 										<Check className="h-3 w-3" aria-hidden="true" />
@@ -2439,7 +2439,7 @@ export function SimplePortfolio({
 
 								<GlassPill
 									as="a"
-									href="mailto:guefef17@gmail.com"
+									href="mailto:gunkfebrian@gmail.com"
 									ariaLabel="Email Gung Febrian"
 									className="h-12 w-12"
 									contentClassName="flex items-center justify-center"

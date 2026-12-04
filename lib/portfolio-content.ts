@@ -127,7 +127,7 @@ export const SIMPLE_PROFILE = {
 			href: "https://linkedin.com/in/gungfebrian",
 			external: true,
 		},
-		{ label: "Email", href: "mailto:guefef17@gmail.com", external: false },
+		{ label: "Email", href: "mailto:gunkfebrian@gmail.com", external: false },
 	],
 } as const;
 
