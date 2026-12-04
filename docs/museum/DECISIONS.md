@@ -11,6 +11,14 @@ will have the same idea you did.
 
 ## Reversals — these contradict something you may read elsewhere
 
+### Split `b-stage` artifact branch and remixed `a-stage` into an original 12-col asymmetric corporate/agency Bento — 2026-12-04
+
+**Was:** Option A used a 3-column equal vertical stack (`1fr 1fr 1fr`) mirroring `dousanmiao.com` 1:1 (tall iPhone Col 1, centered hero Col 2, Night Mode top-right brick Col 3), carried a compare pill, and linked `ProjectSheet` out to `/projects/[slug]` ("Full museum exhibit").
+
+**Why it changed:** Owner wanted `fallback` and `b-stage` pushed as standalone reference/artifact branches, asked to drop the external exhibit link so everything stays cleanly in the new page, and asked to break the 1:1 Dousan layout clone into a genuinely distinct hierarchy tuned for corporate & agency 8–12 second skimming while using clean placeholders until final project assets arrive.
+
+**Now:** On `a-stage`, `SimplePortfolio` uses an original 12-column asymmetric F-pattern grid (`7+5` Hero + 360° 3D Clay Bust → `8+4` AdaPenyu Dual-Device Flagship + Press → `4+4+4` Botcil / Dodoro / Spam Check → `6+6` WordCatch & VirtualButton placeholders), keeping our 4-layer Liquid-Glass optics, Night Mode, and zero-jitter static-slot neighbor repulsion intact. `ProjectSheet` keeps all inspection self-contained on `/` with clean placeholders for non-verified archive entries.
+
 ### Upgraded 2.5D shader plane to real 360° `.glb` bust, exact 4-layer Dousan glass, static-slot physics, and 80/20 Stage peek — 2026-12-04
 
 **Was:** The 2.5D depth-parallax shader plane (`±5.5°` tilt) felt like a flat tilting image; Liquid-Glass missed Dousan's 4th `.glass-pill-shadow` layer and used cloudy Light Mode opacity; hover handlers attached to moving `motion.div` cards caused edge oscillation; and Option B's `100svh` Stage created a false floor hiding the Bento below.

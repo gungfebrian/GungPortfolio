@@ -27,7 +27,7 @@ import {
 	ADA_PENYU_SPOTLIGHT,
 	SIMPLE_EXPERIENCE,
 } from "@/lib/portfolio-content";
-import { BottomViewportBlur, DarkModeCard } from "./BentoWidgets";
+import { BottomViewportBlur } from "./BentoWidgets";
 import {
 	AiesecEmblem,
 	AppleMark,
@@ -46,38 +46,24 @@ import { GlassPill } from "./GlassPill";
 import { Gung3DBust } from "./Gung3DBust";
 import { MobileGlassDock } from "./MobileGlassDock";
 import { ProjectSheet } from "./ProjectSheet";
-import { SenbuzyHeroStage } from "./SenbuzyHeroStage";
 
 type SimplePortfolioProps = {
 	projects: readonly CatalogProject[];
 	hasCustom3dModel?: boolean;
 };
 
-type LayoutVariant = "bento" | "stage";
-
 type AdaViewId = typeof ADA_PENYU_SPOTLIGHT.views[number]["id"];
 
-const LAYOUT_VARIANT_OPTIONS: readonly {
-	id: LayoutVariant;
-	label: string;
-}[] = [
-	{ id: "bento", label: "A · Bento" },
-	{ id: "stage", label: "B · Stage" },
-] as const;
-
 const BENTO_CARD_IDS = [
-	"ada-ios",
-	"bust-3d",
-	"darkmode",
 	"hero",
-	"ada-mac",
-	"wordcatch",
+	"bust-3d",
+	"ada-flagship",
 	"press",
-	"virtual",
 	"botcil",
 	"dodoro",
 	"spam",
-	"bali-live",
+	"wordcatch",
+	"virtual",
 ] as const;
 
 type BentoCardId = typeof BENTO_CARD_IDS[number];
@@ -96,18 +82,15 @@ type CardCenter = {
 };
 
 const BENTO_RADIAL: Record<BentoCardId, { x: number; y: number }> = {
-	"ada-ios": { x: -80, y: -24 },
-	wordcatch: { x: -80, y: 0 },
-	dodoro: { x: -80, y: 24 },
-	"bust-3d": { x: 0, y: -32 },
-	hero: { x: 0, y: 12 },
-	press: { x: 0, y: 12 },
-	virtual: { x: 0, y: 22 },
-	spam: { x: 0, y: 32 },
-	darkmode: { x: 80, y: -24 },
-	"ada-mac": { x: 80, y: 0 },
-	botcil: { x: 80, y: 16 },
-	"bali-live": { x: 80, y: 28 },
+	hero: { x: -64, y: -24 },
+	"bust-3d": { x: 64, y: -24 },
+	"ada-flagship": { x: -72, y: 0 },
+	press: { x: 72, y: 0 },
+	botcil: { x: -64, y: 20 },
+	dodoro: { x: 0, y: 28 },
+	spam: { x: 64, y: 20 },
+	wordcatch: { x: -64, y: 32 },
+	virtual: { x: 64, y: 32 },
 };
 
 const WORK_FILTERS = [
@@ -121,23 +104,16 @@ type WorkFilter = typeof WORK_FILTERS[number];
 
 const FEATURED_BENTO_SLUGS = new Set([
 	"ada-penyu",
-	"word-catch",
+	"botcil-buddy",
 	"dodoro",
 	"on-device-spam-check",
-	"botcil-buddy",
+	"word-catch",
+	"virtual-button",
 ]);
 
 const MORE_PRIORITY_SLUGS = [
-	"virtual-button",
 	"albert-dog-robot",
 	"sea-turtle-photo-id",
-] as const;
-
-const STAGE_MORE_PRIORITY_SLUGS = [
-	"albert-dog-robot",
-	"sea-turtle-photo-id",
-	"skipy",
-	"projecthydra",
 ] as const;
 
 const IOS_MACOS_TAGS = new Set([
@@ -302,27 +278,12 @@ function matchesWorkFilter(
 	);
 }
 
-function getAllProjectsRank(
-	project: CatalogProject,
-	isStageLayout: boolean,
-): number {
-	if (isStageLayout) {
-		if (project.slug === "virtual-button") {
-			return 20;
-		}
-		const stagePriorityIndex = STAGE_MORE_PRIORITY_SLUGS.indexOf(
-			project.slug as typeof STAGE_MORE_PRIORITY_SLUGS[number],
-		);
-		if (stagePriorityIndex !== -1) {
-			return stagePriorityIndex;
-		}
-	} else {
-		const priorityIndex = MORE_PRIORITY_SLUGS.indexOf(
-			project.slug as typeof MORE_PRIORITY_SLUGS[number],
-		);
-		if (priorityIndex !== -1) {
-			return priorityIndex;
-		}
+function getAllProjectsRank(project: CatalogProject): number {
+	const priorityIndex = MORE_PRIORITY_SLUGS.indexOf(
+		project.slug as typeof MORE_PRIORITY_SLUGS[number],
+	);
+	if (priorityIndex !== -1) {
+		return priorityIndex;
 	}
 	if (project.status === "Upcoming") {
 		return 30;
@@ -378,13 +339,13 @@ function DisciplinePlaceholderIcon({ project }: { project: CatalogProject }) {
 
 /**
  * Dieter-Rams minimalist matte BLE hardware trigger plate for VirtualButton.
- * Reused in Version B's Bento column and in the More Projects shelf.
+ * Reused in Row 4's placeholder pair and in the More Projects archive shelf.
  */
 function VirtualButtonStudioPlate({ compact = false }: { compact?: boolean }) {
 	return (
 		<span
 			className={`relative flex w-full flex-col items-center justify-between overflow-hidden rounded-2xl bg-[#ECECE9] bg-[radial-gradient(#C8C8C2_1px,transparent_1px)] [background-size:16px_16px] ring-1 ring-black/[0.05] dark:bg-[#141416] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] dark:ring-white/10 ${
-				compact ? "h-full px-4 py-4" : "min-h-[224px] flex-1 px-4 pb-4 pt-12"
+				compact ? "h-full px-4 py-4" : "min-h-[248px] flex-1 px-5 pb-5 pt-12"
 			}`}
 		>
 			<span
@@ -395,7 +356,7 @@ function VirtualButtonStudioPlate({ compact = false }: { compact?: boolean }) {
 				<span
 					aria-hidden="true"
 					className={`flex items-center justify-center rounded-full bg-[#E1E1DC] p-2 shadow-[inset_0_2px_6px_rgba(0,0,0,0.13),0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-black/[0.06] dark:bg-[#1E1E22] dark:shadow-[inset_0_2px_8px_rgba(0,0,0,0.68),0_1px_0_rgba(255,255,255,0.06)] dark:ring-white/10 ${
-						compact ? "h-[68px] w-[68px]" : "h-[88px] w-[88px]"
+						compact ? "h-[68px] w-[68px]" : "h-[92px] w-[92px]"
 					}`}
 				>
 					<span className="flex h-full w-full flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-b from-white to-[#EFEFED] shadow-[0_6px_14px_-4px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)] ring-1 ring-black/[0.08] transition-transform duration-200 group-hover:scale-[0.96] dark:from-[#2C2C30] dark:to-[#1F1F23] dark:shadow-[0_8px_16px_-4px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] dark:ring-white/10">
@@ -422,7 +383,7 @@ function VirtualButtonStudioPlate({ compact = false }: { compact?: boolean }) {
 
 /**
  * Cohesive architectural studio visual for More Projects cards so rough or
- * unpolished captures never break the calm Dousan gallery surface.
+ * unpolished captures never break the calm gallery surface.
  */
 function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 	const verified = VERIFIED_PROJECT_ARTWORK[project.slug];
@@ -768,7 +729,7 @@ function BentoPhysicsItem({
 			onPointerLeave={() => {
 				onLeave(id);
 			}}
-			className={`flex flex-col ${
+			className={`flex min-w-0 flex-col ${
 				isHovered ? "relative z-20" : "relative z-10"
 			}${className ? ` ${className}` : ""}`}
 		>
@@ -808,7 +769,6 @@ export function SimplePortfolio({
 }: SimplePortfolioProps) {
 	const reducedMotion = Boolean(useReducedMotion());
 
-	const [layoutVariant, setLayoutVariant] = useState<LayoutVariant>("stage");
 	const [isDark, setIsDark] = useState(false);
 	const [isDesktop, setIsDesktop] = useState(false);
 	const [entranceDone, setEntranceDone] = useState(false);
@@ -821,7 +781,6 @@ export function SimplePortfolio({
 	const [showAllMore, setShowAllMore] = useState(false);
 	const [baliTime, setBaliTime] = useState<BaliTimeSnapshot | null>(null);
 
-	const bentoSectionRef = useRef<HTMLElement | null>(null);
 	const bentoRef = useRef<HTMLDivElement | null>(null);
 	const cardCentersRef = useRef<Partial<Record<BentoCardId, CardCenter>>>({});
 	const timelineRef = useRef<HTMLDivElement | null>(null);
@@ -862,24 +821,6 @@ export function SimplePortfolio({
 		cardCentersRef.current = next;
 	}, []);
 
-	// Sync layout variant (`?v=stage` / `?v=bento`) on mount and browser history navigation.
-	useEffect(() => {
-		const syncVariantFromUrl = () => {
-			const params = new URLSearchParams(window.location.search);
-			const requested = params.get("v")?.trim().toLowerCase();
-			if (requested === "stage") {
-				setLayoutVariant("stage");
-			} else if (requested === "bento") {
-				setLayoutVariant("bento");
-			}
-		};
-		syncVariantFromUrl();
-		window.addEventListener("popstate", syncVariantFromUrl);
-		return () => {
-			window.removeEventListener("popstate", syncVariantFromUrl);
-		};
-	}, []);
-
 	// Track desktop breakpoint (>= 1024px) for neighbor-repulsion physics.
 	useEffect(() => {
 		const media = window.matchMedia("(min-width: 1024px)");
@@ -912,9 +853,8 @@ export function SimplePortfolio({
 		};
 	}, [measureCards, reducedMotion]);
 
-	// Keep card centers fresh via ResizeObserver, resize, font load, and layoutVariant swaps.
+	// Keep card centers fresh via ResizeObserver (bentoRef only), resize, and font load.
 	useEffect(() => {
-		void layoutVariant;
 		cardCentersRef.current = {};
 		measureCards();
 		const rafId = window.requestAnimationFrame(measureCards);
@@ -943,7 +883,7 @@ export function SimplePortfolio({
 			observer?.disconnect();
 			window.removeEventListener("resize", measureCards);
 		};
-	}, [measureCards, layoutVariant]);
+	}, [measureCards]);
 
 	// Hydrate persisted Light/Night mode preference on mount (default: Light).
 	useEffect(() => {
@@ -959,7 +899,7 @@ export function SimplePortfolio({
 		}
 	}, []);
 
-	// Sync html `.dark` class and Dousan body canvas ground with `isDark`.
+	// Sync html `.dark` class and body canvas ground with `isDark`.
 	useEffect(() => {
 		const bg = isDark ? "#000000" : "#F0F0F0";
 		document.documentElement.classList.toggle("dark", isDark);
@@ -974,7 +914,7 @@ export function SimplePortfolio({
 		};
 	}, [isDark]);
 
-	// Clean up `.dark` class on unmount (so Creative mode is never polluted).
+	// Clean up `.dark` class on unmount.
 	useEffect(() => {
 		return () => {
 			document.documentElement.classList.remove("dark");
@@ -1022,39 +962,6 @@ export function SimplePortfolio({
 		}
 	}, [activeSlug]);
 
-	const handleSwitchLayoutVariant = useCallback(
-		(next: LayoutVariant) => {
-			if (next === layoutVariant) return;
-			setHoveredCard(null);
-			setLayoutVariant(next);
-
-			try {
-				const url = new URL(window.location.href);
-				url.searchParams.set("v", next);
-				window.history.replaceState(
-					window.history.state,
-					"",
-					`${url.pathname}${url.search}${url.hash}`,
-				);
-			} catch {
-				// Ignore history errors in restricted frames
-			}
-
-			window.scrollTo({
-				top: 0,
-				behavior: reducedMotion ? "auto" : "smooth",
-			});
-		},
-		[layoutVariant, reducedMotion],
-	);
-
-	const scrollToBento = useCallback(() => {
-		bentoSectionRef.current?.scrollIntoView({
-			behavior: reducedMotion ? "auto" : "smooth",
-			block: "start",
-		});
-	}, [reducedMotion]);
-
 	const toggleDark = useCallback(() => {
 		setIsDark((prev) => {
 			const next = !prev;
@@ -1067,9 +974,6 @@ export function SimplePortfolio({
 		});
 	}, []);
 
-	const isStageLayout = layoutVariant === "stage";
-	const HeroHeadingTag = isStageLayout ? "h2" : "h1";
-
 	const projectsBySlug = useMemo(
 		() => new Map(projects.map((project) => [project.slug, project])),
 		[projects],
@@ -1081,13 +985,11 @@ export function SimplePortfolio({
 		);
 		if (activeFilter === "All") {
 			return [...list].sort(
-				(a, b) =>
-					getAllProjectsRank(a, isStageLayout) -
-					getAllProjectsRank(b, isStageLayout),
+				(a, b) => getAllProjectsRank(a) - getAllProjectsRank(b),
 			);
 		}
 		return list;
-	}, [projects, activeFilter, isStageLayout]);
+	}, [projects, activeFilter]);
 
 	const visibleProjects = useMemo(() => {
 		if (activeFilter !== "All" || showAllMore) return filteredProjects;
@@ -1220,450 +1122,200 @@ export function SimplePortfolio({
 					}
 					className={activeSlug ? "pointer-events-none" : undefined}
 				>
-					{/* Whisper-minimal Mobile Top Row (< 1024px only; zero desktop navbar) */}
-					<header className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 pt-5 pb-2 sm:px-8 lg:hidden">
+					{/* Whisper-minimal Mobile Header (< 1024px only; zero desktop navbar) */}
+					<header className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-5 sm:px-8 lg:hidden">
 						<a
 							href="#mobile-home"
-							className="inline-flex min-h-10 items-center gap-2 text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-white"
+							className="inline-flex min-h-10 items-center gap-2.5 text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-white"
 						>
 							<GfMark className="h-5 w-8 shrink-0 sm:h-6 sm:w-10" />
-							<span className="text-[14px] font-semibold tracking-[-0.02em] sm:hidden">
-								Gung
-							</span>
-							<span className="hidden text-[15px] font-semibold tracking-[-0.02em] sm:inline">
+							<span className="text-[15px] font-semibold tracking-[-0.02em]">
 								Gung Febrian
 							</span>
 						</a>
 
-						<div className="flex items-center gap-2">
-							<GlassPill
-								as="div"
-								className="h-9 bg-white/65 dark:bg-[#141414]/80"
-								contentClassName="flex h-full items-center gap-0.5 p-0.5"
-							>
-								<div
-									role="group"
-									aria-label="Compare layout versions"
-									className="flex h-full items-center gap-0.5"
-								>
-									{LAYOUT_VARIANT_OPTIONS.map((option) => {
-										const isActive = layoutVariant === option.id;
-										return (
-											<button
-												key={option.id}
-												type="button"
-												aria-pressed={isActive}
-												onClick={() => handleSwitchLayoutVariant(option.id)}
-												className={`relative flex h-8 cursor-pointer items-center justify-center rounded-full px-2.5 text-[11px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
-													isActive
-														? "text-white dark:text-[#121212]"
-														: "text-[#121212]/70 hover:text-[#121212] dark:text-white/70 dark:hover:text-white"
-												}`}
-											>
-												{isActive && (
-													<motion.span
-														layoutId="mobileLayoutVariantPill"
-														aria-hidden="true"
-														className="absolute inset-0 rounded-full bg-[#121212] dark:bg-white"
-														transition={
-															reducedMotion
-																? { duration: 0 }
-																: {
-																		type: "spring",
-																		stiffness: 420,
-																		damping: 32,
-																  }
-														}
-													/>
-												)}
-												<span className="relative z-10">{option.label}</span>
-											</button>
-										);
-									})}
-								</div>
-							</GlassPill>
-
-							<GlassPill
-								as="button"
-								type="button"
-								onClick={toggleDark}
-								ariaLabel={
-									isDark ? "Switch to light mode" : "Switch to night mode"
-								}
-								ariaPressed={isDark}
-								className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
-								contentClassName="flex items-center justify-center"
-							>
-								<AnimatePresence mode="wait" initial={false}>
-									{isDark ? (
-										<motion.span
-											key="mobile-theme-sun"
-											initial={
-												reducedMotion
-													? false
-													: { rotate: -90, opacity: 0, scale: 0.7 }
-											}
-											animate={{ rotate: 0, opacity: 1, scale: 1 }}
-											exit={
-												reducedMotion
-													? undefined
-													: { rotate: 90, opacity: 0, scale: 0.7 }
-											}
-											transition={{ duration: 0.2 }}
-											className="flex items-center justify-center"
-										>
-											<Sun
-												className="h-4 w-4"
-												strokeWidth={1.75}
-												aria-hidden="true"
-											/>
-										</motion.span>
-									) : (
-										<motion.span
-											key="mobile-theme-moon"
-											initial={
-												reducedMotion
-													? false
-													: { rotate: 90, opacity: 0, scale: 0.7 }
-											}
-											animate={{ rotate: 0, opacity: 1, scale: 1 }}
-											exit={
-												reducedMotion
-													? undefined
-													: { rotate: -90, opacity: 0, scale: 0.7 }
-											}
-											transition={{ duration: 0.2 }}
-											className="flex items-center justify-center"
-										>
-											<Moon
-												className="h-4 w-4"
-												strokeWidth={1.75}
-												aria-hidden="true"
-											/>
-										</motion.span>
-									)}
-								</AnimatePresence>
-							</GlassPill>
-						</div>
+						<GlassPill
+							as="button"
+							type="button"
+							onClick={toggleDark}
+							ariaLabel={
+								isDark ? "Switch to light mode" : "Switch to night mode"
+							}
+							ariaPressed={isDark}
+							className="h-10 w-10 shrink-0"
+							contentClassName="flex items-center justify-center"
+						>
+							<AnimatePresence mode="wait" initial={false}>
+								{isDark ? (
+									<motion.span
+										key="mobile-theme-sun"
+										initial={
+											reducedMotion
+												? false
+												: { rotate: -90, opacity: 0, scale: 0.7 }
+										}
+										animate={{ rotate: 0, opacity: 1, scale: 1 }}
+										exit={
+											reducedMotion
+												? undefined
+												: { rotate: 90, opacity: 0, scale: 0.7 }
+										}
+										transition={{ duration: 0.2 }}
+										className="flex items-center justify-center"
+									>
+										<Sun
+											className="h-4 w-4"
+											strokeWidth={1.75}
+											aria-hidden="true"
+										/>
+									</motion.span>
+								) : (
+									<motion.span
+										key="mobile-theme-moon"
+										initial={
+											reducedMotion
+												? false
+												: { rotate: 90, opacity: 0, scale: 0.7 }
+										}
+										animate={{ rotate: 0, opacity: 1, scale: 1 }}
+										exit={
+											reducedMotion
+												? undefined
+												: { rotate: -90, opacity: 0, scale: 0.7 }
+										}
+										transition={{ duration: 0.2 }}
+										className="flex items-center justify-center"
+									>
+										<Moon
+											className="h-4 w-4"
+											strokeWidth={1.75}
+											aria-hidden="true"
+										/>
+									</motion.span>
+								)}
+							</AnimatePresence>
+						</GlassPill>
 					</header>
 
-					{/* Version B Full-Screen Stage Opening (100svh) */}
-					{isStageLayout && (
-						<div id="mobile-home" className="scroll-mt-6">
-							<SenbuzyHeroStage
-								isDark={isDark}
-								hasCustomModel={hasCustom3dModel}
-								onToggleDark={toggleDark}
-								onScrollToWork={scrollToBento}
-							/>
-						</div>
-					)}
-
-					{/* Borderless 3-Column Dousan Bento Grid */}
+					{/* Asymmetric 12-Column Editorial F-Pattern Bento (7+5 -> 8+4 -> 4+4+4 -> 6+6) */}
 					<section
-						ref={bentoSectionRef}
 						aria-label="Featured work and introduction"
-						className={`mx-auto max-w-[1440px] scroll-mt-4 px-4 sm:px-8 lg:px-12 ${
-							isStageLayout ? "pt-4 lg:pt-6" : "pt-4 lg:pt-8"
-						}`}
+						className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8 lg:px-12 lg:pt-10"
 					>
 						<div
 							ref={bentoRef}
 							onPointerLeave={handleBentoGridLeave}
-							className="relative grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-8"
+							className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
 						>
-							{/* COLUMN 1 (Left — AdaPenyu iOS + WordCatch Vision Plate + Dodoro Titanium iPhone) */}
-							<div className="flex min-w-0 flex-col gap-6 lg:gap-8">
-								{/* 1. AdaPenyu iOS */}
-								<BentoPhysicsItem
-									id="ada-ios"
-									clickable
-									isHovered={hoveredCard === "ada-ios"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("ada-ios")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-								>
-									<button
-										type="button"
-										onClick={() => openProjectBySlug("ada-penyu", "ios-match")}
-										className={BENTO_BUTTON_BASE}
-									>
-										<span className="pointer-events-none absolute right-8 top-8 z-20">
-											<GlassPill
-												as="span"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<span
-													aria-hidden="true"
-													className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
-												/>
-												<span>Nikoi trial</span>
-											</GlassPill>
-										</span>
-
-										<span className="relative flex min-h-[340px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pb-4 pt-12 dark:bg-[#141414] lg:min-h-[372px]">
-											<span className="relative block h-[296px] w-full max-w-[200px] transition-transform duration-300 group-hover:-translate-y-1 lg:h-[324px] lg:max-w-[216px]">
-												<Image
-													src="/images/projects/ada-penyu/ios-match.webp"
-													alt="AdaPenyu iOS sea turtle facial-scale verification on iPhone"
-													fill
-													priority
-													sizes="(max-width: 1024px) 60vw, 240px"
-													className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.18)]"
-												/>
-											</span>
-										</span>
-
-										<span className="mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-												AdaPenyu
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-												Turtle face ID for iOS.
-											</span>
-										</span>
-									</button>
-								</BentoPhysicsItem>
-
-								{/* 2. WordCatch — Sleek Space-Black iPad Landscape Vision Placeholder */}
-								<BentoPhysicsItem
-									id="wordcatch"
-									clickable
-									isHovered={hoveredCard === "wordcatch"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("wordcatch")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-								>
-									<button
-										type="button"
-										onClick={() => openProjectBySlug("word-catch")}
-										className={BENTO_BUTTON_BASE}
-									>
-										<span className="pointer-events-none absolute right-8 top-8 z-20">
-											<GlassPill
-												as="span"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-												<span>60 FPS</span>
-											</GlassPill>
-										</span>
-
-										<span className="flex min-h-[224px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pb-4 pt-12 dark:bg-[#141414]">
-											<span className="relative block aspect-[16/10] w-full max-w-[316px] rounded-[22px] bg-[#1C1C1E] p-[7px] shadow-[0_18px_34px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:scale-[1.015] dark:bg-[#222225] dark:ring-white/15">
-												<span
-													aria-hidden="true"
-													className="absolute left-1/2 top-[3px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
-												/>
-												<span className="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[15px] bg-[#0E1014] bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:20px_20px] px-4 text-center">
+							{/* ROW 1 — IDENTITY (7) & 360° 3D BUST (5) */}
+							<BentoPhysicsItem
+								id="hero"
+								domId="mobile-home"
+								clickable={false}
+								hoverScale={false}
+								isHovered={hoveredCard === "hero"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("hero")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="scroll-mt-6 lg:col-span-7"
+							>
+								<div className="flex h-full flex-col justify-between px-1 py-2 lg:px-2 lg:py-4">
+									{/* Desktop Quiet Top Strip: GF Mark + Live Bali WITA + Sleek Liquid-Glass Night Switch */}
+									<div className="hidden items-center justify-between gap-4 lg:flex">
+										<div className="flex min-w-0 items-center gap-3">
+											<GfMark className="h-6 w-10 shrink-0 text-[#121212] dark:text-white" />
+											<span
+												aria-hidden="true"
+												className="h-4 w-px shrink-0 bg-black/15 dark:bg-white/15"
+											/>
+											<div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+												<span className="relative flex h-2 w-2 shrink-0">
 													<span
 														aria-hidden="true"
-														className="pointer-events-none absolute inset-0"
-														style={{
-															background:
-																"radial-gradient(circle at 50% 44%, rgba(0, 113, 227, 0.22), transparent 64%)",
-														}}
+														className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DDC84] opacity-75 motion-reduce:animate-none"
 													/>
 													<span
 														aria-hidden="true"
-														className="pointer-events-none absolute inset-3 rounded-lg border border-dashed border-white/[0.08]"
+														className="relative inline-flex h-2 w-2 rounded-full bg-[#3DDC84]"
 													/>
-													<span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] text-white ring-1 ring-white/15 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
-														<VisionMark className="h-5 w-5 text-white" />
-														<span
-															aria-hidden="true"
-															className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#60A5FA]"
-														/>
-													</span>
-													<span className="relative block text-[11px] font-medium leading-none tracking-[-0.01em] text-white/85">
-														Apple Vision · 60 FPS
-													</span>
-													<span className="relative inline-flex items-center rounded-full bg-white/[0.07] px-2.5 py-1 text-[10px] font-medium leading-none text-white/55 ring-1 ring-white/10">
-														Preview coming
-													</span>
 												</span>
-											</span>
-										</span>
-
-										<span className="mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-												WordCatch
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-												Hand-tracking iOS game.
-											</span>
-										</span>
-									</button>
-								</BentoPhysicsItem>
-
-								{/* 3. Dodoro — Titanium iPhone 16 Pro with Circular Pomodoro Dial Ring */}
-								<BentoPhysicsItem
-									id="dodoro"
-									clickable
-									isHovered={hoveredCard === "dodoro"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("dodoro")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-									className="flex-1"
-								>
-									<button
-										type="button"
-										onClick={() => openProjectBySlug("dodoro")}
-										className={BENTO_BUTTON_BASE}
-									>
-										<span className="pointer-events-none absolute right-8 top-8 z-20">
-											<GlassPill
-												as="span"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-												<span>SwiftUI</span>
-											</GlassPill>
-										</span>
-
-										<span className="flex min-h-[268px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pt-12 dark:bg-[#141414]">
-											<span className="block w-full max-w-[260px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-												<span className="flex w-full flex-col items-center rounded-t-[27px] bg-[#FAF8F4] px-4 pb-5 pt-3 text-[#121212] transition-colors duration-300 dark:bg-[#191817] dark:text-[#FAF8F4]">
-													<span
-														aria-hidden="true"
-														className="block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
-													/>
-
-													<span className="mt-2.5 flex w-full items-center justify-between text-[10px] font-medium text-[#78716C] dark:text-[#A8A29E]">
-														<span>Focus</span>
-														<span className="tabular-nums">25 min</span>
-													</span>
-
-													<span className="relative mt-2.5 flex h-[92px] w-[92px] items-center justify-center">
-														<svg
-															viewBox="0 0 100 100"
-															aria-hidden="true"
-															className="absolute inset-0 h-full w-full -rotate-90"
-														>
-															<title>Focus timer progress ring</title>
-															<circle
-																cx={50}
-																cy={50}
-																r={44}
-																fill="none"
-																strokeWidth={3.5}
-																className="stroke-black/[0.08] dark:stroke-white/[0.11]"
-															/>
-															<circle
-																cx={50}
-																cy={50}
-																r={44}
-																fill="none"
-																strokeWidth={3.75}
-																strokeLinecap="round"
-																strokeDasharray="276.46"
-																strokeDashoffset="76"
-																className="stroke-[#EA580C] dark:stroke-[#FB923C]"
-															/>
-														</svg>
-														<span className="relative block h-[60px] w-[60px] overflow-hidden rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.06] dark:ring-white/15">
-															<Image
-																src="/images/projects/dodoro-icon.png"
-																alt="Dodoro spin-wheel focus timer icon"
-																fill
-																sizes="60px"
-																className="object-cover"
-															/>
-														</span>
-													</span>
-
-													<span className="mt-3 block text-[28px] font-semibold leading-none tracking-[-0.035em] text-[#121212] tabular-nums dark:text-[#FAF8F4]">
-														25:00
-													</span>
-
-													<span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212] px-4 py-2 text-[11px] font-semibold leading-none text-white shadow-sm dark:bg-[#FAF8F4] dark:text-[#121212]">
-														<span
-															aria-hidden="true"
-															className="h-1.5 w-1.5 rounded-full bg-[#FB923C] dark:bg-[#EA580C]"
-														/>
-														<span>Start Focus</span>
-													</span>
+												<span className="truncate">Bali, Indonesia</span>
+												<span aria-hidden="true" className="opacity-40">
+													·
 												</span>
-											</span>
-										</span>
+												<span
+													className="shrink-0 whitespace-nowrap tabular-nums"
+													suppressHydrationWarning
+												>
+													{baliTime
+														? `${baliTime.time} ${baliTime.period}`
+														: "--:-- WITA"}
+												</span>
+											</div>
+										</div>
 
-										<span className="mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-												Dodoro
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-												Spin-wheel focus timer.
-											</span>
-										</span>
-									</button>
-								</BentoPhysicsItem>
-							</div>
-
-							{/* COLUMN 2 (Center — Version A: 3D Bust + Hero + Press + Spam; Version B: Hero + Press + VirtualButton + Spam) */}
-							<div className="order-first flex min-w-0 flex-col gap-6 lg:order-none lg:gap-8">
-								{/* 1. 3D Gung Bust (Version A only; omitted in Version B to avoid duplicating Stage bust) */}
-								{!isStageLayout && (
-									<BentoPhysicsItem
-										id="bust-3d"
-										domId="mobile-home"
-										clickable={false}
-										hoverScale={false}
-										isHovered={hoveredCard === "bust-3d"}
-										isDesktop={isDesktop}
-										reducedMotion={reducedMotion}
-										entranceDone={entranceDone}
-										offset={getRepulsionOffset("bust-3d")}
-										onEnter={handleCardEnter}
-										onLeave={handleCardLeave}
-										className="h-[304px] w-full scroll-mt-6 sm:h-[320px]"
-									>
-										<Gung3DBust
-											variant="card"
-											isDark={isDark}
-											hasCustomModel={hasCustom3dModel}
-											onOpenAdaPenyu={() =>
-												openProjectBySlug("ada-penyu", "mac-overview")
+										<button
+											type="button"
+											role="switch"
+											aria-checked={isDark}
+											aria-label={
+												isDark ? "Switch to light mode" : "Switch to night mode"
 											}
-										/>
-									</BentoPhysicsItem>
-								)}
+											onClick={toggleDark}
+											className="shrink-0 cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+										>
+											<GlassPill
+												as="span"
+												className="h-10 w-[76px]"
+												contentClassName="relative h-full w-full p-0"
+											>
+												<motion.span
+													aria-hidden="true"
+													className="pointer-events-none absolute left-[5px] top-[5px] z-0 h-[30px] w-[30px] rounded-full bg-white shadow-md"
+													initial={false}
+													animate={{ x: isDark ? 36 : 0 }}
+													transition={
+														reducedMotion
+															? { duration: 0 }
+															: { type: "spring", stiffness: 500, damping: 24 }
+													}
+												/>
+												<span
+													aria-hidden="true"
+													className={`pointer-events-none absolute left-[5px] top-[5px] z-10 flex h-[30px] w-[30px] items-center justify-center transition-colors duration-200 ${
+														isDark ? "text-[#9E9E9E]" : "text-[#121212]"
+													}`}
+												>
+													<Sun
+														className="h-3.5 w-3.5"
+														strokeWidth={1.75}
+														aria-hidden="true"
+													/>
+												</span>
+												<span
+													aria-hidden="true"
+													className={`pointer-events-none absolute right-[5px] top-[5px] z-10 flex h-[30px] w-[30px] items-center justify-center transition-colors duration-200 ${
+														isDark ? "text-[#121212]" : "text-[#666666]"
+													}`}
+												>
+													<Moon
+														className="h-3.5 w-3.5"
+														strokeWidth={1.75}
+														aria-hidden="true"
+													/>
+												</span>
+											</GlassPill>
+										</button>
+									</div>
 
-								{/* 2. Borderless Kinetic Hero directly on canvas */}
-								<BentoPhysicsItem
-									id="hero"
-									clickable={false}
-									hoverScale={false}
-									isHovered={hoveredCard === "hero"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("hero")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-								>
-									<div
-										className={`px-1 ${
-											isStageLayout ? "py-3 lg:py-4" : "py-4 lg:py-5"
-										}`}
-									>
-										<GfMark className="mb-4 hidden h-6 w-10 text-[#121212] dark:text-white lg:block" />
-
-										<HeroHeadingTag className="text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] text-[#121212] dark:text-white sm:text-[42px] lg:text-[42px] xl:text-[44px]">
-											{!isStageLayout && (
-												<>
-													Hi, I’m Gung.
-													<br />
-												</>
-											)}
+									{/* Center Hero Display — 3 crisp lines, zero orphan */}
+									<div className="my-5 lg:my-8">
+										<h1 className="text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#121212] dark:text-white sm:text-[48px] xl:text-[56px]">
+											Hi, I’m Gung.
+											<br />
 											I build{" "}
 											<KineticIosAppsWord
 												isDark={isDark}
@@ -1672,9 +1324,12 @@ export function SimplePortfolio({
 											<br />
 											and <KineticVisionWord reducedMotion={reducedMotion} />{" "}
 											systems.
-										</HeroHeadingTag>
+										</h1>
+									</div>
 
-										<div className="mt-4 flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+									{/* Bottom Proof + Action Strip */}
+									<div>
+										<div className="mt-6 flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 											<span>Alumnus</span>
 											<span className="inline-flex -rotate-2 items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm ring-1 ring-black/[0.06] dark:bg-[#1E1E1E] dark:text-white dark:ring-white/10">
 												<AppleMark className="h-3.5 w-3.5 shrink-0" />
@@ -1686,7 +1341,7 @@ export function SimplePortfolio({
 											</span>
 										</div>
 
-										<div className="mt-5 flex flex-wrap items-center gap-2">
+										<div className="mt-5 flex flex-wrap items-center gap-2.5">
 											<GlassPill
 												as="button"
 												type="button"
@@ -1696,8 +1351,8 @@ export function SimplePortfolio({
 														? "Email copied to clipboard"
 														: "Copy email address guefef17@gmail.com"
 												}
-												className="h-11 sm:h-12"
-												contentClassName="px-3 text-[12px] font-medium sm:px-4 sm:text-[13px]"
+												className="h-12"
+												contentClassName="px-4 text-[13px] font-medium"
 											>
 												<AnimatePresence mode="popLayout" initial={false}>
 													{copiedEmail ? (
@@ -1754,8 +1409,8 @@ export function SimplePortfolio({
 												target="_blank"
 												rel="noopener noreferrer"
 												ariaLabel="GitHub profile"
-												className="h-11 sm:h-12"
-												contentClassName="gap-1.5 px-3 text-[12px] font-medium whitespace-nowrap sm:px-4 sm:text-[13px]"
+												className="h-12"
+												contentClassName="gap-1.5 px-4 text-[13px] font-medium whitespace-nowrap"
 											>
 												<GitHubMark className="h-3.5 w-3.5 shrink-0" />
 												<span>GitHub</span>
@@ -1770,403 +1425,570 @@ export function SimplePortfolio({
 												target="_blank"
 												rel="noopener noreferrer"
 												ariaLabel="AdaPenyu website"
-												className="h-11 sm:h-12"
-												contentClassName="gap-1 px-3 text-[12px] font-medium whitespace-nowrap sm:px-4 sm:text-[13px]"
+												className="h-12"
+												contentClassName="gap-1 px-4 text-[13px] font-medium whitespace-nowrap"
 											>
 												<span>adapenyu.com</span>
 												<span aria-hidden="true" className="opacity-60">
 													↗
 												</span>
 											</GlassPill>
+
+											<GlassPill
+												as="a"
+												href="https://linkedin.com/in/gungfebrian"
+												target="_blank"
+												rel="noopener noreferrer"
+												ariaLabel="LinkedIn profile"
+												className="h-12 w-12 shrink-0"
+												contentClassName="flex items-center justify-center"
+											>
+												<LinkedInMark className="h-4 w-4" />
+											</GlassPill>
 										</div>
 									</div>
-								</BentoPhysicsItem>
+								</div>
+							</BentoPhysicsItem>
 
-								{/* 3. Inverted Press Card */}
-								<BentoPhysicsItem
-									id="press"
-									clickable={false}
-									isHovered={hoveredCard === "press"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("press")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
+							<BentoPhysicsItem
+								id="bust-3d"
+								clickable={false}
+								hoverScale={false}
+								isHovered={hoveredCard === "bust-3d"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("bust-3d")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-5"
+							>
+								<Gung3DBust
+									variant="card"
+									isDark={isDark}
+									hasCustomModel={hasCustom3dModel}
+									onOpenAdaPenyu={() =>
+										openProjectBySlug("ada-penyu", "mac-overview")
+									}
+									className="h-[320px] sm:h-[360px] lg:h-full lg:min-h-[380px]"
+								/>
+							</BentoPhysicsItem>
+
+							{/* ROW 2 — FLAGSHIP ADAPENYU (8) & PRESS (4) */}
+							<BentoPhysicsItem
+								id="ada-flagship"
+								clickable
+								isHovered={hoveredCard === "ada-flagship"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("ada-flagship")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-8"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
+									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#121212] p-6 text-left text-white ring-1 ring-black/[0.06] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
 								>
-									<div className="rounded-3xl bg-[#121212] p-6 text-white ring-1 ring-black/10 transition-colors duration-300 dark:bg-white dark:text-[#121212] dark:ring-white/10 lg:rounded-[32px]">
-										<div className="flex items-center justify-between gap-2">
-											<span className="text-[15px] font-semibold tracking-[-0.02em]">
-												AdaPenyu · Press
-											</span>
-											<span className="text-[13px] font-medium tabular-nums opacity-60">
-												2026
-											</span>
-										</div>
+									<span
+										aria-hidden="true"
+										className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#3DDC84]/15 blur-3xl"
+									/>
 
-										<div className="mt-4 flex flex-wrap items-center gap-2">
-											{ADA_PENYU_SPOTLIGHT.press.map((item, idx) =>
-												idx === 0 ? (
-													<GlassPill
-														key={item.href}
-														as="a"
-														href={item.href}
-														target="_blank"
-														rel="noopener noreferrer"
-														tint="green"
-														ariaLabel={`${item.outlet}: ${item.title}`}
-														contentClassName="gap-1 px-3 py-2 text-[12px] font-semibold leading-none whitespace-nowrap"
-													>
-														<span>{item.outlet}</span>
-														<span aria-hidden="true">↗</span>
-													</GlassPill>
-												) : (
-													<a
-														key={item.href}
-														href={item.href}
-														target="_blank"
-														rel="noopener noreferrer"
-														aria-label={`${item.outlet}: ${item.title}`}
-														className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white/10 px-3 py-2 text-[12px] font-medium leading-none text-white/90 ring-1 ring-white/15 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-black/[0.06] dark:text-[#121212] dark:ring-black/10 dark:hover:bg-black/10"
-													>
-														<span>{item.outlet}</span>
-														<span aria-hidden="true">↗</span>
-													</a>
-												),
-											)}
-										</div>
-									</div>
-								</BentoPhysicsItem>
-
-								{/* 3b. VirtualButton — Version B Col 2 Dieter-Rams BLE Trigger Plate */}
-								{isStageLayout && (
-									<BentoPhysicsItem
-										id="virtual"
-										clickable
-										isHovered={hoveredCard === "virtual"}
-										isDesktop={isDesktop}
-										reducedMotion={reducedMotion}
-										entranceDone={entranceDone}
-										offset={getRepulsionOffset("virtual")}
-										onEnter={handleCardEnter}
-										onLeave={handleCardLeave}
-									>
-										<button
-											type="button"
-											onClick={() => openProjectBySlug("virtual-button")}
-											className={BENTO_BUTTON_BASE}
+									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+										<GlassPill
+											as="span"
+											tint="dark"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
 										>
-											<span className="pointer-events-none absolute right-8 top-8 z-20">
-												<GlassPill
-													as="span"
-													contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-												>
-													<BluetoothMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-													<span>CoreBLE</span>
-												</GlassPill>
-											</span>
+											<span
+												aria-hidden="true"
+												className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
+											/>
+											<span>Nikoi trial · 233 tests</span>
+										</GlassPill>
+									</span>
 
-											<VirtualButtonStudioPlate />
-
-											<span className="mt-4 block min-w-0">
-												<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-													VirtualButton
-												</span>
-												<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-													iOS BLE controller for ESP32.
-												</span>
-											</span>
-										</button>
-									</BentoPhysicsItem>
-								)}
-
-								{/* 4. On-Device Spam Check (flex-1 so Col 2 aligns with Col 1 & Col 3) */}
-								<BentoPhysicsItem
-									id="spam"
-									clickable
-									isHovered={hoveredCard === "spam"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("spam")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-									className="flex-1"
-								>
-									<button
-										type="button"
-										onClick={() => openProjectBySlug("on-device-spam-check")}
-										className={BENTO_BUTTON_BASE}
-									>
-										<span className="pointer-events-none absolute right-8 top-8 z-20">
-											<GlassPill
-												as="span"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<CoreMLMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-												<span>Core ML</span>
-											</GlassPill>
-										</span>
-
-										<span className="flex min-h-[268px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-3 pt-12 dark:bg-[#141414] sm:px-4">
-											<span className="block w-full max-w-[272px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-												<span className="flex w-full flex-col rounded-t-[27px] bg-[#F3F3F3] px-3 pb-4 pt-3 dark:bg-[#1C1C1E] sm:px-4">
-													<span
-														aria-hidden="true"
-														className="mx-auto block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
-													/>
-
-													<span className="mt-4 flex items-center justify-between gap-2">
-														<span className="flex min-w-0 items-center gap-2">
-															<span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06]">
-																<Image
-																	src="/images/projects/spam-check-hero.png"
-																	alt="SMS Guard app icon"
-																	fill
-																	sizes="32px"
-																	className="object-contain p-1"
-																/>
-															</span>
-															<span className="min-w-0">
-																<span className="block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#121212] dark:text-white">
-																	SMS Guard
-																</span>
-																<span className="block whitespace-nowrap text-[10px] leading-[1.25] text-[#666666] dark:text-[#9E9E9E] sm:text-[11px]">
-																	Core ML · 0 KB sent
-																</span>
-															</span>
-														</span>
-
-														<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-semibold leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:text-white dark:ring-white/10 sm:text-[11px]">
-															<span
-																aria-hidden="true"
-																className="h-2 w-2 rounded-full bg-[#3DDC84]"
-															/>
-															<span>Local</span>
-														</span>
-													</span>
-
-													<span className="mt-3 flex flex-col gap-2">
-														<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-																“Claim urgent reward link now”
-															</span>
-															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																	Spam Filtered
-																</span>
-																<span className="rounded-full bg-[#F3F3F3] px-2 py-1 text-[11px] font-semibold leading-none text-[#121212] tabular-nums dark:bg-[#222222] dark:text-white">
-																	97.7%
-																</span>
-															</span>
-														</span>
-
-														<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-																“BCA OTP 492104 — do not share”
-															</span>
-															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																	Inbox Allowed
-																</span>
-																<span className="rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
-																	Safe
-																</span>
-															</span>
-														</span>
-													</span>
-												</span>
-											</span>
-										</span>
-
-										<span className="mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-												Spam Check
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-												97.7% offline Core ML filter.
-											</span>
-										</span>
-									</button>
-								</BentoPhysicsItem>
-							</div>
-
-							{/* COLUMN 3 (Right — Night Mode + AdaPenyu Mac + Botcil/Buddy + Compact Bali Live) */}
-							<div className="flex min-w-0 flex-col gap-6 lg:gap-8">
-								{/* 1. Night Mode Switch */}
-								<BentoPhysicsItem
-									id="darkmode"
-									clickable={false}
-									isHovered={hoveredCard === "darkmode"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("darkmode")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-									innerClassName="rounded-3xl ring-1 ring-black/[0.05] dark:ring-white/10 lg:rounded-[32px]"
-								>
-									<DarkModeCard isDark={isDark} onToggle={toggleDark} />
-								</BentoPhysicsItem>
-
-								{/* 2. AdaPenyu for Mac */}
-								<BentoPhysicsItem
-									id="ada-mac"
-									clickable
-									isHovered={hoveredCard === "ada-mac"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("ada-mac")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-								>
-									<button
-										type="button"
-										onClick={() =>
-											openProjectBySlug("ada-penyu", "mac-overview")
-										}
-										className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#121212] p-6 text-left text-white ring-1 ring-black/15 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px]"
-									>
-										<span
-											aria-hidden="true"
-											className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#3DDC84]/15 blur-3xl"
-										/>
-
-										<span className="pointer-events-none absolute right-6 top-6 z-20">
-											<GlassPill
-												as="span"
-												tint="dark"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<span
-													aria-hidden="true"
-													className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
-												/>
-												<span>233 tests</span>
-											</GlassPill>
-										</span>
-
-										<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center pt-10 lg:min-h-[280px]">
-											<span className="relative block aspect-[16/10] w-full transition-transform duration-300 group-hover:-translate-y-1">
+									{/* Dual-Device Hardware Stage: MacBook Pro + Overlapping Titanium iPhone */}
+									<span className="relative my-4 flex min-h-[240px] w-full flex-1 items-center justify-center pt-8 sm:min-h-[270px] sm:pt-6">
+										<span className="relative flex w-full max-w-[540px] items-end justify-center">
+											<span className="relative block aspect-[16/10] w-[76%] max-w-[460px] shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
 												<Image
 													src="/images/projects/ada-penyu/mac-overview.webp"
 													alt="AdaPenyu for Mac analytics workspace on MacBook Pro"
 													fill
 													priority
-													sizes="(max-width: 1024px) 92vw, 400px"
-													className="object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.6)]"
+													sizes="(max-width: 1024px) 76vw, 460px"
+													className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]"
+												/>
+											</span>
+
+											<span className="relative z-10 -ml-10 mt-8 block aspect-[1/2] w-[27%] max-w-[144px] shrink-0 transition-transform duration-300 group-hover:-translate-y-1.5 sm:-ml-12">
+												<Image
+													src="/images/projects/ada-penyu/ios-match.webp"
+													alt="AdaPenyu iOS sea turtle facial-scale verification on iPhone"
+													fill
+													priority
+													sizes="(max-width: 1024px) 28vw, 144px"
+													className="object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.72)]"
 												/>
 											</span>
 										</span>
+									</span>
 
-										<span className="relative z-10 mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-white">
-												AdaPenyu for Mac
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-white/65">
-												SwiftUI, MapKit H3 &amp; I3S.
-											</span>
+									<span className="relative z-10 block min-w-0">
+										<span className="block truncate text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-white">
+											AdaPenyu
 										</span>
-									</button>
-								</BentoPhysicsItem>
-
-								{/* 3. Botcil / Buddy (PROMOTED to Main Bento — flex-1 aligns all 3 columns) */}
-								<BentoPhysicsItem
-									id="botcil"
-									clickable
-									isHovered={hoveredCard === "botcil"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("botcil")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-									className="flex-1"
-								>
-									<button
-										type="button"
-										onClick={() => openProjectBySlug("botcil-buddy")}
-										className={BENTO_BUTTON_BASE}
-									>
-										<span className="pointer-events-none absolute right-8 top-8 z-20">
-											<GlassPill
-												as="span"
-												tint="dark"
-												contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-											>
-												<Esp32Mark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
-												<span>ESP32 · macOS</span>
-											</GlassPill>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-white/65">
+											AI turtle face ID across iOS, macOS &amp; web.
 										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
 
-										<span className="relative flex min-h-[268px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#18181B] ring-1 ring-black/10 dark:bg-[#141416] dark:ring-white/10">
-											<Image
-												src="/images/projects/ROVER2.png"
-												alt="Botcil / Buddy AI desk companion robot on dark studio mat"
-												fill
-												sizes="(max-width: 1024px) 92vw, 400px"
-												className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
-											/>
+							<BentoPhysicsItem
+								id="press"
+								clickable={false}
+								isHovered={hoveredCard === "press"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("press")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4"
+							>
+								<div className="flex h-full flex-col justify-between rounded-3xl bg-white p-6 text-[#121212] ring-1 ring-black/[0.06] transition-colors duration-300 dark:bg-white dark:text-[#121212] dark:ring-white/10 lg:rounded-[32px] lg:p-7">
+									<div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#666666]">
+										<span className="truncate">In the press · AdaPenyu</span>
+										<span className="shrink-0 tabular-nums opacity-70">
+											2026
 										</span>
+									</div>
 
-										<span className="mt-4 block min-w-0">
-											<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-												Botcil / Buddy
-											</span>
-											<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-												AI desk companion robot.
-											</span>
-										</span>
-									</button>
-								</BentoPhysicsItem>
-
-								{/* 4. Compact 1-Row Bali Live Status Card */}
-								<BentoPhysicsItem
-									id="bali-live"
-									clickable={false}
-									isHovered={hoveredCard === "bali-live"}
-									isDesktop={isDesktop}
-									reducedMotion={reducedMotion}
-									entranceDone={entranceDone}
-									offset={getRepulsionOffset("bali-live")}
-									onEnter={handleCardEnter}
-									onLeave={handleCardLeave}
-								>
-									<div className="flex min-h-[92px] items-center justify-between gap-4 rounded-3xl bg-white px-6 py-5 ring-1 ring-black/[0.05] transition-colors duration-300 dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px]">
-										<div className="flex min-w-0 items-center gap-3">
-											<span className="relative flex h-2 w-2 shrink-0">
-												<span
-													aria-hidden="true"
-													className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DDC84] opacity-75 motion-reduce:animate-none"
-												/>
-												<span
-													aria-hidden="true"
-													className="relative inline-flex h-2 w-2 rounded-full bg-[#3DDC84]"
-												/>
-											</span>
-											<div className="min-w-0">
-												<p className="truncate text-[15px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-													Bali, Indonesia
-												</p>
-												<p className="mt-1 truncate text-[12px] leading-[1.2] text-[#666666] dark:text-[#9E9E9E]">
-													WITA · UTC+8
-												</p>
-											</div>
-										</div>
-
-										<p
-											className="shrink-0 whitespace-nowrap text-[20px] font-semibold leading-none tracking-[-0.03em] text-[#121212] tabular-nums dark:text-white"
-											suppressHydrationWarning
-										>
-											{baliTime ? baliTime.time : "--:--"}
-											<span className="ml-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-												{baliTime ? baliTime.period : "WITA"}
-											</span>
+									<div className="my-6">
+										<p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] sm:text-[24px]">
+											Featured in 3 national outlets
+										</p>
+										<p className="mt-2.5 text-[14px] leading-[1.45] text-[#666666]">
+											Field trials with Nikoi &amp; Cempedak teams.
 										</p>
 									</div>
-								</BentoPhysicsItem>
-							</div>
+
+									<div className="flex flex-wrap items-center gap-2">
+										{ADA_PENYU_SPOTLIGHT.press.map((item, idx) =>
+											idx === 0 ? (
+												<GlassPill
+													key={item.href}
+													as="a"
+													href={item.href}
+													target="_blank"
+													rel="noopener noreferrer"
+													tint="green"
+													ariaLabel={`${item.outlet}: ${item.title}`}
+													contentClassName="gap-1 px-3.5 py-2 text-[12px] font-semibold leading-none whitespace-nowrap"
+												>
+													<span>{item.outlet}</span>
+													<span aria-hidden="true">↗</span>
+												</GlassPill>
+											) : (
+												<a
+													key={item.href}
+													href={item.href}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label={`${item.outlet}: ${item.title}`}
+													className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black/[0.06] px-3.5 py-2 text-[12px] font-medium leading-none text-[#121212] ring-1 ring-black/[0.08] transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+												>
+													<span>{item.outlet}</span>
+													<span aria-hidden="true">↗</span>
+												</a>
+											),
+										)}
+									</div>
+								</div>
+							</BentoPhysicsItem>
+
+							{/* ROW 3 — VERIFIED HARDWARE & UI TRIO (4 + 4 + 4) */}
+							<BentoPhysicsItem
+								id="botcil"
+								clickable
+								isHovered={hoveredCard === "botcil"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("botcil")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("botcil-buddy")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											tint="dark"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<Esp32Mark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+											<span>ESP32 · macOS</span>
+										</GlassPill>
+									</span>
+
+									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#18181B] ring-1 ring-black/10 dark:bg-[#141416] dark:ring-white/10">
+										<Image
+											src="/images/projects/ROVER2.png"
+											alt="Botcil / Buddy AI desk companion robot on dark studio mat"
+											fill
+											sizes="(max-width: 1024px) 92vw, 400px"
+											className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
+										/>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											Botcil / Buddy
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											AI desk companion robot.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							<BentoPhysicsItem
+								id="dodoro"
+								clickable
+								isHovered={hoveredCard === "dodoro"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("dodoro")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("dodoro")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<span>SwiftUI</span>
+										</GlassPill>
+									</span>
+
+									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pt-12 dark:bg-[#141414]">
+										<span className="block w-full max-w-[260px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
+											<span className="flex w-full flex-col items-center rounded-t-[27px] bg-[#FAF8F4] px-4 pb-5 pt-3 text-[#121212] transition-colors duration-300 dark:bg-[#191817] dark:text-[#FAF8F4]">
+												<span
+													aria-hidden="true"
+													className="block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
+												/>
+
+												<span className="mt-2.5 flex w-full items-center justify-between text-[10px] font-medium text-[#78716C] dark:text-[#A8A29E]">
+													<span>Focus</span>
+													<span className="tabular-nums">25 min</span>
+												</span>
+
+												<span className="relative mt-2.5 flex h-[92px] w-[92px] items-center justify-center">
+													<svg
+														viewBox="0 0 100 100"
+														aria-hidden="true"
+														className="absolute inset-0 h-full w-full -rotate-90"
+													>
+														<title>Focus timer progress ring</title>
+														<circle
+															cx={50}
+															cy={50}
+															r={44}
+															fill="none"
+															strokeWidth={3.5}
+															className="stroke-black/[0.08] dark:stroke-white/[0.11]"
+														/>
+														<circle
+															cx={50}
+															cy={50}
+															r={44}
+															fill="none"
+															strokeWidth={3.75}
+															strokeLinecap="round"
+															strokeDasharray="276.46"
+															strokeDashoffset="76"
+															className="stroke-[#EA580C] dark:stroke-[#FB923C]"
+														/>
+													</svg>
+													<span className="relative block h-[60px] w-[60px] overflow-hidden rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.06] dark:ring-white/15">
+														<Image
+															src="/images/projects/dodoro-icon.png"
+															alt="Dodoro spin-wheel focus timer icon"
+															fill
+															sizes="60px"
+															className="object-cover"
+														/>
+													</span>
+												</span>
+
+												<span className="mt-3 block text-[28px] font-semibold leading-none tracking-[-0.035em] text-[#121212] tabular-nums dark:text-[#FAF8F4]">
+													25:00
+												</span>
+
+												<span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212] px-4 py-2 text-[11px] font-semibold leading-none text-white shadow-sm dark:bg-[#FAF8F4] dark:text-[#121212]">
+													<span
+														aria-hidden="true"
+														className="h-1.5 w-1.5 rounded-full bg-[#FB923C] dark:bg-[#EA580C]"
+													/>
+													<span>Start Focus</span>
+												</span>
+											</span>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											Dodoro
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											Spin-wheel focus timer.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							<BentoPhysicsItem
+								id="spam"
+								clickable
+								isHovered={hoveredCard === "spam"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("spam")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("on-device-spam-check")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<CoreMLMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<span>Core ML</span>
+										</GlassPill>
+									</span>
+
+									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-3 pt-12 dark:bg-[#141414] sm:px-4">
+										<span className="block w-full max-w-[272px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
+											<span className="flex w-full flex-col rounded-t-[27px] bg-[#F3F3F3] px-3 pb-4 pt-3 dark:bg-[#1C1C1E] sm:px-4">
+												<span
+													aria-hidden="true"
+													className="mx-auto block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
+												/>
+
+												<span className="mt-4 flex items-center justify-between gap-2">
+													<span className="flex min-w-0 items-center gap-2">
+														<span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06]">
+															<Image
+																src="/images/projects/spam-check-hero.png"
+																alt="SMS Guard app icon"
+																fill
+																sizes="32px"
+																className="object-contain p-1"
+															/>
+														</span>
+														<span className="min-w-0">
+															<span className="block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#121212] dark:text-white">
+																SMS Guard
+															</span>
+															<span className="block whitespace-nowrap text-[10px] leading-[1.25] text-[#666666] dark:text-[#9E9E9E] sm:text-[11px]">
+																Core ML · 0 KB sent
+															</span>
+														</span>
+													</span>
+
+													<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-semibold leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:text-white dark:ring-white/10 sm:text-[11px]">
+														<span
+															aria-hidden="true"
+															className="h-2 w-2 rounded-full bg-[#3DDC84]"
+														/>
+														<span>Local</span>
+													</span>
+												</span>
+
+												<span className="mt-3 flex flex-col gap-2">
+													<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+														<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
+															“Claim urgent reward link now”
+														</span>
+														<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
+															<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
+																Spam Filtered
+															</span>
+															<span className="rounded-full bg-[#F3F3F3] px-2 py-1 text-[11px] font-semibold leading-none text-[#121212] tabular-nums dark:bg-[#222222] dark:text-white">
+																97.7%
+															</span>
+														</span>
+													</span>
+
+													<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+														<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
+															“BCA OTP 492104 — do not share”
+														</span>
+														<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
+															<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
+																Inbox Allowed
+															</span>
+															<span className="rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
+																Safe
+															</span>
+														</span>
+													</span>
+												</span>
+											</span>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											Spam Check
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											97.7% offline Core ML filter.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							{/* ROW 4 — CLEAN STUDIO PLACEHOLDER PAIR READY FOR FUTURE ASSETS (6 + 6) */}
+							<BentoPhysicsItem
+								id="wordcatch"
+								clickable
+								isHovered={hoveredCard === "wordcatch"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("wordcatch")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-6"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("word-catch")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<span>60 FPS</span>
+										</GlassPill>
+									</span>
+
+									<span className="flex min-h-[248px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pb-5 pt-12 dark:bg-[#141414]">
+										<span className="relative block aspect-[16/10] w-full max-w-[356px] rounded-[22px] bg-[#1C1C1E] p-[7px] shadow-[0_18px_34px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:scale-[1.015] dark:bg-[#222225] dark:ring-white/15">
+											<span
+												aria-hidden="true"
+												className="absolute left-1/2 top-[3px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
+											/>
+											<span className="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[15px] bg-[#0E1014] bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:20px_20px] px-4 text-center">
+												<span
+													aria-hidden="true"
+													className="pointer-events-none absolute inset-0"
+													style={{
+														background:
+															"radial-gradient(circle at 50% 44%, rgba(0, 113, 227, 0.22), transparent 64%)",
+													}}
+												/>
+												<span
+													aria-hidden="true"
+													className="pointer-events-none absolute inset-3 rounded-lg border border-dashed border-white/[0.08]"
+												/>
+												<span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] text-white ring-1 ring-white/15 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+													<VisionMark className="h-5 w-5 text-white" />
+													<span
+														aria-hidden="true"
+														className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#60A5FA]"
+													/>
+												</span>
+												<span className="relative block text-[11px] font-medium leading-none tracking-[-0.01em] text-white/85">
+													Apple Vision · 60 FPS
+												</span>
+												<span className="relative inline-flex items-center rounded-full bg-white/[0.07] px-2.5 py-1 text-[10px] font-medium leading-none text-white/55 ring-1 ring-white/10">
+													Preview coming
+												</span>
+											</span>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											WordCatch
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											Hand-tracking iOS game.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							<BentoPhysicsItem
+								id="virtual"
+								clickable
+								isHovered={hoveredCard === "virtual"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("virtual")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-6"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("virtual-button")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<BluetoothMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<span>CoreBLE</span>
+										</GlassPill>
+									</span>
+
+									<VirtualButtonStudioPlate />
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											VirtualButton
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											iOS BLE controller for ESP32.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
 						</div>
 					</section>
 
@@ -2430,77 +2252,6 @@ export function SimplePortfolio({
 					</motion.footer>
 				</motion.div>
 			</main>
-
-			{/* Desktop Floating Compare Switcher Pill (hidden when ProjectSheet is open) */}
-			<div
-				className={
-					isStageLayout
-						? "pointer-events-none fixed right-36 top-7 z-50 hidden lg:block"
-						: "pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 lg:block"
-				}
-			>
-				<motion.div
-					aria-hidden={activeSlug !== null}
-					initial={false}
-					animate={
-						activeSlug !== null
-							? { opacity: 0, y: isStageLayout ? -24 : 24 }
-							: { opacity: 1, y: 0 }
-					}
-					transition={
-						reducedMotion
-							? { duration: 0 }
-							: { type: "spring", stiffness: 360, damping: 32 }
-					}
-					className={
-						activeSlug !== null ? "pointer-events-none" : "pointer-events-auto"
-					}
-				>
-					<GlassPill
-						as="div"
-						className="h-11 bg-white/70 dark:bg-[#141414]/80"
-						contentClassName="flex h-full items-center gap-1 p-1"
-					>
-						<div
-							role="group"
-							aria-label="Compare layout versions"
-							className="flex h-full items-center gap-1"
-						>
-							{LAYOUT_VARIANT_OPTIONS.map((option) => {
-								const isActive = layoutVariant === option.id;
-								return (
-									<button
-										key={option.id}
-										type="button"
-										tabIndex={activeSlug !== null ? -1 : 0}
-										aria-pressed={isActive}
-										onClick={() => handleSwitchLayoutVariant(option.id)}
-										className={`relative flex h-9 cursor-pointer items-center justify-center rounded-full px-3.5 text-[12px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
-											isActive
-												? "text-white dark:text-[#121212]"
-												: "text-[#121212]/70 hover:text-[#121212] dark:text-white/70 dark:hover:text-white"
-										}`}
-									>
-										{isActive && (
-											<motion.span
-												layoutId="desktopLayoutVariantPill"
-												aria-hidden="true"
-												className="absolute inset-0 rounded-full bg-[#121212] dark:bg-white"
-												transition={
-													reducedMotion
-														? { duration: 0 }
-														: { type: "spring", stiffness: 420, damping: 32 }
-												}
-											/>
-										)}
-										<span className="relative z-10">{option.label}</span>
-									</button>
-								);
-							})}
-						</div>
-					</GlassPill>
-				</motion.div>
-			</div>
 
 			<BottomViewportBlur />
 			<MobileGlassDock hidden={activeSlug !== null} />
