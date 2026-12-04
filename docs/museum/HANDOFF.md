@@ -21,6 +21,9 @@ Four remote branches exist on `origin`:
   - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card (MacBook Pro + foreground Titanium iPhone + `Nikoi trial · 233 tests`) + Light/Night adaptive **In the press** card (`#FFFFFF` / `dark:bg-[#161616]`, `detikINET ↗`, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
   - **More projects CTA:** `Show all projects (17) ↗` redirects directly to `/projects`.
   - **Clickable `Experience.` Bento card expansion:** Clicking any row lifts it into a `rounded-[28px]` `#FFFFFF` / `dark:bg-[#161616]` studio card with `01`/`02` 2-column editorial highlights and 4-layer Liquid-Glass `GlassPill` shipped-work shortcuts.
+- **Avaturn T2 / In3D / Rodin Rig-Ready Clay Avatar Engine (`Gung3DBustCanvas.tsx`):**
+  - Uses `SkeletonUtils.clone` (`three/examples/jsm/utils/SkeletonUtils.js`) so skinned `.glb` avatars preserve skeletal binding.
+  - Automatically discovers `Spine2`/`Neck`/`Head`/`LeftEye`/`RightEye` bones and ARKit 52 morph targets (`eyeBlinkLeft/Right`, `eyeLookIn/Out/Up/Down`, `browInnerUp`, `mouthSmileLeft/Right`, `cheekSquintLeft/Right`), auto-crops full-body avatars to a chest-up bust, and stylizes realistic Avaturn T2 materials into matte stop-motion clay (`roughness: 0.86`) while keeping glossy porcelain eyeballs (`roughness: 0.08`). Static `public/models/gung.glb` continues working identically as fallback.
 - **Full-Page Projects Directory (`/projects`, `SimpleProjectsPage.tsx`):**
   - Dedicated Light/Night full-page archive matching `/` (`← GF. Home` Liquid-Glass pill, sliding Sun/Moon switch, live search, discipline filters, 3-column grid of all 17 projects, and `ProjectSheet` with full Technical Case Study + `?project=<slug>` URL sync).
   - **Row 3 (`4+4+4`):** Equal-height verified trio — **Botcil / Buddy**, Light/Night **Dodoro**, Light/Night **Spam Check** (`97.7%`).

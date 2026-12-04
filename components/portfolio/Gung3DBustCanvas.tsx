@@ -23,6 +23,7 @@ import {
 	useState,
 } from "react";
 import * as THREE from "three";
+import { clone as cloneSkinnedScene } from "three/examples/jsm/utils/SkeletonUtils.js";
 
 export type Gung3DBustCanvasProps = {
 	isDark: boolean;
@@ -66,6 +67,40 @@ type DiscoveredEye = {
 	side: -1 | 1;
 	baseQuat: THREE.Quaternion;
 };
+
+type DiscoveredBone = {
+	object: THREE.Object3D;
+	baseQuat: THREE.Quaternion;
+};
+
+type MorphTargetMesh = {
+	mesh: THREE.Mesh;
+	dict: Record<string, number>;
+	influences: number[];
+};
+
+type RigDiscovery = {
+	isRiggedHumanoid: boolean;
+	head: DiscoveredBone | null;
+	neck: DiscoveredBone | null;
+	spine: DiscoveredBone | null;
+	eyes: DiscoveredEye[];
+	morphMeshes: MorphTargetMesh[];
+};
+
+function setArkBlendshape(
+	morphMeshes: MorphTargetMesh[],
+	name: string,
+	value: number,
+) {
+	const clamped = clamp(value, 0, 1);
+	for (const entry of morphMeshes) {
+		const idx = entry.dict[name];
+		if (idx !== undefined) {
+			entry.influences[idx] = clamped;
+		}
+	}
+}
 
 const LIGHT_BUST_SRC = "/images/profile/gung-3d-light.jpg";
 const DARK_BUST_SRC = "/images/profile/gung-3d-dark.jpg";
@@ -666,6 +701,19 @@ function CustomGlbBust({
 	const rimLightRef = useRef<THREE.DirectionalLight>(null);
 	const convSmoothRef = useRef(0);
 	const scrollSmoothRef = useRef(0);
+	const smileSmoothRef = useRef(0);
+	const blinkStateRef = useRef({
+		nextBlinkAt: 2.2,
+		blinkStartAt: -1,
+		doubleBlinkQueued: false,
+	});
+	const saccadeStateRef = useRef({
+		nextAt: 1.4,
+		offsetX: 0,
+		offsetY: 0,
+		smoothX: 0,
+		smoothY: 0,
+	});
 	const tempEulerRef = useRef(new THREE.Euler(0, 0, 0, "YXZ"));
 	const offsetQuatRef = useRef(new THREE.Quaternion());
 	const targetQuatRef = useRef(new THREE.Quaternion());
@@ -680,57 +728,190 @@ function CustomGlbBust({
 		return () => window.cancelAnimationFrame(rafId);
 	}, [gl, invalidate, isDark, onReady]);
 
-	const { sceneClone, eyes, baseY } = useMemo(() => {
-		const clone = gltf.scene.clone(true);
+	const { sceneClone, rigDiscovery, baseY } = useMemo(() => {
+		const clone = cloneSkinnedScene(gltf.scene);
+		clone.updateMatrixWorld(true);
+
+		const foundEyes: { object: THREE.Object3D; worldX: number }[] = [];
+		const morphMeshes: MorphTargetMesh[] = [];
+		const worldPos = new THREE.Vector3();
+
+		let headObj: THREE.Object3D | null = null;
+		let neckObj: THREE.Object3D | null = null;
+		let spineObj: THREE.Object3D | null = null;
+		let hasSkinnedMesh = false;
+
+		clone.traverse((child) => {
+			if (child instanceof THREE.SkinnedMesh) {
+				hasSkinnedMesh = true;
+			}
+			const lower = child.name.toLowerCase();
+
+			// Discover standard Avaturn T2 / Mixamo / ReadyPlayerMe / Rodin bones
+			if (
+				!headObj &&
+				/(^|[:_])head$/i.test(child.name) &&
+				!lower.includes("end") &&
+				!lower.includes("top")
+			) {
+				headObj = child;
+			}
+			if (!neckObj && /(^|[:_])neck(\d)?$/i.test(child.name)) {
+				neckObj = child;
+			}
+			if (!spineObj && /(^|[:_])(spine2|upperchest|chest)$/i.test(child.name)) {
+				spineObj = child;
+			}
+			if (
+				/eye/i.test(child.name) &&
+				!/eyebrow|eyelash|eyelid|glass|socket|brow|lash|lid/i.test(
+					child.name,
+				) &&
+				(child instanceof THREE.Bone ||
+					/^(lefteye|righteye|eyeleft|eyeright|eye_l|eye_r)/i.test(
+						child.name.replace(/^mixamorig:?/i, ""),
+					))
+			) {
+				child.getWorldPosition(worldPos);
+				foundEyes.push({ object: child, worldX: worldPos.x });
+			}
+
+			if (child instanceof THREE.Mesh) {
+				child.castShadow = true;
+				child.receiveShadow = true;
+				if (child.morphTargetDictionary && child.morphTargetInfluences) {
+					morphMeshes.push({
+						mesh: child,
+						dict: child.morphTargetDictionary,
+						influences: child.morphTargetInfluences,
+					});
+				}
+			}
+		});
+
+		const isRiggedHumanoid = Boolean(
+			hasSkinnedMesh || headObj || morphMeshes.length > 0,
+		);
+
+		// Material pass: preserve clay feel on static busts, and automatically
+		// stylize realistic Avaturn T2 / In3D rigged avatars into tactile clay
+		// while keeping eyeballs glossy porcelain for crisp studio catchlights.
+		clone.traverse((child) => {
+			if (!(child instanceof THREE.Mesh)) return;
+			const mats = Array.isArray(child.material)
+				? child.material
+				: [child.material];
+			const meshName = child.name.toLowerCase();
+
+			for (const mat of mats) {
+				if (!(mat instanceof THREE.MeshStandardMaterial)) continue;
+				if (!isRiggedHumanoid) {
+					mat.envMapIntensity = 0.85;
+					continue;
+				}
+				const matName = (mat.name || "").toLowerCase();
+				const isEyeball =
+					(/eye|cornea|sclera|iris/i.test(meshName) ||
+						/eye|cornea|sclera|iris/i.test(matName)) &&
+					!/eyebrow|eyelash|eyelid|brow|lash|glass/i.test(
+						`${meshName} ${matName}`,
+					);
+				const isGlasses = /glass|lens|frame|spec/i.test(
+					`${meshName} ${matName}`,
+				);
+
+				if (isEyeball) {
+					// Glossy resin/porcelain eyeballs like stop-motion clay figures
+					mat.roughness = 0.08;
+					mat.metalness = 0.0;
+					mat.envMapIntensity = 1.45;
+				} else if (isGlasses) {
+					mat.roughness = Math.min(mat.roughness, 0.22);
+					mat.envMapIntensity = 1.25;
+				} else {
+					// Tactile sculpted matte clay skin, hair & tee
+					mat.roughness = 0.86;
+					mat.metalness = 0.0;
+					mat.envMapIntensity = 0.72;
+					if (mat.normalScale) {
+						mat.normalScale.set(0.28, 0.28);
+					}
+				}
+				mat.needsUpdate = true;
+			}
+		});
+
 		const box = new THREE.Box3().setFromObject(clone);
 		const size = new THREE.Vector3();
 		const center = new THREE.Vector3();
 		box.getSize(size);
 		box.getCenter(center);
 
-		const maxDim = Math.max(size.x, size.y, size.z) || 1;
-		const targetHeight = variant === "stage" ? 1.72 : 1.82;
-		const uniformScale = targetHeight / maxDim;
-		const yOffset = variant === "stage" ? -0.02 : 0.0;
-		clone.scale.setScalar(uniformScale);
-		clone.position.set(
-			-center.x * uniformScale,
-			-center.y * uniformScale + yOffset,
-			-center.z * uniformScale,
-		);
+		// Auto-crop full-body Avaturn T2 / In3D avatars tightly to a chest-up bust
+		if (isRiggedHumanoid && headObj && size.y > 0.95) {
+			const headWorld = new THREE.Vector3();
+			(headObj as THREE.Object3D).getWorldPosition(headWorld);
+			const bustSpan = Math.max(size.y * 0.34, 0.52);
+			const targetHeight = variant === "stage" ? 1.68 : 1.78;
+			const uniformScale = targetHeight / bustSpan;
+			const focusY = headWorld.y - bustSpan * 0.06;
+			clone.scale.setScalar(uniformScale);
+			clone.position.set(
+				-headWorld.x * uniformScale,
+				-focusY * uniformScale,
+				-headWorld.z * uniformScale,
+			);
+		} else {
+			const maxDim = Math.max(size.x, size.y, size.z) || 1;
+			const targetHeight = variant === "stage" ? 1.72 : 1.82;
+			const uniformScale = targetHeight / maxDim;
+			const yOffset = variant === "stage" ? -0.02 : 0.0;
+			clone.scale.setScalar(uniformScale);
+			clone.position.set(
+				-center.x * uniformScale,
+				-center.y * uniformScale + yOffset,
+				-center.z * uniformScale,
+			);
+		}
 		clone.updateMatrixWorld(true);
 
-		const found: { object: THREE.Object3D; worldX: number }[] = [];
-		const worldPos = new THREE.Vector3();
-		clone.traverse((child) => {
-			if (child instanceof THREE.Mesh) {
-				child.castShadow = true;
-				child.receiveShadow = true;
-				if (child.material instanceof THREE.MeshStandardMaterial) {
-					// Keep tactile matte-clay response crisp under studio lights
-					child.material.envMapIntensity = 0.85;
-				}
-			}
-			if (
-				/eye/i.test(child.name) &&
-				!/eyebrow|eyelash|eyelid|glass|socket/i.test(child.name)
-			) {
-				child.getWorldPosition(worldPos);
-				found.push({ object: child, worldX: worldPos.x });
-			}
-		});
+		const discoveredEyes: DiscoveredEye[] = foundEyes.map(
+			({ object, worldX }) => ({
+				object,
+				side: worldX < 0 ? -1 : 1,
+				baseQuat: object.quaternion.clone(),
+			}),
+		);
 
-		const discovered: DiscoveredEye[] = found.map(({ object, worldX }) => ({
-			object,
-			side: worldX < 0 ? -1 : 1,
-			baseQuat: object.quaternion.clone(),
-		}));
+		const discovery: RigDiscovery = {
+			isRiggedHumanoid,
+			head: headObj
+				? {
+						object: headObj,
+						baseQuat: (headObj as THREE.Object3D).quaternion.clone(),
+				  }
+				: null,
+			neck: neckObj
+				? {
+						object: neckObj,
+						baseQuat: (neckObj as THREE.Object3D).quaternion.clone(),
+				  }
+				: null,
+			spine: spineObj
+				? {
+						object: spineObj,
+						baseQuat: (spineObj as THREE.Object3D).quaternion.clone(),
+				  }
+				: null,
+			eyes: discoveredEyes,
+			morphMeshes,
+		};
 
 		const finalBox = new THREE.Box3().setFromObject(clone);
 		return {
 			sceneClone: clone,
-			eyes: discovered,
-			baseY: finalBox.min.y,
+			rigDiscovery: discovery,
+			baseY: isRiggedHumanoid ? -0.92 : finalBox.min.y,
 		};
 	}, [gltf.scene, variant]);
 
@@ -804,20 +985,81 @@ function CustomGlbBust({
 			(1 - Math.exp(-7 * dt));
 		camera.lookAt(0, variant === "stage" ? 0.04 : 0.01, 0);
 
-		if (groupRef.current) {
-			// Living sculptural idle sway so 3D depth is unmistakable even before mouse hover
-			const idleSway = rig.isDragging ? 0 : Math.sin(elapsed * 0.72) * 0.13;
-			const idlePitch = rig.isDragging ? 0 : Math.cos(elapsed * 0.55) * 0.035;
-			const cursorYaw = clamp(rig.smoothX * 0.48, -0.5, 0.5);
-			const cursorPitch = clamp(-rig.smoothY * 0.26, -0.28, 0.28);
+		const idleSway = rig.isDragging ? 0 : Math.sin(elapsed * 0.72) * 0.13;
+		const idlePitch = rig.isDragging ? 0 : Math.cos(elapsed * 0.55) * 0.035;
+		const cursorYaw = clamp(rig.smoothX * 0.48, -0.5, 0.5);
+		const cursorPitch = clamp(-rig.smoothY * 0.26, -0.28, 0.28);
 
+		if (groupRef.current) {
 			groupRef.current.position.y = Math.sin(elapsed * 1.45) * 0.016;
-			groupRef.current.rotation.y =
-				rig.springYaw + cursorYaw + idleSway + scrollTurn;
-			groupRef.current.rotation.x =
-				rig.springPitch + cursorPitch + idlePitch + rig.nodAngle + scrollTilt;
+			if (rigDiscovery.head) {
+				// Rigged humanoid: root handles 360° drag spin + subtle torso twist;
+				// Spine2 / Neck / Head bones carry natural anatomical cursor tracking.
+				groupRef.current.rotation.y =
+					rig.springYaw + cursorYaw * 0.18 + idleSway * 0.25 + scrollTurn;
+				groupRef.current.rotation.x =
+					rig.springPitch + cursorPitch * 0.1 + scrollTilt;
+			} else {
+				// Static clay bust: root carries full sculptural head-tracking
+				groupRef.current.rotation.y =
+					rig.springYaw + cursorYaw + idleSway + scrollTurn;
+				groupRef.current.rotation.x =
+					rig.springPitch + cursorPitch + idlePitch + rig.nodAngle + scrollTilt;
+			}
 			groupRef.current.scale.setScalar(
 				clamp(1 + rig.bounceOffset, 0.98, 1.045),
+			);
+		}
+
+		// 3-stage skeletal Spine2 -> Neck -> Head articulation (Avaturn T2 / Rodin)
+		const boneBlend = 1 - Math.exp(-11 * dt);
+		if (rigDiscovery.spine) {
+			const breathe = Math.sin(elapsed * 1.6) * 0.014;
+			tempEulerRef.current.set(
+				cursorPitch * 0.14 + breathe,
+				cursorYaw * 0.16,
+				0,
+				"YXZ",
+			);
+			offsetQuatRef.current.setFromEuler(tempEulerRef.current);
+			targetQuatRef.current
+				.copy(rigDiscovery.spine.baseQuat)
+				.multiply(offsetQuatRef.current);
+			rigDiscovery.spine.object.quaternion.slerp(
+				targetQuatRef.current,
+				boneBlend,
+			);
+		}
+		if (rigDiscovery.neck) {
+			tempEulerRef.current.set(
+				cursorPitch * 0.34 + idlePitch * 0.3,
+				cursorYaw * 0.32 + idleSway * 0.25,
+				0,
+				"YXZ",
+			);
+			offsetQuatRef.current.setFromEuler(tempEulerRef.current);
+			targetQuatRef.current
+				.copy(rigDiscovery.neck.baseQuat)
+				.multiply(offsetQuatRef.current);
+			rigDiscovery.neck.object.quaternion.slerp(
+				targetQuatRef.current,
+				boneBlend,
+			);
+		}
+		if (rigDiscovery.head) {
+			tempEulerRef.current.set(
+				cursorPitch * 0.52 + idlePitch * 0.7 + rig.nodAngle,
+				cursorYaw * 0.5 + idleSway * 0.45,
+				-cursorYaw * 0.08,
+				"YXZ",
+			);
+			offsetQuatRef.current.setFromEuler(tempEulerRef.current);
+			targetQuatRef.current
+				.copy(rigDiscovery.head.baseQuat)
+				.multiply(offsetQuatRef.current);
+			rigDiscovery.head.object.quaternion.slerp(
+				targetQuatRef.current,
+				boneBlend,
 			);
 		}
 
@@ -830,24 +1072,104 @@ function CustomGlbBust({
 			rimLightRef.current.position.x = 2.4 - rig.smoothX * 1.2;
 		}
 
+		// Micro-saccades keep rigged eyes feeling genuinely alive even when cursor is still
+		const saccade = saccadeStateRef.current;
+		if (elapsed >= saccade.nextAt) {
+			saccade.offsetX = (Math.random() - 0.5) * 0.045;
+			saccade.offsetY = (Math.random() - 0.5) * 0.028;
+			saccade.nextAt = elapsed + 1.1 + Math.random() * 2.1;
+		}
+		const saccadeBlend = 1 - Math.exp(-20 * dt);
+		saccade.smoothX += (saccade.offsetX - saccade.smoothX) * saccadeBlend;
+		saccade.smoothY += (saccade.offsetY - saccade.smoothY) * saccadeBlend;
+
 		const bridgeDist = Math.hypot(rig.smoothX, rig.smoothY - 0.12);
 		const isCrossEye = rig.isOverCard && !rig.isDragging && bridgeDist < 0.25;
 		const targetConv = isCrossEye
-			? smoothstep(0.25, 0.04, bridgeDist) * 0.5
+			? smoothstep(0.25, 0.04, bridgeDist) * 0.48
 			: 0;
 		convSmoothRef.current +=
 			(targetConv - convSmoothRef.current) * (1 - Math.exp(-12 * dt));
 
-		const yawBase = clamp(rig.smoothX * 0.46, -0.34, 0.34);
-		const pitch = clamp(-rig.smoothY * 0.24, -0.18, 0.18);
-		const eyeBlend = 1 - Math.exp(-14 * dt);
+		const yawBase = clamp(rig.smoothX * 0.44 + saccade.smoothX, -0.34, 0.34);
+		const pitch = clamp(-rig.smoothY * 0.24 + saccade.smoothY, -0.2, 0.2);
+		const eyeBlend = 1 - Math.exp(-18 * dt);
 
-		for (const eye of eyes) {
+		for (const eye of rigDiscovery.eyes) {
 			const yaw = yawBase - eye.side * convSmoothRef.current;
 			tempEulerRef.current.set(pitch, yaw, 0, "YXZ");
 			offsetQuatRef.current.setFromEuler(tempEulerRef.current);
 			targetQuatRef.current.copy(eye.baseQuat).multiply(offsetQuatRef.current);
 			eye.object.quaternion.slerp(targetQuatRef.current, eyeBlend);
+		}
+
+		// ARKit 52 Blendshape facial animation (Avaturn T2 blinking, gaze lids & hover smile)
+		if (rigDiscovery.morphMeshes.length > 0) {
+			const blink = blinkStateRef.current;
+			let blinkWeight = 0;
+			if (blink.blinkStartAt < 0 && elapsed >= blink.nextBlinkAt) {
+				blink.blinkStartAt = elapsed;
+				blink.doubleBlinkQueued = Math.random() < 0.22;
+			}
+			if (blink.blinkStartAt >= 0) {
+				const t = elapsed - blink.blinkStartAt;
+				const closeDur = 0.075;
+				const openDur = 0.125;
+				if (t < closeDur) {
+					blinkWeight = t / closeDur;
+				} else if (t < closeDur + openDur) {
+					blinkWeight = 1 - (t - closeDur) / openDur;
+				} else {
+					blink.blinkStartAt = -1;
+					blink.nextBlinkAt = blink.doubleBlinkQueued
+						? elapsed + 0.14
+						: elapsed + 2.4 + Math.random() * 2.8;
+					blink.doubleBlinkQueued = false;
+				}
+			}
+
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeBlinkLeft", blinkWeight);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeBlinkRight", blinkWeight);
+
+			// Subtle eyelid follow & gaze morph targets
+			const lookUp = clamp(rig.smoothY * 0.55, 0, 0.6);
+			const lookDown = clamp(-rig.smoothY * 0.55, 0, 0.65);
+			const lookRight = clamp(rig.smoothX * 0.5, 0, 0.6);
+			const lookLeft = clamp(-rig.smoothX * 0.5, 0, 0.6);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookUpLeft", lookUp);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookUpRight", lookUp);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookDownLeft", lookDown);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookDownRight", lookDown);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookInLeft", lookRight);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookOutLeft", lookLeft);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookOutRight", lookRight);
+			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookInRight", lookLeft);
+			setArkBlendshape(rigDiscovery.morphMeshes, "browInnerUp", lookUp * 0.45);
+
+			// Warm subtle smile & squint when cursor hovers the avatar
+			const targetSmile = rig.isOverCard ? 0.32 : 0.08;
+			smileSmoothRef.current +=
+				(targetSmile - smileSmoothRef.current) * (1 - Math.exp(-6 * dt));
+			setArkBlendshape(
+				rigDiscovery.morphMeshes,
+				"mouthSmileLeft",
+				smileSmoothRef.current,
+			);
+			setArkBlendshape(
+				rigDiscovery.morphMeshes,
+				"mouthSmileRight",
+				smileSmoothRef.current,
+			);
+			setArkBlendshape(
+				rigDiscovery.morphMeshes,
+				"cheekSquintLeft",
+				smileSmoothRef.current * 0.45,
+			);
+			setArkBlendshape(
+				rigDiscovery.morphMeshes,
+				"cheekSquintRight",
+				smileSmoothRef.current * 0.45,
+			);
 		}
 	});
 
