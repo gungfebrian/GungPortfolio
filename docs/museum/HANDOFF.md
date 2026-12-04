@@ -17,7 +17,9 @@ Four remote branches exist on `origin`:
 ### What is shipped on `/` & supporting routes
 
 - **Original Asymmetric 12-Col Bento (`SimplePortfolio.tsx`):**
-  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (two separate inline non-floating 4-layer `GlassPill` capsules on the left — `GfMark` + live `Bali` WITA clock, and `Work` / `Experience` smooth-scroll links — paired with the original `h-10 w-[76px]` sliding Sun/Moon `GlassPill` switch on the right; 3-line kinetic H1; `Apple Academy` & `ITS Computer Eng.` credential badges using official crest `public/images/logos/its-seal.png`; 1-row 4-layer Liquid-Glass actions) paired with the **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
+  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (two separate inline non-floating 4-layer `GlassPill` capsules on the left — `GfMark` + live `Bali` WITA clock, and `Projects` (`/projects` full-page directory) / `Experience` smooth-scroll links — paired with the original `h-10 w-[76px]` sliding Sun/Moon `GlassPill` switch on the right; 3-line kinetic H1; `Apple Academy` & `ITS Computer Eng.` credential badges using official crest `public/images/logos/its-seal.png`; 1-row 4-layer Liquid-Glass actions) paired with the **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
+- **Full-Page Projects Directory (`/projects`, `SimpleProjectsPage.tsx`):**
+  - Dedicated Light/Night full-page archive matching `/` (`← GF. Home` Liquid-Glass pill, sliding Sun/Moon switch, live search, discipline filters, 3-column grid of all 17 projects, and `ProjectSheet` with full Technical Case Study + `?project=<slug>` URL sync).
   - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card (MacBook Pro + foreground Titanium iPhone + `Nikoi trial · 233 tests`) + white **In the press** card (`detikINET ↗`, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
   - **Row 3 (`4+4+4`):** Equal-height verified trio — **Botcil / Buddy**, Light/Night **Dodoro**, Light/Night **Spam Check** (`97.7%`).
   - **Row 4 (`6+6`):** Equal-height clean studio placeholders (**WordCatch**, **VirtualButton**) ready for final screenshots.

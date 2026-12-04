@@ -1,30 +1,14 @@
-import { ArchiveHall } from "@/components/portfolio/ArchiveHall";
-import { DoorwayArrival } from "@/components/portfolio/DoorwayArrival";
-import { MuseumChrome } from "@/components/portfolio/MuseumChrome";
+import { SimpleProjectsPage } from "@/components/portfolio/SimpleProjectsPage";
 import type { CatalogProject } from "@/lib/archive";
-import { allProjects } from "contentlayer/generated";
+import { sanitizeProjectMdxBody } from "@/lib/project-markdown";
 import { pageMetadata } from "@/lib/site-metadata";
+import { allProjects } from "contentlayer/generated";
 
 export const metadata = pageMetadata(
-	"Project archive",
+	"Projects",
 	"Explore Gung Febrian’s collection of iOS & macOS, computer vision, robotics, and embedded systems projects.",
 	"/projects",
 );
-
-/*
- * The archive room, reached through the doorway at the end of the homepage.
- *
- * The old page carried its own navigation bar with a search field in it. The
- * museum has no navigation bars — the corner chrome is the same one the
- * homepage uses, and the search moved into the room, where it belongs: a
- * catalog control, not a site feature.
- *
- * This stays a server component on purpose. `allProjects` carries every
- * project's compiled MDX body, and reading it from a client component ships all
- * of that to the browser for a page that only ever renders catalog fields. The
- * projection below is the whole point: it runs at build time, and the client
- * receives nine fields per work instead of an entire content library.
- */
 
 export default function ProjectsPage() {
 	const projects: CatalogProject[] = allProjects
@@ -44,20 +28,16 @@ export default function ProjectsPage() {
 			status: project.status,
 			platform: project.platform,
 			highlights: project.highlights,
-		}));
+			markdownBody: sanitizeProjectMdxBody(project.body.raw),
+		}))
+		.sort((a, b) => {
+			const parsedA = a.date ? new Date(a.date).getTime() : Number.NaN;
+			const parsedB = b.date ? new Date(b.date).getTime() : Number.NaN;
+			const timeA = Number.isNaN(parsedA) ? Number.NEGATIVE_INFINITY : parsedA;
+			const timeB = Number.isNaN(parsedB) ? Number.NEGATIVE_INFINITY : parsedB;
+			if (timeA !== timeB) return timeB - timeA;
+			return a.slug.localeCompare(b.slug);
+		});
 
-	/*
-	 * Order matters here, and not for stacking — both overlays are `fixed` with
-	 * their own z-index. Next's router refuses to auto-scroll a new route to the
-	 * top when the first element it finds is fixed or sticky, and logs "Skipping
-	 * auto-scroll behavior". With the overlays first, arriving through the door
-	 * dropped you wherever the previous page had been scrolled to.
-	 */
-	return (
-		<main id="main-content" tabIndex={-1} className="bg-archive-obsidian focus:outline-none">
-			<ArchiveHall projects={projects} />
-			<DoorwayArrival />
-			<MuseumChrome />
-		</main>
-	);
+	return <SimpleProjectsPage projects={projects} />;
 }

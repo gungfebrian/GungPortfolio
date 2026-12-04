@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { Check, ChevronDown, Mail, Moon, Sun } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import {
 	type ReactNode,
 	useCallback,
@@ -1330,29 +1331,26 @@ export function SimplePortfolio({
 													className="h-10"
 													contentClassName="gap-0.5 px-1.5"
 												>
-													{[
-														{ label: "Work", targetId: "mobile-work" },
-														{
-															label: "Experience",
-															targetId: "mobile-experience",
-														},
-													].map((item) => (
-														<button
-															key={item.targetId}
-															type="button"
-															onClick={() => {
-																document
-																	.getElementById(item.targetId)
-																	?.scrollIntoView({
-																		behavior: reducedMotion ? "auto" : "smooth",
-																		block: "start",
-																	});
-															}}
-															className="cursor-pointer rounded-full px-3 py-1 text-[13px] font-medium text-[#555555] transition-colors hover:bg-black/[0.06] hover:text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
-														>
-															{item.label}
-														</button>
-													))}
+													<Link
+														href="/projects"
+														className="cursor-pointer rounded-full px-3 py-1 text-[13px] font-medium text-[#555555] transition-colors hover:bg-black/[0.06] hover:text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
+													>
+														Projects
+													</Link>
+													<button
+														type="button"
+														onClick={() => {
+															document
+																.getElementById("mobile-experience")
+																?.scrollIntoView({
+																	behavior: reducedMotion ? "auto" : "smooth",
+																	block: "start",
+																});
+														}}
+														className="cursor-pointer rounded-full px-3 py-1 text-[13px] font-medium text-[#555555] transition-colors hover:bg-black/[0.06] hover:text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
+													>
+														Experience
+													</button>
 												</GlassPill>
 											</nav>
 										</div>
