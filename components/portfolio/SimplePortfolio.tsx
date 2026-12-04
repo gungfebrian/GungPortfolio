@@ -1300,16 +1300,6 @@ export function SimplePortfolio({
 													className="h-3.5 w-px shrink-0 bg-black/15 dark:bg-white/15"
 												/>
 												<div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-													<span className="relative flex h-2 w-2 shrink-0">
-														<span
-															aria-hidden="true"
-															className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3DDC84] opacity-75 motion-reduce:animate-none"
-														/>
-														<span
-															aria-hidden="true"
-															className="relative inline-flex h-2 w-2 rounded-full bg-[#3DDC84]"
-														/>
-													</span>
 													<span className="truncate">Bali</span>
 													<span aria-hidden="true" className="opacity-40">
 														·

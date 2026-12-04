@@ -229,39 +229,18 @@ export function Gung3DBust({
 				</div>
 			) : null}
 
-			{/* Card-Only Senbuzy Viewfinder Corners (3 '+' marks — top-right reserved for 3D pill) */}
+			{/* Card-Only 3D Drag Pill */}
 			{!isStage ? (
-				<>
-					<span
-						aria-hidden="true"
-						className="pointer-events-none absolute left-4 top-4 z-10 select-none text-[10px] leading-none text-black/25 dark:text-white/25"
+				<div className="pointer-events-none absolute right-4 top-4 z-10">
+					<GlassPill
+						as="span"
+						tint={isDark ? "dark" : "default"}
+						className="h-6 text-[11px] font-medium tracking-tight"
+						contentClassName="px-2.5"
 					>
-						+
-					</span>
-					<span
-						aria-hidden="true"
-						className="pointer-events-none absolute bottom-4 left-4 z-10 select-none text-[10px] leading-none text-black/25 dark:text-white/25"
-					>
-						+
-					</span>
-					<span
-						aria-hidden="true"
-						className="pointer-events-none absolute bottom-4 right-4 z-10 select-none text-[10px] leading-none text-black/25 dark:text-white/25"
-					>
-						+
-					</span>
-
-					<div className="pointer-events-none absolute right-4 top-4 z-10">
-						<GlassPill
-							as="span"
-							tint={isDark ? "dark" : "default"}
-							className="h-6 text-[11px] font-medium tracking-tight"
-							contentClassName="px-2.5"
-						>
-							{hasCustomModel ? "3D · Drag" : "3D"}
-						</GlassPill>
-					</div>
-				</>
+						{hasCustomModel ? "3D · Drag" : "3D"}
+					</GlassPill>
+				</div>
 			) : null}
 		</div>
 	);
