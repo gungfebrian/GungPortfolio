@@ -1,0 +1,27 @@
+---
+title: "Dodoro"
+description: "Gamified spin-wheel Pomodoro iOS app refactored from scattered bindings into a centralized SwiftUI phase architecture."
+teaser: "Notebook-styled Pomodoro iOS app built at Apple Developer Academy Challenge 2."
+date: "2026-05-22"
+published: true
+image: /images/projects/dodoro-icon.png
+repository: gungfebrian/Dodoro
+tags:
+  - "iOS"
+  - "Swift"
+  - "SwiftUI"
+status: "Completed"
+platform: "iOS"
+highlights:
+  - "Refactored fragmented @Binding overlays into centralized AppViewModel + AppPhase router"
+  - "Reduced view code by 44.5% (TimerView) and 42.7% (BreakTimerView) via shared Theme & Components"
+---
+
+# Centralized SwiftUI Phase Architecture
+
+Dodoro is a notebook-styled spin-wheel Pomodoro iOS app built at Apple Developer Academy @ BINUS — Bali (Challenge 2), pairing timed focus blocks with spin-wheel break prompts.
+
+## Architectural Refactor
+
+- **Single State Router**: Replaced scattered `@Binding` modal overlays and duplicated timer controls with a centralized `AppViewModel` driving an explicit `AppPhase` state machine.
+- **Shared UI System**: Extracted common visual styling and controls into reusable `Theme` tokens and `Components`, reducing `TimerView` by 44.5% and `BreakTimerView` by 42.7%.

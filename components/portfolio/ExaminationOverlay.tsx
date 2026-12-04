@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import {
 	type CatalogProject,
+	buildProjectReferences,
 	catalogYear,
 	materials,
 	primaryDiscipline,
@@ -45,6 +46,15 @@ gsap.registerPlugin(useGSAP);
 
 const UNPHOTOGRAPHED =
 	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
+const SQUARE_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+]);
+const CONTAINED_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+	"/images/projects/ada-penyu/mac-overview.webp",
+]);
 
 const CONTROL =
 	"pointer-events-auto grid h-11 w-11 place-items-center rounded-none border border-archive-paper/25 " +
@@ -306,7 +316,12 @@ export function ExaminationOverlay({
 
 	const accession = accessions.get(work.slug) ?? "GF·——·——";
 	const tags = materials(work);
+	const references = buildProjectReferences(work).slice(0, 3);
 	const hasPhotograph = Boolean(work.image);
+	const isSquareArtwork = Boolean(work.image && SQUARE_ARTWORK.has(work.image));
+	const isContainedArtwork = Boolean(
+		work.image && CONTAINED_ARTWORK.has(work.image),
+	);
 
 	return createPortal(
 		<div
@@ -355,7 +370,9 @@ export function ExaminationOverlay({
 						 */}
 						<div
 							data-museum="artwork"
-							className="absolute overflow-hidden bg-archive-paper shadow-[0_2vmin_6vmin_rgba(0,0,0,0.55)]"
+							className={`absolute overflow-hidden shadow-[0_2vmin_6vmin_rgba(0,0,0,0.55)] ${
+								isContainedArtwork ? "bg-archive-obsidian" : "bg-archive-paper"
+							}`}
 							style={{
 								left: FRAME_HORIZONTAL.opening.left,
 								top: FRAME_HORIZONTAL.opening.top,
@@ -372,7 +389,13 @@ export function ExaminationOverlay({
 								}
 								fill
 								sizes="(max-width: 768px) 60vw, 40vw"
-								className="object-cover"
+								className={
+									isContainedArtwork
+										? `bg-archive-obsidian object-contain ${
+												isSquareArtwork ? "p-[5%]" : "p-[2%]"
+										  }`
+										: "object-cover"
+								}
 								priority
 							/>
 						</div>
@@ -489,14 +512,30 @@ export function ExaminationOverlay({
 							</ul>
 						)}
 
-						<Link
+						<div
 							data-museum="label-line"
-							href={`/projects/${work.slug}`}
-							className="mt-[3.4vmin] inline-flex min-h-11 items-center gap-3 border-b border-archive-brass pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+							className="mt-[3.4vmin] flex flex-wrap items-center gap-x-6 gap-y-2"
 						>
-							Open the full exhibit
-							<span aria-hidden="true">→</span>
-						</Link>
+							<Link
+								href={`/projects/${work.slug}`}
+								className="inline-flex min-h-11 items-center gap-3 border-b border-archive-brass pb-1 font-catalog text-[0.7rem] uppercase tracking-[0.18em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+							>
+								Open the full exhibit
+								<span aria-hidden="true">→</span>
+							</Link>
+							{references.map((reference) => (
+								<a
+									key={reference.href}
+									href={reference.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex min-h-11 items-center gap-1.5 border-b border-archive-paper/25 pb-1 font-catalog text-[0.64rem] uppercase tracking-[0.16em] text-archive-paper/70 no-underline transition-colors hover:border-archive-brass hover:text-archive-brass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+								>
+									{reference.label}
+									<span aria-hidden="true">↗</span>
+								</a>
+							))}
+						</div>
 					</div>
 				</div>
 			</div>

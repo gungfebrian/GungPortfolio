@@ -1,0 +1,41 @@
+---
+title: "On-Device Spam Check"
+description: "Privacy-first iOS SMS spam classifier comparing Create ML MaxEnt against a hand-written Multinomial Naive Bayes baseline, 100% offline."
+teaser: "100% on-device SMS spam detection with Create ML, SwiftData, and actor-isolated Swift Concurrency."
+date: "2026-09-28"
+published: true
+image: /images/projects/spam-check-hero.png
+repository: gungfebrian/Challenge6
+tags:
+  - "iOS"
+  - "Swift"
+  - "SwiftUI"
+  - "Core ML"
+  - "SwiftData"
+  - "NaturalLanguage"
+  - "Featured"
+status: "Completed"
+platform: "iOS"
+highlights:
+  - "Core ML MaxEnt (143 KB): 97.72% accuracy, 91.16% F1 on grouped deduplicated UCI SMS holdout (5,574 rows)"
+  - "Hand-written Multinomial Naive Bayes baseline: 99.04% accuracy, 96.30% F1"
+  - "Protocol-based MLService DI, actor-isolated inference, cancellation guards & local-only SwiftData"
+---
+
+# Offline SMS Classification & Evaluation
+
+On-Device Spam Check is a 100% offline iOS SMS spam detector built at Apple Developer Academy @ BINUS — Bali to benchmark a shipping Create ML model against a hand-written statistical baseline under leakage-free splits.
+
+## Architecture
+
+- **Concurrency & DI**: `@MainActor` `@Observable` MVVM view model calling an `actor CoreMLTextClassifierService` behind a `Sendable` `MLService` protocol, with structured task cancellation guards for rapid text edits.
+- **Local-Only Storage**: SwiftData persistence configured with CloudKit disabled so inspected messages remain exclusively on-device.
+- **Reproducible Split Discipline**: Training scripts deduplicate and group identical SMS rows prior to splitting, verifying zero text overlap between training and holdout folds (5,574-row UCI SMS corpus).
+
+## Holdout Benchmarks
+
+| Model | Accuracy | Spam F1 | Notes |
+| :--- | :--- | :--- | :--- |
+| Majority Baseline (all ham) | 86.71% | 0.00% | Reference floor |
+| Multinomial Naive Bayes | 99.04% | 96.30% | Hand-written baseline |
+| Create ML MaxEnt (`NLModel`) | 97.72% | 91.16% | 143 KB on-device model |

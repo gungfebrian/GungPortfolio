@@ -1,0 +1,68 @@
+---
+title: "AdaPenyu"
+description: "AI photo-ID for sea turtles across iOS, macOS, and web — human-in-the-loop conservation tooling built at Apple Developer Academy Bali."
+teaser: "Facial-scale photo-ID for sea turtles across iPhone, Mac, and web — in early field trials on Pulau Nikoi & Cempedak and featured in national press."
+date: "2026-11-25"
+published: true
+image: /images/projects/ada-penyu/mac-overview.webp
+url: https://www.adapenyu.com
+repository: gungfebrian/Ada_Penyu_Mac
+links:
+  - "Website|https://www.adapenyu.com"
+  - "macOS App Repo|https://github.com/gungfebrian/Ada_Penyu_Mac"
+  - "Website Repo|https://github.com/gungfebrian/adaPenyuWeb"
+  - "ML Backend Repo|https://github.com/gungfebrian/turtle-identification-be"
+  - "Re-ID Research Repo|https://github.com/gungfebrian/PCV"
+press:
+  - "detikINET|Keren! Anak Muda RI Bikin 'Face ID' untuk Identifikasi Penyu|https://inet.detik.com/cyberlife/d-8778572/keren-anak-muda-ri-bikin-face-id-untuk-identifikasi-penyu"
+  - "kumparanTEKNO|Apple Developer Academy dan Institute Cetak 840 Talenta Digital Berkualitas|https://kumparan.com/kumparantekno/apple-developer-academy-dan-institute-cetak-840-talenta-digital-berkualitas-28gDMfQtxPL"
+  - "SuaraGarut.ID|Anak Muda RI Kembangkan AdaPenyu untuk Identifikasi Penyu|https://suaragarut.id/anak-muda-kembangkan-adapenyu"
+tags:
+  - "iOS"
+  - "macOS"
+  - "Swift"
+  - "SwiftUI"
+  - "Core ML"
+  - "Computer Vision"
+  - "MapKit"
+  - "Featured"
+status: "Completed"
+platform: "iOS · macOS · Web"
+highlights:
+  - "Early field trials on Pulau Nikoi & Pulau Cempedak (138,500 ha marine conservation area)"
+  - "Apple Developer Academy 2026 Graduation Showcase · detikINET, kumparanTEKNO & SuaraGarut.ID"
+  - "macOS SwiftUI + AppKit workspace: 233/233 unit tests, 97/97 I3S reference parity (<1e-6), 13/13 bundled Top-1"
+  - "iOS field app: Core ML YOLO11 head detection, universal deep links & XCTest suite (App Store, org-gated)"
+  - "MiewID + XFeat/LighterGlue backend: 84.5% Rank-1 (ReunionTurtles) · 86.5% open-set DIR · 739.6 ms median pair latency"
+---
+
+# Facial-Scale Sea Turtle Photo-ID
+
+AdaPenyu is a human-in-the-loop sea turtle identification platform linking field rangers on iOS, marine scientists on macOS, and public records on the web. Rather than auto-assigning identities, the system ranks facial-scale candidates and hands geometric verification to a human reviewer.
+
+<div className="my-8">
+  <Image src="/images/projects/ada-penyu/mac-h3-map.webp" alt="AdaPenyu macOS workspace showing MapKit viewport with H3 hexagonal sighting clusters" width={1600} height={973} className="rounded-xl border border-zinc-800 shadow-2xl" />
+</div>
+
+<div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 justify-items-center">
+  <div className="w-full max-w-xs">
+    <Image src="/images/projects/ada-penyu/ios-camera.webp" alt="AdaPenyu iOS field camera with on-device head detection and capture guidance" width={675} height={1380} className="rounded-xl border border-zinc-800 shadow-xl" />
+  </div>
+  <div className="w-full max-w-xs">
+    <Image src="/images/projects/ada-penyu/ios-match.webp" alt="AdaPenyu iOS match verification screen displaying ranked facial-scale candidates" width={675} height={1380} className="rounded-xl border border-zinc-800 shadow-xl" />
+  </div>
+</div>
+
+<div className="my-8">
+  <Image src="/images/projects/ada-penyu/web-desktop.png" alt="adapenyu.com desktop interface with public sea turtle sighting catalog" width={1440} height={900} className="rounded-xl border border-zinc-800 shadow-2xl" />
+</div>
+
+## Engineering Contributions
+
+- **macOS Desktop (`Ada_Penyu_Mac`)**: Owned the SwiftUI + AppKit scientist workspace — MapKit viewport and H3 clustering, organization-wide "Not Sure" review queue, custom underwater Scale Contour Engine, deterministic RANSAC/CoreImage pixel-warped Curtain/Blend/Blink alignment, native Swift I3S Pattern v4.02 port (97/97 reference parity within `1e-6`, bundled Top-1 lifted from `10/13` to `13/13`), batch CSV/JSON/HEIC import/export, Keychain `SessionCoordinator`, and 233 passing unit tests.
+- **iOS Field App**: Implemented universal deep links for password reset, invitations, and email confirmation with associated-domain setup, bilingual copy, and XCTest coverage; worked alongside on-device Core ML YOLO11 head detection (`KepalaDetector.mlpackage`) and Laplacian blur gating.
+- **CV Pipeline & Web (`adaPenyuWeb`, `PCV`)**: Designed deterministic year-split Re-ID evaluation (MiewID-msv3 + XFeat/LighterGlue: 84.5% Rank-1 on ReunionTurtles, 86.5% open-set DIR, 739.6 ms median pair latency) and built `adapenyu.com` (Next.js, public turtle gallery, Universal Links manifest) plus the offline exhibition PhotoBooth kiosk.
+
+## Conservation Context
+
+Built by 5 learners at Apple Developer Academy @ BINUS — Bali with input from 30+ conservation experts. Tested on real Cempedak photographs and in early field trials with rangers and scientists on Pulau Nikoi and Pulau Cempedak (138,500 ha marine conservation area). App Store access is organization-gated to prevent poaching misuse.

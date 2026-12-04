@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import tailwindConfig from "../tailwind.config";
 
 export const alt =
-	"Gung Febrian — Computer vision, robotics, embedded systems, and interfaces";
+	"Gung Febrian — iOS & macOS, Computer Vision, Robotics, and Embedded Systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,7 +56,7 @@ export default function OpenGraphImage() {
 					fontSize: 21,
 				}}
 			>
-				<div>Vision / Robotics / Embedded / Interfaces</div>
+				<div>iOS &amp; macOS / Vision / Robotics / Embedded</div>
 				<div>gungfebrian.site</div>
 			</div>
 		</div>,

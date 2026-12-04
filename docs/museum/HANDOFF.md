@@ -4,142 +4,87 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-09-23.
+Last updated: 2026-12-04.
 
-## Production readiness inspection
+## Real 360° Clay 3D `.glb` Bust, Exact 4-Layer Dousan Liquid-Glass, Zero-Jitter Physics & 80/20 Option B Stage
 
-The owner requested a comprehensive production-readiness pass covering UI, UX,
-logic, assets, and documentation. The read-only inspection is complete. A
-narrow post-audit correction pass is authorised: responsive corner chrome,
-duplicate homepage curation, inaccurate project alt/copy, and below-fold image
-preloads only. Findings and acceptance checks live in
-[`PRODUCTION_READINESS.md`](PRODUCTION_READINESS.md).
+Simple mode (`/`) now runs a real **360°-rotatable, PBR-textured matte-clay 3D
+bust** of Gung (`public/models/gung.glb`), exact 4-layer `dousanmiao.com`
+Liquid-Glass optics, zero-jitter static-slot Bento repulsion physics, and two
+live comparable layouts (**Version A · Bento** and **Version B · 80/20 Senbuzy
+Stage → Bento**).
 
-The catalog now uses UTC years consistently for labels and search, stable
-same-date accession ordering, clean platform/material labels, forgiving filter
-URLs, and accent-insensitive search. Invalid view totals fall back to zero.
-Verification on the current tree: 44 tests pass, TypeScript passes, and the
-production build succeeds with the existing Browserslist data warning. The focused mobile
-check at 320×568 confirms the compact corner chrome no longer overlaps. The
-owner's protected files were preserved. The generated `.playwright-cli/`
-browser cache is now ignored.
+### What changed on this tree
+
+- **Real 360° 3D Sculpted Clay Bust (`public/models/gung.glb`, `Gung3DBustCanvas.tsx`, `Gung3DBust.tsx`):**
+  - Converted Gung's Light studio clay sculpt (`public/images/profile/gung-3d-light.jpg`)
+    via BiRefNet + open-source `stabilityai/TripoSR` (`mc_resolution=256`),
+    cleaned/decimated (`141k → 47,998` triangles), UV-unwrapped (`xatlas`), and
+    baked `1024×1024` PBR albedo + tangent-space normal maps into
+    `public/models/gung.glb` (**2.98 MB**, `glTF 2.0`, zero Draco extensions).
+  - Upgraded `CustomGlbBust` in `Gung3DBustCanvas.tsx` with living idle 3D sway
+    (`±7.5°`), expressive real-time cursor head-tracking (`±28°` yaw / `±15°`
+    pitch), **unlimited 360° drag-to-spin turntable inspection** with hold +
+    nearest-front spring return, pointer-following studio key/rim lights
+    (dramatic cool sky-blue rim light in Night Mode), `<ContactShadows>`, and
+    scroll-scrubbed 3D camera turn/dolly in Stage mode (`targetHeight`: `1.72`
+    stage / `1.82` card for clean top hair headroom).
+- **Exact 4-Layer `dousanmiao.com` Liquid-Glass (`dousan-glass.css`, `GlassPill.tsx`):**
+  - Added the 4th `.glass-pill-shadow` masked blurred cast-shadow layer across
+    all polymorphic branches of `GlassPill.tsx`, matching `dousanmiao.com`'s
+    exact Light Mode crystal translucency (`#ffffff0d / #ffffff38`), `blur(4px) →
+    blur(0.01em)`, outer conic specular rim + white inner specular hairline,
+    diagonal sheen, tactile `:active` shadows, Night Mode glass, and strong
+    emerald tint (`detikINET ↗`).
+- **Zero-Jitter Bento Physics (`SimplePortfolio.tsx`):**
+  - Refactored all 11 Bento nodes (now including the borderless `"hero"` block
+    for full `dousanmiao.com` parity) into `<BentoPhysicsItem>` with a
+    **non-moving static outer hit-zone slot** (`data-bento-id`, pointer enter/leave,
+    `z-20` hover elevation) wrapping an **inner animated `motion.div`** —
+    eliminating edge-hover pointer oscillation, inline ref-callback churn, and
+    `whileHover`/`animate` spring contention, with clean `onPointerLeave` grid
+    reset.
+- **Option B (`SenbuzyHeroStage.tsx`) — 80/20 Above-the-Fold Peek:**
+  - Tuned `SenbuzyHeroStage` to `78svh` (`lg:min-h-[560px] lg:max-h-[710px]`,
+    `74svh` mobile) so the top ~78% showcases the live 3D Clay Gung Stage while
+    the bottom ~22% (`~174px` at `1440×900`) naturally peeks the top of the
+    3-column Bento (`AdaPenyu`, Hero, `Night Mode`) to invite scrolling.
+- **Official Vector Marks, Clean Placeholders, Creative Mode & `/admin`:**
+  - Official Apple, ITS (8-tooth gear + Tugu Pahlawan + Wijayakusuma), MIOT Lab
+    IC, AIESEC Human, and TEDx SVGs (`BrandIcons.tsx`), `1,500+ participants`
+    AIESEC focus (`lib/portfolio-content.ts`), promoted `Botcil / Buddy`,
+    upgraded Light/Night `Dodoro`, clean architectural placeholders across
+    homepage + `ProjectSheet`, owner-only Creative Museum (`/?mode=creative`,
+    cleanly stripping `.dark`), and `/admin` manager all intact.
+  - Protected files (`components/sections/BeyondTheCode.tsx`,
+    `pnpm-workspace.yaml`) remain untouched.
 
 ---
-
-## The building, in the order you walk it
-
-| # | Room | Ground | Component |
-|---|---|---|---|
-| 01 | The entrance — camera pushes through an ebonized blue aperture | bone → obsidian | `IntroPortal` |
-| 02 | Clawdelius Maximoules — centered light reveal, then scrolls left beside its plaque | obsidian | `ClawdeliusMaximoules` |
-| 03 | The hall — works hung on a wall that slides behind a fixed portico | obsidian | `ExhibitColonnade` |
-| 04 | The door — a tall hinged threshold with sill and daylight beyond | bone | `ArchiveGateway` |
-
-Then `/projects` (the archive wall), `/projects/[slug]` (the showcase), and
-`/contact` (the accession desk). All three are obsidian: they are one vault
-rather than three rooms.
-
-**Two rooms are built and deliberately not rendered**, both tagged `#unactive`
-in their own files with restore instructions:
-
-- `OperatingSystemChapter` — the signal-to-evidence corridor of Greek gates.
-- `CuratorsNote` — the "who built these" portrait room, whose place the relic
-  currently holds. Its copy is still a draft, not the owner's voice.
 
 ## Verification — last run on this tree
 
 ```bash
-npm test          # 37/37 pass
-npx tsc --noEmit  # clean
-npm run build     # succeeds, all routes prerendered
+npm test          # 54/54 pass
+npx tsc --noEmit  # clean (0 errors)
+npm run build     # succeeds, 18 Contentlayer docs, all 17 project routes prerendered
 ```
 
-Focused post-audit corrections: the compact corner chrome no longer overlaps at
-320px; the homepage no longer repeats Sea Turtle; incorrect project copy/alt
-text was corrected; and below-fold relic images no longer preload.
+Chrome CDP live verification confirmed `/models/gung.glb` loads HTTP `200`,
+360° drag-spin + cursor head-tracking work in both Version A and Version B
+(Light & Night), all 20 Liquid-Glass pills carry `.glass-pill-shadow`, zero-jitter
+repulsion moves all neighbors including `hero` and resets cleanly to `(0, 0)`
+on grid leave, Option B measures `78%` stage / `174px` Bento peek on `1440×900`
+(`390/390` mobile zero overflow), and `0` console/page errors.
 
-Archive utilities now treat invalid dates as undated, wrap carousel jumps of
-any size, clamp scroll offsets to non-negative bounds, and match multi-term
-queries despite irregular spacing. Undated works retain their source order;
-discipline and material tags are whitespace-safe; search also covers teaser,
-platform, status, and highlights.
-
-The prior motion session was browser-verified at 1200×750 desktop and 390×844
-mobile with 0 console errors. Motion was confirmed by measurement, not by eye —
-
-- At the portal handoff, the entrance is fully transparent and the relic room
-  sits at the viewport top; the centered frame's midpoint is `600px` at
-  1200×750, with lamp and painting visible while plaque remains hidden.
-- Relic starts lighting as soon as it enters from the portal: empty room → lamp
-  → centered painting → subtle scroll cue. The next downward scroll moves the
-  painting left and reveals its plaque on the right.
-- After the cue/downward scroll, the frame reaches `x: 283.35px`, the plaque is
-  visible, and the cue is hidden.
-- The compact entrance opening measures smaller than and centred within its
-  slim ebonized frame. An ink-black rail between two drafting hairlines keeps
-  the rectangle precise without restoring the ornate gilt silhouette. Once the
-  horizontal rails clear the viewport, the remaining sides fade before the wall
-  cuts dark, preventing perspective-scaled overlap. Its
-  recess is one continuous obsidian colour; the earlier gilt plate and striped
-  cavity are gone. The entrance is fully still until the visitor scrolls.
-  Compact and reduced-motion fallbacks retain the light wall so the surround
-  does not disappear into the recess.
-- Project detail pages treat view counting as optional in local development.
-  When Upstash credentials are absent, `/api/incr` accepts the view request
-  with `202` instead of throwing an invalid `/pipeline` URL and surfacing a
-  browser-console error.
-- The archive exit now reads as a real door: recessed daylight, four depth
-  faces, a hinged two-panel leaf with brass handle, a contained stone sill, and
-  a separate collection label. Its follow-up material pass replaced the stark
-  white/black treatment with layered warm plaster light, gentler shadows,
-  quieter typography, and less aggressive camera and leaf movement. Compact and
-  reduced-motion modes stay still and remain a normal link.
-- The door was verified at 1200×750, 768×1024, and 390×844. The measured gateway
-  has no horizontal overflow at any size. Native compact navigation and the
-  desktop walk-through both reach `/projects`; browser QA reported 0 console
-  errors.
-- `/projects` now exposes meaningful exhibit link names and documentation-image
-  alt text. The site title and metadata describe the actual computer vision,
-  robotics, embedded-systems, and interface work.
-
-> `npm run build` kills a running dev server — they share `.next`.
-> Recover with `pkill -f "next dev"; rm -rf .next; npm run dev`.
-
-## Known problems still open
-
-- **Full-screen chapters is unfinished.** `ChapterHold` pins each room for its
-  turn, which is the first working answer, but snapping was attempted and backed
-  out. See `DECISIONS.md` for the three routes worth trying next.
-- **No GitHub or live links on exhibits.** Only 3 of 12 projects carry
-  `repository:` or `url:` in their MDX frontmatter, and those are placeholders
-  (`your-username/repo-name`, an empty value, and someone else's repo). The
-  exhibit page renders a References list whenever the fields exist — there is
-  simply nothing to render.
-- **Two works have no photograph** — SignLens and Hydra. Sentinel has a real
-  photograph and its frontmatter is valid.
-- **`app/globals.css` still holds dead CSS** from the pre-museum design.
-- **View counting is optional.** Both API routes fall back when Redis is absent
-  or unavailable. Live counting still needs service-backed verification.
-- `bg1.png`, the marble wall/floor plates, and the unused portrait frame plates
-  are currently outside the rendered homepage. See `ASSET_INVENTORY.md`.
-- The new doorway is deliberately procedural rather than a generated raster
-  asset. The existing museum tokens and shared `MuseumShadowBoxFaces` geometry
-  give it a sharper, more authored result at mobile widths.
-
-## Next checkpoint
-
-1. Finish full-screen chapters — pin-based, per `DECISIONS.md`.
-2. Add `repository:` and `url:` to project frontmatter so exhibits carry links.
-3. Rewrite the curator's copy in the owner's own voice, then decide whether that
-   room returns alongside the relic or instead of it.
-4. Audit dead CSS in `app/globals.css`, per-route.
-5. Keep the generated `.playwright-cli/` browser cache ignored; preserve the
-   owner's protected files when integrating future changes.
+Local dev server: running at `http://localhost:3001` (`pnpm --config.verify-deps-before-run=false run dev -p 3001`, leaving port 3000 free for `ada-penyu-web`).
 
 ---
 
-## Paste into a new terminal agent
+## Still open
 
-```text
-Read .claude/skills/museum-art-direction/SKILL.md, then AGENTS.md and docs/museum/README.md. The site is a museum you walk through: the entrance pushes through an ebonized blue aperture directly into the standalone Clawdelius room on one continuous obsidian ground; a time-based arrival reveals its lamp and centered painting, then scroll moves the painting left and reveals its plaque. The hall follows, then the door leads to /projects. Read docs/museum/DECISIONS.md before changing ANY motion or colour — obvious ideas have already been tried and reversed, and silent-failure traps are recorded there. Verify motion by measuring computed styles, never by eye. Style in Tailwind in the component, motion in GSAP on data-museum hooks, viewport units for any 3D scene. Preserve components/sections/BeyondTheCode.tsx and pnpm-workspace.yaml. Start with git status, then npm test and npx tsc --noEmit before changing anything.
-```
+1. **Choose winning layout (`A · Bento` vs `B · Stage`):** Once Gung picks a
+   winner on `http://localhost:3001`, remove the floating compare switcher pill.
+2. **Real photos / screenshots for placeholder exhibits:** Replace architectural
+   placeholders (`WordCatch`, `VirtualButton`, `Albert`, `Sea Turtle Photo-ID`)
+   via `/admin` when clean visuals are ready.
+3. **Phase 05 & Phase 06** remain gated in `ROADMAP.md`.

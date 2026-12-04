@@ -70,6 +70,16 @@ export const Project = defineDocumentType(() => ({
 			description:
 				"Key metrics/achievements (e.g., '300% faster', '95% accuracy')",
 		},
+		links: {
+			type: "list",
+			of: { type: "string" },
+			description: "Extra external links formatted as 'Label|https://...'",
+		},
+		press: {
+			type: "list",
+			of: { type: "string" },
+			description: "Media coverage formatted as 'Outlet|Headline|https://...'",
+		},
 	},
 	computedFields,
 }));

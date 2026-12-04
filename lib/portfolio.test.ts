@@ -14,6 +14,8 @@ import {
 	HOMEPAGE_ROOM_ORDER,
 	OPERATING_SYSTEM_STEPS,
 	featuredExperiments,
+	portfolioModeUrl,
+	resolvePortfolioMode,
 } from "./portfolio-content.ts";
 
 test("cycleIndex wraps carousel navigation in both directions", () => {
@@ -163,11 +165,28 @@ test("Clawdelius reveals the catalog copy during the scroll layout", () => {
 
 test("homepage curates one featured exhibit without duplicating project data", () => {
 	assert.equal(HOMEPAGE_FEATURED_EXHIBIT, featuredExperiments[0]);
-	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.title, "Sea Turtle Photo-ID");
-	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.href, "/projects/sea-turtle-photo-id");
+	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.title, "AdaPenyu");
+	assert.equal(HOMEPAGE_FEATURED_EXHIBIT.href, "/projects/ada-penyu");
 	assert.equal(
 		new Set(featuredExperiments.map(({ href }) => href)).size,
 		featuredExperiments.length,
+	);
+});
+
+test("portfolio mode defaults to simple and switches cleanly via URL query", () => {
+	assert.equal(resolvePortfolioMode(""), "simple");
+	assert.equal(resolvePortfolioMode("?mode=simple"), "simple");
+	assert.equal(resolvePortfolioMode("?mode=unknown"), "simple");
+	assert.equal(resolvePortfolioMode("?mode=creative"), "creative");
+	assert.equal(resolvePortfolioMode("?mode=CREATIVE"), "creative");
+
+	assert.equal(
+		portfolioModeUrl("https://gungfebrian.site/?ref=cv#top", "creative"),
+		"/?ref=cv&mode=creative#top",
+	);
+	assert.equal(
+		portfolioModeUrl("https://gungfebrian.site/?ref=cv&mode=creative#top", "simple"),
+		"/?ref=cv#top",
 	);
 });
 

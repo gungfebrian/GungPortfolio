@@ -1,5 +1,10 @@
 import "./globals.css";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import {
+	Barlow_Condensed,
+	IBM_Plex_Mono,
+	Inter,
+	Plus_Jakarta_Sans,
+} from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
@@ -10,15 +15,15 @@ export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	alternates: { canonical: "/" },
 	title: {
-		default: "Gung Febrian | Portfolio",
+		default: "Gung Febrian | iOS & Systems Portfolio",
 		template: "%s | Gung Febrian",
 	},
 	description:
-		"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.",
+		"Portfolio of Gung Febrian — iOS & macOS apps (SwiftUI, Core ML, Apple Vision), computer vision, robotics, and embedded systems.",
 	openGraph: {
 		title: "Gung Febrian",
 		description:
-			"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.",
+			"Portfolio of Gung Febrian — iOS & macOS apps (SwiftUI, Core ML, Apple Vision), computer vision, robotics, and embedded systems.",
 		url: "https://gungfebrian.site/",
 		siteName: "Gung Portfolio",
 		locale: "en-US",
@@ -60,6 +65,18 @@ const barlowCondensed = Barlow_Condensed({
 	variable: "--font-barlow-condensed",
 });
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-jakarta",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+	subsets: ["latin"],
+	weight: ["400", "500"],
+	variable: "--font-plex-mono",
+});
+
 export default function RootLayout({
 	children,
 }: {
@@ -72,16 +89,14 @@ export default function RootLayout({
 				inter.variable,
 				calSans.variable,
 				barlowCondensed.variable,
+				plusJakartaSans.variable,
+				ibmPlexMono.variable,
 			].join(" ")}
 		>
 			<head>
 				<Analytics />
 			</head>
-			<body
-				className={`bg-black ${
-					process.env.NODE_ENV === "development" ? "debug-screens" : undefined
-				}`}
-			>
+			<body className="bg-black">
 				<ClientLayout>{children}</ClientLayout>
 			</body>
 		</html>

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata(
 	"Project archive",
-	"Explore Gung Febrian’s collection of computer vision, robotics, and embedded systems projects.",
+	"Explore Gung Febrian’s collection of iOS & macOS, computer vision, robotics, and embedded systems projects.",
 	"/projects",
 );
 
@@ -36,6 +36,10 @@ export default function ProjectsPage() {
 			teaser: project.teaser,
 			date: project.date,
 			image: project.image,
+			url: project.url,
+			repository: project.repository,
+			links: project.links,
+			press: project.press,
 			tags: project.tags,
 			status: project.status,
 			platform: project.platform,

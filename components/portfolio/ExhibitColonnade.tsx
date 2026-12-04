@@ -52,6 +52,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  */
 const BAY = 72;
 const WORK = 56;
+const SQUARE_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+]);
 
 type Props = {
 	exhibits: readonly FeaturedExperiment[];
@@ -401,7 +405,11 @@ export function ExhibitColonnade({ exhibits }: Props) {
 					data-museum="hang"
 					className="absolute left-1/2 top-[31vh] m-0 flex list-none items-start p-0 will-change-transform"
 				>
-					{exhibits.map((exhibit, index) => (
+					{exhibits.map((exhibit, index) => {
+						const isSquareArtwork = SQUARE_ARTWORK.has(exhibit.image);
+						const usesDarkGround =
+							isSquareArtwork || exhibit.image.endsWith("/mac-overview.webp");
+						return (
 						<li
 							key={exhibit.href + exhibit.title}
 							data-museum="bay"
@@ -458,7 +466,9 @@ export function ExhibitColonnade({ exhibits }: Props) {
 									className="absolute inset-[8%] -z-10 bg-[radial-gradient(closest-side,rgba(0,0,0,0.85),transparent)] blur-[1.8vmin]"
 								/>
 								<span
-									className="absolute block overflow-hidden bg-archive-paper"
+									className={`absolute block overflow-hidden ${
+										usesDarkGround ? "bg-archive-obsidian" : "bg-archive-paper"
+									}`}
 									style={{
 										left: FRAME_HORIZONTAL.opening.left,
 										top: FRAME_HORIZONTAL.opening.top,
@@ -466,7 +476,17 @@ export function ExhibitColonnade({ exhibits }: Props) {
 										bottom: FRAME_HORIZONTAL.opening.bottom,
 									}}
 								>
-									<Image src={exhibit.image} alt="" fill sizes="56vmin" className="object-cover" />
+									<Image
+										src={exhibit.image}
+										alt=""
+										fill
+										sizes="56vmin"
+										className={
+											isSquareArtwork
+												? "bg-archive-obsidian object-contain p-3"
+												: "object-cover"
+										}
+									/>
 								</span>
 								<Image
 									src={FRAME_HORIZONTAL.src}
@@ -502,18 +522,24 @@ export function ExhibitColonnade({ exhibits }: Props) {
 								<span className="mt-[1vmin] block font-condensed text-[clamp(1.1rem,2.6vmin,1.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-archive-paper">
 									{exhibit.title}
 								</span>
+								{index === active && exhibit.tools.length > 0 && (
+									<span className="mt-[0.9vmin] block font-catalog text-[0.54rem] uppercase leading-snug tracking-[0.16em] text-archive-paper/55">
+										{exhibit.tools.join(" · ")}
+									</span>
+								)}
 								{index === active && (
 									<Link
 										href={exhibit.href}
 										onClick={(event) => stepInto(event, exhibit.href)}
-										className="mt-[1.2vmin] inline-flex min-h-11 items-center border-b border-archive-brass/70 pb-[0.2vmin] font-catalog text-[0.65rem] uppercase tracking-[0.12em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
+										className="mt-[0.8vmin] inline-flex min-h-11 items-center border-b border-archive-brass/70 pb-[0.2vmin] font-catalog text-[0.65rem] uppercase tracking-[0.12em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass"
 									>
 										Open the exhibit →
 									</Link>
 								)}
 							</div>
 						</li>
-					))}
+						);
+					})}
 				</ol>
 			</div>
 
@@ -577,7 +603,7 @@ export function ExhibitColonnade({ exhibits }: Props) {
 				Featured projects
 			</h2>
 
-			<div className="absolute inset-x-0 bottom-[9vh] z-[4] flex items-center justify-center gap-[3vmin]">
+			<div className="absolute inset-x-0 bottom-[4.5vh] z-[4] flex items-start justify-center gap-[2.4vmin]">
 				<button
 					type="button"
 					onClick={() => go(-1)}
@@ -586,12 +612,39 @@ export function ExhibitColonnade({ exhibits }: Props) {
 				>
 					<span aria-hidden="true">←</span>
 				</button>
-				<span
-					aria-live="polite"
-					className="min-w-[7ch] text-center font-catalog text-[0.64rem] font-semibold tracking-[0.2em] text-archive-paper/45"
-				>
-					{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-				</span>
+				<div className="flex flex-col items-center pt-[0.65rem]">
+					<span
+						aria-live="polite"
+						className="min-w-[7ch] text-center font-catalog text-[0.64rem] font-semibold leading-none tracking-[0.2em] text-archive-paper/45"
+					>
+						{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+					</span>
+					<div
+						role="group"
+						aria-label="Choose an exhibit"
+						className="flex items-center gap-1"
+					>
+						{exhibits.map((exhibit, index) => (
+							<button
+								key={exhibit.href + exhibit.title}
+								type="button"
+								onClick={() => setActive(index)}
+								aria-label={`Go to ${exhibit.title}`}
+								aria-current={index === active ? "true" : undefined}
+								className="group flex min-h-11 w-6 items-start justify-center border-0 bg-transparent px-0.5 pt-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-archive-brass sm:w-7"
+							>
+								<span
+									aria-hidden="true"
+									className={`block h-[2px] w-full transition-colors ${
+										index === active
+											? "bg-archive-brass"
+											: "bg-archive-paper/25 group-hover:bg-archive-paper/60"
+									}`}
+								/>
+							</button>
+						))}
+					</div>
+				</div>
 				<button
 					type="button"
 					onClick={() => go(1)}

@@ -2,6 +2,7 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+	darkMode: "class",
 	content: [
 		"./app/**/*.{js,ts,jsx,tsx}",
 		"./components/**/*.{js,ts,jsx,tsx}",
@@ -32,6 +33,8 @@ module.exports = {
 			},
 			fontFamily: {
 				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
+				jakarta: ["var(--font-jakarta)", ...defaultTheme.fontFamily.sans],
+				plex: ["var(--font-plex-mono)", ...defaultTheme.fontFamily.mono],
 				display: ["var(--font-calsans)"],
 				// Monumental museum type. Documented in docs/museum/DESIGN_SYSTEM.md.
 				condensed: ["var(--font-barlow-condensed)", ...defaultTheme.fontFamily.sans],

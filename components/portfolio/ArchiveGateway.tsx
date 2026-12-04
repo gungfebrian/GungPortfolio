@@ -229,7 +229,7 @@ export function ArchiveGateway() {
 						Projects
 					</h2>
 					<p className="m-0 mt-[1.7vmin] max-w-[25ch] font-sans text-[clamp(0.74rem,1.15vmin,0.88rem)] leading-[1.55] text-archive-ink/60 max-[899px]:mx-auto">
-						Computer vision, robotics, embedded systems, and interface work.
+						iOS &amp; macOS apps, computer vision, robotics, and embedded systems.
 					</p>
 				</div>
 			</Link>

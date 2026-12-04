@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import {
 	type CatalogProject,
+	type PressCitation,
 	catalogYear,
 	materials,
 	primaryDiscipline,
@@ -50,6 +51,15 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const UNPHOTOGRAPHED =
 	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
 const PLAQUE = "/images/placeholders/plaque-PLACEHOLDER.svg";
+const SQUARE_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+]);
+const CONTAINED_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+	"/images/projects/ada-penyu/mac-overview.webp",
+]);
 
 const SCREWS = [
 	"left-[1vmin] top-[1vmin]",
@@ -66,6 +76,7 @@ type Props = {
 	views: number;
 	next: { slug: string; title: string } | null;
 	references: Reference[];
+	press?: readonly PressCitation[];
 	children: React.ReactNode;
 };
 
@@ -75,11 +86,16 @@ export function ExhibitRoom({
 	views,
 	next,
 	references,
+	press = [],
 	children,
 }: Props) {
 	const rootRef = useRef<HTMLElement>(null);
 	const tags = materials(work);
 	const hasPhotograph = Boolean(work.image);
+	const isSquareArtwork = Boolean(work.image && SQUARE_ARTWORK.has(work.image));
+	const isContainedArtwork = Boolean(
+		work.image && CONTAINED_ARTWORK.has(work.image),
+	);
 
 	useGSAP(
 		() => {
@@ -155,7 +171,9 @@ export function ExhibitRoom({
 							className="absolute inset-[7%] -z-10 bg-[radial-gradient(closest-side,rgba(0,0,0,0.9),transparent)] blur-[3vmin]"
 						/>
 						<div
-							className="absolute overflow-hidden bg-archive-paper"
+							className={`absolute overflow-hidden ${
+								isContainedArtwork ? "bg-archive-obsidian" : "bg-archive-paper"
+							}`}
 							style={{
 								left: FRAME_HORIZONTAL.opening.left,
 								top: FRAME_HORIZONTAL.opening.top,
@@ -172,7 +190,13 @@ export function ExhibitRoom({
 								}
 								fill
 								sizes="(max-width: 899px) 88vw, 64vmin"
-								className="object-cover"
+								className={
+									isContainedArtwork
+										? `bg-archive-obsidian object-contain ${
+												isSquareArtwork ? "p-[5%]" : "p-[2%]"
+										  }`
+										: "object-cover"
+								}
 								priority
 							/>
 						</div>
@@ -290,24 +314,78 @@ export function ExhibitRoom({
 				</div>
 
 				{references.length > 0 && (
-					<ul
+					<section
+						aria-labelledby="exhibit-references-heading"
 						data-museum="wall-text"
-						className="m-0 mt-[6vh] grid list-none gap-3 p-0"
+						className="mt-[8vh] border-t border-archive-paper/15 pt-[4vh]"
 					>
-						{references.map((reference) => (
-							<li key={reference.href}>
-								<a
-									href={reference.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex min-h-11 items-center gap-3 border-b border-archive-brass/60 pb-1 font-catalog text-[0.66rem] uppercase tracking-[0.16em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+						<h2
+							id="exhibit-references-heading"
+							className="m-0 font-catalog text-[0.66rem] uppercase leading-none tracking-[0.24em] text-archive-brass"
+						>
+							References
+						</h2>
+						<ul className="m-0 mt-[2.4vh] flex list-none flex-wrap gap-x-7 gap-y-2 p-0">
+							{references.map((reference) => (
+								<li key={reference.href}>
+									<a
+										href={reference.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex min-h-11 items-center gap-3 border-b border-archive-brass/60 pb-1 font-catalog text-[0.66rem] uppercase tracking-[0.16em] text-archive-brass no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass"
+									>
+										{reference.label}
+										<span aria-hidden="true">↗</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
+
+				{press.length > 0 && (
+					<section
+						aria-labelledby="exhibit-press-heading"
+						data-museum="wall-text"
+						className="mt-[6vh] border-t border-archive-paper/15 pt-[4vh]"
+					>
+						<h2
+							id="exhibit-press-heading"
+							className="m-0 font-catalog text-[0.66rem] uppercase leading-none tracking-[0.24em] text-archive-brass"
+						>
+							Press
+						</h2>
+						<ul className="m-0 mt-[2.4vh] grid list-none gap-0 p-0">
+							{press.map((item) => (
+								<li
+									key={item.href}
+									className="border-b border-archive-paper/15"
 								>
-									{reference.label}
-									<span aria-hidden="true">↗</span>
-								</a>
-							</li>
-						))}
-					</ul>
+									<a
+										href={item.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="group flex min-h-11 flex-col gap-1 py-3 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-archive-brass sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+									>
+										<span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
+											<span className="shrink-0 font-catalog text-[0.64rem] uppercase tracking-[0.18em] text-archive-brass">
+												{item.outlet}
+											</span>
+											<span className="font-sans text-sm text-archive-paper/85 transition-colors group-hover:text-archive-brass sm:text-base">
+												{item.title}
+											</span>
+										</span>
+										<span
+											aria-hidden="true"
+											className="shrink-0 font-catalog text-[0.66rem] text-archive-paper/55 transition-colors group-hover:text-archive-brass"
+										>
+											↗
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
 				)}
 
 				{/* ————— Onward ————— */}

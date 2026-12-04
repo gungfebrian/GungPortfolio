@@ -11,6 +11,52 @@ will have the same idea you did.
 
 ## Reversals — these contradict something you may read elsewhere
 
+### Upgraded 2.5D shader plane to real 360° `.glb` bust, exact 4-layer Dousan glass, static-slot physics, and 80/20 Stage peek — 2026-12-04
+
+**Was:** The 2.5D depth-parallax shader plane (`±5.5°` tilt) felt like a flat tilting image; Liquid-Glass missed Dousan's 4th `.glass-pill-shadow` layer and used cloudy Light Mode opacity; hover handlers attached to moving `motion.div` cards caused edge oscillation; and Option B's `100svh` Stage created a false floor hiding the Bento below.
+
+**Why it changed:** Owner feedback (*"the 3d is not 3d eing"*, *"light mode physic and glasses not same as dousanmiao.com, our is a little buggy"*, *"in option b try 70/30 or 80/20 so if the next page little bit pop we tend to scroll"*).
+
+**Now:** Generated a genuine 360°-rotatable PBR matte-clay mesh (`public/models/gung.glb`, `47,998` tris, `2.98 MB`) with `±28°` cursor head-tracking + unlimited 360° drag-spin + scroll-scrubbed Stage camera; rebuilt `dousan-glass.css` + `GlassPill.tsx` with exact 4-layer `dousanmiao.com` optics; split `<BentoPhysicsItem>` into non-moving static hit-zone slots + animated inner layers (including `hero` repulsion); and tuned `SenbuzyHeroStage` to `78svh` (`174px` Bento peek on `1440×900`, `74svh` mobile).
+
+### Simple mode replaces procedural primitive 3D & raw photos with artsy clay 2.5D WebGL bust, official brand vectors, and dual-version comparison — 2026-12-04
+
+**Was:** An interim pass placed a raw cutout photo (`me-big.png`) in a 12-col hero with a tech-stack pill wall; a subsequent procedural Three.js sphere/tube bust had lumpy hair, hollow torso seams, and distorted batik UVs; raw/AI project screenshots (`word-catch.png`, `virtual-button-wiring.png`, `turtle-contact-sheet.png`) clashed with the calm Dousan base; and Experience emblems used approximate paths (`AIESEC` ART4Earth focus).
+
+**Why it changed:** Owner explicitly banned raw photos, rejected text-heavy AI-slop hierarchy and primitive 3D, uploaded a reference face photo for an artsy Senbuzy-grade 3D sculpt, asked for official ITS/Apple/MIOT/AIESEC marks + the `1,500+` participant scale, asked to promote `Botcil / Buddy` and replace bad/AI screenshots with clean placeholders, and requested two live layout versions (`Bento` vs `Senbuzy Stage → Bento`) to compare.
+
+**Now:** Locked in [`SIMPLE_DESIGN_SYSTEM.md`](SIMPLE_DESIGN_SYSTEM.md): Simple mode restores the clean `dousanmiao.com` 3-column surface grammar (80/20 visual-to-text budget, zero desktop navbar, Light/Night mode, Liquid-Glass, neighbor-repulsion) with a WebGL 2.5D depth-parallax shader driving pixel-aligned sculpted Light & Night clay busts of Gung (`gung-3d-light.jpg` / `gung-3d-dark.jpg`, plus automatic `public/models/gung.glb` support), a live `A · Bento | B · Stage` comparison pill (`SenbuzyHeroStage.tsx`), verified official brand SVGs (`BrandIcons.tsx`), `Botcil / Buddy` promoted into Bento Col 3, upgraded Light/Night `Dodoro`, and cohesive architectural placeholders for unfinished screenshots.
+
+### Simple mode adopts reverse-engineered `dousanmiao.com` 3-column bento physics, Liquid-Glass, and Light/Night Mode — 2026-12-03
+
+**Was:** The 12-col asymmetric 8pt Apple Bento was light-only (`#F5F5F7`), had a static desktop `MuseumChrome` header, static hover states without cross-card physics, and a centered dialog `ProjectSheet`.
+
+**Why it changed:** Owner explicitly asked to reverse-engineer `https://dousanmiao.com` — including its scroll animations, Night Mode, Liquid-Glass pills, micro-widgets, and neighbor-repulsion bento choreography — while keeping Gung's verified hardware mockups, AdaPenyu/iOS content, owner-only Creative mode, and `/admin`.
+
+**Now:** `SimplePortfolio` uses Dousan's 3-column desktop bento with measured neighbor-repulsion spring physics (`Math.min(5000 / dist, 30)`, `spring(300, 25)`), radial converge mount entrance, class-based Light/Night Mode (`#F0F0F0` ↔ `#000000`, persisted in `localStorage("gung-theme")`, stripped whenever Creative mode mounts), Houdini CSS Liquid-Glass pills (`components/portfolio/dousan-glass.css` + `GlassPill.tsx`, leaving `app/globals.css` untouched), 5-layer progressive bottom viewport blur, interactive micro-widgets (`DarkModeCard` with radial dark flashlight, `AboutOrbitCard`, `FlightRouteCard`, scrubbable `BraunExperienceRuler`, live WITA `BaliClockCard`), scroll-linked `Experience.` progress rail, floating mobile `MobileGlassDock`, and a full-screen slide-up `ProjectSheet` with background recess and Prev/Next keyboard/button cycling. `lenis` remains unwired per `AGENTS.md`.
+
+### Simple mode upgraded to 12-col 8pt Apple Bento with hardware mockups; Creative mode made owner-only — 2026-12-03
+
+**Was:** The first light Simple pass used a 3-column equal bento with two dark contrast cards (`AdaPenyu for Mac` and `In the press`), unframed screenshots/icons (`WordCatch`, `Spam Check`, `Dodoro`), off-grid spacing/radii (`p-5`, `rounded-[30px]`, `gap-2.5`), and a public `Simple | Creative` toggle in the header, bento, and footer.
+
+**Why it changed:** Owner feedback — visual hierarchy still competed across dark blocks and raw colorful cards, spacing drifted off a strict 4/8px scale, mockups needed real hardware framing, Creative mode should stay private to the owner for now, and managing MDX projects needed a dedicated `/admin` UI.
+
+**Now:** `SimplePortfolio` follows a strict 4px/8px grid (`2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96` px) on `#F5F5F7` with pure white `#FFFFFF` cards, a single `#0071E3` Von Restorff primary CTA (`Copy email`), a unified MacBook + iPhone AdaPenyu flagship stage, and 2×2 hardware-framed supporting apps (iPad landscape bezel, iPhone 16 Pro Dynamic Island frames, dot-grid BLE hardware bench). Public Simple chrome drops the Creative toggle; Creative mode stays accessible to Gung via `/admin` (`Creative Museum ↗`) or `/?mode=creative`.
+
+### Simple mode uses light tactile `Plus Jakarta Sans` bento instead of dark museum tokens — 2026-12-03
+
+**Was:** First pass of `SimplePortfolio` reused the dark obsidian (`#07111A`) + brass (`#B3943E`) + uppercase `Barlow Condensed` + uppercase monospace aesthetic. Owner rejected it immediately (*"so bad ai sloopp font picking i sso bad"*), citing `bramchandra.vercel.app` and `dousanmiao.com` as references.
+
+**Now:** Simple mode (`SimplePortfolio.tsx`, `ProjectSheet.tsx`, and Simple-mode `MuseumChrome.tsx`) uses a calm `#F2F2F2` light ground, pure `#FFFFFF` rounded-`[28px–30px]` borderless cards, two intentional dark contrast cards (`AdaPenyu for Mac` and `In the press`), and `Plus Jakarta Sans` (`font-jakarta`) in sentence case throughout (zero condensed all-caps, zero mono clutter), with clicking any card opening a light slide-up `ProjectSheet`. Creative mode (`/?mode=creative`) keeps the Digital Museum palette and architecture untouched.
+
+### Homepage defaults to Simple mode, with a two-button switch to Creative — 2026-12-03
+
+**Was:** `/` always opened on the Digital Museum entrance (`IntroPortal`) with no alternate recruiter view.
+
+**Why it changed:** owner's call for iOS job readiness — hiring managers and recruiters need an immediate, scannable, zero-fluff summary (AdaPenyu with Nikoi & press, WordCatch, Core ML / SwiftUI work, and direct GitHub links) as the default landing view, while keeping the full Creative museum one click away via a dedicated two-button switch (`Simple` | `Creative`).
+
+**Now:** `PortfolioHome` defaults to `SimplePortfolio` on `/` with plain native scrolling (`SmoothScroll` and `ChapterHold` stay unmounted). Clicking `Creative` (or visiting `/?mode=creative`) mounts the complete museum sequence (`IntroPortal` → `ClawdeliusMaximoules` → `ExhibitColonnade` → `ArchiveGateway`) with zero compromise to the museum's rules: `MuseumChrome` renders outside `#smooth-content` in `mix-blend-difference` with no navigation bar on the gallery wall.
+
 ### `ScrollSmoother` was banned, then required — 2026-08-16
 
 **Was:** scroll-smoothing and scroll-hijacking were both excluded by the motion

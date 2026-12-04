@@ -1,0 +1,36 @@
+---
+title: "Albert — Quadruped Robot & iOS BLE"
+description: "Autonomous 4-legged ESP32-C3 desk robot controlled by a 3-tab SwiftUI CoreBluetooth iPhone companion app."
+teaser: "ESP32-C3 quadruped pet paired with a custom SwiftUI CoreBluetooth iPhone controller."
+date: "2026-11-10"
+published: true
+repository: gungfebrian/AlbertoDogRobot
+tags:
+  - "iOS"
+  - "Swift"
+  - "SwiftUI"
+  - "Core Bluetooth"
+  - "Robotics"
+  - "ESP32"
+  - "C++"
+  - "Featured"
+status: "Completed"
+platform: "iOS + ESP32-C3"
+highlights:
+  - "SwiftUI CoreBluetooth iOS app: live mirrored OLED canvas, 3s telemetry sync, dual-deck gamepad & 60+ routines"
+  - "ESP32-C3 firmware: 4 PWM servos, 7 autonomous states, persistent NVS personality & 5-layer brownout defense"
+---
+
+# Quadruped Desk Robot & CoreBluetooth Companion
+
+Albert pairs an autonomous 4-legged ESP32-C3 desk robot with a custom 3-tab SwiftUI iPhone companion (`INTERFACEALBERT`) connected over the Nordic UART BLE service.
+
+## iOS App (`INTERFACEALBERT`)
+
+- **BLE Transport**: CoreBluetooth central manager communicating via Nordic UART Service (NUS) with periodic 3 s telemetry synchronization.
+- **3-Tab Controls**: Live mirrored OLED expression canvas, dual-deck locomotion gamepad, and trigger library covering 60+ gait and behavior routines.
+
+## ESP32-C3 Firmware & Hardware
+
+- **Behavior Engine**: Drives 4 PWM leg servos across 7 autonomous states, persisting personality state in Non-Volatile Storage (NVS) across power cycles.
+- **Power Protection**: 5-layer brownout defense isolating servo peak draw from MCU logic and BLE radio stability.

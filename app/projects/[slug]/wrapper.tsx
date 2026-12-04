@@ -3,7 +3,11 @@
 import { ExhibitRoom } from "@/components/portfolio/ExhibitRoom";
 import { MuseumChrome } from "@/components/portfolio/MuseumChrome";
 import { Mdx } from "@/components/ui/Mdx";
-import type { CatalogProject } from "@/lib/archive";
+import {
+	type CatalogProject,
+	buildProjectReferences,
+	parsePressCitations,
+} from "@/lib/archive";
 import { ReportView } from "./view";
 
 /*
@@ -20,21 +24,11 @@ type Props = {
 	accession: string;
 	views: number;
 	next: { slug: string; title: string } | null;
-	url?: string;
-	repository?: string;
 };
 
-export function ProjectWrapper({ project, accession, views, next, url, repository }: Props) {
-	/* References are catalog entries, not buttons. Only real ones are listed. */
-	const references = [
-		url ? { label: "Live system", href: url } : null,
-		repository
-			? {
-					label: "Source repository",
-					href: repository.startsWith("http") ? repository : `https://github.com/${repository}`,
-				}
-			: null,
-	].filter((reference): reference is { label: string; href: string } => reference !== null);
+export function ProjectWrapper({ project, accession, views, next }: Props) {
+	const references = buildProjectReferences(project);
+	const press = parsePressCitations(project.press);
 
 	return (
 		<>
@@ -44,6 +38,7 @@ export function ProjectWrapper({ project, accession, views, next, url, repositor
 				views={views}
 				next={next}
 				references={references}
+				press={press}
 			>
 				<Mdx code={project.body.code} />
 			</ExhibitRoom>

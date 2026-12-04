@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://gungfebrian.site";
 export const SITE_DESCRIPTION =
-	"Portfolio of Gung Febrian — computer vision, robotics, embedded systems, and interface work.";
+	"Portfolio of Gung Febrian — iOS & macOS apps (SwiftUI, Core ML, Apple Vision), computer vision, robotics, and embedded systems.";
 
 export function pageMetadata(
 	title: string,

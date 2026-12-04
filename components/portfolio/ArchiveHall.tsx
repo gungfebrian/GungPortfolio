@@ -46,6 +46,19 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  */
 
 const FILTER_TAGS: Record<Exclude<DisciplineFilter, "All">, string[]> = {
+	"iOS & macOS": [
+		"ios",
+		"macos",
+		"swift",
+		"swiftui",
+		"core ml",
+		"apple vision",
+		"core bluetooth",
+		"swiftdata",
+		"mapkit",
+		"avfoundation",
+		"naturallanguage",
+	],
 	"Computer Vision": [
 		"computer vision",
 		"ai",
@@ -76,6 +89,15 @@ function matchesDiscipline(
 const UNPHOTOGRAPHED =
 	"/images/placeholders/unphotographed-work-PLACEHOLDER.svg";
 const PLAQUE = "/images/placeholders/plaque-PLACEHOLDER.svg";
+const SQUARE_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+]);
+const CONTAINED_ARTWORK = new Set([
+	"/images/projects/spam-check-hero.png",
+	"/images/projects/dodoro-icon.png",
+	"/images/projects/ada-penyu/mac-overview.webp",
+]);
 
 export function ArchiveHall({
 	projects,
@@ -293,6 +315,12 @@ export function ArchiveHall({
 					>
 						{works.map((work, index) => {
 							const hasPhotograph = Boolean(work.image);
+							const isSquareArtwork = Boolean(
+								work.image && SQUARE_ARTWORK.has(work.image),
+							);
+							const isContainedArtwork = Boolean(
+								work.image && CONTAINED_ARTWORK.has(work.image),
+							);
 							return (
 								<li
 									key={work.slug}
@@ -324,7 +352,11 @@ export function ArchiveHall({
 											    picture in its hole. */}
 											<span
 												data-museum="work-plate"
-												className="absolute block overflow-hidden bg-archive-paper/[0.06] shadow-[0_1vmin_3vmin_rgba(17,24,32,0.28)]"
+												className={`absolute block overflow-hidden shadow-[0_1vmin_3vmin_rgba(17,24,32,0.28)] ${
+													isContainedArtwork
+														? "bg-archive-obsidian"
+														: "bg-archive-paper/[0.06]"
+												}`}
 												style={{
 													left: FRAME_HORIZONTAL.opening.left,
 													top: FRAME_HORIZONTAL.opening.top,
@@ -339,7 +371,11 @@ export function ArchiveHall({
 													sizes="(max-width: 640px) 86vw, (max-width: 1280px) 42vw, 28vw"
 													className={`transition duration-700 ${
 														hasPhotograph
-															? "object-cover saturate-[0.78] group-hover:saturate-100"
+															? isContainedArtwork
+																? `bg-archive-obsidian object-contain ${
+																		isSquareArtwork ? "p-[5%]" : "p-[2%]"
+																  } saturate-[0.78] group-hover:saturate-100`
+																: "object-cover saturate-[0.78] group-hover:saturate-100"
 															: "object-cover opacity-95 group-hover:opacity-100"
 													}`}
 												/>

@@ -1,0 +1,31 @@
+---
+title: "VirtualButton — iOS BLE & ESP32"
+description: "Native SwiftUI Core Bluetooth iPhone controller and 8-part ESP32 firmware lab with bidirectional hardware-to-iOS state sync."
+teaser: "Zero-cloud Core Bluetooth controller and 8-module ESP32 firmware course."
+date: "2026-09-02"
+published: true
+image: /images/projects/virtual-button-wiring.png
+repository: gungfebrian/VirtualButtonApp
+tags:
+  - "iOS"
+  - "Swift"
+  - "SwiftUI"
+  - "Core Bluetooth"
+  - "ESP32"
+  - "Embedded Systems"
+status: "Completed"
+platform: "iOS + ESP32"
+highlights:
+  - "Bidirectional BLE characteristic sync (0x00/0x01/0x02) between physical push button and SwiftUI app"
+  - "8 progressive ESP32-WROOM / ESP32-C3 modules with automated pin and Bluetooth privacy plist checks"
+---
+
+# Bidirectional Core Bluetooth & ESP32 Lab
+
+VirtualButton pairs a zero-cloud SwiftUI Core Bluetooth controller with an 8-part progressive ESP32 firmware lab supporting both ESP32-WROOM and ESP32-C3 boards.
+
+## Protocol & Course Structure
+
+- **Hardware-to-iOS State Sync**: Bidirectional BLE GATT characteristic protocol (`0x00`, `0x01`, `0x02`) keeps physical push-button presses and SwiftUI state synchronized without an intermediate server.
+- **8 Progressive Modules**: Walks from GPIO wiring through BLE GATT peripheral advertisement, notifications, and command writes.
+- **Automated Verification**: Includes automated pin-assignment validation and iOS Bluetooth privacy `Info.plist` checks to catch configuration errors before flashing or building.

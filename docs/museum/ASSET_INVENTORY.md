@@ -1,6 +1,6 @@
 # Asset Inventory
 
-Last updated: 2026-08-20
+Last updated: 2026-12-03
 
 What art actually exists, what is standing in for something better, and what the
 owner still intends to design. Update this whenever you add, swap, or fake an
@@ -11,6 +11,15 @@ remember to replace.
 
 | Path | Size | Used by | Notes |
 |---|---|---|---|
+| `public/images/projects/ada-penyu/mac-overview.webp` | 1600×973 | Simple spotlight, Hall bay 01, `/projects`, `/projects/ada-penyu` | Real AdaPenyu macOS desktop screenshot from `gungfebrian/adaPenyuWeb`. |
+| `public/images/projects/ada-penyu/mac-h3-map.webp` | 1600×973 | Simple spotlight, `/projects/ada-penyu` | Real AdaPenyu macOS MapKit H3 sighting aggregation map. |
+| `public/images/projects/ada-penyu/web-desktop.png` | 1440×900 | Simple spotlight, `/projects/ada-penyu` | Real `adapenyu.com` desktop showcase from `gungfebrian/adaPenyuWeb`. |
+| `public/images/projects/ada-penyu/ios-*.webp` | 675×1380 | Simple spotlight (`ios-match.webp`), `/projects/ada-penyu` (`ios-camera.webp`, `ios-match.webp`) | Real AdaPenyu iOS field app screenshots from `gungfebrian/adaPenyuWeb`. |
+| `public/images/projects/ada-penyu/match-left.webp`, `match-right.webp` | 765×477 | Available for AdaPenyu documentation | Real sea turtle facial-scale comparison plates from `gungfebrian/adaPenyuWeb`. |
+| `public/images/projects/word-catch.png` | 1240×628 | Simple grid, Hall bay 02, `/projects`, `/projects/word-catch` | Real WordCatch UI screenshot from `ryansatj/WordCatch` (`WordCatch/SS.png`). |
+| `public/images/projects/spam-check-hero.png` | 1254×1254 | Simple grid, Hall bay 03, `/projects`, `/projects/on-device-spam-check` | Real Guardian onboarding artwork from `gungfebrian/Challenge6`. Rendered `object-contain` on obsidian. |
+| `public/images/projects/virtual-button-wiring.png` | 958×766 | Simple grid, Hall bay 06, `/projects`, `/projects/virtual-button` | Real ESP32-WROOM wiring diagram from `gungfebrian/VirtualButtonApp`. |
+| `public/images/projects/dodoro-icon.png` | 1024×1024 | Simple grid, `/projects`, `/projects/dodoro` | Real Dodoro app icon from `gungfebrian/Dodoro`. Rendered `object-contain` on obsidian. |
 | `public/images/artifacts/ionic-elevation-study-v2.png` | 1024×1536 | — | Unused since the owner replaced the Chapter 01 specimen with an empty blue aperture on 2026-08-20. |
 | `public/images/artifacts/marble-maker-bust-v1.png` | 1024×1536 | — | Unused since the hall's guardian was removed. Marble bust with a blue inlay seam. |
 | `public/images/artifacts/ionic-pillar-specimen-v1.png` | 941×1672 | — | Superseded by `-v2`; kept as the earlier study. Safe to delete once nothing references it. |

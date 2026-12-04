@@ -86,6 +86,10 @@ export default async function PostPage({ params }: Props) {
 				teaser: project.teaser,
 				date: project.date,
 				image: project.image,
+				url: project.url,
+				repository: project.repository,
+				links: project.links,
+				press: project.press,
 				tags: project.tags,
 				status: project.status,
 				platform: project.platform,
@@ -95,8 +99,6 @@ export default async function PostPage({ params }: Props) {
 			accession={accession}
 			views={views}
 			next={next}
-			url={project.url}
-			repository={project.repository}
 		/>
 	);
 }

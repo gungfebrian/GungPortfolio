@@ -4,9 +4,12 @@ import test from "node:test";
 import {
 	accessionNumber,
 	buildAccessionMap,
+	buildProjectReferences,
 	catalogYear,
 	materials,
+	parsePressCitations,
 	primaryDiscipline,
+	resolveRepositoryHref,
 	sortByAccession,
 } from "./archive.ts";
 
@@ -126,4 +129,59 @@ test("catalog years follow the date's UTC year at timezone boundaries", () => {
 	const project = { slug: "boundary", title: "Boundary", date: "2025-01-01T00:30:00+08:00" };
 	assert.equal(catalogYear(project), "2024");
 	assert.equal(accessionNumber(project, 0), "GF·2024·01");
+});
+
+test("primaryDiscipline classifies native Apple projects as iOS & macOS", () => {
+	assert.equal(
+		primaryDiscipline({ slug: "ada", title: "AdaPenyu", tags: ["iOS", "macOS", "Computer Vision"] }),
+		"iOS & macOS",
+	);
+	assert.equal(
+		primaryDiscipline({ slug: "wc", title: "WordCatch", tags: ["SwiftUI", "Apple Vision"] }),
+		"iOS & macOS",
+	);
+	assert.equal(
+		primaryDiscipline({ slug: "bot", title: "Botcil", tags: ["Robotics", "Swift"] }),
+		"Robotics",
+	);
+});
+
+test("buildProjectReferences resolves multi-links, shorthand repos, and deduplicates URLs", () => {
+	assert.equal(resolveRepositoryHref("gungfebrian/Ada_Penyu_Mac"), "https://github.com/gungfebrian/Ada_Penyu_Mac");
+	assert.equal(
+		resolveRepositoryHref("https://github.com/gungfebrian/Project/tree/main/Desiot"),
+		"https://github.com/gungfebrian/Project/tree/main/Desiot",
+	);
+	assert.equal(resolveRepositoryHref("   "), null);
+
+	const refs = buildProjectReferences({
+		url: "https://www.adapenyu.com",
+		repository: "gungfebrian/Ada_Penyu_Mac",
+		links: [
+			"Website|https://www.adapenyu.com",
+			"macOS App Repo|https://github.com/gungfebrian/Ada_Penyu_Mac",
+			"Web Repo|https://github.com/gungfebrian/adaPenyuWeb",
+			"malformed-entry",
+		],
+	});
+	assert.deepEqual(refs, [
+		{ label: "Website", href: "https://www.adapenyu.com" },
+		{ label: "macOS App Repo", href: "https://github.com/gungfebrian/Ada_Penyu_Mac" },
+		{ label: "Web Repo", href: "https://github.com/gungfebrian/adaPenyuWeb" },
+	]);
+});
+
+test("parsePressCitations parses outlet, title, and URL while ignoring invalid rows", () => {
+	const press = parsePressCitations([
+		"detikINET|Face ID untuk Penyu|https://inet.detik.com/example",
+		"detikINET|Duplicate|https://inet.detik.com/example",
+		"incomplete|only-two",
+	]);
+	assert.deepEqual(press, [
+		{
+			outlet: "detikINET",
+			title: "Face ID untuk Penyu",
+			href: "https://inet.detik.com/example",
+		},
+	]);
 });

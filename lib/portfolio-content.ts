@@ -8,6 +8,23 @@ export type FeaturedExperiment = {
 	placeholder?: boolean;
 };
 
+export type PortfolioMode = "simple" | "creative";
+
+export const PORTFOLIO_MODES = ["simple", "creative"] as const;
+
+export function resolvePortfolioMode(search: string): PortfolioMode {
+	const params = new URLSearchParams(search);
+	const requested = params.get("mode")?.trim().toLowerCase();
+	return requested === "creative" ? "creative" : "simple";
+}
+
+export function portfolioModeUrl(href: string, mode: PortfolioMode): string {
+	const url = new URL(href);
+	if (mode === "creative") url.searchParams.set("mode", "creative");
+	else url.searchParams.delete("mode");
+	return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export type HomepageChapter = {
 	id: "01" | "02" | "03" | "04";
 	label: string;
@@ -25,23 +42,39 @@ export type OperatingSystemStep = {
 
 export const featuredExperiments: readonly FeaturedExperiment[] = [
 	{
-		title: "Sea Turtle Photo-ID",
-		subtitle: "Computer Vision",
-		href: "/projects/sea-turtle-photo-id",
-		image: "/images/projects/turtle-contact-sheet.png",
-		tools: ["Python", "PyTorch", "OpenCV"],
+		title: "AdaPenyu",
+		subtitle: "iOS · macOS · Field AI",
+		href: "/projects/ada-penyu",
+		image: "/images/projects/ada-penyu/mac-overview.webp",
+		tools: ["SwiftUI", "AppKit", "Core ML", "MapKit"],
 		media: [
-			"/images/projects/turtle-contact-sheet.png",
-			"/images/projects/detect.png",
-			"/images/projects/graph.png",
+			"/images/projects/ada-penyu/mac-overview.webp",
+			"/images/projects/ada-penyu/mac-h3-map.webp",
+			"/images/projects/ada-penyu/web-desktop.png",
 		],
 	},
 	{
+		title: "WordCatch",
+		subtitle: "iOS · Apple Vision",
+		href: "/projects/word-catch",
+		image: "/images/projects/word-catch.png",
+		tools: ["SwiftUI", "Apple Vision", "AVFoundation"],
+		media: ["/images/projects/word-catch.png"],
+	},
+	{
+		title: "On-Device Spam Check",
+		subtitle: "iOS · Core ML",
+		href: "/projects/on-device-spam-check",
+		image: "/images/projects/spam-check-hero.png",
+		tools: ["SwiftUI", "Core ML", "SwiftData"],
+		media: ["/images/projects/spam-check-hero.png"],
+	},
+	{
 		title: "Botcil / Buddy",
-		subtitle: "AI + Robotics",
+		subtitle: "macOS Swift + ESP32",
 		href: "/projects/botcil-buddy",
 		image: "/images/projects/ROVER2.png",
-		tools: ["Python", "ROS", "Computer Vision"],
+		tools: ["Swift", "Apple Vision", "ESP32"],
 		media: [
 			"/images/projects/ROVER2.png",
 			"/images/projects/ROVER.png",
@@ -50,39 +83,24 @@ export const featuredExperiments: readonly FeaturedExperiment[] = [
 		placeholder: true,
 	},
 	{
-		title: "Sentinel Avoider",
-		subtitle: "Embedded systems",
-		href: "/projects/embbed",
-		image: "/images/projects/sentinel.jpg",
-		tools: ["ESP32", "Control", "Sensors"],
+		title: "Sea Turtle Photo-ID",
+		subtitle: "Computer Vision",
+		href: "/projects/sea-turtle-photo-id",
+		image: "/images/projects/turtle-contact-sheet.png",
+		tools: ["PyTorch", "MiewID", "XFeat"],
 		media: [
-			"/images/projects/sentinel.jpg",
-			"/images/projects/hott.png",
-			"/images/projects/histerisis.png",
+			"/images/projects/turtle-contact-sheet.png",
+			"/images/projects/detect.png",
+			"/images/projects/graph.png",
 		],
 	},
 	{
-		title: "Monster Trashcan",
-		subtitle: "IoT interface",
-		href: "/projects/monsta-can",
-		image: "/images/projects/monstaui.png",
-		tools: ["IoT", "Interface", "Telemetry"],
-		media: [
-			"/images/projects/monstaui.png",
-			"/images/projects/monsta.png",
-			"/images/projects/monsta-can.jpg",
-		],
-	},
-	{
-		title: "SKIPY",
-		subtitle: "Robotic arm",
-		href: "/projects/skipy",
-		image: "/images/projects/skippy.png",
-		tools: ["Robotics", "Kinematics", "Control"],
-		media: [
-			"/images/projects/skippy.png",
-			"/images/projects/skipY.png",
-		],
+		title: "VirtualButton",
+		subtitle: "iOS Core Bluetooth + ESP32",
+		href: "/projects/virtual-button",
+		image: "/images/projects/virtual-button-wiring.png",
+		tools: ["SwiftUI", "Core Bluetooth", "ESP32"],
+		media: ["/images/projects/virtual-button-wiring.png"],
 	},
 ];
 
@@ -93,6 +111,176 @@ export const HOMEPAGE_ROOM_ORDER = [
 	"relic",
 	"featured-exhibit",
 	"archive-gateway",
+] as const;
+
+export const SIMPLE_PROFILE = {
+	name: "Gung Febrian",
+	role: "iOS & macOS Developer · Applied AI & Systems",
+	credential:
+		"Apple Developer Academy @ BINUS Bali (2026) · Computer Engineering @ ITS",
+	summary:
+		"Native SwiftUI, Core ML, and Apple Vision apps — backed by computer vision and embedded robotics.",
+	links: [
+		{ label: "GitHub", href: "https://github.com/gungfebrian", external: true },
+		{
+			label: "LinkedIn",
+			href: "https://linkedin.com/in/gungfebrian",
+			external: true,
+		},
+		{ label: "Email", href: "mailto:guefef17@gmail.com", external: false },
+	],
+} as const;
+
+export const ADA_PENYU_SPOTLIGHT = {
+	slug: "ada-penyu",
+	eyebrow: "Flagship · Apple Developer Academy 2026 Showcase",
+	title: "AdaPenyu",
+	summary: "Facial-scale photo-ID for sea turtles across iOS, macOS, and web.",
+	facts: [
+		{
+			label: "Field Trials",
+			value:
+				"Pulau Nikoi & Pulau Cempedak · 138,500 ha marine conservation area",
+		},
+		{
+			label: "Apple Stack",
+			value:
+				"SwiftUI · AppKit · Core ML YOLO11 · MapKit · I3S 97/97 parity · 233 unit tests",
+		},
+		{
+			label: "AI & Reach",
+			value:
+				"MiewID + XFeat · 84.5% Rank-1 · 86.5% open-set DIR · App Store (org-gated)",
+		},
+	],
+	views: [
+		{
+			id: "mac-overview",
+			label: "macOS App",
+			src: "/images/projects/ada-penyu/mac-overview.webp",
+			alt: "AdaPenyu macOS desktop analytics overview showing observed sea turtles and sighting timeline",
+			aspect: "landscape" as const,
+		},
+		{
+			id: "ios-match",
+			label: "iOS Field App",
+			src: "/images/projects/ada-penyu/ios-match.webp",
+			alt: "AdaPenyu iOS field app showing facial-scale candidate match verification",
+			aspect: "portrait" as const,
+		},
+		{
+			id: "mac-map",
+			label: "Sighting Map",
+			src: "/images/projects/ada-penyu/mac-h3-map.webp",
+			alt: "AdaPenyu macOS MapKit H3 hexagon sighting aggregation map",
+			aspect: "landscape" as const,
+		},
+		{
+			id: "website",
+			label: "Website",
+			src: "/images/projects/ada-penyu/web-desktop.png",
+			alt: "AdaPenyu public website at adapenyu.com",
+			aspect: "landscape" as const,
+		},
+	],
+	links: [
+		{ label: "adapenyu.com", href: "https://www.adapenyu.com" },
+		{
+			label: "macOS Repo",
+			href: "https://github.com/gungfebrian/Ada_Penyu_Mac",
+		},
+		{ label: "Web Repo", href: "https://github.com/gungfebrian/adaPenyuWeb" },
+		{
+			label: "ML Backend",
+			href: "https://github.com/gungfebrian/turtle-identification-be",
+		},
+	],
+	press: [
+		{
+			outlet: "detikINET",
+			title: '"Face ID" untuk Identifikasi Penyu',
+			href: "https://inet.detik.com/cyberlife/d-8778572/keren-anak-muda-ri-bikin-face-id-untuk-identifikasi-penyu",
+		},
+		{
+			outlet: "kumparanTEKNO",
+			title: "Apple Developer Academy 2026 Showcase",
+			href: "https://kumparan.com/kumparantekno/apple-developer-academy-dan-institute-cetak-840-talenta-digital-berkualitas-28gDMfQtxPL",
+		},
+		{
+			outlet: "SuaraGarut.ID",
+			title: "Anak Muda RI Kembangkan AdaPenyu",
+			href: "https://suaragarut.id/anak-muda-kembangkan-adapenyu",
+		},
+	],
+} as const;
+
+export const SIMPLE_STACK = [
+	{
+		group: "iOS & macOS",
+		items:
+			"Swift · SwiftUI · AppKit · Core ML · Apple Vision · AVFoundation · MapKit · Core Bluetooth · SwiftData · XCTest",
+	},
+	{
+		group: "AI & Vision",
+		items: "PyTorch · YOLO11 · MiewID · XFeat · OpenCV · Core ML Tools",
+	},
+	{
+		group: "Systems & Web",
+		items: "ESP32 · C++ · Python · FastAPI · TypeScript · Next.js",
+	},
+] as const;
+
+export const SIMPLE_EXPERIENCE = [
+	{
+		role: "iOS Developer",
+		org: "Apple Developer Academy @ BINUS",
+		period: "Mar – Nov 2026",
+		focus: "SwiftUI, Core ML, Apple Vision, AdaPenyu",
+		location: "Bali, Indonesia",
+		badge: "",
+	},
+	{
+		role: "Laboratory Assistant",
+		org: "MIOT Lab, ITS",
+		period: "2025 – Present",
+		focus: "Embedded systems, IoT & sensors",
+		location: "Surabaya, Indonesia",
+		badge: "ITS",
+	},
+	{
+		role: "Computer Engineering",
+		org: "Institut Teknologi Sepuluh Nopember",
+		period: "2023 – 2027",
+		focus: "Computer Vision, ML, Robotics",
+		location: "Surabaya, Indonesia",
+		badge: "B.Eng",
+	},
+	{
+		role: "International Relations & Events",
+		org: "AIESEC in Surabaya",
+		period: "2024 – 2025",
+		focus: "1,500+ participants · Global partnerships",
+		location: "Surabaya, Indonesia",
+		badge: "AI",
+	},
+] as const;
+
+export const SIMPLE_BACKGROUND = [
+	{
+		period: "2026",
+		title: "Apple Developer Academy @ BINUS — Bali",
+		detail: "Cohort C26 · iOS, macOS & on-device ML apps",
+	},
+	{
+		period: "2023–2027",
+		title: "Institut Teknologi Sepuluh Nopember (ITS)",
+		detail: "B.Eng. Computer Engineering · MIOT Lab Assistant",
+	},
+	{
+		period: "Leadership",
+		title: "AIESEC Surabaya · TEDxITS",
+		detail: "ART4Earth team lead · Internal Affairs",
+	},
 ] as const;
 
 export const OPERATING_SYSTEM_STEPS: readonly OperatingSystemStep[] = [
@@ -117,7 +305,8 @@ export const OPERATING_SYSTEM_STEPS: readonly OperatingSystemStep[] = [
 		index: "03",
 		title: "Control",
 		systemLabel: "Action layer",
-		statement: "Translate decisions into reliable physical or interface action.",
+		statement:
+			"Translate decisions into reliable physical or interface action.",
 		annotation: "Motion / feedback / interaction",
 	},
 	{

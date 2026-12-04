@@ -47,3 +47,15 @@ test("blank searches do not linger in shareable archive URLs", () => {
 		"/projects?q=sea+turtle",
 	);
 });
+
+test("archive filters support the iOS & macOS discipline in URLs", () => {
+	const path = archiveFilterUrl(
+		"https://example.com/projects",
+		"swiftui",
+		"iOS & macOS",
+	);
+	assert.deepEqual(readArchiveFilters(path.slice(path.indexOf("?"))), {
+		query: "swiftui",
+		discipline: "iOS & macOS",
+	});
+});

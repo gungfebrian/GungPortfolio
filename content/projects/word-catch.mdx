@@ -1,0 +1,36 @@
+---
+title: "WordCatch"
+description: "60 FPS on-device camera hand-tracking game built with SwiftUI, AVFoundation, and Apple Vision at Apple Developer Academy Bali."
+teaser: "Open-palm camera hand-tracking game running 100% on-device at 60 FPS with Apple Vision."
+date: "2026-06-11"
+published: true
+image: /images/projects/word-catch.png
+repository: ryansatj/WordCatch
+links:
+  - "Main iOS Repo|https://github.com/ryansatj/WordCatch"
+  - "Prototype Repo|https://github.com/gungfebrian/Project-3-apple-academy"
+tags:
+  - "iOS"
+  - "Swift"
+  - "SwiftUI"
+  - "Apple Vision"
+  - "AVFoundation"
+  - "Featured"
+status: "Completed"
+platform: "iOS / iPadOS"
+highlights:
+  - "60 FPS front-camera pipeline: AVFoundation → VisionActor (21 joints/hand) → greedy nearest-neighbor tracking"
+  - "Persistent hand UUID matching across frames with 2-frame debounce (~30 ms) and 6-frame occlusion grace"
+  - "Solo & Duo split-screen modes · 100% offline & on-device · Apple Developer Academy Challenge 3"
+---
+
+# 60 FPS On-Device Hand Tracking
+
+WordCatch is a front-camera hand-tracking vocabulary game built at Apple Developer Academy @ BINUS — Bali (Challenge 3), tuned for adults 57+ and bilingual word play. Players hold an open palm to catch falling words and close a fist to skip, calibrated to a 5–7 s fall pace, 22% catch-zone tolerance, and a 3 s hold-to-exit gesture. All inference runs offline on-device across Solo and Duo split-screen modes.
+
+## Vision & Tracking Architecture (41 Commits)
+
+- **4-Stage 60 FPS Pipeline**: `AVFoundation` front-camera capture feeds an actor-isolated `VisionActor` running `VNDetectHumanHandPoseRequest` (21 joints per hand), guarded by monotonic frame timestamps to discard out-of-order deliveries before hitting SwiftUI state.
+- **Persistent Hand Identity**: Apple Vision returns stateless per-frame hand arrays. Implemented palm-centroid greedy nearest-neighbor Euclidean matching (`matchThreshold = 0.08`) to assign stable hand UUIDs frame to frame.
+- **Open-Palm Geometry & Debounce**: Classified open palms using wrist-relative finger extension ratios (`d(tip, wrist) > d(pip, wrist) * 1.05` on at least 4 fingers), smoothed by 2-frame (~30 ms) hysteresis debounce and 6-frame occlusion grace to prevent flicker during brief obstructions.
+- **Mode Bounds**: Enforced deterministic tracking caps for Solo (2 hands) and Duo split-screen (4 hands) without dropping below 60 FPS.

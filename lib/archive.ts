@@ -15,29 +15,80 @@ export type CatalogProject = {
 	teaser?: string;
 	date?: string | Date;
 	image?: string;
+	url?: string;
+	repository?: string;
+	links?: string[];
+	press?: string[];
 	tags?: string[];
 	status?: string;
 	platform?: string;
 	highlights?: string[];
 };
 
+export type ProjectReference = {
+	label: string;
+	href: string;
+};
+
+export type PressCitation = {
+	outlet: string;
+	title: string;
+	href: string;
+};
+
 const DISCIPLINES: readonly { name: string; tags: readonly string[] }[] = [
-	{ name: "Computer Vision", tags: ["computer vision", "ml kit", "metric learning", "deep learning", "roboflow"] },
+	{
+		name: "iOS & macOS",
+		tags: [
+			"ios",
+			"macos",
+			"swiftui",
+			"core ml",
+			"apple vision",
+			"core bluetooth",
+			"swiftdata",
+			"mapkit",
+			"avfoundation",
+			"naturallanguage",
+		],
+	},
+	{
+		name: "Computer Vision",
+		tags: [
+			"computer vision",
+			"ml kit",
+			"metric learning",
+			"deep learning",
+			"roboflow",
+		],
+	},
 	{ name: "Robotics", tags: ["robotics", "autonomous navigation", "3d printing"] },
-	{ name: "Embedded Systems", tags: ["esp32", "embedded systems", "iot", "electronics", "raspberry pi 4"] },
-	{ name: "Interface", tags: ["flutter", "swift", "web", "firebase", "next.js", "react"] },
+	{
+		name: "Embedded Systems",
+		tags: ["esp32", "embedded systems", "iot", "electronics", "raspberry pi 4"],
+	},
+	{
+		name: "Interface",
+		tags: ["flutter", "swift", "web", "firebase", "next.js", "react"],
+	},
 ];
 
 /**
  * Canonical collection order: oldest first, so a new project never renumbers an
  * existing one. Undated works sort last and keep their relative order.
  */
-export function sortByAccession<T extends CatalogProject>(projects: readonly T[]): T[] {
+export function sortByAccession<T extends CatalogProject>(
+	projects: readonly T[],
+): T[] {
 	return [...projects].sort((a, b) => {
 		const parsedTimeA = a.date ? new Date(a.date).getTime() : Number.NaN;
 		const parsedTimeB = b.date ? new Date(b.date).getTime() : Number.NaN;
-		const timeA = Number.isNaN(parsedTimeA) ? Number.POSITIVE_INFINITY : parsedTimeA;
-		const timeB = Number.isNaN(parsedTimeB) ? Number.POSITIVE_INFINITY : parsedTimeB;
+		const timeA = Number.isNaN(parsedTimeA)
+			? Number.POSITIVE_INFINITY
+			: parsedTimeA;
+		const timeB = Number.isNaN(parsedTimeB)
+			? Number.POSITIVE_INFINITY
+			: parsedTimeB;
 		if (timeA !== timeB) return timeA - timeB;
 		if (!Number.isFinite(timeA)) return 0;
 		return a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0;
@@ -49,14 +100,22 @@ export function sortByAccession<T extends CatalogProject>(projects: readonly T[]
  * two-digit position in the collection. Undated works get `····` for the year
  * rather than a guess.
  */
-export function accessionNumber(project: CatalogProject, collectionIndex: number): string {
+export function accessionNumber(
+	project: CatalogProject,
+	collectionIndex: number,
+): string {
 	const date = project.date ? new Date(project.date) : null;
-	const year = date && !Number.isNaN(date.getTime()) ? String(date.getUTCFullYear()) : "····";
+	const year =
+		date && !Number.isNaN(date.getTime())
+			? String(date.getUTCFullYear())
+			: "····";
 	return `GF·${year}·${String(collectionIndex + 1).padStart(2, "0")}`;
 }
 
 /** Accession numbers for a whole collection, keyed by slug. */
-export function buildAccessionMap(projects: readonly CatalogProject[]): Map<string, string> {
+export function buildAccessionMap(
+	projects: readonly CatalogProject[],
+): Map<string, string> {
 	const map = new Map<string, string>();
 	sortByAccession(projects).forEach((project, index) => {
 		map.set(project.slug, accessionNumber(project, index));
@@ -72,7 +131,8 @@ export function buildAccessionMap(projects: readonly CatalogProject[]): Map<stri
 export function primaryDiscipline(project: CatalogProject): string {
 	const tags = (project.tags ?? []).map((tag) => tag.trim().toLowerCase());
 	for (const discipline of DISCIPLINES) {
-		if (tags.some((tag) => discipline.tags.includes(tag))) return discipline.name;
+		if (tags.some((tag) => discipline.tags.includes(tag)))
+			return discipline.name;
 	}
 	return project.platform?.trim() || "Experiment";
 }
@@ -98,4 +158,67 @@ export function catalogYear(project: CatalogProject): string {
 	const date = project.date ? new Date(project.date) : null;
 	if (!date || Number.isNaN(date.getTime())) return "Undated";
 	return String(date.getUTCFullYear());
+}
+
+/** Normalize a GitHub repo shorthand or full URL to a valid href. */
+export function resolveRepositoryHref(repository?: string): string | null {
+	const trimmed = repository?.trim();
+	if (!trimmed) return null;
+	if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+		return trimmed;
+	}
+	return `https://github.com/${trimmed.replace(/^\/+/, "")}`;
+}
+
+/** Parse structured `links` entries ('Label|https://...') plus fallback url/repository. */
+export function buildProjectReferences(project: {
+	url?: string;
+	repository?: string;
+	links?: string[];
+}): ProjectReference[] {
+	const refs: ProjectReference[] = [];
+	const seen = new Set<string>();
+
+	const push = (label: string, href: string) => {
+		const cleanHref = href.trim();
+		const cleanLabel = label.trim();
+		if (!cleanHref || !cleanLabel || seen.has(cleanHref)) return;
+		seen.add(cleanHref);
+		refs.push({ label: cleanLabel, href: cleanHref });
+	};
+
+	for (const entry of project.links ?? []) {
+		const divider = entry.indexOf("|");
+		if (divider <= 0) continue;
+		push(entry.slice(0, divider), entry.slice(divider + 1));
+	}
+
+	if (project.url?.trim()) {
+		push("Live site", project.url);
+	}
+
+	const repoHref = resolveRepositoryHref(project.repository);
+	if (repoHref) {
+		push("GitHub", repoHref);
+	}
+
+	return refs;
+}
+
+/** Parse structured `press` entries ('Outlet|Headline|https://...'). */
+export function parsePressCitations(press?: string[]): PressCitation[] {
+	const items: PressCitation[] = [];
+	const seen = new Set<string>();
+
+	for (const entry of press ?? []) {
+		const parts = entry.split("|").map((part) => part.trim());
+		if (parts.length < 3) continue;
+		const [outlet, title, ...rest] = parts;
+		const href = rest.join("|").trim();
+		if (!outlet || !title || !href || seen.has(href)) continue;
+		seen.add(href);
+		items.push({ outlet, title, href });
+	}
+
+	return items;
 }

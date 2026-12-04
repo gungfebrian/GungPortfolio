@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata = pageMetadata(
 	"Contact",
-	"Contact Gung Febrian about computer vision, robotics, embedded systems, and interface work.",
+	"Contact Gung Febrian about iOS & macOS engineering, computer vision, robotics, and embedded systems.",
 	"/contact",
 );
 

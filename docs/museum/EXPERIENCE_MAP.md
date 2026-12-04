@@ -4,23 +4,26 @@ Room by room: what is on screen, what moves, which component owns it, and what
 is still a stand-in. This is the bridge between `CONCEPT.md` (why) and the code
 (how).
 
-Last verified against the tree: 2026-08-20.
+Last verified against the tree: 2026-12-03.
 
 ---
 
-## Homepage `/` — the building
+## Homepage `/` — dual-mode shell (`PortfolioHome.tsx`)
 
-`app/page.tsx` renders, in order:
+`app/page.tsx` projects published MDX projects and renders `PortfolioHome`:
+
+- **Default (`Simple`):** `MuseumChrome` (crisp obsidian top strip with the `Simple` | `Creative` two-button switch) + `SimplePortfolio` (native scroll — Identity, AdaPenyu spotlight with manual screenshot tabs & press links, filterable Selected Work, Stack & Background, minimal footer).
+- **`Creative` (`/?mode=creative`):** `MuseumChrome` (`mix-blend-difference` corner chrome + top-center `Simple` | `Creative` toggle, outside `#smooth-content`) + `SmoothScroll` wrapping the 4 museum rooms + `ChapterHold`:
 
 | # | Component | Room |
 |---|---|---|
-| — | `MuseumChrome` | Corner chrome, outside the smooth wrapper |
-| — | `SmoothScroll` | Site-wide `ScrollSmoother` wrapper |
+| — | `MuseumChrome` | Corner chrome + mode switch, outside the smooth wrapper |
+| — | `SmoothScroll` | Site-wide `ScrollSmoother` wrapper (Creative mode only) |
 | 1 | `IntroPortal` | The black-framed entrance aperture |
 | 2 | `ClawdeliusMaximoules` | The standalone masterpiece room |
-| 3 | `SelectedSystemsChapter` → `ExhibitColonnade` | The hall |
+| 3 | `SelectedSystemsChapter` → `ExhibitColonnade` | The hall (6 works led by AdaPenyu, with active tool tags and direct bay ticks) |
 | 4 | `ArchiveGateway` | The door out to `/projects` |
-| — | ~~`OperatingSystemChapter`~~ | **`#unactive`** — built, not rendered. Restore by importing it in `app/page.tsx` |
+| — | ~~`OperatingSystemChapter`~~ | **`#unactive`** — built, not rendered. Restore by importing it in `PortfolioHome.tsx` |
 
 The rendered order comes from `HOMEPAGE_ROOM_ORDER` in
 `lib/portfolio-content.ts`; its regression test prevents the relic from drifting

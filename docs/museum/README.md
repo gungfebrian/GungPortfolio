@@ -14,7 +14,8 @@ Duplicated facts are how this documentation drifted the first time.
 | 3 | [`HANDOFF.md`](HANDOFF.md) | What is true as of the last session |
 | 4 | [`EXPERIENCE_MAP.md`](EXPERIENCE_MAP.md) | Room by room: what is on screen, what moves, which component owns it |
 | 5 | [`DECISIONS.md`](DECISIONS.md) | What was already tried and reversed — **read before changing motion** |
-| 6 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Colour, type, geometry, spacing, motion, icons |
+| 6 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Creative museum colour, type, geometry, spacing, motion, icons |
+| 6b | [`SIMPLE_DESIGN_SYSTEM.md`](SIMPLE_DESIGN_SYSTEM.md) | Simple mode tokens, 80/20 visual budget, icons, and 3D Gung spec |
 | 7 | [`ASSET_INVENTORY.md`](ASSET_INVENTORY.md) | What art is real, placeholder, or missing |
 | 8 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | Functional, accessibility, performance, content rules |
 | 9 | [`changelog/`](changelog/) | Dated records of what changed in a session, `dd-mm-yy.md` |

@@ -1,10 +1,11 @@
 export const DISCIPLINE_FILTERS = [
 	"All",
+	"iOS & macOS",
 	"Computer Vision",
 	"Robotics",
 	"Embedded Systems",
 ] as const;
-export type DisciplineFilter = typeof DISCIPLINE_FILTERS[number];
+export type DisciplineFilter = (typeof DISCIPLINE_FILTERS)[number];
 
 export function readArchiveFilters(search: string) {
 	const params = new URLSearchParams(search);
