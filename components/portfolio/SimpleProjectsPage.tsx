@@ -278,8 +278,18 @@ export function SimpleProjectsPage({
 					<section className="mt-10">
 						<div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 							<div>
-								<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-									Complete Archive · {projects.length} projects
+								<p className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+									<span>Complete Archive · {projects.length} projects</span>
+									<span aria-hidden="true" className="opacity-40">
+										·
+									</span>
+									<span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-[#B45309] dark:text-[#FBBF24]">
+										<span
+											aria-hidden="true"
+											className="inline-block h-1.5 w-1.5 rounded-full bg-[#F59E0B]"
+										/>
+										Portfolio in progress
+									</span>
 								</p>
 								<h1 className="mt-2 text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#121212] dark:text-white sm:text-[48px]">
 									All Projects.

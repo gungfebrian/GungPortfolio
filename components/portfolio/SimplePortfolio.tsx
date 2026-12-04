@@ -1521,6 +1521,22 @@ export function SimplePortfolio({
 												</span>
 											</GlassPill>
 										</div>
+
+										<p className="mt-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+											<span className="relative flex h-2 w-2 shrink-0">
+												<span
+													aria-hidden="true"
+													className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F59E0B] opacity-75 motion-reduce:animate-none"
+												/>
+												<span
+													aria-hidden="true"
+													className="relative inline-flex h-2 w-2 rounded-full bg-[#F59E0B]"
+												/>
+											</span>
+											<span>
+												Portfolio in progress · refreshing project visuals
+											</span>
+										</p>
 									</div>
 								</div>
 							</BentoPhysicsItem>
