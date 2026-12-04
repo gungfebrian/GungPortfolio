@@ -17,7 +17,7 @@ Four remote branches exist on `origin`:
 ### What is shipped on `/` & supporting routes
 
 - **Original Asymmetric 12-Col Bento (`SimplePortfolio.tsx`):**
-  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (desktop top utility row with `GfMark`, live `Bali, Indonesia` WITA clock, compact 4-layer `GlassPill` Night Mode switch; 3-line kinetic H1; `Apple Academy` & `ITS Computer Eng.` credential badges using official crest `public/images/logos/its-seal.png`; 1-row 4-layer Liquid-Glass actions) paired with the **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
+  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (inline non-floating 4-layer `GlassPill` capsule navbar anchored in the left column with `GfMark`, live `Bali` WITA clock, smooth-scroll `Work` / `Experience` / `Contact` links, and integrated Night Mode switch; 3-line kinetic H1; `Apple Academy` & `ITS Computer Eng.` credential badges using official crest `public/images/logos/its-seal.png`; 1-row 4-layer Liquid-Glass actions) paired with the **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
   - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card (MacBook Pro + foreground Titanium iPhone + `Nikoi trial · 233 tests`) + white **In the press** card (`detikINET ↗`, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
   - **Row 3 (`4+4+4`):** Equal-height verified trio — **Botcil / Buddy**, Light/Night **Dodoro**, Light/Night **Spam Check** (`97.7%`).
   - **Row 4 (`6+6`):** Equal-height clean studio placeholders (**WordCatch**, **VirtualButton**) ready for final screenshots.
