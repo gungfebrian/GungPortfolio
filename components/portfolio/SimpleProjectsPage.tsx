@@ -109,9 +109,6 @@ export function SimpleProjectsPage({
 		const bg = isDark ? "#000000" : "#F0F0F0";
 		document.documentElement.classList.toggle("dark", isDark);
 		document.body.style.backgroundColor = bg;
-		return () => {
-			document.documentElement.classList.remove("dark");
-		};
 	}, [isDark]);
 
 	const toggleDark = useCallback(() => {

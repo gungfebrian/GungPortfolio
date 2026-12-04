@@ -799,7 +799,6 @@ export function SimplePortfolio({
 	);
 	const [copiedEmail, setCopiedEmail] = useState(false);
 	const [activeFilter, setActiveFilter] = useState<WorkFilter>("All");
-	const [showAllMore, setShowAllMore] = useState(false);
 	const [baliTime, setBaliTime] = useState<BaliTimeSnapshot | null>(null);
 
 	const bentoRef = useRef<HTMLDivElement | null>(null);
@@ -1013,9 +1012,9 @@ export function SimplePortfolio({
 	}, [projects, activeFilter]);
 
 	const visibleProjects = useMemo(() => {
-		if (activeFilter !== "All" || showAllMore) return filteredProjects;
+		if (activeFilter !== "All") return filteredProjects;
 		return filteredProjects.slice(0, INITIAL_MORE_LIMIT);
-	}, [activeFilter, filteredProjects, showAllMore]);
+	}, [activeFilter, filteredProjects]);
 
 	const syncProjectUrl = useCallback(
 		(slug: string | null, historyMode: "push" | "replace") => {
@@ -1428,7 +1427,7 @@ export function SimplePortfolio({
 									{/* Bottom Proof + Action Strip */}
 									<div>
 										<div className="mt-6 flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-											<span>Alumnus</span>
+											<span>From</span>
 											<span className="inline-flex -rotate-2 items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm ring-1 ring-black/[0.06] dark:bg-[#1E1E1E] dark:text-white dark:ring-white/10">
 												<AppleMark className="h-3.5 w-3.5 shrink-0" />
 												<span>Apple Academy</span>
@@ -1509,22 +1508,6 @@ export function SimplePortfolio({
 
 											<GlassPill
 												as="a"
-												href="https://github.com/gungfebrian"
-												target="_blank"
-												rel="noopener noreferrer"
-												ariaLabel="GitHub profile"
-												className="h-12"
-												contentClassName="gap-1.5 px-4 text-[13px] font-medium whitespace-nowrap"
-											>
-												<GitHubMark className="h-3.5 w-3.5 shrink-0" />
-												<span>GitHub</span>
-												<span aria-hidden="true" className="opacity-60">
-													↗
-												</span>
-											</GlassPill>
-
-											<GlassPill
-												as="a"
 												href="https://www.adapenyu.com"
 												target="_blank"
 												rel="noopener noreferrer"
@@ -1536,18 +1519,6 @@ export function SimplePortfolio({
 												<span aria-hidden="true" className="opacity-60">
 													↗
 												</span>
-											</GlassPill>
-
-											<GlassPill
-												as="a"
-												href="https://linkedin.com/in/gungfebrian"
-												target="_blank"
-												rel="noopener noreferrer"
-												ariaLabel="LinkedIn profile"
-												className="h-12 w-12 shrink-0"
-												contentClassName="flex items-center justify-center"
-											>
-												<LinkedInMark className="h-4 w-4" />
 											</GlassPill>
 										</div>
 									</div>
@@ -1665,8 +1636,8 @@ export function SimplePortfolio({
 								onLeave={handleCardLeave}
 								className="lg:col-span-4"
 							>
-								<div className="flex h-full flex-col justify-between rounded-3xl bg-white p-6 text-[#121212] ring-1 ring-black/[0.06] transition-colors duration-300 dark:bg-white dark:text-[#121212] dark:ring-white/10 lg:rounded-[32px] lg:p-7">
-									<div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#666666]">
+								<div className="flex h-full flex-col justify-between rounded-3xl bg-white p-6 text-[#121212] ring-1 ring-black/[0.06] transition-colors duration-300 dark:bg-[#161616] dark:text-white dark:ring-white/10 lg:rounded-[32px] lg:p-7">
+									<div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 										<span className="truncate">In the press · AdaPenyu</span>
 										<span className="shrink-0 tabular-nums opacity-70">
 											2026
@@ -1674,10 +1645,10 @@ export function SimplePortfolio({
 									</div>
 
 									<div className="my-6">
-										<p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] sm:text-[24px]">
+										<p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[24px]">
 											Featured in 3 national outlets
 										</p>
-										<p className="mt-2.5 text-[14px] leading-[1.45] text-[#666666]">
+										<p className="mt-2.5 text-[14px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											Field trials with Nikoi &amp; Cempedak teams.
 										</p>
 									</div>
@@ -1705,7 +1676,7 @@ export function SimplePortfolio({
 													target="_blank"
 													rel="noopener noreferrer"
 													aria-label={`${item.outlet}: ${item.title}`}
-													className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black/[0.06] px-3.5 py-2 text-[12px] font-medium leading-none text-[#121212] ring-1 ring-black/[0.08] transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+													className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black/[0.06] px-3.5 py-2 text-[12px] font-medium leading-none text-[#121212] ring-1 ring-black/[0.08] transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-white/10 dark:text-white dark:ring-white/15 dark:hover:bg-white/15"
 												>
 													<span>{item.outlet}</span>
 													<span aria-hidden="true">↗</span>
@@ -2175,17 +2146,21 @@ export function SimplePortfolio({
 						{activeFilter === "All" &&
 							filteredProjects.length > INITIAL_MORE_LIMIT && (
 								<div className="mt-6 flex justify-center">
-									<GlassPill
-										as="button"
-										type="button"
-										onClick={() => setShowAllMore((prev) => !prev)}
-										className="h-12"
-										contentClassName="px-6 text-[14px] font-medium"
+									<Link
+										href="/projects"
+										className="inline-flex rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
 									>
-										{showAllMore
-											? "Show fewer"
-											: `Show all projects (${projects.length})`}
-									</GlassPill>
+										<GlassPill
+											as="span"
+											className="h-12"
+											contentClassName="gap-1.5 px-6 text-[14px] font-medium"
+										>
+											<span>Show all projects ({projects.length})</span>
+											<span aria-hidden="true" className="opacity-60">
+												↗
+											</span>
+										</GlassPill>
+									</Link>
 								</div>
 							)}
 					</motion.section>
@@ -2223,7 +2198,7 @@ export function SimplePortfolio({
 									className="absolute bottom-9 left-2 top-9 w-[2px] origin-top rounded-full bg-[#121212] dark:bg-white"
 								/>
 
-								<ul className="divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/10 dark:border-white/10">
+								<ul className="border-t border-black/[0.06] dark:border-white/10">
 									{SIMPLE_EXPERIENCE.map((entry, idx) => {
 										const entryKey = `${entry.role}-${entry.org}`;
 										const isExpanded = expandedExperience === entryKey;
@@ -2247,12 +2222,20 @@ export function SimplePortfolio({
 																ease: [0.16, 1, 0.3, 1],
 														  }
 												}
-												className="relative"
+												className={`relative transition-all duration-300 ${
+													isExpanded
+														? "my-3 rounded-3xl bg-white shadow-[0_12px_36px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.06] dark:bg-[#161616] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)] dark:ring-white/10 lg:rounded-[28px]"
+														: "border-b border-black/[0.06] dark:border-white/10"
+												}`}
 											>
 												<div className="relative">
 													<span
 														aria-hidden="true"
-														className="absolute -left-[19px] top-6 z-10 h-2 w-2 rounded-full bg-[#121212] ring-4 ring-[#F0F0F0] dark:bg-white dark:ring-[#000000] sm:-left-[27px] lg:top-1/2 lg:-translate-y-1/2"
+														className={`absolute -left-[19px] top-6 z-10 h-2 w-2 rounded-full transition-transform duration-200 ring-4 ring-[#F0F0F0] dark:ring-[#000000] sm:-left-[27px] lg:top-1/2 lg:-translate-y-1/2 ${
+															isExpanded
+																? "scale-125 bg-[#121212] dark:bg-white"
+																: "bg-[#121212] dark:bg-white"
+														}`}
 													/>
 
 													<button
@@ -2264,12 +2247,20 @@ export function SimplePortfolio({
 																prev === entryKey ? null : entryKey,
 															)
 														}
-														className="group -mx-2 grid w-[calc(100%+16px)] cursor-pointer grid-cols-1 gap-2 rounded-2xl px-2 py-4 text-left transition-colors hover:bg-black/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:hover:bg-white/[0.04] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:items-center lg:gap-6 lg:py-5"
+														className={`group grid w-full cursor-pointer grid-cols-1 gap-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:items-center lg:gap-6 ${
+															isExpanded
+																? "px-5 py-5 sm:px-6 lg:py-6"
+																: "rounded-2xl py-4 hover:bg-black/[0.025] dark:hover:bg-white/[0.03] lg:py-5"
+														}`}
 													>
 														<div className="flex min-w-0 items-center gap-3">
 															<span
 																aria-hidden="true"
-																className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#161616] dark:text-white dark:ring-white/10"
+																className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[#121212] ring-1 ring-black/[0.06] transition-colors dark:text-white dark:ring-white/10 ${
+																	isExpanded
+																		? "bg-[#F3F3F3] dark:bg-[#222226]"
+																		: "bg-white dark:bg-[#161616]"
+																}`}
 															>
 																<ExperienceEmblem org={entry.org} />
 															</span>
@@ -2321,39 +2312,46 @@ export function SimplePortfolio({
 															transition={
 																reducedMotion
 																	? { duration: 0 }
-																	: { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+																	: {
+																			type: "spring",
+																			stiffness: 340,
+																			damping: 32,
+																	  }
 															}
 															className="overflow-hidden"
 														>
-															<div className="mb-4 ml-14 rounded-2xl bg-white/80 p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-5">
-																<ul className="space-y-2.5 text-[14px] leading-[1.6] text-[#444444] dark:text-[#C4C4C9]">
-																	{entry.details.map((bullet) => (
-																		<li
+															<div className="border-t border-black/[0.06] px-5 pb-6 pt-5 dark:border-white/10 sm:px-6">
+																<div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+																	{entry.details.map((bullet, detailIdx) => (
+																		<div
 																			key={bullet}
-																			className="flex items-start gap-2.5"
+																			className="flex items-start gap-3"
 																		>
-																			<span
-																				aria-hidden="true"
-																				className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3] dark:bg-[#60A5FA]"
-																			/>
-																			<span>{bullet}</span>
-																		</li>
+																			<span className="mt-0.5 shrink-0 text-[12px] font-medium tabular-nums text-[#888888] dark:text-[#71717A]">
+																				{String(detailIdx + 1).padStart(2, "0")}
+																			</span>
+																			<p className="text-[14px] leading-[1.6] text-[#444444] dark:text-[#C4C4C9]">
+																				{bullet}
+																			</p>
+																		</div>
 																	))}
-																</ul>
+																</div>
 
 																{relatedProjects.length > 0 && (
-																	<div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-3.5 dark:border-white/10">
+																	<div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-black/[0.06] pt-5 dark:border-white/10">
 																		<span className="mr-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-																			Related projects
+																			Shipped work
 																		</span>
 																		{relatedProjects.map((project) => (
-																			<button
+																			<GlassPill
 																				key={project.slug}
+																				as="button"
 																				type="button"
 																				onClick={() =>
 																					openProjectBySlug(project.slug)
 																				}
-																				className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3F3F3] px-3 py-1 text-[12px] font-medium text-[#121212] ring-1 ring-black/[0.06] transition-colors hover:bg-[#E7E7EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#1F1F23] dark:text-white dark:ring-white/10 dark:hover:bg-[#2C2C32]"
+																				className="h-10"
+																				contentClassName="gap-1.5 px-4 text-[13px] font-medium whitespace-nowrap"
 																			>
 																				<span>
 																					{
@@ -2364,11 +2362,11 @@ export function SimplePortfolio({
 																				</span>
 																				<span
 																					aria-hidden="true"
-																					className="text-[11px] text-[#666666] dark:text-[#9E9E9E]"
+																					className="opacity-60"
 																				>
 																					↗
 																				</span>
-																			</button>
+																			</GlassPill>
 																		))}
 																	</div>
 																)}
