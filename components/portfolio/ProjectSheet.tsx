@@ -13,7 +13,11 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { parseProjectMarkdown } from "@/lib/project-markdown";
-import { BluetoothMark, VisionMark } from "@/components/portfolio/BrandIcons";
+import {
+	AppStoreGlossyMark,
+	BluetoothMark,
+	VisionMark,
+} from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
 import {
 	type CatalogProject,
@@ -551,21 +555,29 @@ export function ProjectSheet({
 									transition={subBlockTransition}
 									className="mt-8 flex flex-wrap gap-3"
 								>
-									{references.map((reference, index) => (
-										<GlassPill
-											key={reference.href}
-											as="a"
-											href={reference.href}
-											target="_blank"
-											rel="noopener noreferrer"
-											tint={index === firstPrimaryIndex ? "green" : "default"}
-											className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
-											contentClassName="gap-2 px-5 text-[14px] font-medium"
-										>
-											<span>{reference.label}</span>
-											<span aria-hidden="true">↗</span>
-										</GlassPill>
-									))}
+									{references.map((reference, index) => {
+										const isAppStore =
+											reference.href.includes("apps.apple.com") ||
+											reference.label.toLowerCase().includes("app store");
+										return (
+											<GlassPill
+												key={reference.href}
+												as="a"
+												href={reference.href}
+												target="_blank"
+												rel="noopener noreferrer"
+												tint={index === firstPrimaryIndex ? "green" : "default"}
+												className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+												contentClassName="gap-2 px-5 text-[14px] font-medium"
+											>
+												{isAppStore && (
+													<AppStoreGlossyMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_2px_6px_rgba(12,94,224,0.45)]" />
+												)}
+												<span>{reference.label}</span>
+												<span aria-hidden="true">↗</span>
+											</GlassPill>
+										);
+									})}
 								</motion.div>
 							)}
 

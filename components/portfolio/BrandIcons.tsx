@@ -412,3 +412,73 @@ export function GfMark({ className, ...props }: BrandIconProps) {
 		</svg>
 	);
 }
+
+/**
+ * Glossy Apple App Store icon badge (blue gradient squircle + specular top sheen + A-frame).
+ */
+export function AppStoreGlossyMark({ className, ...props }: BrandIconProps) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			aria-hidden="true"
+			className={className}
+			{...props}
+		>
+			<title>App Store</title>
+			<defs>
+				<linearGradient
+					id="appstore-glossy-bg"
+					x1="12"
+					y1="0"
+					x2="12"
+					y2="24"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stopColor="#35C6FF" />
+					<stop offset="48%" stopColor="#1B8CFA" />
+					<stop offset="100%" stopColor="#0C5EE0" />
+				</linearGradient>
+				<linearGradient
+					id="appstore-glossy-sheen"
+					x1="12"
+					y1="0.8"
+					x2="12"
+					y2="13"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.62" />
+					<stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.04" />
+				</linearGradient>
+			</defs>
+			<rect
+				x="0.5"
+				y="0.5"
+				width="23"
+				height="23"
+				rx="5.4"
+				fill="url(#appstore-glossy-bg)"
+			/>
+			<path
+				d="M5.9 1.2h12.2c2.8 0 4.6 1.8 4.7 4.7 0 2.6-4.4 5.2-10.8 5.2S1.2 8.5 1.2 5.9C1.3 3 3.1 1.2 5.9 1.2Z"
+				fill="url(#appstore-glossy-sheen)"
+			/>
+			<rect
+				x="0.75"
+				y="0.75"
+				width="22.5"
+				height="22.5"
+				rx="5.15"
+				stroke="#FFFFFF"
+				strokeOpacity="0.32"
+				strokeWidth="0.75"
+			/>
+			<path
+				d="M12.95 5.45 7.45 15M11.05 5.45l5.5 9.55M5.8 14.95h8.7M16.15 14.95h2.05M6.65 17.65l-.75 1.3M17.35 17.65l.75 1.3"
+				stroke="#FFFFFF"
+				strokeWidth="1.9"
+				strokeLinecap="round"
+			/>
+		</svg>
+	);
+}
