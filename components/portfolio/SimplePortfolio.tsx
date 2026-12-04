@@ -36,9 +36,7 @@ import {
 	Esp32Mark,
 	GfMark,
 	GitHubMark,
-	ItsEmblem,
 	LinkedInMark,
-	MiotEmblem,
 	SwiftUIMark,
 	VisionMark,
 } from "./BrandIcons";
@@ -301,10 +299,26 @@ function ExperienceEmblem({ org, index }: { org: string; index: number }) {
 		return <AppleMark className="h-5 w-5" />;
 	}
 	if (normalized.includes("miot") || index === 1) {
-		return <MiotEmblem className="h-5 w-5" />;
+		return (
+			<Image
+				src="/images/logos/miot-lab.png"
+				alt=""
+				width={28}
+				height={28}
+				className="h-7 w-7 object-contain"
+			/>
+		);
 	}
 	if (normalized.includes("sepuluh nopember") || index === 2) {
-		return <ItsEmblem className="h-5 w-5" />;
+		return (
+			<Image
+				src="/images/logos/its-seal.png"
+				alt=""
+				width={26}
+				height={26}
+				className="h-[26px] w-[26px] object-contain"
+			/>
+		);
 	}
 	return <AiesecEmblem className="h-5 w-5" />;
 }
@@ -1336,7 +1350,13 @@ export function SimplePortfolio({
 												<span>Apple Academy</span>
 											</span>
 											<span className="inline-flex rotate-2 items-center gap-1.5 rounded-full bg-[#AABFFF] px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm">
-												<ItsEmblem className="h-3.5 w-3.5 shrink-0" />
+												<Image
+													src="/images/logos/its-seal.png"
+													alt=""
+													width={16}
+													height={16}
+													className="h-4 w-4 shrink-0 object-contain"
+												/>
 												<span>ITS</span>
 											</span>
 										</div>

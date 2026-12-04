@@ -47,10 +47,12 @@ Three clean remote branches are now live on `origin`:
     projects render consistent architectural placeholders inside `ProjectSheet`
     until real assets are supplied.
 - **Preserved craft:** 4-layer `dousanmiao.com` Liquid-Glass (`dousan-glass.css`,
-  `GlassPill.tsx`), Night Mode (`localStorage("gung-theme")`), official Apple /
-  MIOT / ITS / AIESEC vector marks (`BrandIcons.tsx`), `1,500+ participants`
-  AIESEC highlight (`lib/portfolio-content.ts`), 5-layer bottom blur, mobile
-  floating glass dock, owner-only Creative mode (`/?mode=creative`), and `/admin`.
+  `GlassPill.tsx`), Night Mode (`localStorage("gung-theme")`), official **ITS**
+  crest (`public/images/logos/its-seal.png`) + real **M-IOT Lab** IC chip mark
+  (`public/images/logos/miot-lab.png`) alongside Apple / AIESEC vector marks
+  (`BrandIcons.tsx`), `1,500+ participants` AIESEC highlight
+  (`lib/portfolio-content.ts`), 5-layer bottom blur, mobile floating glass dock,
+  owner-only Creative mode (`/?mode=creative`), and `/admin`.
 - Protected files (`components/sections/BeyondTheCode.tsx`,
   `pnpm-workspace.yaml`) were never modified, staged, or committed.
 

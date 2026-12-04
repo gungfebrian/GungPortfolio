@@ -1,6 +1,6 @@
 # Asset Inventory
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 What art actually exists, what is standing in for something better, and what the
 owner still intends to design. Update this whenever you add, swap, or fake an
@@ -20,6 +20,9 @@ remember to replace.
 | `public/images/projects/spam-check-hero.png` | 1254×1254 | Simple grid, Hall bay 03, `/projects`, `/projects/on-device-spam-check` | Real Guardian onboarding artwork from `gungfebrian/Challenge6`. Rendered `object-contain` on obsidian. |
 | `public/images/projects/virtual-button-wiring.png` | 958×766 | Simple grid, Hall bay 06, `/projects`, `/projects/virtual-button` | Real ESP32-WROOM wiring diagram from `gungfebrian/VirtualButtonApp`. |
 | `public/images/projects/dodoro-icon.png` | 1024×1024 | Simple grid, `/projects`, `/projects/dodoro` | Real Dodoro app icon from `gungfebrian/Dodoro`. Rendered `object-contain` on obsidian. |
+| `public/images/logos/its-seal.png` | 256×256 | Simple mode Hero `ITS` pill & `Experience.` row | Official Institut Teknologi Sepuluh Nopember crest (`Badge_ITS` heraldic seal with inner white disc backing for Dark Mode legibility). |
+| `public/images/logos/miot-lab.png` | 256×256 | Simple mode `Experience.` row | Real M-IOT Lab ITS royal-blue IC & PCB trace badge extracted cleanly from `miot-lab.vercel.app`. |
+| `public/models/gung.glb` | 47,998 tris (`2.98 MB`) | Simple mode 3D clay bust (`Gung3DBust`) | Textured PBR 3D bust generated via BiRefNet + TripoSR from `gung-3d-light.jpg`. |
 | `public/images/artifacts/ionic-elevation-study-v2.png` | 1024×1536 | — | Unused since the owner replaced the Chapter 01 specimen with an empty blue aperture on 2026-08-20. |
 | `public/images/artifacts/marble-maker-bust-v1.png` | 1024×1536 | — | Unused since the hall's guardian was removed. Marble bust with a blue inlay seam. |
 | `public/images/artifacts/ionic-pillar-specimen-v1.png` | 941×1672 | — | Superseded by `-v2`; kept as the earlier study. Safe to delete once nothing references it. |
