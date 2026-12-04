@@ -2,15 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { PortfolioHome } from "@/components/portfolio/PortfolioHome";
 import type { CatalogProject } from "@/lib/archive";
+import { sanitizeProjectMdxBody } from "@/lib/project-markdown";
 import { allProjects } from "contentlayer/generated";
 
 /*
  * Server entry for `/`.
  *
- * Projects published MDX records into plain catalog metadata at build time so
- * the client receives lightweight fields instead of compiled MDX bodies, then
- * hands control to `PortfolioHome` (Simple mode by default, Creative museum on
- * demand or via `/?mode=creative`).
+ * Projects published MDX records into catalog metadata plus sanitized Markdown
+ * bodies at build time so `ProjectSheet` renders full in-page case studies
+ * cleanly without shipping raw JSX evaluation to the client.
  */
 export default function Home() {
 	const hasCustom3dModel = fs.existsSync(
@@ -33,6 +33,7 @@ export default function Home() {
 			status: project.status,
 			platform: project.platform,
 			highlights: project.highlights,
+			markdownBody: sanitizeProjectMdxBody(project.body.raw),
 		}))
 		.sort((a, b) => {
 			const parsedA = a.date ? new Date(a.date).getTime() : Number.NaN;

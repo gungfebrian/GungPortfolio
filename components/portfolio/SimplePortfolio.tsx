@@ -8,7 +8,7 @@ import {
 	useScroll,
 	useTransform,
 } from "framer-motion";
-import { Check, Mail, Moon, Sun } from "lucide-react";
+import { Check, ChevronDown, Mail, Moon, Sun } from "lucide-react";
 import Image from "next/image";
 import {
 	type ReactNode,
@@ -292,13 +292,13 @@ function getAllProjectsRank(project: CatalogProject): number {
 	return 10;
 }
 
-function ExperienceEmblem({ org, index }: { org: string; index: number }) {
+function ExperienceEmblem({ org }: { org: string }) {
 	const normalized = org.toLowerCase();
 
-	if (normalized.includes("apple") || index === 0) {
+	if (normalized.includes("apple")) {
 		return <AppleMark className="h-5 w-5" />;
 	}
-	if (normalized.includes("miot") || index === 1) {
+	if (normalized.includes("miot")) {
 		return (
 			<Image
 				src="/images/logos/miot-lab.png"
@@ -309,7 +309,10 @@ function ExperienceEmblem({ org, index }: { org: string; index: number }) {
 			/>
 		);
 	}
-	if (normalized.includes("sepuluh nopember") || index === 2) {
+	if (normalized.includes("aiesec")) {
+		return <AiesecEmblem className="h-5 w-5" />;
+	}
+	if (normalized.includes("sepuluh nopember") || normalized.includes("its")) {
 		return (
 			<Image
 				src="/images/logos/its-seal.png"
@@ -790,6 +793,9 @@ export function SimplePortfolio({
 	const [activeSlug, setActiveSlug] = useState<string | null>(null);
 	const [initialAdaViewId, setInitialAdaViewId] =
 		useState<AdaViewId>("mac-overview");
+	const [expandedExperience, setExpandedExperience] = useState<string | null>(
+		null,
+	);
 	const [copiedEmail, setCopiedEmail] = useState(false);
 	const [activeFilter, setActiveFilter] = useState<WorkFilter>("All");
 	const [showAllMore, setShowAllMore] = useState(false);
@@ -1010,23 +1016,65 @@ export function SimplePortfolio({
 		return filteredProjects.slice(0, INITIAL_MORE_LIMIT);
 	}, [activeFilter, filteredProjects, showAllMore]);
 
+	const syncProjectUrl = useCallback(
+		(slug: string | null, historyMode: "push" | "replace") => {
+			if (typeof window === "undefined") return;
+			const url = new URL(window.location.href);
+			if (slug) {
+				url.searchParams.set("project", slug);
+			} else {
+				url.searchParams.delete("project");
+			}
+			const nextHref = `${url.pathname}${url.search}${url.hash}`;
+			if (historyMode === "push") {
+				window.history.pushState({ project: slug }, "", nextHref);
+			} else {
+				window.history.replaceState({ project: slug }, "", nextHref);
+			}
+		},
+		[],
+	);
+
+	// Hydrate `?project=<slug>` on mount and keep in-page drawer synced with Back/Forward.
+	useEffect(() => {
+		const syncFromLocation = () => {
+			const slug = new URLSearchParams(window.location.search).get("project");
+			if (slug && projectsBySlug.has(slug)) {
+				setActiveSlug(slug);
+			} else {
+				setActiveSlug(null);
+			}
+		};
+		syncFromLocation();
+		window.addEventListener("popstate", syncFromLocation);
+		return () => {
+			window.removeEventListener("popstate", syncFromLocation);
+		};
+	}, [projectsBySlug]);
+
 	const openProjectBySlug = useCallback(
 		(slug: string, adaViewId: AdaViewId = "mac-overview") => {
 			if (!projectsBySlug.has(slug)) return;
 			setInitialAdaViewId(adaViewId);
+			syncProjectUrl(slug, activeSlug ? "replace" : "push");
 			setActiveSlug(slug);
 		},
-		[projectsBySlug],
+		[activeSlug, projectsBySlug, syncProjectUrl],
 	);
 
-	const handleNavigateProject = useCallback((slug: string) => {
-		setInitialAdaViewId("mac-overview");
-		setActiveSlug(slug);
-	}, []);
+	const handleNavigateProject = useCallback(
+		(slug: string) => {
+			setInitialAdaViewId("mac-overview");
+			syncProjectUrl(slug, "replace");
+			setActiveSlug(slug);
+		},
+		[syncProjectUrl],
+	);
 
 	const handleCloseSheet = useCallback(() => {
+		syncProjectUrl(null, "replace");
 		setActiveSlug(null);
-	}, []);
+	}, [syncProjectUrl]);
 
 	const handleCopyEmail = useCallback(async () => {
 		try {
@@ -1349,7 +1397,7 @@ export function SimplePortfolio({
 												<AppleMark className="h-3.5 w-3.5 shrink-0" />
 												<span>Apple Academy</span>
 											</span>
-											<span className="inline-flex rotate-2 items-center gap-1.5 rounded-full bg-[#AABFFF] px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm">
+											<span className="inline-flex rotate-2 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#AABFFF] px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm">
 												<Image
 													src="/images/logos/its-seal.png"
 													alt=""
@@ -1357,7 +1405,7 @@ export function SimplePortfolio({
 													height={16}
 													className="h-4 w-4 shrink-0 object-contain"
 												/>
-												<span>ITS</span>
+												<span>ITS Computer Eng.</span>
 											</span>
 										</div>
 
@@ -2140,56 +2188,161 @@ export function SimplePortfolio({
 								/>
 
 								<ul className="divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/10 dark:border-white/10">
-									{SIMPLE_EXPERIENCE.map((entry, idx) => (
-										<motion.li
-											key={`${entry.role}-${entry.org}`}
-											initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-											whileInView={{ opacity: 1, y: 0 }}
-											viewport={{ once: true, amount: 0.25 }}
-											transition={
-												reducedMotion
-													? { duration: 0 }
-													: {
-															duration: 0.5,
-															delay: idx * 0.05,
-															ease: [0.16, 1, 0.3, 1],
-													  }
-											}
-											className="relative grid grid-cols-1 gap-2 py-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:items-center lg:gap-6 lg:py-5"
-										>
-											<span
-												aria-hidden="true"
-												className="absolute -left-[19px] top-6 h-2 w-2 rounded-full bg-[#121212] ring-4 ring-[#F0F0F0] dark:bg-white dark:ring-[#000000] sm:-left-[27px] lg:top-1/2 lg:-translate-y-1/2"
-											/>
+									{SIMPLE_EXPERIENCE.map((entry, idx) => {
+										const entryKey = `${entry.role}-${entry.org}`;
+										const isExpanded = expandedExperience === entryKey;
+										const panelId = `exp-panel-${idx}`;
+										const relatedProjects = entry.relatedSlugs
+											.map((slug) => projectsBySlug.get(slug))
+											.filter((p): p is CatalogProject => Boolean(p));
 
-											<div className="flex min-w-0 items-center gap-3">
-												<span
-													aria-hidden="true"
-													className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#161616] dark:text-white dark:ring-white/10"
-												>
-													<ExperienceEmblem org={entry.org} index={idx} />
-												</span>
-												<div className="min-w-0">
-													<p className="truncate text-[15px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#121212] dark:text-white">
-														{entry.role}
-													</p>
-													<p className="truncate text-[13px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-														{entry.org}
-													</p>
+										return (
+											<motion.li
+												key={entryKey}
+												initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+												whileInView={{ opacity: 1, y: 0 }}
+												viewport={{ once: true, amount: 0.25 }}
+												transition={
+													reducedMotion
+														? { duration: 0 }
+														: {
+																duration: 0.5,
+																delay: idx * 0.05,
+																ease: [0.16, 1, 0.3, 1],
+														  }
+												}
+												className="relative"
+											>
+												<div className="relative">
+													<span
+														aria-hidden="true"
+														className="absolute -left-[19px] top-6 z-10 h-2 w-2 rounded-full bg-[#121212] ring-4 ring-[#F0F0F0] dark:bg-white dark:ring-[#000000] sm:-left-[27px] lg:top-1/2 lg:-translate-y-1/2"
+													/>
+
+													<button
+														type="button"
+														aria-expanded={isExpanded}
+														aria-controls={panelId}
+														onClick={() =>
+															setExpandedExperience((prev) =>
+																prev === entryKey ? null : entryKey,
+															)
+														}
+														className="group -mx-2 grid w-[calc(100%+16px)] cursor-pointer grid-cols-1 gap-2 rounded-2xl px-2 py-4 text-left transition-colors hover:bg-black/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:hover:bg-white/[0.04] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:items-center lg:gap-6 lg:py-5"
+													>
+														<div className="flex min-w-0 items-center gap-3">
+															<span
+																aria-hidden="true"
+																className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#161616] dark:text-white dark:ring-white/10"
+															>
+																<ExperienceEmblem org={entry.org} />
+															</span>
+															<div className="min-w-0">
+																<p className="truncate text-[15px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#121212] dark:text-white">
+																	{entry.role}
+																</p>
+																<p className="truncate text-[13px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+																	{entry.org}
+																</p>
+															</div>
+														</div>
+
+														<p className="pl-14 text-[14px] font-medium leading-[1.4] text-[#121212] tabular-nums dark:text-white lg:truncate lg:pl-0">
+															{entry.period}
+														</p>
+														<p className="pl-14 text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E] lg:truncate lg:pl-0">
+															{entry.focus}
+														</p>
+														<div className="flex items-center justify-between gap-2 pl-14 lg:pl-0">
+															<p className="truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+																{entry.location}
+															</p>
+															<ChevronDown
+																aria-hidden="true"
+																className={`h-4 w-4 shrink-0 text-[#888888] transition-transform duration-200 group-hover:text-[#121212] dark:text-[#8E8E93] dark:group-hover:text-white ${
+																	isExpanded ? "rotate-180" : ""
+																}`}
+															/>
+														</div>
+													</button>
 												</div>
-											</div>
 
-											<p className="pl-14 text-[14px] font-medium leading-[1.4] text-[#121212] tabular-nums dark:text-white lg:truncate lg:pl-0">
-												{entry.period}
-											</p>
-											<p className="pl-14 text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E] lg:truncate lg:pl-0">
-												{entry.focus}
-											</p>
-											<p className="pl-14 text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E] lg:truncate lg:pl-0">
-												{entry.location}
-											</p>
-										</motion.li>
-									))}
+												<AnimatePresence initial={false}>
+													{isExpanded && (
+														<motion.div
+															id={panelId}
+															initial={
+																reducedMotion
+																	? { opacity: 1 }
+																	: { height: 0, opacity: 0 }
+															}
+															animate={{ height: "auto", opacity: 1 }}
+															exit={
+																reducedMotion
+																	? { opacity: 0 }
+																	: { height: 0, opacity: 0 }
+															}
+															transition={
+																reducedMotion
+																	? { duration: 0 }
+																	: { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
+															}
+															className="overflow-hidden"
+														>
+															<div className="mb-4 ml-14 rounded-2xl bg-white/80 p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-5">
+																<ul className="space-y-2.5 text-[14px] leading-[1.6] text-[#444444] dark:text-[#C4C4C9]">
+																	{entry.details.map((bullet) => (
+																		<li
+																			key={bullet}
+																			className="flex items-start gap-2.5"
+																		>
+																			<span
+																				aria-hidden="true"
+																				className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3] dark:bg-[#60A5FA]"
+																			/>
+																			<span>{bullet}</span>
+																		</li>
+																	))}
+																</ul>
+
+																{relatedProjects.length > 0 && (
+																	<div className="mt-4 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-3.5 dark:border-white/10">
+																		<span className="mr-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+																			Related projects
+																		</span>
+																		{relatedProjects.map((project) => (
+																			<button
+																				key={project.slug}
+																				type="button"
+																				onClick={() =>
+																					openProjectBySlug(project.slug)
+																				}
+																				className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F3F3F3] px-3 py-1 text-[12px] font-medium text-[#121212] ring-1 ring-black/[0.06] transition-colors hover:bg-[#E7E7EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#1F1F23] dark:text-white dark:ring-white/10 dark:hover:bg-[#2C2C32]"
+																			>
+																				<span>
+																					{
+																						project.title
+																							.split(" — ")[0]
+																							.split(" - ")[0]
+																					}
+																				</span>
+																				<span
+																					aria-hidden="true"
+																					className="text-[11px] text-[#666666] dark:text-[#9E9E9E]"
+																				>
+																					↗
+																				</span>
+																			</button>
+																		))}
+																	</div>
+																)}
+															</div>
+														</motion.div>
+													)}
+												</AnimatePresence>
+											</motion.li>
+										);
+									})}
 								</ul>
 							</div>
 						</div>

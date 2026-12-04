@@ -3,8 +3,16 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+	type ReactNode,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import { createPortal } from "react-dom";
+import { parseProjectMarkdown } from "@/lib/project-markdown";
 import { BluetoothMark, VisionMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
 import {
@@ -46,6 +54,57 @@ const VERIFIED_SHEET_SLUGS = new Set([
 	"on-device-spam-check",
 ]);
 
+function renderInlineMarkdown(text: string): ReactNode[] {
+	const tokenPattern =
+		/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|\*[^*]+\*)/g;
+	const tokens = text.split(tokenPattern);
+
+	return tokens.map((token, idx) => {
+		if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+			return (
+				<strong
+					key={`${idx}-b`}
+					className="font-semibold text-[#121212] dark:text-white"
+				>
+					{token.slice(2, -2)}
+				</strong>
+			);
+		}
+		if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
+			return (
+				<code
+					key={`${idx}-c`}
+					className="rounded-md bg-black/[0.05] px-1.5 py-0.5 font-mono text-[13px] text-[#121212] dark:bg-white/10 dark:text-[#E5E5E5]"
+				>
+					{token.slice(1, -1)}
+				</code>
+			);
+		}
+		const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+		if (linkMatch) {
+			return (
+				<a
+					key={`${idx}-a`}
+					href={linkMatch[2]}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="font-medium text-[#0071E3] underline decoration-[#0071E3]/40 underline-offset-4 hover:decoration-[#0071E3] dark:text-[#60A5FA] dark:decoration-[#60A5FA]/40"
+				>
+					{linkMatch[1]}
+				</a>
+			);
+		}
+		if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+			return (
+				<em key={`${idx}-i`} className="italic">
+					{token.slice(1, -1)}
+				</em>
+			);
+		}
+		return <span key={`${idx}-t`}>{token}</span>;
+	});
+}
+
 function isPrimaryReference(label: string, href: string): boolean {
 	const normalizedLabel = label.toLowerCase();
 	if (normalizedLabel.includes("website") || normalizedLabel.includes("live")) {
@@ -77,6 +136,11 @@ export function ProjectSheet({
 		: -1;
 	const project = activeIndex >= 0 ? projects[activeIndex] : null;
 	const isOpen = project !== null;
+	const caseStudyBlocks = useMemo(
+		() =>
+			project ? parseProjectMarkdown(project.markdownBody, project.title) : [],
+		[project],
+	);
 	const totalProjects = projects.length;
 
 	const prevProject =
@@ -573,6 +637,126 @@ export function ProjectSheet({
 											</li>
 										))}
 									</ul>
+								</motion.section>
+							)}
+
+							{/* Technical Case Study */}
+							{caseStudyBlocks.length > 0 && (
+								<motion.section
+									aria-label="Technical case study"
+									initial={subBlockInitial}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true, amount: 0.08 }}
+									transition={subBlockTransition}
+									className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
+								>
+									<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+										Technical Case Study
+									</p>
+									<div className="mt-5 space-y-4">
+										{caseStudyBlocks.map((block, blockIdx) => {
+											if (block.type === "heading") {
+												if (block.level === 2) {
+													return (
+														<h3
+															key={`b-${blockIdx}`}
+															className="pt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#121212] first:pt-0 dark:text-white"
+														>
+															{block.text}
+														</h3>
+													);
+												}
+												return (
+													<h4
+														key={`b-${blockIdx}`}
+														className="pt-2 text-[15px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#121212] dark:text-white"
+													>
+														{block.text}
+													</h4>
+												);
+											}
+
+											if (block.type === "paragraph") {
+												return (
+													<p
+														key={`b-${blockIdx}`}
+														className="text-[15px] leading-[1.7] text-[#444444] dark:text-[#C4C4C9]"
+													>
+														{renderInlineMarkdown(block.text)}
+													</p>
+												);
+											}
+
+											if (block.type === "list") {
+												const ListTag = block.ordered ? "ol" : "ul";
+												return (
+													<ListTag
+														key={`b-${blockIdx}`}
+														className={
+															block.ordered
+																? "list-decimal space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+																: "space-y-2.5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+														}
+													>
+														{block.items.map((item, itemIdx) => (
+															<li
+																key={`li-${itemIdx}`}
+																className={
+																	block.ordered
+																		? "pl-1"
+																		: "flex items-start gap-3"
+																}
+															>
+																{!block.ordered && (
+																	<span
+																		aria-hidden="true"
+																		className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black/25 dark:bg-white/30"
+																	/>
+																)}
+																<span>{renderInlineMarkdown(item)}</span>
+															</li>
+														))}
+													</ListTag>
+												);
+											}
+
+											return (
+												<div
+													key={`b-${blockIdx}`}
+													className="overflow-x-auto rounded-2xl bg-[#F6F6F7] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10"
+												>
+													<table className="w-full min-w-[420px] border-collapse text-left text-[13px]">
+														<thead>
+															<tr className="border-b border-black/[0.06] bg-black/[0.02] text-[#121212] dark:border-white/10 dark:bg-white/[0.03] dark:text-white">
+																{block.headers.map((header, hIdx) => (
+																	<th
+																		key={`h-${hIdx}`}
+																		className="px-4 py-3 font-semibold"
+																	>
+																		{renderInlineMarkdown(header)}
+																	</th>
+																))}
+															</tr>
+														</thead>
+														<tbody className="divide-y divide-black/[0.05] text-[#444444] dark:divide-white/10 dark:text-[#C4C4C9]">
+															{block.rows.map((row, rIdx) => (
+																<tr key={`r-${rIdx}`}>
+																	{row.map((cell, cIdx) => (
+																		<td
+																			key={`c-${cIdx}`}
+																			className="px-4 py-3 align-top"
+																		>
+																			{renderInlineMarkdown(cell)}
+																		</td>
+																	))}
+																</tr>
+															))}
+														</tbody>
+													</table>
+												</div>
+											);
+										})}
+									</div>
 								</motion.section>
 							)}
 						</motion.article>

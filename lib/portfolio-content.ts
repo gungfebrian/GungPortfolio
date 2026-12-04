@@ -238,6 +238,11 @@ export const SIMPLE_EXPERIENCE = [
 		focus: "SwiftUI, Core ML, Apple Vision, AdaPenyu",
 		location: "Bali, Indonesia",
 		badge: "",
+		details: [
+			"Engineered AdaPenyu across macOS (MapKit + Uber H3 indexing) and iOS (BLE field sync + photo matching), field-tested with marine biologists on Nikoi & Cempedak Islands.",
+			"Built WordCatch (Apple Vision OCR + SwiftData + AVSpeechSynthesizer) and an on-device Core ML spam classifier reaching 99.04% NB / 97.72% MaxEnt NLModel accuracy.",
+		],
+		relatedSlugs: ["ada-penyu", "word-catch", "on-device-spam-check", "dodoro"],
 	},
 	{
 		role: "Laboratory Assistant",
@@ -246,14 +251,11 @@ export const SIMPLE_EXPERIENCE = [
 		focus: "Embedded systems, IoT & sensors",
 		location: "Surabaya, Indonesia",
 		badge: "ITS",
-	},
-	{
-		role: "Computer Engineering",
-		org: "Institut Teknologi Sepuluh Nopember",
-		period: "2023 – 2027",
-		focus: "Computer Vision, ML, Robotics",
-		location: "Surabaya, Indonesia",
-		badge: "B.Eng",
+		details: [
+			"Mentor undergraduate coursework in embedded microcontrollers, sensor interfacing, and connected IoT prototyping with ESP32 and Raspberry Pi.",
+			"Develop Python host telemetry tooling, troubleshooting playbooks, and closed-loop hardware rigs including Thermal Chamber and Sentinel Avoider.",
+		],
+		relatedSlugs: ["i", "embbed", "virtual-button"],
 	},
 	{
 		role: "International Relations & Events",
@@ -262,6 +264,24 @@ export const SIMPLE_EXPERIENCE = [
 		focus: "1,500+ participants · Global partnerships",
 		location: "Surabaya, Indonesia",
 		badge: "AI",
+		details: [
+			"Led a 10-person organizing team for ART4Earth and managed international exchange partnerships across the Philippines, Vietnam, and India.",
+			"Scaled cross-border youth programs reaching 1,500+ total participants with 9 keynote speakers and standardized documentation workflows.",
+		],
+		relatedSlugs: [],
+	},
+	{
+		role: "Computer Engineering",
+		org: "Institut Teknologi Sepuluh Nopember",
+		period: "2023 – 2027",
+		focus: "Computer Vision, ML, Robotics",
+		location: "Surabaya, Indonesia",
+		badge: "B.Eng",
+		details: [
+			"Pursuing B.Eng. in Computer Engineering with focus across computer vision, embedded robotics, and on-device machine learning.",
+			"Shipped autonomous navigation, OpenCV gesture systems, 3-DOF robotic arm control, and WebGPU compute prototypes.",
+		],
+		relatedSlugs: ["Greenrover", "pcv", "skipy", "projecthydra"],
 	},
 ] as const;
 

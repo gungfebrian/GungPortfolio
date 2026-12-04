@@ -23,6 +23,7 @@ export type CatalogProject = {
 	status?: string;
 	platform?: string;
 	highlights?: string[];
+	markdownBody?: string;
 };
 
 export type ProjectReference = {
@@ -62,7 +63,10 @@ const DISCIPLINES: readonly { name: string; tags: readonly string[] }[] = [
 			"roboflow",
 		],
 	},
-	{ name: "Robotics", tags: ["robotics", "autonomous navigation", "3d printing"] },
+	{
+		name: "Robotics",
+		tags: ["robotics", "autonomous navigation", "3d printing"],
+	},
 	{
 		name: "Embedded Systems",
 		tags: ["esp32", "embedded systems", "iot", "electronics", "raspberry pi 4"],

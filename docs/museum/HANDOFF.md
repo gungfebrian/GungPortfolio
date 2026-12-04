@@ -6,78 +6,60 @@ dated session records live in `changelog/`.
 
 Last updated: 2026-12-04.
 
-## Branch `a-stage` — Original Asymmetric 12-Col Corporate/Agency Bento + Real 360° 3D Clay Bust
+## Branches & Live State (`main` = `a-stage`)
 
-Three clean remote branches are now live on `origin`:
-- **`fallback`**: clean rollback snapshot of pre-session `origin/main` (`0bff106`).
-- **`b-stage`**: standalone artifact branch preserving the 80/20 full-screen
-  Senbuzy 3D Stage → 3-column Bento composition (`d6e364c`).
-- **`a-stage` (active branch)**: production-ready, original **12-column
-  asymmetric F-pattern Bento** (`7+5` → `8+4` → `4+4+4` → `6+6`) designed to
-  eliminate any 1:1 Dousan layout similarity while maximizing 8–12 second
-  corporate & agency skimmability.
+Four remote branches exist on `origin`:
+- **`main`** (fast-forwarded from `a-stage`): live production portfolio.
+- **`a-stage`**: active corporate/agency asymmetric 12-column Bento branch.
+- **`b-stage`**: standalone artifact branch preserving the 80/20 Senbuzy Stage → 3-column Bento composition (`d6e364c`).
+- **`fallback`**: pre-session rollback snapshot (`0bff106`).
 
-### What changed on `a-stage`
+### What is shipped on `/` & supporting routes
 
 - **Original Asymmetric 12-Col Bento (`SimplePortfolio.tsx`):**
-  - Removed comparison switcher pills and `SenbuzyHeroStage` from the main view.
-  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (desktop top
-    utility row with `GfMark`, live `Bali, Indonesia` WITA clock, and compact
-    `h-10 w-[76px]` 4-layer `GlassPill` Night Mode switch; 3-line kinetic H1;
-    official `Apple Academy` & `ITS` pills; 1-row 4-layer Liquid-Glass actions)
-    paired with the real **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
-  - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card uniting MacBook Pro
-    (`mac-overview.webp`) + foreground Titanium iPhone (`ios-match.webp`) +
-    `Nikoi trial · 233 tests`, paired with crisp white **In the press** card
-    (`Featured in 3 national outlets`, `detikINET ↗` strong emerald 4-layer
-    glass, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
-  - **Row 3 (`4+4+4`):** Equal-height verified trio — **Botcil / Buddy**
-    (`ROVER2.png`), Light/Night **Dodoro** (Titanium iPhone + circular Pomodoro
-    dial), and Light/Night **Spam Check** (`SMS Guard` `97.7%` + `Safe`).
-  - **Row 4 (`6+6`):** Equal-height clean studio placeholders ready for future
-    real assets — **WordCatch** (Space-Black iPad Vision reticle) and
-    **VirtualButton** (Dieter-Rams BLE hardware trigger).
-  - **Zero-jitter neighbor-repulsion physics:** All 9 Bento slots use
-    `<BentoPhysicsItem>` static outer hit-zones (`data-bento-id`, `z-20` on
-    hover) wrapping animated inner `motion.div` layers (`Math.min(5000 / dist, 30)`,
-    `spring(300, 25)`), resetting cleanly on grid leave.
-  - **Single-page case study flow (`ProjectSheet.tsx`):** Removed the external
-    `"Full museum exhibit →"` link so every project opens and stays cleanly
-    inside the full-screen slide-up `ProjectSheet` drawer; unverified archive
-    projects render consistent architectural placeholders inside `ProjectSheet`
-    until real assets are supplied.
-- **Preserved craft:** 4-layer `dousanmiao.com` Liquid-Glass (`dousan-glass.css`,
-  `GlassPill.tsx`), Night Mode (`localStorage("gung-theme")`), official **ITS**
-  crest (`public/images/logos/its-seal.png`) + real **M-IOT Lab** IC chip mark
-  (`public/images/logos/miot-lab.png`) alongside Apple / AIESEC vector marks
-  (`BrandIcons.tsx`), `1,500+ participants` AIESEC highlight
-  (`lib/portfolio-content.ts`), 5-layer bottom blur, mobile floating glass dock,
-  owner-only Creative mode (`/?mode=creative`), and `/admin`.
-- Protected files (`components/sections/BeyondTheCode.tsx`,
-  `pnpm-workspace.yaml`) were never modified, staged, or committed.
+  - **Row 1 (`7+5`, `#mobile-home`):** Borderless F-pattern Hero (desktop top utility row with `GfMark`, live `Bali, Indonesia` WITA clock, compact 4-layer `GlassPill` Night Mode switch; 3-line kinetic H1; `Apple Academy` & `ITS Computer Eng.` credential badges using official crest `public/images/logos/its-seal.png`; 1-row 4-layer Liquid-Glass actions) paired with the **360°-rotatable PBR clay 3D bust** (`public/models/gung.glb`).
+  - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card (MacBook Pro + foreground Titanium iPhone + `Nikoi trial · 233 tests`) + white **In the press** card (`detikINET ↗`, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
+  - **Row 3 (`4+4+4`):** Equal-height verified trio — **Botcil / Buddy**, Light/Night **Dodoro**, Light/Night **Spam Check** (`97.7%`).
+  - **Row 4 (`6+6`):** Equal-height clean studio placeholders (**WordCatch**, **VirtualButton**) ready for final screenshots.
+  - **Zero-jitter neighbor-repulsion physics:** `<BentoPhysicsItem>` static outer hit-zones wrapping animated inner layers (`spring(300, 25)`).
+- **In-Page Case Studies via `ProjectSheet` (`/?project=<slug>`):**
+  - Clicking any project card opens `ProjectSheet` and syncs the browser URL query (`/?project=<slug>`) with `popstate` Back/Forward navigation so every project works as a shareable single-page sub-view on `/`.
+  - Server entry (`app/page.tsx`) sanitizes each project's `.mdx` body via `sanitizeProjectMdxBody()` (`lib/project-markdown.ts`), and `ProjectSheet` renders a **Technical Case Study** section parsing headings, paragraphs, inline code/bold/links, bullet lists, and GFM tables cleanly in both Light & Night modes.
+- **Chronological, Clickable `Experience.` Timeline (`SimplePortfolio.tsx` + `lib/portfolio-content.ts`):**
+  - Strictly ordered reverse-chronologically:
+    1. `iOS Developer` — `Apple Developer Academy @ BINUS` (`Mar – Nov 2026`, `AppleMark`)
+    2. `Laboratory Assistant` — `MIOT Lab, ITS` (`2025 – Present`, `public/images/logos/miot-lab.png`)
+    3. `International Relations & Events` — `AIESEC in Surabaya` (`2024 – 2025`, `AiesecEmblem`)
+    4. `Computer Engineering` — `Institut Teknologi Sepuluh Nopember` (`2023 – 2027`, `public/images/logos/its-seal.png`)
+  - Compact single-line rows by default for 8–12s skimming; clicking any row expands a smooth accordion drawer with verified highlights and clickable related project chips that open `ProjectSheet` directly.
+- **Preserved Legacy / Owner Routes:**
+  - Creative Digital Museum (`IntroPortal`, `ClawdeliusMaximoules`, `ExhibitColonnade`, `ArchiveGateway`) remains accessible via `/?mode=creative` and `/projects`, `/projects/[slug]`, `/contact`.
+  - `/admin` (`app/admin/page.tsx`, `AdminDashboard.tsx`) provides full local CRUD over `content/projects/*.mdx` + `/api/admin/upload` (note: local filesystem writes apply to local authoring before `git push`; Cloudflare runtime is read-only).
+- Protected files (`components/sections/BeyondTheCode.tsx`, `pnpm-workspace.yaml`) remain untouched.
 
 ---
 
-## Verification — last run on `a-stage`
+## Verification — latest run
 
 ```bash
-npm test          # 54/54 pass
-npx tsc --noEmit  # clean (0 errors)
-npm run build     # succeeds, 18 Contentlayer docs, all 17 project routes prerendered
+./node_modules/.bin/rome check --apply ...  # clean
+npm test                                    # 55/55 pass
+npm run build                               # clean, 18 Contentlayer docs, 32 static pages
+npx tsc --noEmit                            # clean (0 errors)
 ```
 
-Chrome CDP visual audit on `a-stage` verified Light Mode, Night Mode, live
-360° `/models/gung.glb` (HTTP `200`), zero-jitter neighbor repulsion across all
-9 slots, `ProjectSheet` without `"Full museum exhibit"`, `390×844` & `320×568`
-mobile (`0px` overflow), `0` broken images, and `0` console/page errors.
+Headless Chrome CDP QA verified on `http://localhost:3001`:
+- Desktop `1440×900` Light Mode hero (`ITS Computer Eng.` pill, `0px` horizontal overflow).
+- Chronological `Experience.` rows with org-matched real logos (`Apple`, `MIOT Lab`, `AIESEC`, `ITS`) + expanded accordion panel and related project chips.
+- `ProjectSheet` rendering parsed MDX **Technical Case Study** + **Holdout Benchmarks** table in Light & Night modes, plus `?project=<slug>` URL synchronization (`/?project=on-device-spam-check`, `/?project=ada-penyu`, cleanup back to `/` on close).
+- Mobile `390×844` viewport (`0px` overflow, `0` console exceptions, `0` broken images after scroll).
 
-Local dev server: running at `http://localhost:3001` (`pnpm --config.verify-deps-before-run=false run dev -p 3001`, leaving port 3000 free for `ada-penyu-web`).
+Local dev server: `http://localhost:3001` (`pnpm --config.verify-deps-before-run=false run dev -p 3001`, keeping port `3000` free for `ada-penyu-web`).
 
 ---
 
 ## Still open
 
-1. **Swap in final screenshots/assets:** Replace the clean studio placeholders
-   for `WordCatch`, `VirtualButton`, `Albert`, `Sea Turtle Photo-ID`, and other
-   archive projects via `/admin` once final assets are supplied.
-2. **Phase 05 & Phase 06** remain gated in `ROADMAP.md`.
+1. **Swap in final screenshots/assets:** Replace the clean studio placeholders for `WordCatch`, `VirtualButton`, `Albert`, `Sea Turtle Photo-ID`, and other archive projects via `/admin` once final assets are supplied.
+2. **Optional `/admin` upgrade:** If remote browser publishing in production is wanted later, back `/api/admin/*` with GitHub REST API commits or Cloudflare R2/KV instead of local disk writes.
+3. **Phase 05 & Phase 06** remain gated in `ROADMAP.md`.

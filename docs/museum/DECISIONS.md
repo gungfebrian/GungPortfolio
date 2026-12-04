@@ -11,6 +11,14 @@ will have the same idea you did.
 
 ## Reversals — these contradict something you may read elsewhere
 
+### Clickable Experience accordion, reverse-chronological sorting, Hero `ITS Computer Eng.`, and in-page MDX Case Studies — 2026-12-04
+
+**Was:** `SIMPLE_EXPERIENCE` listed `2023 – 2027` (ITS Computer Engineering) above `2024 – 2025` (AIESEC in Surabaya) with a fragile `index === 2` emblem check, Hero showed `ITS` alone without major specificity, Experience rows were non-interactive, and `ProjectSheet` rendered only summary highlights/links without `.mdx` body documentation.
+
+**Why it changed:** Owner asked to show Computer Engineering clearly on ITS (`ITS Computer Eng.`), fix the out-of-order timeline reverse-chronologically, keep Experience compact for initial skimming while making rows clickable for depth, add full project case studies without breaking single-page coherence on `/`, and push `a-stage` to `main`.
+
+**Now:** `SIMPLE_EXPERIENCE` is sorted newest-first (`2026` Apple Academy → `2025 – Present` MIOT Lab → `2024 – 2025` AIESEC → `2023 – 2027` ITS Computer Engineering) with org-name matching in `ExperienceEmblem` and clickable accordion drawers exposing verified achievements and `ProjectSheet` shortcuts. `app/page.tsx` sanitizes `.mdx` bodies via `lib/project-markdown.ts` into `CatalogProject.markdownBody` (distinct from Contentlayer's `MDX` `body`), `ProjectSheet` renders structured headings/prose/lists/GFM tables under **Technical Case Study**, and `?project=<slug>` URL sync supports direct shareable links inside `/`.
+
 ### Split `b-stage` artifact branch and remixed `a-stage` into an original 12-col asymmetric corporate/agency Bento — 2026-12-04
 
 **Was:** Option A used a 3-column equal vertical stack (`1fr 1fr 1fr`) mirroring `dousanmiao.com` 1:1 (tall iPhone Col 1, centered hero Col 2, Night Mode top-right brick Col 3), carried a compare pill, and linked `ProjectSheet` out to `/projects/[slug]` ("Full museum exhibit").
