@@ -21,11 +21,11 @@ Four remote branches exist on `origin`:
   - **Row 2 (`8+4`):** Dark studio flagship **AdaPenyu** card (MacBook Pro + foreground Titanium iPhone + `Nikoi trial · 233 tests`) + Light/Night adaptive **In the press** card (`#FFFFFF` / `dark:bg-[#161616]`, `detikINET ↗`, `kumparanTEKNO ↗`, `SuaraGarut.ID ↗`).
   - **More projects CTA:** `Show all projects (17) ↗` redirects directly to `/projects`.
   - **Clickable `Experience.` Bento card expansion:** Clicking any row lifts it into a `rounded-[28px]` `#FFFFFF` / `dark:bg-[#161616]` studio card with `01`/`02` 2-column editorial highlights and 4-layer Liquid-Glass `GlassPill` shipped-work shortcuts.
-- **Rigged Matte-Clay 3D Bust with Eye Rig & Blendshapes (`public/models/gung.glb` + `Gung3DBustCanvas.tsx`):**
-  - Sculpted matte-clay bust (`3.77 MB`, selectively Taubin-smoothed skin/shoulders with sharp hair locks, glasses frames, ears/AirPods) upgraded with:
+- **Rigged Hunyuan3D-2.1 Matte-Clay 3D Bust with Eye Rig & Blendshapes (`public/models/gung.glb` + `Gung3DBustCanvas.tsx`):**
+  - Rebuilt from Hunyuan3D-2.1 (`2.10 MB`, silky-smooth geometry, upright `+Z`, velvety matte-clay PBR `roughness: 0.86`, flattened cheek artifacts, removed purple lens glare) with:
     - Separate glossy porcelain `LeftEye` & `RightEye` GLTF nodes (`roughness: 0.07`, 512×512 deep espresso-brown iris texture) nested behind carved recessed sockets and curved semi-transparent blue-violet AR `GlassesLenses`.
     - Sculpted matte-clay `ClayEyelids` with **6 glTF morph targets** (`eyeBlinkLeft`, `eyeBlinkRight`, `eyeLookUpLeft/Right`, `eyeLookDownLeft/Right`) plus **5 head facial morph targets** (`browInnerUp`, `mouthSmileLeft/Right`, `cheekSquintLeft/Right`) via sparse glTF accessors.
-    - Vestibulo-ocular eye lead, micro-saccades, natural random/double blinking, nose-bridge cross-eye convergence, and hover smile driven in `Gung3DBustCanvas.tsx` (also stays compatible with `SkeletonUtils.clone` Avaturn T2 / In3D exports).
+    - Vestibulo-ocular eye lead, micro-saccades, natural random/double blinking, nose-bridge cross-eye convergence, and hover smile driven in `Gung3DBustCanvas.tsx`.
 - **Dynamic Multi-Device AdaPenyu Flagship Bento Stage (`AdaPenyuBentoStage.tsx`):**
   - 3-scene deterministic 12s Apple-Keynote-style loop (`01 Photo-ID` camera scan → verified match, `02 H3 Map` iPhone→Mac sync beam + H3 clusters + live map pins, `03 Offline Sync` sightings highlight + iOS catalogue) driven by a single `rAF` clock + Framer Motion `useMotionValue`, pausing cleanly offscreen (`IntersectionObserver`) and honoring `prefers-reduced-motion`.
 - **Full-Page Projects Directory (`/projects`, `SimpleProjectsPage.tsx`):**
