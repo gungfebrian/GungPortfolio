@@ -1,156 +1,153 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type AdaPenyuBentoStageProps = {
 	reducedMotion: boolean;
 };
 
-type SceneIndex = 0 | 1 | 2;
-type StagePhase = "scan" | "match" | "h3-sync" | "offline-catalogue";
+type SpotlightMode = "balanced" | "ios" | "mac";
 
-type SceneDefinition = {
-	index: SceneIndex;
-	shortLabel: string;
-	fullLabel: string;
-};
+type IosScreenId = "capture" | "identify" | "match" | "map" | "list";
+type MacScreenId = "overview" | "h3" | "trajectory" | "scales";
 
-const SCENE_DURATION_MS = 4000;
-const SCENE_COUNT = 3;
-const LOOP_DURATION_MS = SCENE_DURATION_MS * SCENE_COUNT;
-const MATCH_LOCK_OFFSET_MS = 1850;
+const PHASE_BALANCED_END_MS = 2200;
+const PHASE_IOS_END_MS = 6700;
+const LOOP_DURATION_MS = 11200;
 
-const SCENES: readonly SceneDefinition[] = [
+const IOS_SCREENS: readonly {
+	id: IosScreenId;
+	src: string;
+	alt: string;
+}[] = [
 	{
-		index: 0,
-		shortLabel: "01 Photo-ID",
-		fullLabel: "01 Photo-ID",
+		id: "capture",
+		src: "/showcase-assets/01-adapenyu/ios-capture-guide.jpg",
+		alt: "AdaPenyu iOS onboarding guide for left and right turtle facial profiles",
 	},
 	{
-		index: 1,
-		shortLabel: "02 H3 Map",
-		fullLabel: "02 H3 Map",
-	},
-	{
-		index: 2,
-		shortLabel: "03 Offline",
-		fullLabel: "03 Offline Sync",
-	},
-] as const;
-
-const IPHONE_SCREENS = [
-	{
-		id: "camera",
-		src: "/images/projects/ada-penyu/ios-camera.webp",
-		alt: "AdaPenyu iOS field camera capturing sea turtle facial scales",
+		id: "identify",
+		src: "/showcase-assets/01-adapenyu/ios-identify-right.jpg",
+		alt: "AdaPenyu iOS underwater camera aligning a green sea turtle facial profile",
 	},
 	{
 		id: "match",
-		src: "/images/projects/ada-penyu/ios-match.webp",
-		alt: "AdaPenyu iOS facial-scale AI match verification showing 94% match for Benjamin",
+		src: "/showcase-assets/01-adapenyu/ios-match-adelotte.jpg",
+		alt: "AdaPenyu iOS match confirmation showing 94% head pattern similarity for Adelotte",
 	},
 	{
 		id: "map",
-		src: "/images/projects/ada-penyu/ios-map.webp",
-		alt: "AdaPenyu iOS field sighting map along Kuta Beach",
+		src: "/showcase-assets/01-adapenyu/ios-map-adelotte.jpg",
+		alt: "AdaPenyu iOS Apple Maps view along Kuta Beach showing Adelotte sighting pin",
 	},
 	{
-		id: "catalogue",
-		src: "/images/projects/ada-penyu/ios-catalogue.webp",
-		alt: "AdaPenyu iOS offline sea turtle catalogue with individual profiles",
+		id: "list",
+		src: "/showcase-assets/01-adapenyu/ios-turtles-list.jpg",
+		alt: "AdaPenyu iOS offline catalogue listing 84 individual sea turtles",
 	},
 ] as const;
 
-type IphoneScreenId = typeof IPHONE_SCREENS[number]["id"];
+const MAC_SCREENS: readonly {
+	id: MacScreenId;
+	src: string;
+	alt: string;
+	isDiagram?: boolean;
+}[] = [
+	{
+		id: "overview",
+		src: "/showcase-assets/01-adapenyu/mac-overview.webp",
+		alt: "AdaPenyu for Mac Overview dashboard showing 457 turtles and 2,033 sightings",
+	},
+	{
+		id: "h3",
+		src: "/showcase-assets/01-adapenyu/mac-map-bali-penida-h3.jpg",
+		alt: "AdaPenyu for Mac MapKit view with Uber H3 hexagonal sighting clusters across Bali and Nusa Penida",
+	},
+	{
+		id: "trajectory",
+		src: "/showcase-assets/01-adapenyu/mac-trajectory-adelotte.webp",
+		alt: "AdaPenyu for Mac sighting trajectory tracing Adelotte along Kuta coastline",
+	},
+	{
+		id: "scales",
+		src: "/showcase-assets/01-adapenyu/web-scale-diagram.jpg",
+		alt: "AdaPenyu side-by-side numbered facial-scale contour comparison diagram",
+		isDiagram: true,
+	},
+] as const;
 
 const KEYNOTE_EASE = [0.22, 1, 0.36, 1] as const;
 
-function resolvePhase(elapsedMs: number): {
-	scene: SceneIndex;
-	phase: StagePhase;
-	sceneProgress: number;
-} {
-	const wrapped =
-		((elapsedMs % LOOP_DURATION_MS) + LOOP_DURATION_MS) % LOOP_DURATION_MS;
-	const rawScene = Math.min(
-		SCENE_COUNT - 1,
-		Math.floor(wrapped / SCENE_DURATION_MS),
-	) as SceneIndex;
-	const withinScene = wrapped - rawScene * SCENE_DURATION_MS;
-	const sceneProgress = Math.min(
-		1,
-		Math.max(0, withinScene / SCENE_DURATION_MS),
-	);
+type StageSnapshot = {
+	mode: SpotlightMode;
+	iosScreen: IosScreenId;
+	macScreen: MacScreenId;
+};
 
-	let phase: StagePhase;
-	if (rawScene === 0) {
-		phase = withinScene < MATCH_LOCK_OFFSET_MS ? "scan" : "match";
-	} else if (rawScene === 1) {
-		phase = "h3-sync";
-	} else {
-		phase = "offline-catalogue";
+function resolveStage(elapsedMs: number): StageSnapshot {
+	const t =
+		((elapsedMs % LOOP_DURATION_MS) + LOOP_DURATION_MS) % LOOP_DURATION_MS;
+
+	if (t < PHASE_BALANCED_END_MS) {
+		return {
+			mode: "balanced",
+			iosScreen: "capture",
+			macScreen: "overview",
+		};
 	}
 
+	if (t < PHASE_IOS_END_MS) {
+		const progress =
+			(t - PHASE_BALANCED_END_MS) / (PHASE_IOS_END_MS - PHASE_BALANCED_END_MS);
+		const iosIndex = Math.min(
+			IOS_SCREENS.length - 1,
+			Math.floor(progress * IOS_SCREENS.length),
+		);
+		const iosScreen = IOS_SCREENS[iosIndex].id;
+		return {
+			mode: "ios",
+			iosScreen,
+			macScreen: iosScreen === "map" ? "h3" : "overview",
+		};
+	}
+
+	const progress =
+		(t - PHASE_IOS_END_MS) / (LOOP_DURATION_MS - PHASE_IOS_END_MS);
+	const macIndex = Math.min(
+		MAC_SCREENS.length - 1,
+		Math.floor(progress * MAC_SCREENS.length),
+	);
 	return {
-		scene: rawScene,
-		phase,
-		sceneProgress,
+		mode: "mac",
+		iosScreen: "match",
+		macScreen: MAC_SCREENS[macIndex].id,
 	};
 }
 
-function getActiveIphoneScreen(phase: StagePhase): IphoneScreenId {
-	switch (phase) {
-		case "scan":
-			return "camera";
-		case "match":
-			return "match";
-		case "h3-sync":
-			return "map";
-		case "offline-catalogue":
-			return "catalogue";
-	}
-}
-
-function getStatusBadge(phase: StagePhase): {
-	label: string;
-	kind: "scanning" | "verified" | "sync" | "offline";
-} {
-	switch (phase) {
-		case "scan":
-			return { label: "Scanning scales…", kind: "scanning" };
-		case "match":
-			return { label: "94% Match · Benjamin", kind: "verified" };
-		case "h3-sync":
-			return { label: "H3 Res 6 · Syncing", kind: "sync" };
-		case "offline-catalogue":
-			return { label: "2,033 Sightings", kind: "offline" };
-	}
-}
-
 /**
- * Deterministic 3-scene (12s loop) multi-device product stage for the AdaPenyu
- * flagship Bento card. Strictly uses phrasing elements (`<span>`, `<svg>`) so it
- * remains 100% valid HTML inside the card's `<button type="button">` trigger.
+ * Deterministic 3-phase spotlight stage for the AdaPenyu flagship Bento card:
+ * 1) Balanced Hero (Mac + iPhone side-by-side)
+ * 2) iPhone Spotlight (Mac glides left & scales down; iPhone grows forward cycling iOS screens)
+ * 3) Mac Spotlight (iPhone glides right & scales down; Mac grows center cycling Mac & scale screens)
+ *
+ * Uses strictly phrasing elements (`<span>`, `<Image>`) so it stays valid HTML
+ * inside the card's `<button type="button">` trigger.
  */
 export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
-	const rawSvgId = useId();
-	const beamGradId = `ada-beam-grad-${rawSvgId.replace(/:/g, "")}`;
-
 	const stageRef = useRef<HTMLSpanElement | null>(null);
 	const elapsedRef = useRef(0);
 	const lastFrameRef = useRef<number | null>(null);
 	const [isInView, setIsInView] = useState(true);
 	const [isPageVisible, setIsPageVisible] = useState(true);
-	const [scene, setScene] = useState<SceneIndex>(0);
-	const [phase, setPhase] = useState<StagePhase>(
-		reducedMotion ? "match" : "scan",
+	const [snapshot, setSnapshot] = useState<StageSnapshot>(() =>
+		reducedMotion
+			? { mode: "balanced", iosScreen: "match", macScreen: "overview" }
+			: resolveStage(0),
 	);
 
-	const activeProgress = useMotionValue(reducedMotion ? 1 : 0);
-
-	// Observe card visibility so the rAF choreography pauses cleanly offscreen.
+	// Pause choreography automatically when the card scrolls offscreen.
 	useEffect(() => {
 		if (reducedMotion) return;
 		const node = stageRef.current;
@@ -170,7 +167,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		return () => observer.disconnect();
 	}, [reducedMotion]);
 
-	// Pause when browser tab is hidden to avoid wasted wakeups.
+	// Pause when browser tab is hidden.
 	useEffect(() => {
 		if (reducedMotion || typeof document === "undefined") return;
 
@@ -185,24 +182,21 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		};
 	}, [reducedMotion]);
 
-	// Reset cleanly to iconic Scene 0 verified frame when reducedMotion toggles on.
+	// Reset cleanly when reducedMotion changes.
 	useEffect(() => {
 		if (reducedMotion) {
-			setScene(0);
-			setPhase("match");
-			activeProgress.set(1);
 			lastFrameRef.current = null;
+			setSnapshot({
+				mode: "balanced",
+				iosScreen: "match",
+				macScreen: "overview",
+			});
 			return;
 		}
+		setSnapshot(resolveStage(elapsedRef.current));
+	}, [reducedMotion]);
 
-		const initial = resolvePhase(elapsedRef.current);
-		setScene(initial.scene);
-		setPhase(initial.phase);
-		activeProgress.set(initial.sceneProgress);
-	}, [reducedMotion, activeProgress]);
-
-	// Single deterministic timeline clock: drives MotionValue at 60fps with zero
-	// React re-renders except at the 4 discrete phase transitions per 12s loop.
+	// Single rAF timeline clock: only triggers React state when discrete screen/mode changes.
 	useEffect(() => {
 		if (reducedMotion || !isInView || !isPageVisible) {
 			lastFrameRef.current = null;
@@ -218,11 +212,14 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 			}
 			lastFrameRef.current = now;
 
-			const next = resolvePhase(elapsedRef.current);
-			activeProgress.set(next.sceneProgress);
-
-			setScene((prev) => (prev === next.scene ? prev : next.scene));
-			setPhase((prev) => (prev === next.phase ? prev : next.phase));
+			const next = resolveStage(elapsedRef.current);
+			setSnapshot((prev) =>
+				prev.mode === next.mode &&
+				prev.iosScreen === next.iosScreen &&
+				prev.macScreen === next.macScreen
+					? prev
+					: next,
+			);
 
 			rafId = window.requestAnimationFrame(tick);
 		};
@@ -232,372 +229,215 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 			window.cancelAnimationFrame(rafId);
 			lastFrameRef.current = null;
 		};
-	}, [reducedMotion, isInView, isPageVisible, activeProgress]);
+	}, [reducedMotion, isInView, isPageVisible]);
 
-	const activeIphone = reducedMotion ? "match" : getActiveIphoneScreen(phase);
-	const showMacH3Map = !reducedMotion && scene === 1;
-	const showVisionReticle = !reducedMotion && phase === "scan";
-	const showMatchLock = !reducedMotion && phase === "match";
-	const showSyncTelemetry = !reducedMotion && scene === 1;
-	const showSightingsHighlight = !reducedMotion && scene === 2;
-	const statusBadge = getStatusBadge(reducedMotion ? "match" : phase);
-	const activeSceneMeta = SCENES[reducedMotion ? 0 : scene];
+	const activeMode: SpotlightMode = reducedMotion ? "balanced" : snapshot.mode;
+	const activeIos = reducedMotion ? "match" : snapshot.iosScreen;
+	const activeMac = reducedMotion ? "overview" : snapshot.macScreen;
 
-	const macMotion = reducedMotion
-		? { scale: 1, y: 0 }
-		: scene === 0
-		? { scale: [1, 1.015, 1.006], y: 0 }
-		: scene === 1
-		? { scale: 1.016, y: -2 }
-		: { scale: 1, y: 0 };
+	const macAnimate =
+		activeMode === "ios"
+			? { x: "-10%", y: 4, scale: 0.89, opacity: 0.72 }
+			: activeMode === "mac"
+			? { x: "6%", y: -3, scale: 1.07, opacity: 1 }
+			: { x: "0%", y: 0, scale: 1, opacity: 1 };
 
-	const macTransition = reducedMotion
+	const iphoneAnimate =
+		activeMode === "ios"
+			? { x: "-10%", y: -6, scale: 1.14, opacity: 1 }
+			: activeMode === "mac"
+			? { x: "12%", y: 6, scale: 0.85, opacity: 0.68 }
+			: { x: "0%", y: 0, scale: 1, opacity: 1 };
+
+	const deviceTransition = reducedMotion
 		? { duration: 0 }
-		: scene === 0
-		? { duration: 4, ease: "easeInOut" as const }
-		: { duration: 0.75, ease: KEYNOTE_EASE };
+		: { duration: 0.78, ease: KEYNOTE_EASE };
 
-	const iphoneMotion = reducedMotion
-		? { y: 0, scale: 1, rotate: 0 }
-		: scene === 0
-		? { y: -4, scale: 1.016, rotate: -0.35 }
-		: scene === 1
-		? { y: -1, scale: 1, rotate: 0 }
-		: { y: [-2, -5, -2], scale: 1.008, rotate: 0.3 };
-
-	const iphoneTransition = reducedMotion
+	const screenTransition = reducedMotion
 		? { duration: 0 }
-		: scene === 2
-		? {
-				y: { duration: 3.8, ease: "easeInOut" as const },
-				scale: { type: "spring" as const, stiffness: 170, damping: 24 },
-				rotate: { type: "spring" as const, stiffness: 170, damping: 24 },
-		  }
-		: {
-				type: "spring" as const,
-				stiffness: 170,
-				damping: 24,
-				mass: 0.9,
-		  };
+		: { duration: 0.42, ease: KEYNOTE_EASE };
 
 	return (
 		<span
 			ref={stageRef}
-			className="relative my-3 flex min-h-[252px] w-full flex-1 flex-col items-center justify-between pt-10 sm:min-h-[282px] sm:pt-7"
+			className="relative my-2 flex min-h-[262px] w-full flex-1 flex-col items-center justify-center pt-10 pb-2 sm:min-h-[296px] sm:pt-8"
 		>
-			{/* Subtle studio emerald floor/backdrop glow */}
+			{/* AdaPenyu Ocean-Sky Ambient Backdrop Glow */}
 			<span
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-x-0 top-6 bottom-6 opacity-90"
+				className="pointer-events-none absolute inset-x-0 top-2 bottom-0 opacity-95"
 				style={{
 					background:
-						"radial-gradient(ellipse 68% 58% at 50% 56%, rgba(61, 220, 132, 0.14), rgba(16, 185, 129, 0.04) 48%, transparent 74%)",
+						"radial-gradient(ellipse 68% 58% at 50% 54%, rgba(74, 144, 205, 0.24), rgba(23, 92, 139, 0.09) 48%, transparent 74%)",
 				}}
 			/>
 
-			{/* Dual-Device Hardware Stage: MacBook Pro + Foreground Titanium iPhone 16 Pro */}
-			<span className="relative flex w-full flex-1 items-center justify-center">
-				<span className="relative flex w-full max-w-[540px] items-end justify-center transition-transform duration-300 group-hover:-translate-y-0.5">
-					{/* MacBook Pro Hardware Frame */}
+			{/* Subtle AdaPenyu Layered Ocean Wave Silhouettes along the stage base */}
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute -inset-x-8 -bottom-10 h-28 overflow-hidden opacity-35"
+			>
+				<Image
+					src="/showcase-assets/01-adapenyu/hero-foreground-wave.svg"
+					alt=""
+					fill
+					loading="eager"
+					className="object-cover object-top"
+				/>
+			</span>
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute -inset-x-8 -bottom-12 h-24 overflow-hidden opacity-45"
+			>
+				<Image
+					src="/showcase-assets/01-adapenyu/hero-frontmost-wave.svg"
+					alt=""
+					fill
+					loading="eager"
+					className="object-cover object-top"
+				/>
+			</span>
+
+			{/* Dual-Device Fixed Hardware Stage */}
+			<span className="relative z-10 flex w-full flex-1 items-center justify-center">
+				<span className="relative flex w-full max-w-[548px] items-end justify-center px-2 transition-transform duration-300 group-hover:-translate-y-0.5">
+					{/* Rock-Solid Fixed MacBook Pro Hardware Frame */}
 					<motion.span
-						animate={macMotion}
-						transition={macTransition}
-						className="relative block aspect-[1600/973] w-[77%] max-w-[460px] shrink-0 will-change-transform"
+						initial={false}
+						animate={macAnimate}
+						transition={deviceTransition}
+						style={{ zIndex: activeMode === "mac" ? 20 : 10 }}
+						className="relative block w-[74%] max-w-[416px] shrink-0 will-change-transform"
 					>
-						{/* Base layer: mac-overview stays mounted so the aluminum chassis never flickers */}
-						<Image
-							src="/images/projects/ada-penyu/mac-overview.webp"
-							alt="AdaPenyu for Mac analytics workspace showing 457 observed turtles and 2,033 sightings"
-							fill
-							priority
-							sizes="(max-width: 1024px) 77vw, 460px"
-							className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.68)]"
-						/>
+						{/* Aluminum Display Lid */}
+						<span className="relative block rounded-t-[13px] rounded-b-[4px] bg-gradient-to-b from-[#2C333C] via-[#12161B] to-[#0B0E12] p-[5px] pb-[6px] shadow-[0_24px_46px_rgba(0,12,24,0.72)] ring-1 ring-white/20 sm:rounded-t-[15px] sm:p-[6px] sm:pb-[7px]">
+							{/* Subtle FaceTime Camera Dot */}
+							<span
+								aria-hidden="true"
+								className="absolute left-1/2 top-[2px] z-20 h-[2.5px] w-[2.5px] -translate-x-1/2 rounded-full bg-white/30 sm:top-[2.5px]"
+							/>
 
-						{/* Scene 1 crossfade layer: Uber H3 Hexagonal Spatial Map */}
-						<AnimatePresence initial={false}>
-							{showMacH3Map ? (
-								<motion.span
-									key="mac-h3-map"
-									initial={{ opacity: 0, scale: 0.994 }}
-									animate={{ opacity: 1, scale: 1 }}
-									exit={{ opacity: 0, scale: 1.004 }}
-									transition={{ duration: 0.65, ease: KEYNOTE_EASE }}
-									className="pointer-events-none absolute inset-0 will-change-transform"
-								>
-									<Image
-										src="/images/projects/ada-penyu/mac-h3-map.webp"
-										alt="AdaPenyu for Mac MapKit view with Uber H3 hexagonal sighting clusters in Bali"
-										fill
-										loading="eager"
-										sizes="(max-width: 1024px) 77vw, 460px"
-										className="object-contain"
-									/>
-
-									{/* Subtle pulsing emerald H3 cluster beacons */}
-									<span
-										aria-hidden="true"
-										className="absolute left-[61.5%] top-[46.5%] -translate-x-1/2 -translate-y-1/2"
-									>
+							{/* Fixed 16:10 Inner MacBook Viewport */}
+							<span className="relative block aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#081520] ring-1 ring-black/60 sm:rounded-[7px]">
+								{MAC_SCREENS.map((screen) => {
+									const isActive = activeMac === screen.id;
+									return (
 										<motion.span
-											initial={{ scale: 0.8, opacity: 0.8 }}
-											animate={{ scale: [0.9, 3.1], opacity: [0.75, 0] }}
-											transition={{
-												duration: 1.9,
-												delay: 0.55,
-												repeat: Number.POSITIVE_INFINITY,
-												ease: "easeOut",
+											key={screen.id}
+											aria-hidden={!isActive}
+											initial={false}
+											animate={{
+												opacity: isActive ? 1 : 0,
+												scale: isActive ? 1 : 1.015,
 											}}
-											className="block h-3.5 w-3.5 rounded-full border border-[#3DDC84] bg-[#3DDC84]/20"
-										/>
-										<span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3DDC84] shadow-[0_0_8px_rgba(61,220,132,0.9)]" />
-									</span>
-
-									<span
-										aria-hidden="true"
-										className="absolute left-[50.5%] top-[55.5%] -translate-x-1/2 -translate-y-1/2"
-									>
-										<motion.span
-											initial={{ scale: 0.8, opacity: 0.6 }}
-											animate={{ scale: [0.9, 2.5], opacity: [0.55, 0] }}
-											transition={{
-												duration: 2.1,
-												delay: 1.05,
-												repeat: Number.POSITIVE_INFINITY,
-												ease: "easeOut",
-											}}
-											className="block h-3 w-3 rounded-full border border-[#3DDC84]/80"
-										/>
-									</span>
-								</motion.span>
-							) : null}
-						</AnimatePresence>
-
-						{/* Scene 2 highlight accent on Confirmed Sightings (2,033) metric card */}
-						<AnimatePresence initial={false}>
-							{showSightingsHighlight ? (
-								<motion.span
-									key="mac-sightings-highlight"
-									aria-hidden="true"
-									initial={{ opacity: 0, scale: 0.96 }}
-									animate={{ opacity: [0, 1, 0.72], scale: 1 }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.9, ease: KEYNOTE_EASE }}
-									className="pointer-events-none absolute left-[73.6%] top-[15%] h-[15.5%] w-[14%] rounded-[5px] bg-[#3DDC84]/10 ring-1 ring-[#3DDC84]/70 shadow-[0_0_18px_rgba(61,220,132,0.28)]"
-								/>
-							) : null}
-						</AnimatePresence>
-					</motion.span>
-
-					{/* Foreground Titanium iPhone 16 Pro */}
-					<motion.span
-						animate={iphoneMotion}
-						transition={iphoneTransition}
-						className="relative z-10 -ml-10 mt-6 block aspect-[675/1380] w-[26%] max-w-[140px] shrink-0 will-change-transform sm:-ml-12"
-					>
-						<span className="pointer-events-none absolute inset-0 drop-shadow-[0_24px_48px_rgba(0,0,0,0.74)]">
-							{IPHONE_SCREENS.map((screen) => {
-								const isActive = activeIphone === screen.id;
-								return (
-									<motion.span
-										key={screen.id}
-										aria-hidden={!isActive}
-										initial={false}
-										animate={{
-											opacity: isActive ? 1 : 0,
-											scale: isActive ? 1 : 0.988,
-										}}
-										transition={
-											reducedMotion
-												? { duration: 0 }
-												: { duration: 0.5, ease: KEYNOTE_EASE }
-										}
-										className={`pointer-events-none absolute inset-0 will-change-transform ${
-											isActive ? "z-10" : "z-0"
-										}`}
-									>
-										<Image
-											src={screen.src}
-											alt={screen.alt}
-											fill
-											priority={screen.id === "camera" || screen.id === "match"}
-											loading="eager"
-											sizes="(max-width: 1024px) 26vw, 140px"
-											className="object-contain"
-										/>
-									</motion.span>
-								);
-							})}
+											transition={screenTransition}
+											className={`pointer-events-none absolute inset-0 block will-change-transform ${
+												isActive ? "z-10" : "z-0"
+											}`}
+										>
+											{screen.isDiagram ? (
+												<span className="flex h-full w-full flex-col justify-between bg-[#eef5fb] p-2.5 sm:p-3.5">
+													<span className="flex items-center justify-between gap-2">
+														<span className="inline-flex items-center gap-1.5">
+															<span className="relative block h-3.5 w-4 shrink-0 sm:h-4 sm:w-5">
+																<Image
+																	src="/showcase-assets/01-adapenyu/adapenyu-logo-navy.png"
+																	alt=""
+																	fill
+																	loading="eager"
+																	sizes="20px"
+																	className="object-contain"
+																/>
+															</span>
+															<span className="text-[9px] font-semibold tracking-[-0.01em] text-[#00263c] sm:text-[10px]">
+																AdaPenyu · Facial-Scale Matching
+															</span>
+														</span>
+														<span className="rounded-full bg-[#00263c]/10 px-1.5 py-0.5 text-[8px] font-semibold text-[#175C8B] sm:text-[9px]">
+															Scute Polygons
+														</span>
+													</span>
+													<span className="relative mt-1.5 block w-full flex-1 overflow-hidden rounded-[6px] bg-white shadow-sm ring-1 ring-[#00263c]/10">
+														<Image
+															src={screen.src}
+															alt={screen.alt}
+															fill
+															loading="eager"
+															sizes="(max-width: 1024px) 74vw, 416px"
+															className="object-contain p-1.5"
+														/>
+													</span>
+												</span>
+											) : (
+												<Image
+													src={screen.src}
+													alt={screen.alt}
+													fill
+													priority={screen.id === "overview"}
+													loading="eager"
+													sizes="(max-width: 1024px) 74vw, 416px"
+													className="object-cover object-top"
+												/>
+											)}
+										</motion.span>
+									);
+								})}
+							</span>
 						</span>
 
-						{/* Scene 0a: Minimal Emerald Vision Facial-Scale Reticle + Scan Sweep */}
-						<AnimatePresence initial={false}>
-							{showVisionReticle ? (
-								<motion.span
-									key="vision-reticle"
-									aria-hidden="true"
-									initial={{ opacity: 0, scale: 1.05 }}
-									animate={{ opacity: 1, scale: 1 }}
-									exit={{ opacity: 0, scale: 0.96 }}
-									transition={{ duration: 0.3, ease: KEYNOTE_EASE }}
-									className="pointer-events-none absolute inset-x-[13%] top-[23%] bottom-[32%] z-20 overflow-hidden rounded-[6px]"
-								>
-									{/* Hairline Vision Corner Brackets */}
-									<span className="absolute left-0 top-0 h-2.5 w-2.5 rounded-tl-[3px] border-l-[1.5px] border-t-[1.5px] border-[#3DDC84]" />
-									<span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-tr-[3px] border-r-[1.5px] border-t-[1.5px] border-[#3DDC84]" />
-									<span className="absolute bottom-0 left-0 h-2.5 w-2.5 rounded-bl-[3px] border-b-[1.5px] border-l-[1.5px] border-[#3DDC84]" />
-									<span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-br-[3px] border-b-[1.5px] border-r-[1.5px] border-[#3DDC84]" />
-
-									{/* Full-height tracker so percentage translateY sweeps the entire reticle */}
-									<motion.span
-										initial={{ y: "6%", opacity: 0 }}
-										animate={{
-											y: ["6%", "92%", "42%"],
-											opacity: [0, 1, 1, 0.8],
-										}}
-										transition={{
-											duration: 1.75,
-											ease: "easeInOut",
-										}}
-										className="absolute inset-0 block will-change-transform"
-									>
-										<span className="absolute inset-x-0 top-0 block h-6 -translate-y-full bg-gradient-to-b from-transparent to-[#3DDC84]/25" />
-										<span className="absolute inset-x-0 top-0 block h-[1.5px] bg-gradient-to-r from-transparent via-[#6EEBA5] to-transparent shadow-[0_0_8px_rgba(61,220,132,0.85)]" />
-									</motion.span>
-								</motion.span>
-							) : null}
-						</AnimatePresence>
-
-						{/* Scene 0b: Crisp verification lock-on highlight around 94% Benjamin card */}
-						<AnimatePresence initial={false}>
-							{showMatchLock ? (
-								<motion.span
-									key="match-lock"
-									aria-hidden="true"
-									initial={{ opacity: 0, scale: 0.97 }}
-									animate={{ opacity: [0, 0.95, 0.35], scale: 1 }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.95, ease: KEYNOTE_EASE }}
-									className="pointer-events-none absolute inset-x-[9.5%] top-[42.5%] bottom-[29%] z-20 rounded-[8px] ring-1 ring-[#3DDC84]/75 shadow-[0_0_16px_rgba(61,220,132,0.3)]"
-								/>
-							) : null}
-						</AnimatePresence>
-
-						{/* Scene 1: Live sighting beacon on iOS Kuta Beach turtle pin */}
-						<AnimatePresence initial={false}>
-							{showSyncTelemetry ? (
-								<motion.span
-									key="ios-map-beacon"
-									aria-hidden="true"
-									initial={{ opacity: 0 }}
-									animate={{ opacity: 1 }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.35 }}
-									className="pointer-events-none absolute left-[31.5%] top-[48.5%] z-20 -translate-x-1/2 -translate-y-1/2"
-								>
-									<motion.span
-										animate={{ scale: [0.9, 2.7], opacity: [0.8, 0] }}
-										transition={{
-											duration: 1.75,
-											repeat: Number.POSITIVE_INFINITY,
-											ease: "easeOut",
-										}}
-										className="block h-3 w-3 rounded-full border border-[#3DDC84] bg-[#3DDC84]/20"
-									/>
-								</motion.span>
-							) : null}
-						</AnimatePresence>
+						{/* Brushed Aluminum MacBook Base Lip */}
+						<span
+							aria-hidden="true"
+							className="relative -mx-[5%] block h-[7px] rounded-b-[8px] rounded-t-[2px] bg-gradient-to-b from-[#D5DCE3] via-[#9AA4AE] to-[#5B6570] shadow-[0_10px_22px_rgba(0,0,0,0.6)] sm:h-[8px]"
+						>
+							<span className="absolute left-1/2 top-0 h-[3px] w-[15%] -translate-x-1/2 rounded-b-[4px] bg-[#6B7580]/80" />
+						</span>
 					</motion.span>
 
-					{/* Scene 1: Luminous Emerald Spatial Sync Telemetry Arc (iPhone -> MacBook H3 Map) */}
-					<AnimatePresence initial={false}>
-						{showSyncTelemetry ? (
-							<motion.svg
-								key="sync-telemetry-arc"
-								aria-hidden="true"
-								viewBox="0 0 540 310"
-								fill="none"
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								exit={{ opacity: 0 }}
-								transition={{ duration: 0.35 }}
-								className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
-							>
-								<title>Spatial H3 sync telemetry arc</title>
-								<defs>
-									<linearGradient
-										id={beamGradId}
-										x1="428"
-										y1="168"
-										x2="262"
-										y2="132"
-										gradientUnits="userSpaceOnUse"
-									>
-										<stop offset="0%" stopColor="#3DDC84" stopOpacity="0.15" />
-										<stop offset="50%" stopColor="#6EEBA5" stopOpacity="0.9" />
-										<stop offset="100%" stopColor="#3DDC84" stopOpacity="0.2" />
-									</linearGradient>
-								</defs>
-
-								{/* Delicate translucent arc track */}
-								<motion.path
-									d="M 428 168 Q 350 74 262 132"
-									stroke={`url(#${beamGradId})`}
-									strokeWidth="1.25"
-									strokeLinecap="round"
-									initial={{ pathLength: 0, opacity: 0 }}
-									animate={{ pathLength: 1, opacity: 0.65 }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.85, ease: KEYNOTE_EASE }}
-								/>
-
-								{/* Luminous traveling telemetry pulse */}
-								<motion.path
-									d="M 428 168 Q 350 74 262 132"
-									stroke="#8BF5B9"
-									strokeWidth="2.4"
-									strokeLinecap="round"
-									initial={{ pathLength: 0.01, pathOffset: 0, opacity: 0 }}
-									animate={{
-										pathLength: [0.02, 0.2, 0.04],
-										pathOffset: [0, 0.8, 0.98],
-										opacity: [0, 1, 0],
-									}}
-									transition={{
-										duration: 1.35,
-										delay: 0.15,
-										repeat: 1,
-										repeatDelay: 0.55,
-										ease: KEYNOTE_EASE,
-									}}
-								/>
-
-								{/* Source node on iPhone */}
-								<motion.circle
-									cx="428"
-									cy="168"
-									r="3"
-									fill="#3DDC84"
-									initial={{ scale: 0, opacity: 0 }}
-									animate={{ scale: [0.7, 1.2, 1], opacity: [0, 1, 0.7] }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.6 }}
-								/>
-
-								{/* Destination arrival halo on MacBook H3 cluster */}
-								<motion.circle
-									cx="262"
-									cy="132"
-									r="3.2"
-									fill="#6EEBA5"
-									initial={{ scale: 0, opacity: 0 }}
-									animate={{ scale: [0, 1.25, 0.9], opacity: [0, 0.95, 0.6] }}
-									exit={{ opacity: 0 }}
-									transition={{ duration: 0.7, delay: 0.5 }}
-								/>
-							</motion.svg>
-						) : null}
-					</AnimatePresence>
+					{/* Rock-Solid Fixed Titanium iPhone 16 Pro Hardware Frame */}
+					<motion.span
+						initial={false}
+						animate={iphoneAnimate}
+						transition={deviceTransition}
+						style={{ zIndex: activeMode === "mac" ? 8 : 20 }}
+						className="relative -ml-9 mb-0.5 block w-[23.5%] max-w-[126px] shrink-0 will-change-transform sm:-ml-11"
+					>
+						<span className="relative block rounded-[20px] bg-gradient-to-b from-[#606B78] via-[#272D35] to-[#181C22] p-[3.5px] shadow-[0_24px_48px_rgba(0,10,20,0.78)] ring-1 ring-white/25 sm:rounded-[24px] sm:p-[4.5px]">
+							{/* Inner Display Viewport (screenshots already contain native iOS status bar & Dynamic Island) */}
+							<span className="relative block aspect-[472/1024] w-full overflow-hidden rounded-[16.5px] bg-[#00263c] ring-1 ring-black/70 sm:rounded-[19.5px]">
+								{IOS_SCREENS.map((screen) => {
+									const isActive = activeIos === screen.id;
+									return (
+										<motion.span
+											key={screen.id}
+											aria-hidden={!isActive}
+											initial={false}
+											animate={{
+												opacity: isActive ? 1 : 0,
+												scale: isActive ? 1 : 1.02,
+											}}
+											transition={screenTransition}
+											className={`pointer-events-none absolute inset-0 block will-change-transform ${
+												isActive ? "z-10" : "z-0"
+											}`}
+										>
+											<Image
+												src={screen.src}
+												alt={screen.alt}
+												fill
+												priority={
+													screen.id === "capture" || screen.id === "match"
+												}
+												loading="eager"
+												sizes="(max-width: 1024px) 24vw, 130px"
+												className="object-cover object-top"
+											/>
+										</motion.span>
+									);
+								})}
+							</span>
+						</span>
+					</motion.span>
 				</span>
 			</span>
 		</span>

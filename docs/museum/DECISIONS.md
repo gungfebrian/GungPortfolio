@@ -979,3 +979,32 @@ visitor passes it cleanly rather than watching it become an overlay.
 Compact and reduced-motion fallbacks keep the light entrance wall rather than
 jumping straight to obsidian. Without camera travel, the black surround vanished
 into the old dark fallback and left only construction hairlines visible.
+
+### Fixed CSS hardware bezels + brand-native stages replace baked-frame crossfades — 2026-12-05
+
+**Was:** `AdaPenyuBentoStage` crossfaded screenshots with baked-in hardware
+bezels on an emerald-tinted `#0B1210` card with inner HUD status capsules and an
+SVG sync beam, while `Botcil / Buddy` rendered a static placeholder box and
+imageless archive projects used generic icon + `"Visual preview coming"` tiles.
+
+**Why it changed:** Crossfading images with different baked-in MacBook/iPhone
+bezels caused visible bezel shifts, the emerald palette conflicted with
+AdaPenyu's ocean-navy identity, inner HUD capsules cluttered the Bento card, and
+generic icon placeholders made archive grids look unfinished.
+
+**Now:**
+- All showcase media lives in `public/showcase-assets/` (`01-adapenyu/` through
+  `05-other/`) with `MANIFEST.json` recording verified brand tokens.
+- `AdaPenyuBentoStage` renders **one fixed CSS MacBook Pro frame and one fixed
+  Titanium iPhone 16 Pro frame** on AdaPenyu's ocean-navy (`#00263c` /
+  `#0c2434 → #051320`) + layered ocean wave SVG stage, alternating between a
+  balanced hero, iPhone Spotlight (Mac glides left & shrinks while iPhone grows
+  forward cycling unframed iOS screens), and Mac Spotlight (the opposite).
+- `BotcilBentoStage` uses Botcil's `#EAF9FF` / `#0D141E` dot-grid and `#78D8F8`
+  cyan OLED aesthetic, pairing live macOS `BocilDashboard` screens + a floating
+  `botcil-robot-cutout.png` with blinking cyan eyes against real desk-robot
+  photography.
+- Every project without dedicated photography uses a minimalist single-letter
+  initial monogram derived from its title (`S` for Sentinel, `A` for Albert,
+  `T` for Thermal Chamber) across `SimplePortfolio`, `SimpleProjectsPage`, and
+  `ProjectSheet`.

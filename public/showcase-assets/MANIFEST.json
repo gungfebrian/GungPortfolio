@@ -1,0 +1,400 @@
+{
+  "generatedAt": "2026-12-05T05:44:00+08:00",
+  "baseUrl": "/showcase-assets",
+  "brandTokens": {
+    "adapenyu": {
+      "source": "/Users/gung/Documents/CodingProject/ada-penyu-web/src/app/globals.css",
+      "colors": {
+        "primaryOceanNavy": "#00263c",
+        "secondarySlateOcean": "#30526b",
+        "bannerDeepNavy": "#133045",
+        "waveGradientTop": "#17486B",
+        "waveGradientBottom": "#133045",
+        "deepOceanGradient": ["#0c2434", "#071b2b", "#051320"],
+        "accentCerulean": "#175C8B",
+        "accentSky": "#4A90CD",
+        "accentScanCyan": "#7DD3FC",
+        "surface": "#f3f4f5",
+        "surfaceTint": "#eef5fb",
+        "paper": "#ffffff",
+        "onPrimary": "#fff7f7",
+        "mediaPlaceholder": "#d9d9d9",
+        "viewportDark": "#081520",
+        "ink": "#000000"
+      },
+      "typography": {
+        "body": "DM Sans (--font-dm-sans)",
+        "detail": "Manrope (--font-manrope)",
+        "display": "DynaPuff (--font-dynapuff)",
+        "sans": "Geist (--font-geist-sans)",
+        "mono": "Geist Mono (--font-geist-mono)"
+      },
+      "logos": [
+        "/showcase-assets/01-adapenyu/adapenyu-app-icon.png",
+        "/showcase-assets/01-adapenyu/adapenyu-logo-navy.png",
+        "/showcase-assets/01-adapenyu/adapenyu-logo-white.png",
+        "/showcase-assets/01-adapenyu/adapenyu-wordmark-navy.svg",
+        "/showcase-assets/01-adapenyu/adapenyu-wordmark-white.png"
+      ],
+      "waves": [
+        "/showcase-assets/01-adapenyu/hero-foreground-wave.svg",
+        "/showcase-assets/01-adapenyu/hero-frontmost-wave.svg"
+      ]
+    },
+    "botcil": {
+      "source": "https://github.com/mayunngrh/BocilDashboard (origin/main BocilDashboard/App/BocilTheme.swift)",
+      "colors": {
+        "bgLight": "#EAF9FF",
+        "bgDark": "#0D141E",
+        "surfaceLight": "#FFFFFF",
+        "surfaceDark": "#151E2B",
+        "cardBorderLight": "#9FD8F5",
+        "cardBorderDark": "#2B3D4F",
+        "hairlineLight": "#D8ECFA",
+        "hairlineDark": "#1E2D3D",
+        "accentCyan": "#78D8F8",
+        "inkLight": "#102942",
+        "inkDark": "#F2F7FC",
+        "subtextLight": "#5B7A94",
+        "subtextDark": "#A5B7C9",
+        "faintLight": "#8BA4BB",
+        "faintDark": "#65768A",
+        "dangerLight": "#A13D2C",
+        "dangerDark": "#C55343"
+      },
+      "typography": {
+        "header": "Silkscreen",
+        "mono": "Space Mono"
+      },
+      "logo": "/showcase-assets/02-botcil/botcil-logo.png",
+      "robotCutout": "/showcase-assets/02-botcil/botcil-robot-cutout.png"
+    }
+  },
+  "collections": {
+    "01-adapenyu": [
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-identify-left.jpg",
+        "width": 472,
+        "height": 1024,
+        "bytes": 91082,
+        "description": "iOS Identify camera view capturing right/left turtle facial profile inside dashed alignment guide with 2 of 2 photos ready."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-identify-right.jpg",
+        "width": 472,
+        "height": 1024,
+        "bytes": 83095,
+        "description": "iOS Identify camera view framing an underwater green sea turtle head inside the dashed alignment overlay."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-capture-guide.jpg",
+        "width": 471,
+        "height": 1024,
+        "bytes": 46111,
+        "description": "iOS capture onboarding guide showing left-side and right-side sea turtle head scale framing prompts."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-turtles-list.jpg",
+        "width": 471,
+        "height": 1024,
+        "bytes": 82357,
+        "description": "iOS Sea Turtle Group catalogue listing 84 turtles (Adelotte, Atuin, Audren, Baguette) with 3 pending sightings to match."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-map-adelotte.jpg",
+        "width": 472,
+        "height": 1024,
+        "bytes": 72719,
+        "description": "iOS Apple Maps view along Kuta Beach showing turtle sighting pins and Adelotte detail card."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-map-unknown.jpg",
+        "width": 471,
+        "height": 1024,
+        "bytes": 66545,
+        "description": "iOS map view along Pantai Padma / Legian showing unmatched sighting pins with Find Match action card."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ios-match-adelotte.jpg",
+        "width": 471,
+        "height": 1024,
+        "bytes": 81808,
+        "description": "iOS match confirmation screen showing 94% head pattern similarity for Adelotte across left/right profiles and injury tags."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/web-scale-diagram.jpg",
+        "width": 1024,
+        "height": 361,
+        "bytes": 75259,
+        "description": "Side-by-side facial-scale contour comparison showing numbered scute polygon matching across two sea turtle sightings."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/mac-overview.webp",
+        "width": 1400,
+        "height": 878,
+        "bytes": 69838,
+        "description": "Unframed Mac app Overview dashboard displaying 457 observed turtles, 2,033 sightings, trend chart, and world map."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/mac-map-bali-h3.webp",
+        "width": 1400,
+        "height": 878,
+        "bytes": 104864,
+        "description": "Unframed Mac app Map view with H3 Resolution-6 hexagonal sighting clusters across Bali and Lembongan (98 unique turtles)."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/mac-map-bali-penida-h3.jpg",
+        "width": 2000,
+        "height": 1299,
+        "bytes": 477329,
+        "description": "High-res unframed Mac app Map view showing H3 Res-6 hex clusters from Denpasar and Kuta across to Nusa Penida (94 turtles)."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/mac-trajectory-adelotte.webp",
+        "width": 1400,
+        "height": 878,
+        "bytes": 112132,
+        "description": "Unframed Mac app Map view tracing 4 linked sightings for Adelotte (#000001) along Kuta coastline with Sighting Overview drawer."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/mac-customize-overview.webp",
+        "width": 1400,
+        "height": 878,
+        "bytes": 75622,
+        "description": "Unframed Mac app Overview in customize mode showing role presets (Owner, Scientist, Field Ranger, Vet & Health) and widget slots."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/ipad-compare-scales.jpg",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 463699,
+        "description": "Unframed iPad app Compare view showing numbered facial-scale contours (12 scales vs Calvin #101 17 scales)."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/adapenyu-app-icon.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 452616,
+        "description": "AdaPenyu iOS app icon featuring a white fingerprint-shell sea turtle mark over deep ocean waves."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/adapenyu-logo-navy.png",
+        "width": 360,
+        "height": 312,
+        "bytes": 14744,
+        "description": "AdaPenyu primary ocean-navy (#00263c) fingerprint-shell sea turtle emblem on transparent background."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/adapenyu-logo-white.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 86723,
+        "description": "AdaPenyu white fingerprint-shell sea turtle emblem on transparent background for dark surfaces."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/adapenyu-wordmark-navy.svg",
+        "width": 1004,
+        "height": 312,
+        "bytes": 27473,
+        "description": "Pure vector AdaPenyu wordmark in primary ocean navy (#00263c)."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/adapenyu-wordmark-white.png",
+        "width": 420,
+        "height": 84,
+        "bytes": 12573,
+        "description": "White AdaPenyu wordmark PNG (420x84) for dark navigation bars."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/hero-foreground-wave.svg",
+        "width": 1536,
+        "height": 180,
+        "bytes": 844,
+        "description": "AdaPenyu foreground ocean wave SVG with vertical gradient (#17486B to #133045)."
+      },
+      {
+        "url": "/showcase-assets/01-adapenyu/hero-frontmost-wave.svg",
+        "width": 1536,
+        "height": 142,
+        "bytes": 688,
+        "description": "AdaPenyu frontmost ocean wave SVG layer in deep navy (#133045)."
+      }
+    ],
+    "02-botcil": [
+      {
+        "url": "/showcase-assets/02-botcil/botcil-photo-1.jpg",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 379620,
+        "description": "Physical workbench photo showing the 3D-printed wheeled Botcil desk robot (glowing cyan OLED eyes, top speaker) and crawler prototype beside a MacBook running Bocil Settings and a monitor displaying BOCIL Robot Kecil documentation."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/botcil-photo-2.jpg",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 385666,
+        "description": "Alternate physical workbench photo of the wheeled Botcil desk robot with cyan OLED eyes, speaker rig, crawler prototype, MacBook Bocil dashboard, and BOCIL Robot Kecil Studio Display slide."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/botcil-logo.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 27230,
+        "description": "Official BocilDashboard pixel-art app icon depicting the black two-wheeled cube robot with cyan eyes on a bright cyan dot-grid."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/botcil-robot-cutout.png",
+        "width": 896,
+        "height": 1185,
+        "bytes": 804303,
+        "description": "Studio cutout render of the 3D-printed matte-black Botcil chassis with off-road wheels and front OLED display."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/dashboard-main.png",
+        "width": 2880,
+        "height": 1794,
+        "bytes": 1169788,
+        "description": "BocilDashboard macOS Home screen featuring Silkscreen pixel greeting, interactive Botcil avatar with floating orbit nav pills, identity card, daily summary, and deep-work Lock In CTA."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/dashboard-calendar.png",
+        "width": 2880,
+        "height": 1794,
+        "bytes": 197611,
+        "description": "BocilDashboard macOS Calendar view with December mini-calendar, hourly day timeline, sync status, and right-hand Tasks panel."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/dashboard-bocam.png",
+        "width": 2880,
+        "height": 1794,
+        "bytes": 373379,
+        "description": "BocilDashboard macOS Bocam deep-work vision monitor view requesting camera access to detect posture, phone distractions, and presence."
+      },
+      {
+        "url": "/showcase-assets/02-botcil/dashboard-settings.png",
+        "width": 2880,
+        "height": 1794,
+        "bytes": 364384,
+        "description": "BocilDashboard macOS Settings view showing AI persona characters, USB Serial/WiFi robot link, backend URL, notifications, privacy/memory controls, appearance, and language switcher."
+      }
+    ],
+    "03-dodoro": [
+      {
+        "url": "/showcase-assets/03-dodoro/dodoro-icon.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 450608,
+        "description": "Dodoro Timer app icon with stitched paper-craft white cat mascot in front of a blue decision wheel."
+      },
+      {
+        "url": "/showcase-assets/03-dodoro/dodoro-ios-spin-wheel.jpg",
+        "width": 828,
+        "height": 1800,
+        "bytes": 258454,
+        "description": "Unframed iOS screenshot of Dodoro Timer's tactile spin wheel for choosing a focus session duration."
+      },
+      {
+        "url": "/showcase-assets/03-dodoro/dodoro-screens-strip.jpg",
+        "width": 2200,
+        "height": 1244,
+        "bytes": 387143,
+        "description": "Five-screen Dodoro Timer flow strip showing focus wheel, manual 25m picker, Belanjo pointer shop, 14:00 active timer, and break wheel."
+      },
+      {
+        "url": "/showcase-assets/03-dodoro/dodoro-poster.jpg",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 571564,
+        "description": "Dodoro Timer 3-step product showcase board ('Spin. Focus. Go.') showing spin wheel, manual adjustment, and Belanjo shop."
+      }
+    ],
+    "04-wordcatch": [
+      {
+        "url": "/showcase-assets/04-wordcatch/wordcatch-icon.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1013895,
+        "description": "WordCatch iOS app icon featuring the red panda mascot cheering beneath an orange HAPPY word tile."
+      },
+      {
+        "url": "/showcase-assets/04-wordcatch/wordcatch-gameplay.png",
+        "width": 1240,
+        "height": 628,
+        "bytes": 562297,
+        "description": "WordCatch bilingual vocabulary review screen showing English-Indonesian vegetable pairs (Carrot/Wortel, Cabbage/Kol, Spinach/Bayam) under the red panda mascot."
+      },
+      {
+        "url": "/showcase-assets/04-wordcatch/wordcatch-wordmark.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 46958,
+        "description": "WordCatch rounded dark-brown display wordmark on transparent background."
+      }
+    ],
+    "05-other": [
+      {
+        "url": "/showcase-assets/05-other/lockin-icon.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 65255,
+        "description": "LockIn iOS app icon featuring a minimal white target ring and checkmark on cobalt blue."
+      },
+      {
+        "url": "/showcase-assets/05-other/lockin-today.png",
+        "width": 1206,
+        "height": 2622,
+        "bytes": 381357,
+        "description": "LockIn iOS Today dashboard showing Daily Focus progress card (45 of 60 min), tasks summary, and Up Next study card."
+      },
+      {
+        "url": "/showcase-assets/05-other/lockin-focus.png",
+        "width": 1206,
+        "height": 2622,
+        "bytes": 361283,
+        "description": "LockIn iOS Focus timer screen set to 25:00 study session for cell biology."
+      },
+      {
+        "url": "/showcase-assets/05-other/lockin-plan.png",
+        "width": 1206,
+        "height": 2622,
+        "bytes": 444966,
+        "description": "LockIn iOS Study Plan screen listing subject-filtered tasks with priority and duration metadata."
+      },
+      {
+        "url": "/showcase-assets/05-other/lockin-progress.png",
+        "width": 1206,
+        "height": 2622,
+        "bytes": 355049,
+        "description": "LockIn iOS Progress analytics screen showing daily study goal progress and 7-day bar chart."
+      },
+      {
+        "url": "/showcase-assets/05-other/lockin-coach.png",
+        "width": 1206,
+        "height": 2622,
+        "bytes": 404963,
+        "description": "LockIn iOS Study Coach screen for AI-assisted Explain, Quiz, and Plan study prompts."
+      },
+      {
+        "url": "/showcase-assets/05-other/spamcheck-icon.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1033718,
+        "description": "On-Device Spam Check iOS app icon featuring a friendly blue shield-bubble guardian mascot."
+      },
+      {
+        "url": "/showcase-assets/05-other/virtualbutton-icon.png",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1374330,
+        "description": "VirtualButton iOS app icon depicting a tactile cream push-button on deep royal blue with green status LED."
+      },
+      {
+        "url": "/showcase-assets/05-other/virtualbutton-wiring.png",
+        "width": 958,
+        "height": 766,
+        "bytes": 432158,
+        "description": "VirtualButton hardware schematic showing ESP32-WROOM GPIO wiring to breadboard push button, 330-ohm resistor, and LED."
+      }
+    ]
+  }
+}

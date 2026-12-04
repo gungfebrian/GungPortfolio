@@ -13,11 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { parseProjectMarkdown } from "@/lib/project-markdown";
-import {
-	AppStoreGlossyMark,
-	BluetoothMark,
-	VisionMark,
-} from "@/components/portfolio/BrandIcons";
+import { AppStoreGlossyMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
 import {
 	type CatalogProject,
@@ -29,6 +25,7 @@ import {
 import { ADA_PENYU_SPOTLIGHT } from "@/lib/portfolio-content";
 
 type AdaViewId = typeof ADA_PENYU_SPOTLIGHT.views[number]["id"];
+type BotcilTabId = "dashboard" | "hardware";
 
 export type ProjectSheetProps = {
 	projects: readonly CatalogProject[];
@@ -41,21 +38,657 @@ export type ProjectSheetProps = {
 };
 
 const DRAWER_EASE = [0.16, 1, 0.3, 1] as const;
+const REEL_EASE = [0.22, 1, 0.36, 1] as const;
+const REEL_INTERVAL_MS = 2900;
 
 const CONTAINED_SHEET_IMAGES = new Set([
 	"/images/projects/dodoro-icon.png",
 	"/images/projects/spam-check-hero.png",
 	"/images/projects/ada-penyu/mac-overview.webp",
-	"/images/projects/ROVER2.png",
 ]);
 
-const DARK_BACKDROP_IMAGES = new Set(["/images/projects/ROVER2.png"]);
+const DARK_BACKDROP_IMAGES = new Set<string>([]);
 
 const VERIFIED_SHEET_SLUGS = new Set([
 	"ada-penyu",
+	"botcil-buddy",
 	"dodoro",
 	"on-device-spam-check",
+	"word-catch",
+	"virtual-button",
 ]);
+
+type ReelSlide = {
+	id: string;
+	src: string;
+	alt: string;
+	caption: string;
+	frame:
+		| "mac"
+		| "iphone"
+		| "diagram"
+		| "browser"
+		| "photo"
+		| "cutout"
+		| "poster";
+};
+
+const ADA_SECTION_REELS: Record<AdaViewId, readonly ReelSlide[]> = {
+	"mac-overview": [
+		{
+			id: "mac-overview",
+			src: "/showcase-assets/01-adapenyu/mac-overview.webp",
+			alt: "AdaPenyu for Mac Overview dashboard showing 457 turtles and 2,033 sightings",
+			caption: "Overview dashboard · 457 turtles, 2,033 sightings",
+			frame: "mac",
+		},
+		{
+			id: "mac-customize",
+			src: "/showcase-assets/01-adapenyu/mac-customize-overview.webp",
+			alt: "AdaPenyu for Mac role customization presets for Scientist, Field Ranger, and Vet",
+			caption: "Role presets · Scientist, Field Ranger & Vet layouts",
+			frame: "mac",
+		},
+		{
+			id: "ipad-compare",
+			src: "/showcase-assets/01-adapenyu/ipad-compare-scales.jpg",
+			alt: "AdaPenyu side-by-side numbered facial-scale contour verification view",
+			caption: "Numbered facial-scale contour verification",
+			frame: "poster",
+		},
+	],
+	"ios-match": [
+		{
+			id: "ios-capture",
+			src: "/showcase-assets/01-adapenyu/ios-capture-guide.jpg",
+			alt: "AdaPenyu iOS left and right sea turtle capture onboarding guide",
+			caption: "Guided left & right profile capture",
+			frame: "iphone",
+		},
+		{
+			id: "ios-id-left",
+			src: "/showcase-assets/01-adapenyu/ios-identify-left.jpg",
+			alt: "AdaPenyu iOS Identify camera framing a hawksbill sea turtle profile",
+			caption: "Field camera · live profile alignment",
+			frame: "iphone",
+		},
+		{
+			id: "ios-id-right",
+			src: "/showcase-assets/01-adapenyu/ios-identify-right.jpg",
+			alt: "AdaPenyu iOS underwater green sea turtle alignment capture",
+			caption: "Underwater capture · 2 of 2 facial profiles",
+			frame: "iphone",
+		},
+		{
+			id: "ios-match",
+			src: "/showcase-assets/01-adapenyu/ios-match-adelotte.jpg",
+			alt: "AdaPenyu iOS match confirmation showing 94% match for Adelotte",
+			caption: "94% facial-scale match · Adelotte",
+			frame: "iphone",
+		},
+		{
+			id: "ios-list",
+			src: "/showcase-assets/01-adapenyu/ios-turtles-list.jpg",
+			alt: "AdaPenyu iOS offline catalogue listing 84 sea turtles",
+			caption: "Offline Sea Turtle Group catalogue (84 individuals)",
+			frame: "iphone",
+		},
+	],
+	"mac-map": [
+		{
+			id: "h3-bali-penida",
+			src: "/showcase-assets/01-adapenyu/mac-map-bali-penida-h3.jpg",
+			alt: "AdaPenyu Mac MapKit view with Uber H3 Res-6 hex clusters from Bali to Nusa Penida",
+			caption: "Uber H3 Resolution-6 clusters · Bali to Nusa Penida",
+			frame: "mac",
+		},
+		{
+			id: "h3-trajectory",
+			src: "/showcase-assets/01-adapenyu/mac-trajectory-adelotte.webp",
+			alt: "AdaPenyu Mac sighting trajectory tracing Adelotte along Kuta Beach",
+			caption: "Linked sighting trajectory · Adelotte (#000001)",
+			frame: "mac",
+		},
+		{
+			id: "h3-ios-map",
+			src: "/showcase-assets/01-adapenyu/ios-map-adelotte.jpg",
+			alt: "AdaPenyu iOS Apple Maps pins along Kuta Beach",
+			caption: "Field sighting pins · Kuta Beach, Bali",
+			frame: "iphone",
+		},
+	],
+	website: [
+		{
+			id: "web-hero",
+			src: "/images/projects/ada-penyu/web-desktop.webp",
+			alt: "AdaPenyu public conservation web portal",
+			caption: "adapenyu.com · Public conservation showcase",
+			frame: "browser",
+		},
+		{
+			id: "web-scales",
+			src: "/showcase-assets/01-adapenyu/web-scale-diagram.jpg",
+			alt: "Side-by-side numbered facial-scale contour comparison diagram",
+			caption: "Scute polygon biometrics explainer",
+			frame: "diagram",
+		},
+	],
+};
+
+const BOTCIL_TABS: readonly { id: BotcilTabId; label: string }[] = [
+	{ id: "dashboard", label: "macOS Dashboard" },
+	{ id: "hardware", label: "Desk Hardware" },
+] as const;
+
+const BOTCIL_REELS: Record<BotcilTabId, readonly ReelSlide[]> = {
+	dashboard: [
+		{
+			id: "dash-main",
+			src: "/showcase-assets/02-botcil/dashboard-main.png",
+			alt: "BocilDashboard macOS Home view with interactive Botcil avatar and orbit pills",
+			caption: "Home · Interactive Botcil avatar & daily Lock In",
+			frame: "mac",
+		},
+		{
+			id: "dash-bocam",
+			src: "/showcase-assets/02-botcil/dashboard-bocam.png",
+			alt: "BocilDashboard Bocam Apple Vision posture and phone distraction monitor",
+			caption: "BoCam · Apple Vision posture & distraction monitor",
+			frame: "mac",
+		},
+		{
+			id: "dash-calendar",
+			src: "/showcase-assets/02-botcil/dashboard-calendar.png",
+			alt: "BocilDashboard macOS Calendar timeline and synced task list",
+			caption: "Calendar · Hourly focus schedule & synced tasks",
+			frame: "mac",
+		},
+		{
+			id: "dash-settings",
+			src: "/showcase-assets/02-botcil/dashboard-settings.png",
+			alt: "BocilDashboard Settings showing AI persona characters and robot link",
+			caption: "Settings · Persona characters, USB Serial & Wi-Fi link",
+			frame: "mac",
+		},
+	],
+	hardware: [
+		{
+			id: "hw-bench-1",
+			src: "/showcase-assets/02-botcil/botcil-photo-1.jpg",
+			alt: "Physical 3D-printed Botcil desk robot with cyan OLED eyes beside MacBook",
+			caption: "3D-printed ESP32-S3 desk companion · cyan OLED eyes & speaker",
+			frame: "photo",
+		},
+		{
+			id: "hw-bench-2",
+			src: "/showcase-assets/02-botcil/botcil-photo-2.jpg",
+			alt: "Botcil hardware prototypes alongside BocilDashboard and Studio Display",
+			caption: "Workbench rig · wheeled companion & crawler prototypes",
+			frame: "photo",
+		},
+		{
+			id: "hw-cutout",
+			src: "/showcase-assets/02-botcil/botcil-robot-cutout.png",
+			alt: "3D-printed matte-black Botcil chassis studio render",
+			caption: "Compact matte-black 3D-printed enclosure",
+			frame: "cutout",
+		},
+	],
+};
+
+const DODORO_REEL: readonly ReelSlide[] = [
+	{
+		id: "dodoro-poster",
+		src: "/showcase-assets/03-dodoro/dodoro-poster.jpg",
+		alt: "Dodoro Timer 3-step showcase: Spin, Focus, Go",
+		caption: "Spin. Focus. Go. · Tactile decision wheel & Belanjo shop",
+		frame: "poster",
+	},
+	{
+		id: "dodoro-strip",
+		src: "/showcase-assets/03-dodoro/dodoro-screens-strip.jpg",
+		alt: "Five-screen Dodoro Timer flow across focus wheel, timer, and break wheel",
+		caption: "End-to-end focus, manual picker & break flow",
+		frame: "poster",
+	},
+	{
+		id: "dodoro-ios",
+		src: "/showcase-assets/03-dodoro/dodoro-ios-spin-wheel.jpg",
+		alt: "Dodoro iOS spin wheel screen",
+		caption: "iOS Spin Wheel · Core Haptics & SpriteKit",
+		frame: "iphone",
+	},
+];
+
+function projectInitial(title: string): string {
+	const match = title.trim().match(/[A-Za-z0-9]/);
+	return match ? match[0].toUpperCase() : "P";
+}
+
+function useReelIndex(
+	length: number,
+	resetKey: string,
+	reducedMotion: boolean,
+): [number, (idx: number) => void] {
+	const [index, setIndex] = useState(0);
+
+	useEffect(() => {
+		setIndex(0);
+	}, [resetKey]);
+
+	useEffect(() => {
+		if (reducedMotion || length <= 1) return;
+		const timer = window.setInterval(() => {
+			setIndex((prev) => (prev + 1) % length);
+		}, REEL_INTERVAL_MS);
+		return () => window.clearInterval(timer);
+	}, [length, reducedMotion, resetKey]);
+
+	return [index % Math.max(1, length), setIndex];
+}
+
+function SheetReelViewport({
+	slide,
+	reducedMotion,
+	variant,
+}: {
+	slide: ReelSlide;
+	reducedMotion: boolean;
+	variant: "adapenyu" | "botcil" | "neutral";
+}) {
+	return (
+		<AnimatePresence mode="wait" initial={false}>
+			<motion.div
+				key={slide.id}
+				initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
+				animate={{ opacity: 1, y: 0, scale: 1 }}
+				exit={reducedMotion ? undefined : { opacity: 0, y: -8, scale: 0.99 }}
+				transition={
+					reducedMotion ? { duration: 0 } : { duration: 0.42, ease: REEL_EASE }
+				}
+				className="relative flex h-full w-full items-center justify-center p-4 sm:p-6"
+			>
+				{slide.frame === "iphone" ? (
+					<div className="relative h-full max-h-[380px] aspect-[472/1024] rounded-[26px] bg-gradient-to-b from-[#606B78] via-[#242A32] to-[#14171C] p-[5px] shadow-[0_24px_48px_rgba(0,0,0,0.48)] ring-1 ring-white/25">
+						<div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#00263c] ring-1 ring-black/60">
+							<Image
+								src={slide.src}
+								alt={slide.alt}
+								fill
+								loading="eager"
+								sizes="220px"
+								className="object-cover object-top"
+							/>
+						</div>
+					</div>
+				) : slide.frame === "mac" ? (
+					<div className="relative w-full max-w-[660px]">
+						<div
+							className={`overflow-hidden rounded-[14px] shadow-[0_22px_46px_rgba(0,0,0,0.42)] ring-1 ${
+								variant === "botcil"
+									? "bg-white ring-[#9FD8F5] dark:bg-[#151E2B] dark:ring-[#2B3D4F]"
+									: "bg-[#11151B] p-[5px] ring-white/20"
+							}`}
+						>
+							{variant === "botcil" && (
+								<div className="flex h-5 items-center gap-1.5 border-b border-[#D8ECFA] bg-[#F5FCFF] px-3 dark:border-[#1E2D3D] dark:bg-[#101824]">
+									<span className="h-2 w-2 rounded-full bg-[#FF5F57]/85" />
+									<span className="h-2 w-2 rounded-full bg-[#FEBC2E]/85" />
+									<span className="h-2 w-2 rounded-full bg-[#28C840]/85" />
+								</div>
+							)}
+							<div
+								className={`relative aspect-[16/10] w-full overflow-hidden ${
+									variant === "botcil" ? "" : "rounded-[9px]"
+								}`}
+							>
+								<Image
+									src={slide.src}
+									alt={slide.alt}
+									fill
+									loading="eager"
+									sizes="(max-width: 840px) 92vw, 660px"
+									className="object-cover object-top"
+								/>
+							</div>
+						</div>
+					</div>
+				) : slide.frame === "diagram" ? (
+					<div className="flex w-full max-w-[660px] flex-col gap-3 rounded-2xl bg-[#eef5fb] p-4 shadow-[0_20px_42px_rgba(0,0,0,0.35)] ring-1 ring-white/20 sm:p-5">
+						<div className="flex items-center justify-between gap-2">
+							<div className="flex items-center gap-2">
+								<div className="relative h-5 w-6">
+									<Image
+										src="/showcase-assets/01-adapenyu/adapenyu-logo-navy.png"
+										alt=""
+										fill
+										sizes="24px"
+										className="object-contain"
+									/>
+								</div>
+								<span className="text-[12px] font-semibold text-[#00263c]">
+									AdaPenyu · Facial-Scale Biometrics
+								</span>
+							</div>
+							<span className="rounded-full bg-[#00263c]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#175C8B]">
+								Scute Contours
+							</span>
+						</div>
+						<div className="relative aspect-[1024/361] w-full overflow-hidden rounded-xl bg-white ring-1 ring-[#00263c]/10">
+							<Image
+								src={slide.src}
+								alt={slide.alt}
+								fill
+								loading="eager"
+								sizes="(max-width: 840px) 90vw, 620px"
+								className="object-contain p-2"
+							/>
+						</div>
+					</div>
+				) : slide.frame === "browser" ? (
+					<div className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_20px_42px_rgba(0,0,0,0.4)] ring-1 ring-white/15">
+						<Image
+							src={slide.src}
+							alt={slide.alt}
+							fill
+							loading="eager"
+							sizes="(max-width: 840px) 92vw, 760px"
+							className="object-cover object-top"
+						/>
+					</div>
+				) : slide.frame === "cutout" ? (
+					<div className="relative h-full max-h-[340px] w-full max-w-[260px]">
+						<Image
+							src={slide.src}
+							alt={slide.alt}
+							fill
+							loading="eager"
+							sizes="260px"
+							className="object-contain drop-shadow-[0_20px_34px_rgba(0,0,0,0.35)]"
+						/>
+					</div>
+				) : slide.frame === "photo" ? (
+					<div className="relative h-full w-full overflow-hidden rounded-2xl shadow-[0_18px_36px_rgba(0,0,0,0.28)] ring-1 ring-black/10 dark:ring-white/10">
+						<Image
+							src={slide.src}
+							alt={slide.alt}
+							fill
+							loading="eager"
+							sizes="(max-width: 840px) 92vw, 760px"
+							className="object-cover object-[50%_76%]"
+						/>
+					</div>
+				) : (
+					<div className="relative h-full w-full overflow-hidden rounded-xl bg-white/95 shadow-sm ring-1 ring-black/[0.06] dark:bg-[#16181D] dark:ring-white/10">
+						<Image
+							src={slide.src}
+							alt={slide.alt}
+							fill
+							loading="eager"
+							sizes="(max-width: 840px) 92vw, 760px"
+							className="object-contain p-2.5 sm:p-3.5"
+						/>
+					</div>
+				)}
+			</motion.div>
+		</AnimatePresence>
+	);
+}
+
+function AdaPenyuSheetShowcase({
+	activeViewId,
+	onSelectView,
+	reducedMotion,
+}: {
+	activeViewId: AdaViewId;
+	onSelectView: (id: AdaViewId) => void;
+	reducedMotion: boolean;
+}) {
+	const slides =
+		ADA_SECTION_REELS[activeViewId] ?? ADA_SECTION_REELS["mac-overview"];
+	const [slideIndex, setSlideIndex] = useReelIndex(
+		slides.length,
+		`ada-${activeViewId}`,
+		reducedMotion,
+	);
+	const currentSlide = slides[slideIndex] ?? slides[0];
+	const activeViewMeta =
+		ADA_PENYU_SPOTLIGHT.views.find((v) => v.id === activeViewId) ??
+		ADA_PENYU_SPOTLIGHT.views[0];
+
+	return (
+		<div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2434] via-[#071b2b] to-[#051320] p-4 ring-1 ring-[#4A90CD]/25 sm:p-6">
+			<div
+				role="tabpanel"
+				aria-label={activeViewMeta.label}
+				className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#071b2b]/80 ring-1 ring-white/10"
+			>
+				{/* Subtle AdaPenyu wave silhouette */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute -inset-x-4 -bottom-4 h-24 opacity-35"
+				>
+					<Image
+						src="/showcase-assets/01-adapenyu/hero-foreground-wave.svg"
+						alt=""
+						fill
+						className="object-cover object-top"
+					/>
+				</div>
+
+				<SheetReelViewport
+					slide={currentSlide}
+					reducedMotion={reducedMotion}
+					variant="adapenyu"
+				/>
+			</div>
+
+			{/* Subtle caption + interactive step indicators */}
+			<div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
+				<p className="text-[12px] font-medium text-[#7DD3FC]/90">
+					{currentSlide.caption}
+				</p>
+				{slides.length > 1 && (
+					<div
+						className="flex items-center gap-1.5"
+						aria-label="Slide controls"
+					>
+						{slides.map((slide, idx) => {
+							const active = idx === slideIndex;
+							return (
+								<button
+									key={slide.id}
+									type="button"
+									aria-label={`Show ${slide.caption}`}
+									aria-pressed={active}
+									onClick={() => setSlideIndex(idx)}
+									className={`h-2 cursor-pointer rounded-full transition-all ${
+										active
+											? "w-6 bg-[#7DD3FC]"
+											: "w-2 bg-white/25 hover:bg-white/45"
+									}`}
+								/>
+							);
+						})}
+					</div>
+				)}
+			</div>
+
+			<div
+				role="tablist"
+				aria-label="AdaPenyu screenshots"
+				className="mt-4 flex flex-wrap gap-2"
+			>
+				{ADA_PENYU_SPOTLIGHT.views.map((view) => {
+					const isActive = view.id === activeViewId;
+					return (
+						<button
+							key={view.id}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => onSelectView(view.id)}
+							className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] ${
+								isActive
+									? "bg-white text-[#00263c]"
+									: "bg-white/10 text-white/75 ring-1 ring-white/15 hover:bg-white/15 hover:text-white"
+							}`}
+						>
+							{view.label}
+						</button>
+					);
+				})}
+			</div>
+		</div>
+	);
+}
+
+function BotcilSheetShowcase({
+	isDark,
+	reducedMotion,
+}: {
+	isDark: boolean;
+	reducedMotion: boolean;
+}) {
+	const [activeTab, setActiveTab] = useState<BotcilTabId>("dashboard");
+	const slides = BOTCIL_REELS[activeTab];
+	const [slideIndex, setSlideIndex] = useReelIndex(
+		slides.length,
+		`botcil-${activeTab}`,
+		reducedMotion,
+	);
+	const currentSlide = slides[slideIndex] ?? slides[0];
+
+	return (
+		<div className="mt-8 overflow-hidden rounded-3xl bg-[#EAF9FF] p-4 ring-1 ring-[#9FD8F5] dark:bg-[#0D141E] dark:ring-[#2B3D4F] sm:p-6">
+			<div
+				role="tabpanel"
+				aria-label={
+					activeTab === "dashboard" ? "macOS Dashboard" : "Desk Hardware"
+				}
+				className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5]/70 dark:bg-[#0D141E] dark:ring-[#2B3D4F]"
+				style={{
+					backgroundImage: isDark
+						? "radial-gradient(rgba(120, 216, 248, 0.14) 1px, transparent 1px)"
+						: "radial-gradient(rgba(16, 41, 66, 0.1) 1px, transparent 1px)",
+					backgroundSize: "16px 16px",
+				}}
+			>
+				<div className="pointer-events-none absolute left-3.5 top-3.5 z-20 h-8 w-8 overflow-hidden rounded-lg bg-[#EAF9FF] shadow-sm ring-1 ring-[#9FD8F5] dark:bg-[#151E2B] dark:ring-[#2B3D4F]">
+					<Image
+						src="/showcase-assets/02-botcil/botcil-logo.png"
+						alt="Botcil logo"
+						fill
+						sizes="32px"
+						className="object-cover"
+					/>
+				</div>
+
+				<SheetReelViewport
+					slide={currentSlide}
+					reducedMotion={reducedMotion}
+					variant="botcil"
+				/>
+			</div>
+
+			<div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
+				<p className="text-[12px] font-medium text-[#102942]/80 dark:text-[#A5B7C9]">
+					{currentSlide.caption}
+				</p>
+				<div className="flex items-center gap-1.5" aria-label="Slide controls">
+					{slides.map((slide, idx) => {
+						const active = idx === slideIndex;
+						return (
+							<button
+								key={slide.id}
+								type="button"
+								aria-label={`Show ${slide.caption}`}
+								aria-pressed={active}
+								onClick={() => setSlideIndex(idx)}
+								className={`h-2 cursor-pointer rounded-full transition-all ${
+									active
+										? "w-6 bg-[#102942] dark:bg-[#78D8F8]"
+										: "w-2 bg-[#102942]/20 hover:bg-[#102942]/40 dark:bg-white/25 dark:hover:bg-white/45"
+								}`}
+							/>
+						);
+					})}
+				</div>
+			</div>
+
+			<div
+				role="tablist"
+				aria-label="Botcil showcase views"
+				className="mt-4 flex flex-wrap gap-2"
+			>
+				{BOTCIL_TABS.map((tab) => {
+					const isActive = tab.id === activeTab;
+					return (
+						<button
+							key={tab.id}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => setActiveTab(tab.id)}
+							className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
+								isActive
+									? "bg-[#102942] text-white dark:bg-[#78D8F8] dark:text-[#0D141E]"
+									: "bg-white/85 text-[#5B7A94] ring-1 ring-[#9FD8F5] hover:text-[#102942] dark:bg-[#151E2B] dark:text-[#A5B7C9] dark:ring-[#2B3D4F] dark:hover:text-white"
+							}`}
+						>
+							{tab.label}
+						</button>
+					);
+				})}
+			</div>
+		</div>
+	);
+}
+
+function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
+	const [slideIndex, setSlideIndex] = useReelIndex(
+		DODORO_REEL.length,
+		"dodoro",
+		reducedMotion,
+	);
+	const currentSlide = DODORO_REEL[slideIndex] ?? DODORO_REEL[0];
+
+	return (
+		<div className="mt-8 overflow-hidden rounded-3xl bg-[#FAF8F4] p-4 ring-1 ring-black/[0.06] dark:bg-[#161514] dark:ring-white/10 sm:p-6">
+			<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F3EFE8] dark:bg-[#1E1C1A]">
+				<SheetReelViewport
+					slide={currentSlide}
+					reducedMotion={reducedMotion}
+					variant="neutral"
+				/>
+			</div>
+			<div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
+				<p className="text-[12px] font-medium text-[#57534E] dark:text-[#A8A29E]">
+					{currentSlide.caption}
+				</p>
+				<div className="flex items-center gap-1.5">
+					{DODORO_REEL.map((slide, idx) => {
+						const active = idx === slideIndex;
+						return (
+							<button
+								key={slide.id}
+								type="button"
+								aria-label={`Show ${slide.caption}`}
+								aria-pressed={active}
+								onClick={() => setSlideIndex(idx)}
+								className={`h-2 cursor-pointer rounded-full transition-all ${
+									active
+										? "w-6 bg-[#EA580C] dark:bg-[#FB923C]"
+										: "w-2 bg-black/15 hover:bg-black/30 dark:bg-white/25 dark:hover:bg-white/45"
+								}`}
+							/>
+						);
+					})}
+				</div>
+			</div>
+		</div>
+	);
+}
 
 function renderInlineMarkdown(text: string): ReactNode[] {
 	const tokenPattern =
@@ -242,9 +875,10 @@ export function ProjectSheet({
 	}
 
 	const isAdaPenyu = project?.slug === ADA_PENYU_SPOTLIGHT.slug;
-	const activeAdaView =
-		ADA_PENYU_SPOTLIGHT.views.find((view) => view.id === activeAdaViewId) ??
-		ADA_PENYU_SPOTLIGHT.views[0];
+	const isBotcil = project?.slug === "botcil-buddy";
+	const isDodoro = project?.slug === "dodoro";
+	const isWordCatch = project?.slug === "word-catch";
+	const isVirtualButton = project?.slug === "virtual-button";
 	const references = project ? buildProjectReferences(project) : [];
 	const firstPrimaryIndex = references.findIndex((reference) =>
 		isPrimaryReference(reference.label, reference.href),
@@ -443,68 +1077,80 @@ export function ProjectSheet({
 
 							{/* Visual Showcase */}
 							{isAdaPenyu ? (
-								<div className="mt-8 rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
-									<div
-										role="tabpanel"
-										aria-label={activeAdaView.label}
-										className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white dark:bg-[#0D0D0D]"
-									>
+								<AdaPenyuSheetShowcase
+									activeViewId={activeAdaViewId}
+									onSelectView={setActiveAdaViewId}
+									reducedMotion={Boolean(reducedMotion)}
+								/>
+							) : isBotcil ? (
+								<BotcilSheetShowcase
+									isDark={isDark}
+									reducedMotion={Boolean(reducedMotion)}
+								/>
+							) : isDodoro ? (
+								<DodoroSheetShowcase reducedMotion={Boolean(reducedMotion)} />
+							) : isWordCatch ? (
+								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+									<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#1C1C1E] p-2 shadow-[0_20px_42px_rgba(0,0,0,0.22)] ring-1 ring-black/15 dark:ring-white/15">
+										<div className="relative h-full w-full overflow-hidden rounded-[12px] bg-[#FFF8EB]">
+											<Image
+												src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
+												alt="WordCatch bilingual vocabulary gameplay screen"
+												fill
+												sizes="(max-width: 840px) 100vw, 792px"
+												className="scale-[1.07] object-cover object-bottom"
+											/>
+										</div>
+										<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-lg ring-1 ring-black/10">
+											<Image
+												src="/showcase-assets/04-wordcatch/wordcatch-icon.png"
+												alt="WordCatch app icon"
+												fill
+												sizes="48px"
+												className="object-cover"
+											/>
+										</div>
+									</div>
+								</div>
+							) : isVirtualButton ? (
+								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+									<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] dark:bg-[#18191D] dark:ring-white/10">
 										<Image
-											key={activeAdaView.id}
-											src={activeAdaView.src}
-											alt={activeAdaView.alt}
+											src="/showcase-assets/05-other/virtualbutton-wiring.png"
+											alt="VirtualButton ESP32-WROOM GPIO wiring schematic"
 											fill
 											sizes="(max-width: 840px) 100vw, 792px"
-											className={
-												activeAdaView.id === "website"
-													? "object-cover object-top"
-													: activeAdaView.aspect === "portrait"
-													? "object-contain p-4 drop-shadow-[0_16px_28px_rgba(0,0,0,0.16)] sm:p-6"
-													: "object-contain p-4 drop-shadow-[0_16px_28px_rgba(0,0,0,0.14)]"
-											}
+											className="object-contain p-5"
 										/>
-									</div>
-
-									<div
-										role="tablist"
-										aria-label="AdaPenyu screenshots"
-										className="mt-4 flex flex-wrap gap-2"
-									>
-										{ADA_PENYU_SPOTLIGHT.views.map((view) => {
-											const isActive = view.id === activeAdaView.id;
-											return (
-												<button
-													key={view.id}
-													type="button"
-													role="tab"
-													aria-selected={isActive}
-													onClick={() => setActiveAdaViewId(view.id)}
-													className={`inline-flex min-h-12 items-center rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
-														isActive
-															? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
-															: "bg-white text-[#555555] ring-1 ring-black/[0.06] hover:text-[#121212] dark:bg-[#1E1E1E] dark:text-[#A1A1AA] dark:ring-white/10 dark:hover:text-white"
-													}`}
-												>
-													{view.label}
-												</button>
-											);
-										})}
+										<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-md ring-1 ring-black/10">
+											<Image
+												src="/showcase-assets/05-other/virtualbutton-icon.png"
+												alt="VirtualButton iOS app icon"
+												fill
+												sizes="48px"
+												className="object-cover"
+											/>
+										</div>
 									</div>
 								</div>
 							) : isPlaceholderSheet ? (
-								<div className="relative mt-8 flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-3xl bg-[#F4F4F2] bg-[radial-gradient(#D1D1CB_1px,transparent_1px)] [background-size:20px_20px] p-6 text-center ring-1 ring-black/[0.06] dark:bg-[#121315] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] dark:ring-white/10 sm:p-8">
+								<div className="relative mt-8 flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-[#F3F3F1] ring-1 ring-black/[0.06] dark:bg-[#141518] dark:ring-white/10">
 									<div
 										aria-hidden="true"
-										className="pointer-events-none absolute inset-4 rounded-2xl border border-dashed border-black/[0.08] dark:border-white/[0.09] sm:inset-6"
+										className="pointer-events-none absolute inset-0"
+										style={{
+											background: isDark
+												? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), transparent 68%)"
+												: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.85), transparent 68%)",
+										}}
 									/>
-									<div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#121212] shadow-sm ring-1 ring-black/[0.07] dark:bg-[#1B1C20] dark:text-white dark:ring-white/10">
-										{project.slug === "virtual-button" ? (
-											<BluetoothMark className="h-5 w-5" />
-										) : (
-											<VisionMark className="h-5 w-5" />
-										)}
-									</div>
-									<div className="relative inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-[12px] font-medium leading-none text-[#121212] shadow-sm ring-1 ring-black/[0.06] dark:bg-[#1C1C1F] dark:text-white/90 dark:ring-white/10">
+									<span
+										aria-hidden="true"
+										className="relative select-none text-[104px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 dark:text-white/85 sm:text-[128px]"
+									>
+										{projectInitial(project.title)}
+									</span>
+									<div className="relative mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] font-medium leading-none text-[#555555] ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:text-[#A1A1AA] dark:ring-white/10">
 										<span>
 											{project.platform || primaryDiscipline(project)}
 										</span>
@@ -516,15 +1162,10 @@ export function ProjectSheet({
 												>
 													·
 												</span>
-												<span className="text-[#666666] dark:text-[#9E9E9E]">
-													{project.status}
-												</span>
+												<span>{project.status}</span>
 											</>
 										)}
 									</div>
-									<p className="relative text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-										Visual preview coming
-									</p>
 								</div>
 							) : project.image ? (
 								<div

@@ -6,11 +6,7 @@ import { ArrowLeft, Moon, Search, Sun, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-	BluetoothMark,
-	GfMark,
-	VisionMark,
-} from "@/components/portfolio/BrandIcons";
+import { GfMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
 import { ProjectSheet } from "@/components/portfolio/ProjectSheet";
 import {
@@ -29,7 +25,52 @@ const PROJECT_FILTERS = [
 
 type ProjectFilter = typeof PROJECT_FILTERS[number];
 
-const VERIFIED_CARD_SLUGS = new Set(["ada-penyu"]);
+type ProjectCardMedia = {
+	src: string;
+	className: string;
+	wrapperClassName?: string;
+};
+
+const SHOWCASE_CARD_MEDIA: Record<string, ProjectCardMedia> = {
+	"ada-penyu": {
+		src: "/showcase-assets/01-adapenyu/mac-overview.webp",
+		className:
+			"object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]",
+	},
+	"botcil-buddy": {
+		src: "/showcase-assets/02-botcil/dashboard-main.png",
+		className:
+			"object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]",
+		wrapperClassName: "bg-[#EAF9FF] dark:bg-[#0D141E]",
+	},
+	dodoro: {
+		src: "/showcase-assets/03-dodoro/dodoro-poster.jpg",
+		className:
+			"object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]",
+	},
+	"on-device-spam-check": {
+		src: "/images/projects/spam-check-hero.png",
+		className:
+			"object-contain p-6 transition-transform duration-500 group-hover:scale-[1.04]",
+	},
+	"word-catch": {
+		src: "/showcase-assets/04-wordcatch/wordcatch-gameplay.png",
+		className:
+			"scale-[1.07] object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.1]",
+		wrapperClassName: "bg-[#FFF8EB] dark:bg-[#1B1916]",
+	},
+	"virtual-button": {
+		src: "/showcase-assets/05-other/virtualbutton-wiring.png",
+		className:
+			"object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]",
+		wrapperClassName: "bg-white dark:bg-[#17181C]",
+	},
+};
+
+function projectInitial(title: string): string {
+	const match = title.trim().match(/[A-Za-z0-9]/);
+	return match ? match[0].toUpperCase() : "P";
+}
 
 function matchesFilter(
 	project: CatalogProject,
@@ -375,9 +416,7 @@ export function SimpleProjectsPage({
 						) : (
 							<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 								{filteredProjects.map((project) => {
-									const hasVerifiedImage =
-										Boolean(project.image) &&
-										VERIFIED_CARD_SLUGS.has(project.slug);
+									const cardMedia = SHOWCASE_CARD_MEDIA[project.slug];
 									const discipline = primaryDiscipline(project);
 									const year = catalogYear(project);
 									const summary = project.teaser || project.description || "";
@@ -389,27 +428,36 @@ export function SimpleProjectsPage({
 											onClick={() => openProject(project.slug)}
 											className="group flex cursor-pointer flex-col overflow-hidden rounded-[28px] bg-white text-left ring-1 ring-black/[0.06] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#121212] dark:ring-white/10"
 										>
-											<div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F6F6F7] dark:bg-[#18181B]">
-												{hasVerifiedImage && project.image ? (
+											<div
+												className={`relative aspect-[16/10] w-full overflow-hidden ${
+													cardMedia?.wrapperClassName ??
+													"bg-[#F3F3F1] dark:bg-[#16171A]"
+												}`}
+											>
+												{cardMedia ? (
 													<Image
-														src={project.image}
+														src={cardMedia.src}
 														alt={project.title}
 														fill
 														sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-														className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+														className={cardMedia.className}
 													/>
 												) : (
-													<div className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-[radial-gradient(rgba(18,18,18,0.08)_1px,transparent_1px)] [background-size:16px_16px] dark:bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)]">
-														<span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#121212] shadow-sm ring-1 ring-black/[0.06] dark:bg-[#222226] dark:text-white dark:ring-white/10">
-															{discipline.toLowerCase().includes("robot") ||
-															discipline.toLowerCase().includes("embedded") ? (
-																<BluetoothMark className="h-5 w-5" />
-															) : (
-																<VisionMark className="h-5 w-5" />
-															)}
-														</span>
-														<span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-															{discipline}
+													<div className="relative flex h-full w-full items-center justify-center bg-[#F3F3F1] dark:bg-[#16171A]">
+														<span
+															aria-hidden="true"
+															className="pointer-events-none absolute inset-0"
+															style={{
+																background: isDark
+																	? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), transparent 68%)"
+																	: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.85), transparent 68%)",
+															}}
+														/>
+														<span
+															aria-hidden="true"
+															className="relative select-none text-[64px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 transition-transform duration-300 group-hover:scale-105 dark:text-white/85"
+														>
+															{projectInitial(project.title)}
 														</span>
 													</div>
 												)}

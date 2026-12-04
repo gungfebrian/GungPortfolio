@@ -30,6 +30,7 @@ import {
 } from "@/lib/portfolio-content";
 import { AdaPenyuBentoStage } from "./AdaPenyuBentoStage";
 import { BottomViewportBlur } from "./BentoWidgets";
+import { BotcilBentoStage } from "./BotcilBentoStage";
 import {
 	AiesecEmblem,
 	AppleMark,
@@ -163,38 +164,51 @@ const VERIFIED_PROJECT_ARTWORK: Record<
 	string,
 	{
 		src: string;
-		mode: "contain" | "studio-dark" | "warm-contain";
+		mode:
+			| "cover-top"
+			| "contain"
+			| "warm-contain"
+			| "cropped-bottom"
+			| "botcil";
 		alt: string;
 	}
 > = {
 	"ada-penyu": {
-		src: "/images/projects/ada-penyu/mac-overview.webp",
-		mode: "contain",
+		src: "/showcase-assets/01-adapenyu/mac-overview.webp",
+		mode: "cover-top",
 		alt: "AdaPenyu for Mac analytics workspace",
 	},
 	"botcil-buddy": {
-		src: "/images/projects/ROVER2.png",
-		mode: "studio-dark",
-		alt: "Botcil / Buddy AI desk companion robot",
+		src: "/showcase-assets/02-botcil/dashboard-main.png",
+		mode: "botcil",
+		alt: "Botcil / Buddy macOS dashboard and AI desk companion robot",
 	},
 	dodoro: {
-		src: "/images/projects/dodoro-icon.png",
-		mode: "warm-contain",
-		alt: "Dodoro spin-wheel focus timer icon",
+		src: "/showcase-assets/03-dodoro/dodoro-poster.jpg",
+		mode: "cover-top",
+		alt: "Dodoro spin-wheel focus timer showcase",
 	},
 	"on-device-spam-check": {
 		src: "/images/projects/spam-check-hero.png",
 		mode: "contain",
 		alt: "On-Device Spam Check iOS icon",
 	},
+	"word-catch": {
+		src: "/showcase-assets/04-wordcatch/wordcatch-gameplay.png",
+		mode: "cropped-bottom",
+		alt: "WordCatch bilingual vocabulary iOS gameplay",
+	},
+	"virtual-button": {
+		src: "/showcase-assets/05-other/virtualbutton-wiring.png",
+		mode: "contain",
+		alt: "VirtualButton ESP32-WROOM GPIO wiring schematic",
+	},
 };
 
-const ALBERT_SERVO_CHANNELS = [
-	{ id: "FL", angle: "92°", level: "72%" },
-	{ id: "FR", angle: "88°", level: "64%" },
-	{ id: "RL", angle: "94°", level: "78%" },
-	{ id: "RR", angle: "90°", level: "68%" },
-] as const;
+function projectInitial(title: string): string {
+	const match = title.trim().match(/[A-Za-z0-9]/);
+	return match ? match[0].toUpperCase() : "P";
+}
 
 const INITIAL_MORE_LIMIT = 3;
 
@@ -328,95 +342,87 @@ function ExperienceEmblem({ org }: { org: string }) {
 	return <AiesecEmblem className="h-5 w-5" />;
 }
 
-function DisciplinePlaceholderIcon({ project }: { project: CatalogProject }) {
-	const normalizedTags = (project.tags ?? []).map((tag) =>
-		tag.trim().toLowerCase(),
-	);
-	const discipline = primaryDiscipline(project).toLowerCase();
-
-	if (
-		normalizedTags.some((tag) => VISION_AI_TAGS.has(tag)) ||
-		discipline.includes("vision")
-	) {
-		return <VisionMark className="h-5 w-5 text-[#121212] dark:text-white" />;
-	}
-	if (
-		normalizedTags.some((tag) => ROBOTICS_IOT_TAGS.has(tag)) ||
-		discipline.includes("robot") ||
-		discipline.includes("embedded")
-	) {
-		return <Esp32Mark className="h-5 w-5 text-[#121212] dark:text-white" />;
-	}
-	if (
-		normalizedTags.some((tag) => IOS_MACOS_TAGS.has(tag)) ||
-		discipline.includes("ios")
-	) {
-		return <SwiftUIMark className="h-5 w-5 text-[#121212] dark:text-white" />;
-	}
-	return <CoreMLMark className="h-5 w-5 text-[#121212] dark:text-white" />;
-}
-
 /**
- * Dieter-Rams minimalist matte BLE hardware trigger plate for VirtualButton.
- * Reused in Row 4's placeholder pair and in the More Projects archive shelf.
+ * Studio schematic showcase plate for VirtualButton pairing its real ESP32
+ * breadboard wiring schematic with the tactile VirtualButton iOS app icon.
  */
 function VirtualButtonStudioPlate({ compact = false }: { compact?: boolean }) {
 	return (
 		<span
-			className={`relative flex w-full flex-col items-center justify-between overflow-hidden rounded-2xl bg-[#ECECE9] bg-[radial-gradient(#C8C8C2_1px,transparent_1px)] [background-size:16px_16px] ring-1 ring-black/[0.05] dark:bg-[#141416] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] dark:ring-white/10 ${
-				compact ? "h-full px-4 py-4" : "min-h-[248px] flex-1 px-5 pb-5 pt-12"
+			className={`relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10 ${
+				compact ? "h-full p-3" : "min-h-[248px] flex-1 px-5 pb-5 pt-12"
 			}`}
 		>
-			<span
-				className={`relative flex flex-1 items-center justify-center ${
-					compact ? "py-1" : "py-3"
-				}`}
-			>
-				<span
-					aria-hidden="true"
-					className={`flex items-center justify-center rounded-full bg-[#E1E1DC] p-2 shadow-[inset_0_2px_6px_rgba(0,0,0,0.13),0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-black/[0.06] dark:bg-[#1E1E22] dark:shadow-[inset_0_2px_8px_rgba(0,0,0,0.68),0_1px_0_rgba(255,255,255,0.06)] dark:ring-white/10 ${
-						compact ? "h-[68px] w-[68px]" : "h-[92px] w-[92px]"
-					}`}
-				>
-					<span className="flex h-full w-full flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-b from-white to-[#EFEFED] shadow-[0_6px_14px_-4px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)] ring-1 ring-black/[0.08] transition-transform duration-200 group-hover:scale-[0.96] dark:from-[#2C2C30] dark:to-[#1F1F23] dark:shadow-[0_8px_16px_-4px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.12)] dark:ring-white/10">
-						<span className="h-1.5 w-1.5 rounded-full bg-[#EA580C] dark:bg-[#FB923C]" />
-						<BluetoothMark
-							className={`text-[#121212] dark:text-white ${
-								compact ? "h-3.5 w-3.5" : "h-4 w-4"
-							}`}
-						/>
-					</span>
+			<span className="relative block h-full w-full max-w-[356px] overflow-hidden rounded-[18px] bg-white shadow-[0_14px_28px_-12px_rgba(0,0,0,0.22)] ring-1 ring-black/[0.06] transition-transform duration-300 group-hover:scale-[1.015] dark:bg-[#191B20] dark:ring-white/10">
+				<span className="relative block aspect-[16/10] h-full w-full">
+					<Image
+						src="/showcase-assets/05-other/virtualbutton-wiring.png"
+						alt="VirtualButton ESP32-WROOM breadboard GPIO wiring schematic"
+						fill
+						sizes="(max-width: 1024px) 100vw, 356px"
+						className="object-contain p-3.5"
+					/>
 				</span>
-			</span>
-
-			<span className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-medium leading-none tracking-[-0.01em] text-[#121212] shadow-sm ring-1 ring-black/[0.06] tabular-nums dark:bg-[#1C1C1F] dark:text-white/90 dark:ring-white/10">
-				<span
-					aria-hidden="true"
-					className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
-				/>
-				<span className="truncate">ESP32 · GPIO 25 · CoreBLE</span>
+				<span className="pointer-events-none absolute bottom-3 left-3 block h-10 w-10 overflow-hidden rounded-xl shadow-md ring-1 ring-black/10">
+					<Image
+						src="/showcase-assets/05-other/virtualbutton-icon.png"
+						alt="VirtualButton iOS app icon"
+						fill
+						sizes="40px"
+						className="object-cover"
+					/>
+				</span>
 			</span>
 		</span>
 	);
 }
 
 /**
- * Cohesive architectural studio visual for More Projects cards so rough or
- * unpolished captures never break the calm gallery surface.
+ * Clean real-asset preview or minimalist single-letter initial monogram
+ * (`S` for Sentinel, `G` for Green Rover, `H` for Hydra, etc.) for cards
+ * without dedicated photography.
  */
 function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 	const verified = VERIFIED_PROJECT_ARTWORK[project.slug];
 
 	if (verified) {
-		if (verified.mode === "studio-dark") {
+		if (verified.mode === "cover-top") {
 			return (
-				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#18181B] ring-1 ring-black/10 dark:bg-[#141416] dark:ring-white/10">
+				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#F3F3F3] ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
 					<Image
 						src={verified.src}
 						alt={verified.alt}
 						fill
 						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-						className="object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03]"
+						className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+					/>
+				</span>
+			);
+		}
+
+		if (verified.mode === "botcil") {
+			return (
+				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] dark:bg-[#0D141E] dark:ring-[#2B3D4F]">
+					<Image
+						src={verified.src}
+						alt={verified.alt}
+						fill
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+						className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+					/>
+				</span>
+			);
+		}
+
+		if (verified.mode === "cropped-bottom") {
+			return (
+				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#FFF8EB] ring-1 ring-black/[0.05] dark:bg-[#1B1916] dark:ring-white/10">
+					<Image
+						src={verified.src}
+						alt={verified.alt}
+						fill
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+						className="scale-[1.07] object-cover object-bottom transition-transform duration-300 group-hover:scale-[1.1]"
 					/>
 				</span>
 			);
@@ -424,10 +430,10 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 
 		return (
 			<span
-				className={`relative block h-full w-full overflow-hidden rounded-2xl ${
+				className={`relative block h-full w-full overflow-hidden rounded-2xl ring-1 ring-black/[0.05] dark:ring-white/10 ${
 					verified.mode === "warm-contain"
 						? "bg-[#FAF8F4] dark:bg-[#191817]"
-						: "bg-[#F3F3F3] dark:bg-[#141414]"
+						: "bg-white dark:bg-[#17181C]"
 				}`}
 			>
 				<Image
@@ -441,108 +447,17 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 		);
 	}
 
-	if (project.slug === "virtual-button") {
-		return <VirtualButtonStudioPlate compact />;
-	}
-
-	if (project.slug === "albert-dog-robot") {
-		return (
-			<span className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl bg-[#141518] bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:14px_14px] p-4 text-white ring-1 ring-white/10 dark:bg-[#101114]">
-				<span className="flex items-center justify-between gap-2">
-					<span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 text-[11px] font-medium leading-none text-white/90 ring-1 ring-white/10">
-						<BluetoothMark className="h-3 w-3 shrink-0 text-[#60A5FA]" />
-						<Esp32Mark className="h-3 w-3 shrink-0 text-[#FB923C]" />
-						<span>ESP32-C3 · BLE</span>
-					</span>
-					<span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-white/55 tabular-nums">
-						<span
-							aria-hidden="true"
-							className="h-1.5 w-1.5 rounded-full bg-[#3DDC84]"
-						/>
-						<span>4 PWM</span>
-					</span>
-				</span>
-
-				<span className="grid grid-cols-4 gap-2 pt-3">
-					{ALBERT_SERVO_CHANNELS.map((channel) => (
-						<span
-							key={channel.id}
-							className="flex flex-col items-center rounded-xl bg-white/[0.05] px-2 py-2.5 ring-1 ring-white/[0.08]"
-						>
-							<span className="text-[10px] font-semibold tracking-[0.04em] text-white/55">
-								{channel.id}
-							</span>
-							<span className="mt-2 flex h-10 w-1.5 flex-col justify-end overflow-hidden rounded-full bg-white/10">
-								<span
-									className="block w-full origin-bottom rounded-full bg-[#60A5FA] transition-transform duration-300 group-hover:scale-y-105"
-									style={{
-										height: channel.level,
-									}}
-								/>
-							</span>
-							<span className="mt-2 text-[10px] font-medium text-white/85 tabular-nums">
-								{channel.angle}
-							</span>
-						</span>
-					))}
-				</span>
-			</span>
-		);
-	}
-
-	if (project.slug === "sea-turtle-photo-id") {
-		return (
-			<span className="relative flex h-full w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-[#F3F3F2] bg-[linear-gradient(to_right,rgba(18,18,18,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(18,18,18,0.055)_1px,transparent_1px)] [background-size:20px_20px] p-4 text-center ring-1 ring-black/[0.05] dark:bg-[#121315] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.055)_1px,transparent_1px)] dark:ring-white/10">
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-4 rounded-xl border border-dashed border-black/[0.08] dark:border-white/[0.09]"
-				/>
-				<span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#121212] shadow-sm ring-1 ring-black/[0.07] transition-transform duration-300 group-hover:scale-105 dark:bg-[#1B1C20] dark:text-white dark:ring-white/10">
-					<VisionMark className="h-5 w-5" />
-				</span>
-				<span className="relative text-[11px] font-medium tracking-[-0.01em] text-[#666666] dark:text-[#9E9E9E]">
-					Photo-ID Research · Preview coming
-				</span>
-			</span>
-		);
-	}
-
-	if (project.slug === "word-catch") {
-		return (
-			<span className="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[#0F1116] bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:20px_20px] p-4 text-center ring-1 ring-white/10">
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0"
-					style={{
-						background:
-							"radial-gradient(circle at 50% 45%, rgba(0, 113, 227, 0.2), transparent 64%)",
-					}}
-				/>
-				<span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-white ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
-					<VisionMark className="h-5 w-5" />
-				</span>
-				<span className="relative text-[11px] font-medium text-white/85">
-					Apple Vision · 60 FPS
-				</span>
-				<span className="relative rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[10px] font-medium text-white/55 ring-1 ring-white/10">
-					Preview coming
-				</span>
-			</span>
-		);
-	}
-
 	return (
-		<span className="relative flex h-full w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-[#F4F4F2] bg-[radial-gradient(#D1D1CB_1px,transparent_1px)] [background-size:16px_16px] p-4 text-center ring-1 ring-black/[0.04] dark:bg-[#131315] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)] dark:ring-white/[0.08]">
-			<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/[0.06] transition-transform duration-300 group-hover:scale-105 dark:bg-[#1C1C1F] dark:ring-white/10">
-				<DisciplinePlaceholderIcon project={project} />
-			</span>
-			<span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#1C1C1F] dark:text-white/90 dark:ring-white/10">
-				<span className="truncate">
-					{project.platform || primaryDiscipline(project)}
-				</span>
-			</span>
-			<span className="text-[11px] font-medium text-[#737373] dark:text-[#8E8E93]">
-				Visual preview coming
+		<span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F1] ring-1 ring-black/[0.05] dark:bg-[#16171A] dark:ring-white/[0.08]">
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.85),transparent_68%)] dark:bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.06),transparent_68%)]"
+			/>
+			<span
+				aria-hidden="true"
+				className="relative select-none text-[60px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 transition-transform duration-300 group-hover:scale-105 dark:text-white/85 sm:text-[66px]"
+			>
+				{projectInitial(project.title)}
 			</span>
 		</span>
 	);
@@ -1572,11 +1487,11 @@ export function SimplePortfolio({
 								<button
 									type="button"
 									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
-									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#0B1210] p-6 text-left text-white ring-1 ring-black/[0.06] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#0B1210] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
+									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2434] via-[#071b2b] to-[#051320] p-6 text-left text-white ring-1 ring-[#4A90CD]/25 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] lg:rounded-[32px] lg:p-7"
 								>
 									<span
 										aria-hidden="true"
-										className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#3DDC84]/15 blur-3xl"
+										className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#4A90CD]/20 blur-3xl"
 									/>
 
 									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
@@ -1587,13 +1502,13 @@ export function SimplePortfolio({
 										>
 											<span
 												aria-hidden="true"
-												className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
+												className="h-2 w-2 shrink-0 rounded-full bg-[#7DD3FC]"
 											/>
 											<span>Nikoi trial · 233 tests</span>
 										</GlassPill>
 									</span>
 
-									{/* Dynamic Multi-Device Choreography Stage: Photo-ID -> H3 Spatial Sync -> Offline Catalogue */}
+									{/* 3-Phase Spotlight Choreography: Balanced -> iPhone Spotlight -> Mac Spotlight */}
 									<AdaPenyuBentoStage reducedMotion={reducedMotion} />
 
 									<span className="relative z-10 block min-w-0">
@@ -1688,32 +1603,21 @@ export function SimplePortfolio({
 									onClick={() => openProjectBySlug("botcil-buddy")}
 									className={BENTO_BUTTON_BASE}
 								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
+									<span className="pointer-events-none absolute right-8 top-8 z-30">
 										<GlassPill
 											as="span"
-											tint="dark"
+											tint={isDark ? "dark" : "default"}
 											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
 										>
-											<Esp32Mark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+											<Esp32Mark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#78D8F8]" />
 											<span>ESP32 · macOS</span>
 										</GlassPill>
 									</span>
 
-									<span className="relative flex min-h-[256px] w-full flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#141417] ring-1 ring-black/10 dark:bg-[#101013] dark:ring-white/10">
-										<span
-											aria-hidden="true"
-											className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px]"
-										/>
-										<span className="relative z-10 flex flex-col items-center gap-3.5 transition-transform duration-300 group-hover:scale-[1.03]">
-											<span className="flex h-[84px] w-[140px] items-center justify-center gap-5 rounded-[22px] bg-[#09090B] shadow-[0_14px_34px_rgba(0,0,0,0.55)] ring-1 ring-white/15">
-												<span className="h-6 w-3.5 rounded-full bg-[#60A5FA] shadow-[0_0_16px_rgba(96,165,250,0.75)]" />
-												<span className="h-6 w-3.5 rounded-full bg-[#60A5FA] shadow-[0_0_16px_rgba(96,165,250,0.75)]" />
-											</span>
-											<span className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/45">
-												ESP32-S3 · OLED Companion
-											</span>
-										</span>
-									</span>
+									<BotcilBentoStage
+										isDark={isDark}
+										reducedMotion={reducedMotion}
+									/>
 
 									<span className="mt-4 block min-w-0">
 										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
@@ -1753,68 +1657,16 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pt-12 dark:bg-[#141414]">
-										<span className="block w-full max-w-[260px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-											<span className="flex w-full flex-col items-center rounded-t-[27px] bg-[#FAF8F4] px-4 pb-5 pt-3 text-[#121212] transition-colors duration-300 dark:bg-[#191817] dark:text-[#FAF8F4]">
-												<span
-													aria-hidden="true"
-													className="block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
+									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#FAF8F4] px-4 pt-12 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
+										<span className="block w-full max-w-[238px] rounded-t-[32px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[6px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
+											<span className="relative block aspect-[9/11] w-full overflow-hidden rounded-t-[26px] bg-[#FAF8F4]">
+												<Image
+													src="/showcase-assets/03-dodoro/dodoro-ios-spin-wheel.jpg"
+													alt="Dodoro Timer tactile iOS spin wheel screen"
+													fill
+													sizes="240px"
+													className="object-cover object-top"
 												/>
-
-												<span className="mt-2.5 flex w-full items-center justify-between text-[10px] font-medium text-[#78716C] dark:text-[#A8A29E]">
-													<span>Focus</span>
-													<span className="tabular-nums">25 min</span>
-												</span>
-
-												<span className="relative mt-2.5 flex h-[92px] w-[92px] items-center justify-center">
-													<svg
-														viewBox="0 0 100 100"
-														aria-hidden="true"
-														className="absolute inset-0 h-full w-full -rotate-90"
-													>
-														<title>Focus timer progress ring</title>
-														<circle
-															cx={50}
-															cy={50}
-															r={44}
-															fill="none"
-															strokeWidth={3.5}
-															className="stroke-black/[0.08] dark:stroke-white/[0.11]"
-														/>
-														<circle
-															cx={50}
-															cy={50}
-															r={44}
-															fill="none"
-															strokeWidth={3.75}
-															strokeLinecap="round"
-															strokeDasharray="276.46"
-															strokeDashoffset="76"
-															className="stroke-[#EA580C] dark:stroke-[#FB923C]"
-														/>
-													</svg>
-													<span className="relative block h-[60px] w-[60px] overflow-hidden rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.1)] ring-1 ring-black/[0.06] dark:ring-white/15">
-														<Image
-															src="/images/projects/dodoro-icon.png"
-															alt="Dodoro spin-wheel focus timer icon"
-															fill
-															sizes="60px"
-															className="object-cover"
-														/>
-													</span>
-												</span>
-
-												<span className="mt-3 block text-[28px] font-semibold leading-none tracking-[-0.035em] text-[#121212] tabular-nums dark:text-[#FAF8F4]">
-													25:00
-												</span>
-
-												<span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212] px-4 py-2 text-[11px] font-semibold leading-none text-white shadow-sm dark:bg-[#FAF8F4] dark:text-[#121212]">
-													<span
-														aria-hidden="true"
-														className="h-1.5 w-1.5 rounded-full bg-[#FB923C] dark:bg-[#EA580C]"
-													/>
-													<span>Start Focus</span>
-												</span>
 											</span>
 										</span>
 									</span>
@@ -1973,32 +1825,23 @@ export function SimplePortfolio({
 												aria-hidden="true"
 												className="absolute left-1/2 top-[3px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
 											/>
-											<span className="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[15px] bg-[#0E1014] bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:20px_20px] px-4 text-center">
-												<span
-													aria-hidden="true"
-													className="pointer-events-none absolute inset-0"
-													style={{
-														background:
-															"radial-gradient(circle at 50% 44%, rgba(0, 113, 227, 0.22), transparent 64%)",
-													}}
+											<span className="relative block h-full w-full overflow-hidden rounded-[15px] bg-[#FFF8EB]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
+													alt="WordCatch bilingual vocabulary gameplay screen"
+													fill
+													sizes="(max-width: 1024px) 100vw, 356px"
+													className="scale-[1.07] object-cover object-bottom"
 												/>
-												<span
-													aria-hidden="true"
-													className="pointer-events-none absolute inset-3 rounded-lg border border-dashed border-white/[0.08]"
+											</span>
+											<span className="pointer-events-none absolute -bottom-2.5 -left-2.5 z-20 block h-10 w-10 overflow-hidden rounded-xl shadow-md ring-2 ring-white dark:ring-[#161616]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-icon.png"
+													alt="WordCatch app icon"
+													fill
+													sizes="40px"
+													className="object-cover"
 												/>
-												<span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] text-white ring-1 ring-white/15 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
-													<VisionMark className="h-5 w-5 text-white" />
-													<span
-														aria-hidden="true"
-														className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#60A5FA]"
-													/>
-												</span>
-												<span className="relative block text-[11px] font-medium leading-none tracking-[-0.01em] text-white/85">
-													Apple Vision · 60 FPS
-												</span>
-												<span className="relative inline-flex items-center rounded-full bg-white/[0.07] px-2.5 py-1 text-[10px] font-medium leading-none text-white/55 ring-1 ring-white/10">
-													Preview coming
-												</span>
 											</span>
 										</span>
 									</span>
