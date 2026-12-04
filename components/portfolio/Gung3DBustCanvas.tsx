@@ -702,6 +702,7 @@ function CustomGlbBust({
 	const convSmoothRef = useRef(0);
 	const scrollSmoothRef = useRef(0);
 	const smileSmoothRef = useRef(0);
+	const eyeLeadRef = useRef({ x: 0, y: 0 });
 	const blinkStateRef = useRef({
 		nextBlinkAt: 2.2,
 		blinkStartAt: -1,
@@ -822,19 +823,25 @@ function CustomGlbBust({
 
 				if (isEyeball) {
 					// Glossy resin/porcelain eyeballs like stop-motion clay figures
-					mat.roughness = 0.08;
+					mat.roughness = 0.07;
 					mat.metalness = 0.0;
-					mat.envMapIntensity = 1.45;
+					mat.envMapIntensity = 1.5;
 				} else if (isGlasses) {
-					mat.roughness = Math.min(mat.roughness, 0.22);
-					mat.envMapIntensity = 1.25;
+					mat.roughness = mat.transparent
+						? 0.06
+						: Math.min(mat.roughness, 0.22);
+					mat.envMapIntensity = mat.transparent ? 1.55 : 1.25;
+					if (mat.transparent) {
+						mat.depthWrite = false;
+					}
 				} else {
-					// Tactile sculpted matte clay skin, hair & tee
+					// Tactile sculpted matte clay skin, eyelids, hair & tee
 					mat.roughness = 0.86;
 					mat.metalness = 0.0;
 					mat.envMapIntensity = 0.72;
 					if (mat.normalScale) {
-						mat.normalScale.set(0.28, 0.28);
+						const nScale = hasSkinnedMesh ? 0.28 : 0.4;
+						mat.normalScale.set(nScale, nScale);
 					}
 				}
 				mat.needsUpdate = true;
@@ -911,7 +918,7 @@ function CustomGlbBust({
 		return {
 			sceneClone: clone,
 			rigDiscovery: discovery,
-			baseY: isRiggedHumanoid ? -0.92 : finalBox.min.y,
+			baseY: isRiggedHumanoid && headObj ? -0.92 : finalBox.min.y,
 		};
 	}, [gltf.scene, variant]);
 
@@ -1083,17 +1090,24 @@ function CustomGlbBust({
 		saccade.smoothX += (saccade.offsetX - saccade.smoothX) * saccadeBlend;
 		saccade.smoothY += (saccade.offsetY - saccade.smoothY) * saccadeBlend;
 
+		// Vestibulo-ocular lead: eyes flick toward cursor slightly ahead of the clay head
+		const eyeLeadBlend = 1 - Math.exp(-19 * dt);
+		eyeLeadRef.current.x += (rig.targetX - eyeLeadRef.current.x) * eyeLeadBlend;
+		eyeLeadRef.current.y += (rig.targetY - eyeLeadRef.current.y) * eyeLeadBlend;
+
 		const bridgeDist = Math.hypot(rig.smoothX, rig.smoothY - 0.12);
 		const isCrossEye = rig.isOverCard && !rig.isDragging && bridgeDist < 0.25;
 		const targetConv = isCrossEye
-			? smoothstep(0.25, 0.04, bridgeDist) * 0.48
+			? smoothstep(0.25, 0.04, bridgeDist) * 0.36
 			: 0;
 		convSmoothRef.current +=
 			(targetConv - convSmoothRef.current) * (1 - Math.exp(-12 * dt));
 
-		const yawBase = clamp(rig.smoothX * 0.44 + saccade.smoothX, -0.34, 0.34);
-		const pitch = clamp(-rig.smoothY * 0.24 + saccade.smoothY, -0.2, 0.2);
-		const eyeBlend = 1 - Math.exp(-18 * dt);
+		const gazeX = rig.smoothX * 0.45 + eyeLeadRef.current.x * 0.55;
+		const gazeY = rig.smoothY * 0.45 + eyeLeadRef.current.y * 0.55;
+		const yawBase = clamp(gazeX * 0.42 + saccade.smoothX, -0.34, 0.34);
+		const pitch = clamp(-gazeY * 0.24 + saccade.smoothY, -0.2, 0.2);
+		const eyeBlend = 1 - Math.exp(-20 * dt);
 
 		for (const eye of rigDiscovery.eyes) {
 			const yaw = yawBase - eye.side * convSmoothRef.current;
@@ -1103,7 +1117,7 @@ function CustomGlbBust({
 			eye.object.quaternion.slerp(targetQuatRef.current, eyeBlend);
 		}
 
-		// ARKit 52 Blendshape facial animation (Avaturn T2 blinking, gaze lids & hover smile)
+		// ARKit Blendshape facial animation (blinking, gaze-coupled eyelids & hover smile)
 		if (rigDiscovery.morphMeshes.length > 0) {
 			const blink = blinkStateRef.current;
 			let blinkWeight = 0;
@@ -1131,11 +1145,12 @@ function CustomGlbBust({
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeBlinkLeft", blinkWeight);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeBlinkRight", blinkWeight);
 
-			// Subtle eyelid follow & gaze morph targets
-			const lookUp = clamp(rig.smoothY * 0.55, 0, 0.6);
-			const lookDown = clamp(-rig.smoothY * 0.55, 0, 0.65);
-			const lookRight = clamp(rig.smoothX * 0.5, 0, 0.6);
-			const lookLeft = clamp(-rig.smoothX * 0.5, 0, 0.6);
+			// Subtle eyelid follow & gaze morph targets (attenuated cleanly during blinks)
+			const lidOpenFactor = 1 - blinkWeight;
+			const lookUp = clamp(gazeY * 0.6, 0, 0.65) * lidOpenFactor;
+			const lookDown = clamp(-gazeY * 0.6, 0, 0.65) * lidOpenFactor;
+			const lookRight = clamp(gazeX * 0.5, 0, 0.6);
+			const lookLeft = clamp(-gazeX * 0.5, 0, 0.6);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookUpLeft", lookUp);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookUpRight", lookUp);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookDownLeft", lookDown);
@@ -1144,10 +1159,10 @@ function CustomGlbBust({
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookOutLeft", lookLeft);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookOutRight", lookRight);
 			setArkBlendshape(rigDiscovery.morphMeshes, "eyeLookInRight", lookLeft);
-			setArkBlendshape(rigDiscovery.morphMeshes, "browInnerUp", lookUp * 0.45);
+			setArkBlendshape(rigDiscovery.morphMeshes, "browInnerUp", lookUp * 0.5);
 
 			// Warm subtle smile & squint when cursor hovers the avatar
-			const targetSmile = rig.isOverCard ? 0.32 : 0.08;
+			const targetSmile = rig.isOverCard ? 0.42 : 0.08;
 			smileSmoothRef.current +=
 				(targetSmile - smileSmoothRef.current) * (1 - Math.exp(-6 * dt));
 			setArkBlendshape(

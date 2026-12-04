@@ -28,6 +28,7 @@ import {
 	ADA_PENYU_SPOTLIGHT,
 	SIMPLE_EXPERIENCE,
 } from "@/lib/portfolio-content";
+import { AdaPenyuBentoStage } from "./AdaPenyuBentoStage";
 import { BottomViewportBlur } from "./BentoWidgets";
 import {
 	AiesecEmblem,
@@ -1581,7 +1582,7 @@ export function SimplePortfolio({
 								<button
 									type="button"
 									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
-									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#121212] p-6 text-left text-white ring-1 ring-black/[0.06] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
+									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#0B1210] p-6 text-left text-white ring-1 ring-black/[0.06] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#0B1210] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
 								>
 									<span
 										aria-hidden="true"
@@ -1602,32 +1603,8 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									{/* Dual-Device Hardware Stage: MacBook Pro + Overlapping Titanium iPhone */}
-									<span className="relative my-4 flex min-h-[240px] w-full flex-1 items-center justify-center pt-8 sm:min-h-[270px] sm:pt-6">
-										<span className="relative flex w-full max-w-[540px] items-end justify-center">
-											<span className="relative block aspect-[16/10] w-[76%] max-w-[460px] shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
-												<Image
-													src="/images/projects/ada-penyu/mac-overview.webp"
-													alt="AdaPenyu for Mac analytics workspace on MacBook Pro"
-													fill
-													priority
-													sizes="(max-width: 1024px) 76vw, 460px"
-													className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]"
-												/>
-											</span>
-
-											<span className="relative z-10 -ml-10 mt-8 block aspect-[1/2] w-[27%] max-w-[144px] shrink-0 transition-transform duration-300 group-hover:-translate-y-1.5 sm:-ml-12">
-												<Image
-													src="/images/projects/ada-penyu/ios-match.webp"
-													alt="AdaPenyu iOS sea turtle facial-scale verification on iPhone"
-													fill
-													priority
-													sizes="(max-width: 1024px) 28vw, 144px"
-													className="object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.72)]"
-												/>
-											</span>
-										</span>
-									</span>
+									{/* Dynamic Multi-Device Choreography Stage: Photo-ID -> H3 Spatial Sync -> Offline Catalogue */}
+									<AdaPenyuBentoStage reducedMotion={reducedMotion} />
 
 									<span className="relative z-10 block min-w-0">
 										<span className="block truncate text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-white">
