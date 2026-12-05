@@ -1008,3 +1008,28 @@ generic icon placeholders made archive grids look unfinished.
   initial monogram derived from its title (`S` for Sentinel, `A` for Albert,
   `T` for Thermal Chamber) across `SimplePortfolio`, `SimpleProjectsPage`, and
   `ProjectSheet`.
+
+### Real-video one-device-at-a-time handoff replaces multi-image AdaPenyu slideshow — 2026-12-05
+
+**Was:** `AdaPenyuBentoStage` sat on a blue ocean-gradient + wave-SVG card and
+simultaneously shifted Mac and iPhone scales while rapidly crossfading static
+screenshots every ~0.9s, creating unnatural visual blipping and a cluttered
+brand-themed card wrapper.
+
+**Why it changed:** Owner feedback: the blue themed card shell felt off-brand
+for the clean gallery portfolio, rapid screenshot swaps + z-index shifts looked
+blipped/unnatural, and real recorded iPhone & Mac screen walkthroughs convey the
+product far better when presented one device at a time.
+
+**Now:**
+- The AdaPenyu Bento card and `ProjectSheet` container return to clean neutral
+  monochrome studio surfaces (`#111214` on Bento; `#F3F3F3` / `#141414` in
+  `ProjectSheet`).
+- `AdaPenyuBentoStage` shows **one device at a time (Titanium iPhone 16 Pro
+  first → photorealistic `mac-frame-shell.webp` MacBook Pro next)** playing
+  tightly edited muted H.264 highlight reels (`adapenyu-ios-reel.mp4` and
+  `adapenyu-mac-reel.mp4`). Both `<video>` elements stay permanently mounted
+  with `preload="auto"` so transitions never unmount or flash.
+- `WordCatch` (with its real orange-paw `wordcatch-real-icon.png`, cache-busted
+  via filename) moves up into Row 3 alongside Botcil and Dodoro, while `Spam
+  Check` pairs with `VirtualButton` in Row 4.

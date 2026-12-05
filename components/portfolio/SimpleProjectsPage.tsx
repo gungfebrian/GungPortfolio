@@ -29,6 +29,8 @@ type ProjectCardMedia = {
 	src: string;
 	className: string;
 	wrapperClassName?: string;
+	badgeSrc?: string;
+	badgeAlt?: string;
 };
 
 const SHOWCASE_CARD_MEDIA: Record<string, ProjectCardMedia> = {
@@ -58,6 +60,8 @@ const SHOWCASE_CARD_MEDIA: Record<string, ProjectCardMedia> = {
 		className:
 			"scale-[1.07] object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.1]",
 		wrapperClassName: "bg-[#FFF8EB] dark:bg-[#1B1916]",
+		badgeSrc: "/showcase-assets/04-wordcatch/wordcatch-real-icon.png",
+		badgeAlt: "WordCatch app icon",
 	},
 	"virtual-button": {
 		src: "/showcase-assets/05-other/virtualbutton-wiring.png",
@@ -435,13 +439,26 @@ export function SimpleProjectsPage({
 												}`}
 											>
 												{cardMedia ? (
-													<Image
-														src={cardMedia.src}
-														alt={project.title}
-														fill
-														sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-														className={cardMedia.className}
-													/>
+													<>
+														<Image
+															src={cardMedia.src}
+															alt={project.title}
+															fill
+															sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+															className={cardMedia.className}
+														/>
+														{cardMedia.badgeSrc && (
+															<span className="pointer-events-none absolute bottom-3 left-3 z-10 block h-9 w-9 overflow-hidden rounded-[10px] shadow-md ring-2 ring-white/95 dark:ring-[#121212]">
+																<Image
+																	src={cardMedia.badgeSrc}
+																	alt={cardMedia.badgeAlt ?? ""}
+																	fill
+																	sizes="36px"
+																	className="object-cover"
+																/>
+															</span>
+														)}
+													</>
 												) : (
 													<div className="relative flex h-full w-full items-center justify-center bg-[#F3F3F1] dark:bg-[#16171A]">
 														<span

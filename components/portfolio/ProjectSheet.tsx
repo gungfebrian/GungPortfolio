@@ -73,106 +73,66 @@ type ReelSlide = {
 		| "poster";
 };
 
-const ADA_SECTION_REELS: Record<AdaViewId, readonly ReelSlide[]> = {
-	"mac-overview": [
-		{
-			id: "mac-overview",
-			src: "/showcase-assets/01-adapenyu/mac-overview.webp",
-			alt: "AdaPenyu for Mac Overview dashboard showing 457 turtles and 2,033 sightings",
-			caption: "Overview dashboard · 457 turtles, 2,033 sightings",
-			frame: "mac",
-		},
-		{
-			id: "mac-customize",
-			src: "/showcase-assets/01-adapenyu/mac-customize-overview.webp",
-			alt: "AdaPenyu for Mac role customization presets for Scientist, Field Ranger, and Vet",
-			caption: "Role presets · Scientist, Field Ranger & Vet layouts",
-			frame: "mac",
-		},
-		{
-			id: "ipad-compare",
-			src: "/showcase-assets/01-adapenyu/ipad-compare-scales.jpg",
-			alt: "AdaPenyu side-by-side numbered facial-scale contour verification view",
-			caption: "Numbered facial-scale contour verification",
-			frame: "poster",
-		},
-	],
-	"ios-match": [
-		{
-			id: "ios-capture",
-			src: "/showcase-assets/01-adapenyu/ios-capture-guide.jpg",
-			alt: "AdaPenyu iOS left and right sea turtle capture onboarding guide",
-			caption: "Guided left & right profile capture",
-			frame: "iphone",
-		},
-		{
-			id: "ios-id-left",
-			src: "/showcase-assets/01-adapenyu/ios-identify-left.jpg",
-			alt: "AdaPenyu iOS Identify camera framing a hawksbill sea turtle profile",
-			caption: "Field camera · live profile alignment",
-			frame: "iphone",
-		},
-		{
-			id: "ios-id-right",
-			src: "/showcase-assets/01-adapenyu/ios-identify-right.jpg",
-			alt: "AdaPenyu iOS underwater green sea turtle alignment capture",
-			caption: "Underwater capture · 2 of 2 facial profiles",
-			frame: "iphone",
-		},
-		{
-			id: "ios-match",
-			src: "/showcase-assets/01-adapenyu/ios-match-adelotte.jpg",
-			alt: "AdaPenyu iOS match confirmation showing 94% match for Adelotte",
-			caption: "94% facial-scale match · Adelotte",
-			frame: "iphone",
-		},
-		{
-			id: "ios-list",
-			src: "/showcase-assets/01-adapenyu/ios-turtles-list.jpg",
-			alt: "AdaPenyu iOS offline catalogue listing 84 sea turtles",
-			caption: "Offline Sea Turtle Group catalogue (84 individuals)",
-			frame: "iphone",
-		},
-	],
-	"mac-map": [
-		{
-			id: "h3-bali-penida",
-			src: "/showcase-assets/01-adapenyu/mac-map-bali-penida-h3.jpg",
-			alt: "AdaPenyu Mac MapKit view with Uber H3 Res-6 hex clusters from Bali to Nusa Penida",
-			caption: "Uber H3 Resolution-6 clusters · Bali to Nusa Penida",
-			frame: "mac",
-		},
-		{
-			id: "h3-trajectory",
-			src: "/showcase-assets/01-adapenyu/mac-trajectory-adelotte.webp",
-			alt: "AdaPenyu Mac sighting trajectory tracing Adelotte along Kuta Beach",
-			caption: "Linked sighting trajectory · Adelotte (#000001)",
-			frame: "mac",
-		},
-		{
-			id: "h3-ios-map",
-			src: "/showcase-assets/01-adapenyu/ios-map-adelotte.jpg",
-			alt: "AdaPenyu iOS Apple Maps pins along Kuta Beach",
-			caption: "Field sighting pins · Kuta Beach, Bali",
-			frame: "iphone",
-		},
-	],
-	website: [
-		{
-			id: "web-hero",
-			src: "/images/projects/ada-penyu/web-desktop.webp",
-			alt: "AdaPenyu public conservation web portal",
-			caption: "adapenyu.com · Public conservation showcase",
-			frame: "browser",
-		},
-		{
-			id: "web-scales",
-			src: "/showcase-assets/01-adapenyu/web-scale-diagram.jpg",
-			alt: "Side-by-side numbered facial-scale contour comparison diagram",
-			caption: "Scute polygon biometrics explainer",
-			frame: "diagram",
-		},
-	],
+type AdaVideoConfig =
+	| {
+			kind: "mac-video";
+			src: string;
+			poster: string;
+			alt: string;
+			caption: string;
+	  }
+	| {
+			kind: "iphone-video";
+			src: string;
+			poster: string;
+			alt: string;
+			caption: string;
+	  }
+	| {
+			kind: "browser-image";
+			src: string;
+			alt: string;
+			caption: string;
+	  };
+
+const ADA_MAC_SCREEN_INSET = {
+	left: "10.8966%",
+	top: "6.4626%",
+	width: "78.2414%",
+	height: "80.7256%",
+} as const;
+
+const ADA_SECTION_MEDIA: Record<AdaViewId, AdaVideoConfig> = {
+	"mac-overview": {
+		kind: "mac-video",
+		src: "/showcase-assets/01-adapenyu/adapenyu-mac-reel.mp4",
+		poster: "/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg",
+		alt: "AdaPenyu for Mac walkthrough showing Overview analytics, H3 clusters, and facial-scale review",
+		caption:
+			"macOS app · Overview analytics, H3 map & facial-scale verification",
+	},
+	"ios-match": {
+		kind: "iphone-video",
+		src: "/showcase-assets/01-adapenyu/adapenyu-ios-reel.mp4",
+		poster: "/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg",
+		alt: "AdaPenyu iOS walkthrough showing Kuta Beach map, underwater Identify capture, 94% match, and glowing facial-scale Compare",
+		caption:
+			"iOS app · Field map, underwater photo-ID & interactive facial-scale Compare",
+	},
+	"mac-map": {
+		kind: "mac-video",
+		src: "/showcase-assets/01-adapenyu/adapenyu-map-reel.mp4",
+		poster: "/showcase-assets/01-adapenyu/adapenyu-map-poster.jpg",
+		alt: "AdaPenyu Uber H3 hexagonal sighting clusters zooming from Bali to Nusa Penida",
+		caption:
+			"Sighting map · Uber H3 Resolution-6 clusters across Bali & Nusa Penida",
+	},
+	website: {
+		kind: "browser-image",
+		src: "/images/projects/ada-penyu/web-desktop.webp",
+		alt: "AdaPenyu public conservation web portal",
+		caption: "adapenyu.com · Public conservation showcase & team onboarding",
+	},
 };
 
 const BOTCIL_TABS: readonly { id: BotcilTabId; label: string }[] = [
@@ -444,80 +404,125 @@ function AdaPenyuSheetShowcase({
 	onSelectView: (id: AdaViewId) => void;
 	reducedMotion: boolean;
 }) {
-	const slides =
-		ADA_SECTION_REELS[activeViewId] ?? ADA_SECTION_REELS["mac-overview"];
-	const [slideIndex, setSlideIndex] = useReelIndex(
-		slides.length,
-		`ada-${activeViewId}`,
-		reducedMotion,
-	);
-	const currentSlide = slides[slideIndex] ?? slides[0];
+	const media =
+		ADA_SECTION_MEDIA[activeViewId] ?? ADA_SECTION_MEDIA["mac-overview"];
 	const activeViewMeta =
 		ADA_PENYU_SPOTLIGHT.views.find((v) => v.id === activeViewId) ??
 		ADA_PENYU_SPOTLIGHT.views[0];
 
 	return (
-		<div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2434] via-[#071b2b] to-[#051320] p-4 ring-1 ring-[#4A90CD]/25 sm:p-6">
+		<div className="mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
 			<div
 				role="tabpanel"
 				aria-label={activeViewMeta.label}
-				className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#071b2b]/80 ring-1 ring-white/10"
+				className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#111214] ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10"
 			>
-				{/* Subtle AdaPenyu wave silhouette */}
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute -inset-x-4 -bottom-4 h-24 opacity-35"
-				>
-					<Image
-						src="/showcase-assets/01-adapenyu/hero-foreground-wave.svg"
-						alt=""
-						fill
-						className="object-cover object-top"
-					/>
-				</div>
-
-				<SheetReelViewport
-					slide={currentSlide}
-					reducedMotion={reducedMotion}
-					variant="adapenyu"
-				/>
-			</div>
-
-			{/* Subtle caption + interactive step indicators */}
-			<div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
-				<p className="text-[12px] font-medium text-[#7DD3FC]/90">
-					{currentSlide.caption}
-				</p>
-				{slides.length > 1 && (
-					<div
-						className="flex items-center gap-1.5"
-						aria-label="Slide controls"
+				<AnimatePresence mode="wait" initial={false}>
+					<motion.div
+						key={activeViewId}
+						initial={
+							reducedMotion ? false : { opacity: 0, y: 10, scale: 0.985 }
+						}
+						animate={{ opacity: 1, y: 0, scale: 1 }}
+						exit={
+							reducedMotion ? undefined : { opacity: 0, y: -8, scale: 0.99 }
+						}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: { duration: 0.42, ease: REEL_EASE }
+						}
+						className="relative flex h-full w-full items-center justify-center p-4 sm:p-6"
 					>
-						{slides.map((slide, idx) => {
-							const active = idx === slideIndex;
-							return (
-								<button
-									key={slide.id}
-									type="button"
-									aria-label={`Show ${slide.caption}`}
-									aria-pressed={active}
-									onClick={() => setSlideIndex(idx)}
-									className={`h-2 cursor-pointer rounded-full transition-all ${
-										active
-											? "w-6 bg-[#7DD3FC]"
-											: "w-2 bg-white/25 hover:bg-white/45"
-									}`}
+						{media.kind === "mac-video" ? (
+							<div className="relative aspect-[1600/973] w-full max-w-[660px]">
+								<Image
+									src="/showcase-assets/01-adapenyu/mac-frame-shell.webp"
+									alt="MacBook Pro hardware frame"
+									fill
+									priority
+									sizes="(max-width: 840px) 92vw, 660px"
+									className="z-0 object-contain drop-shadow-[0_22px_44px_rgba(0,0,0,0.62)]"
 								/>
-							);
-						})}
-					</div>
-				)}
+								<div
+									style={ADA_MAC_SCREEN_INSET}
+									className="absolute z-10 overflow-hidden rounded-[2px] bg-[#08131F]"
+								>
+									{reducedMotion ? (
+										<Image
+											src={media.poster}
+											alt={media.alt}
+											fill
+											sizes="(max-width: 840px) 78vw, 520px"
+											className="object-cover object-bottom"
+										/>
+									) : (
+										<video
+											key={media.src}
+											src={media.src}
+											poster={media.poster}
+											autoPlay
+											muted
+											loop
+											playsInline
+											preload="auto"
+											aria-label={media.alt}
+											className="h-full w-full object-cover object-bottom"
+										/>
+									)}
+								</div>
+							</div>
+						) : media.kind === "iphone-video" ? (
+							<div className="relative h-full max-h-[388px] aspect-[540/1174] rounded-[30px] bg-gradient-to-b from-[#666C75] via-[#26292E] to-[#15171B] p-[5.5px] shadow-[0_26px_54px_rgba(0,0,0,0.62)] ring-1 ring-white/25">
+								<div className="relative h-full w-full overflow-hidden rounded-[24.5px] bg-[#0B1218] ring-1 ring-black/75">
+									{reducedMotion ? (
+										<Image
+											src={media.poster}
+											alt={media.alt}
+											fill
+											sizes="220px"
+											className="object-cover object-top"
+										/>
+									) : (
+										<video
+											key={media.src}
+											src={media.src}
+											poster={media.poster}
+											autoPlay
+											muted
+											loop
+											playsInline
+											preload="auto"
+											aria-label={media.alt}
+											className="h-full w-full object-cover object-top"
+										/>
+									)}
+								</div>
+							</div>
+						) : (
+							<div className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_20px_42px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
+								<Image
+									src={media.src}
+									alt={media.alt}
+									fill
+									loading="eager"
+									sizes="(max-width: 840px) 92vw, 760px"
+									className="object-cover object-top"
+								/>
+							</div>
+						)}
+					</motion.div>
+				</AnimatePresence>
 			</div>
+
+			<p className="mt-3.5 px-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+				{media.caption}
+			</p>
 
 			<div
 				role="tablist"
-				aria-label="AdaPenyu screenshots"
-				className="mt-4 flex flex-wrap gap-2"
+				aria-label="AdaPenyu views"
+				className="mt-3.5 flex flex-wrap gap-2"
 			>
 				{ADA_PENYU_SPOTLIGHT.views.map((view) => {
 					const isActive = view.id === activeViewId;
@@ -528,10 +533,10 @@ function AdaPenyuSheetShowcase({
 							role="tab"
 							aria-selected={isActive}
 							onClick={() => onSelectView(view.id)}
-							className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] ${
+							className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
 								isActive
-									? "bg-white text-[#00263c]"
-									: "bg-white/10 text-white/75 ring-1 ring-white/15 hover:bg-white/15 hover:text-white"
+									? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
+									: "bg-white text-[#555555] ring-1 ring-black/[0.06] hover:text-[#121212] dark:bg-[#1E1E1E] dark:text-[#A1A1AA] dark:ring-white/10 dark:hover:text-white"
 							}`}
 						>
 							{view.label}
@@ -1103,7 +1108,7 @@ export function ProjectSheet({
 										</div>
 										<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-lg ring-1 ring-black/10">
 											<Image
-												src="/showcase-assets/04-wordcatch/wordcatch-icon.png"
+												src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 												alt="WordCatch app icon"
 												fill
 												sizes="48px"

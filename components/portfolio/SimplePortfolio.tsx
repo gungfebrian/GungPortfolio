@@ -62,8 +62,8 @@ const BENTO_CARD_IDS = [
 	"press",
 	"botcil",
 	"dodoro",
-	"spam",
 	"wordcatch",
+	"spam",
 	"virtual",
 ] as const;
 
@@ -89,8 +89,8 @@ const BENTO_RADIAL: Record<BentoCardId, { x: number; y: number }> = {
 	press: { x: 72, y: 0 },
 	botcil: { x: -64, y: 20 },
 	dodoro: { x: 0, y: 28 },
-	spam: { x: 64, y: 20 },
-	wordcatch: { x: -64, y: 32 },
+	wordcatch: { x: 64, y: 20 },
+	spam: { x: -64, y: 32 },
 	virtual: { x: 64, y: 32 },
 };
 
@@ -1487,11 +1487,11 @@ export function SimplePortfolio({
 								<button
 									type="button"
 									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
-									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#0c2434] via-[#071b2b] to-[#051320] p-6 text-left text-white ring-1 ring-[#4A90CD]/25 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] lg:rounded-[32px] lg:p-7"
+									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#111214] p-6 text-left text-white ring-1 ring-black/[0.08] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#141416] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
 								>
 									<span
 										aria-hidden="true"
-										className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#4A90CD]/20 blur-3xl"
+										className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[75%] -translate-x-1/2 rounded-full bg-white/[0.04] blur-3xl"
 									/>
 
 									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
@@ -1502,7 +1502,7 @@ export function SimplePortfolio({
 										>
 											<span
 												aria-hidden="true"
-												className="h-2 w-2 shrink-0 rounded-full bg-[#7DD3FC]"
+												className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
 											/>
 											<span>Nikoi trial · 233 tests</span>
 										</GlassPill>
@@ -1683,6 +1683,72 @@ export function SimplePortfolio({
 							</BentoPhysicsItem>
 
 							<BentoPhysicsItem
+								id="wordcatch"
+								clickable
+								isHovered={hoveredCard === "wordcatch"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("wordcatch")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("word-catch")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-8 top-8 z-20">
+										<GlassPill
+											as="span"
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<span>60 FPS</span>
+										</GlassPill>
+									</span>
+
+									<span className="flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pb-5 pt-14 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
+										<span className="relative block aspect-[16/10] w-full max-w-[308px] rounded-[20px] bg-[#1C1C1E] p-[6px] shadow-[0_18px_34px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:scale-[1.02] dark:bg-[#222225] dark:ring-white/15">
+											<span
+												aria-hidden="true"
+												className="absolute left-1/2 top-[2.5px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
+											/>
+											<span className="relative block h-full w-full overflow-hidden rounded-[14px] bg-[#FFF8EB]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
+													alt="WordCatch bilingual vocabulary gameplay screen"
+													fill
+													sizes="(max-width: 1024px) 100vw, 308px"
+													className="scale-[1.07] object-cover object-bottom"
+												/>
+											</span>
+											<span className="pointer-events-none absolute -bottom-2.5 -left-2.5 z-20 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] ring-2 ring-white dark:ring-[#161616]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
+													alt="WordCatch app icon"
+													fill
+													sizes="44px"
+													className="object-cover"
+												/>
+											</span>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											WordCatch
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											Hand-tracking iOS game.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							{/* ROW 4 — ON-DEVICE ML & BLE HARDWARE PAIR (6 + 6) */}
+							<BentoPhysicsItem
 								id="spam"
 								clickable
 								isHovered={hoveredCard === "spam"}
@@ -1692,7 +1758,7 @@ export function SimplePortfolio({
 								offset={getRepulsionOffset("spam")}
 								onEnter={handleCardEnter}
 								onLeave={handleCardLeave}
-								className="lg:col-span-4"
+								className="lg:col-span-6"
 							>
 								<button
 									type="button"
@@ -1709,9 +1775,9 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-3 pt-12 dark:bg-[#141414] sm:px-4">
-										<span className="block w-full max-w-[272px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-											<span className="flex w-full flex-col rounded-t-[27px] bg-[#F3F3F3] px-3 pb-4 pt-3 dark:bg-[#1C1C1E] sm:px-4">
+									<span className="flex min-h-[248px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pt-12 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+										<span className="block w-full max-w-[308px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
+											<span className="flex w-full flex-col rounded-t-[27px] bg-[#F3F3F3] px-3.5 pb-4 pt-3 dark:bg-[#1C1C1E] sm:px-4">
 												<span
 													aria-hidden="true"
 													className="mx-auto block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
@@ -1786,72 +1852,6 @@ export function SimplePortfolio({
 										</span>
 										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
 											97.7% offline Core ML filter.
-										</span>
-									</span>
-								</button>
-							</BentoPhysicsItem>
-
-							{/* ROW 4 — CLEAN STUDIO PLACEHOLDER PAIR READY FOR FUTURE ASSETS (6 + 6) */}
-							<BentoPhysicsItem
-								id="wordcatch"
-								clickable
-								isHovered={hoveredCard === "wordcatch"}
-								isDesktop={isDesktop}
-								reducedMotion={reducedMotion}
-								entranceDone={entranceDone}
-								offset={getRepulsionOffset("wordcatch")}
-								onEnter={handleCardEnter}
-								onLeave={handleCardLeave}
-								className="lg:col-span-6"
-							>
-								<button
-									type="button"
-									onClick={() => openProjectBySlug("word-catch")}
-									className={BENTO_BUTTON_BASE}
-								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
-										<GlassPill
-											as="span"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-										>
-											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-											<span>60 FPS</span>
-										</GlassPill>
-									</span>
-
-									<span className="flex min-h-[248px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pb-5 pt-12 dark:bg-[#141414]">
-										<span className="relative block aspect-[16/10] w-full max-w-[356px] rounded-[22px] bg-[#1C1C1E] p-[7px] shadow-[0_18px_34px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:scale-[1.015] dark:bg-[#222225] dark:ring-white/15">
-											<span
-												aria-hidden="true"
-												className="absolute left-1/2 top-[3px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
-											/>
-											<span className="relative block h-full w-full overflow-hidden rounded-[15px] bg-[#FFF8EB]">
-												<Image
-													src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
-													alt="WordCatch bilingual vocabulary gameplay screen"
-													fill
-													sizes="(max-width: 1024px) 100vw, 356px"
-													className="scale-[1.07] object-cover object-bottom"
-												/>
-											</span>
-											<span className="pointer-events-none absolute -bottom-2.5 -left-2.5 z-20 block h-10 w-10 overflow-hidden rounded-xl shadow-md ring-2 ring-white dark:ring-[#161616]">
-												<Image
-													src="/showcase-assets/04-wordcatch/wordcatch-icon.png"
-													alt="WordCatch app icon"
-													fill
-													sizes="40px"
-													className="object-cover"
-												/>
-											</span>
-										</span>
-									</span>
-
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-											WordCatch
-										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-											Hand-tracking iOS game.
 										</span>
 									</span>
 								</button>
