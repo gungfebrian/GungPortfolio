@@ -1,0 +1,158 @@
+{
+  "sourceRepo": "https://github.com/jamesjingyi/mockup-device-frames",
+  "licenseNote": "Official Apple Design Resources hardware bezels via jamesjingyi/mockup-device-frames",
+  "layeringGuide": "All frames have a transparent (alpha == 0) screen opening. Render screen media behind the frame (layeringMode: 'screen-behind-bezel') inside an absolutely positioned container using leftPct/topPct/widthPct/heightPct and borderRadiusCss (overflow: hidden), with the frame <img> on top (pointer-events-none).",
+  "frames": {
+    "iphone-pro-frame": {
+      "width": 680,
+      "height": 1400,
+      "aspectRatio": 0.48571,
+      "screenTransparent": true,
+      "layeringMode": "screen-behind-bezel",
+      "screen": {
+        "leftPct": 4.412,
+        "topPct": 1.786,
+        "widthPct": 91.176,
+        "heightPct": 96.429,
+        "borderRadiusPct": 15.161,
+        "borderRadiusXPct": 15.161,
+        "borderRadiusYPct": 6.963,
+        "bottomBorderRadiusXPct": 15.161,
+        "bottomBorderRadiusYPct": 6.963,
+        "borderRadiusCss": "15.161% / 6.963%",
+        "screenAspectRatio": 0.45926,
+        "pixelBounds": {
+          "x": 30,
+          "y": 25,
+          "w": 620,
+          "h": 1350,
+          "topRadiusPx": 94,
+          "bottomRadiusPx": 94
+        }
+      },
+      "topCutout": {
+        "leftPctOfScreen": 34.355,
+        "topPctOfScreen": 1.556,
+        "widthPctOfScreen": 31.29,
+        "heightPctOfScreen": 4.148
+      },
+      "file": "/showcase-assets/device-frames/iphone-pro-frame.webp",
+      "model": "iPhone 17 Pro",
+      "finish": "Silver",
+      "sourcePath": "Exports/iOS/17 Pro/17 Pro - Silver.png",
+      "fileSizeBytes": 14932
+    },
+    "iphone-pro-dark": {
+      "width": 678,
+      "height": 1400,
+      "aspectRatio": 0.48429,
+      "screenTransparent": true,
+      "layeringMode": "screen-behind-bezel",
+      "screen": {
+        "leftPct": 3.982,
+        "topPct": 1.714,
+        "widthPct": 92.035,
+        "heightPct": 96.571,
+        "borderRadiusPct": 15.224,
+        "borderRadiusXPct": 15.224,
+        "borderRadiusYPct": 7.027,
+        "bottomBorderRadiusXPct": 15.224,
+        "bottomBorderRadiusYPct": 7.027,
+        "borderRadiusCss": "15.224% / 7.027%",
+        "screenAspectRatio": 0.46154,
+        "pixelBounds": {
+          "x": 27,
+          "y": 24,
+          "w": 624,
+          "h": 1352,
+          "topRadiusPx": 95,
+          "bottomRadiusPx": 95
+        }
+      },
+      "topCutout": {
+        "leftPctOfScreen": 34.455,
+        "topPctOfScreen": 1.627,
+        "widthPctOfScreen": 31.09,
+        "heightPctOfScreen": 4.068
+      },
+      "file": "/showcase-assets/device-frames/iphone-pro-dark.webp",
+      "model": "iPhone 16 Pro",
+      "finish": "Black Titanium",
+      "sourcePath": "Exports/iOS/16 Pro/16 Pro - Black Titanium.png",
+      "fileSizeBytes": 15750
+    },
+    "macbook-pro-frame": {
+      "width": 1600,
+      "height": 978,
+      "aspectRatio": 1.63599,
+      "screenTransparent": true,
+      "layeringMode": "screen-behind-bezel",
+      "screen": {
+        "leftPct": 9.062,
+        "topPct": 2.249,
+        "widthPct": 81.875,
+        "heightPct": 86.503,
+        "borderRadiusPct": 1.145,
+        "borderRadiusXPct": 1.145,
+        "borderRadiusYPct": 1.773,
+        "bottomBorderRadiusXPct": 0.0,
+        "bottomBorderRadiusYPct": 0.0,
+        "borderRadiusCss": "1.145% 1.145% 0% 0% / 1.773% 1.773% 0% 0%",
+        "screenAspectRatio": 1.54846,
+        "pixelBounds": {
+          "x": 145,
+          "y": 22,
+          "w": 1310,
+          "h": 846,
+          "topRadiusPx": 15,
+          "bottomRadiusPx": 0
+        }
+      },
+      "topCutout": {
+        "leftPctOfScreen": 44.656,
+        "topPctOfScreen": 0.0,
+        "widthPctOfScreen": 10.687,
+        "heightPctOfScreen": 2.837
+      },
+      "file": "/showcase-assets/device-frames/macbook-pro-frame.webp",
+      "model": "MacBook Pro 16",
+      "finish": "Silver",
+      "sourcePath": "Exports/MacBook/MacBook Pro/16/MacBook Pro 16 - Silver.webp",
+      "fileSizeBytes": 15684
+    },
+    "ipad-pro-landscape": {
+      "width": 1600,
+      "height": 1140,
+      "aspectRatio": 1.40351,
+      "screenTransparent": true,
+      "layeringMode": "screen-behind-bezel",
+      "screen": {
+        "leftPct": 3.688,
+        "topPct": 5.175,
+        "widthPct": 92.75,
+        "heightPct": 89.737,
+        "borderRadiusPct": 2.291,
+        "borderRadiusXPct": 2.291,
+        "borderRadiusYPct": 3.324,
+        "bottomBorderRadiusXPct": 2.291,
+        "bottomBorderRadiusYPct": 3.324,
+        "borderRadiusCss": "2.291% / 3.324%",
+        "screenAspectRatio": 1.45064,
+        "pixelBounds": {
+          "x": 59,
+          "y": 59,
+          "w": 1484,
+          "h": 1023,
+          "topRadiusPx": 34,
+          "bottomRadiusPx": 34
+        }
+      },
+      "topCutout": null,
+      "file": "/showcase-assets/device-frames/ipad-pro-landscape.webp",
+      "model": "iPad Pro 11 (M4 & M5) Landscape",
+      "finish": "Space Black",
+      "sourcePath": "Exports/iPadOS/iPad Pro/M4 & M5/11/iPad Pro 11 M4 & M5 - Landscape - Space Black.png",
+      "fileSizeBytes": 12988
+    }
+  }
+}

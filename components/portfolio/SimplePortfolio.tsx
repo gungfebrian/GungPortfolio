@@ -29,6 +29,7 @@ import {
 	SIMPLE_EXPERIENCE,
 } from "@/lib/portfolio-content";
 import { AdaPenyuBentoStage } from "./AdaPenyuBentoStage";
+import { IpadProLandscapeFrame, IphoneProFrame } from "./AppleDeviceFrames";
 import { BottomViewportBlur } from "./BentoWidgets";
 import { BotcilBentoStage } from "./BotcilBentoStage";
 import {
@@ -1657,17 +1658,21 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#FAF8F4] px-4 pt-12 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
-										<span className="block w-full max-w-[238px] rounded-t-[32px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[6px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-											<span className="relative block aspect-[9/11] w-full overflow-hidden rounded-t-[26px] bg-[#FAF8F4]">
+									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#FAF8F4] px-4 pt-10 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
+										<span className="-mb-[215px] block w-[218px] shrink-0 drop-shadow-[0_20px_36px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:-translate-y-1.5">
+											<IphoneProFrame
+												finish="black"
+												screenClassName="bg-[#FAF8F4]"
+												sizes="220px"
+											>
 												<Image
 													src="/showcase-assets/03-dodoro/dodoro-ios-spin-wheel.jpg"
 													alt="Dodoro Timer tactile iOS spin wheel screen"
 													fill
-													sizes="240px"
+													sizes="210px"
 													className="object-cover object-top"
 												/>
-											</span>
+											</IphoneProFrame>
 										</span>
 									</span>
 
@@ -1710,21 +1715,20 @@ export function SimplePortfolio({
 									</span>
 
 									<span className="flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pb-5 pt-14 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
-										<span className="relative block aspect-[16/10] w-full max-w-[308px] rounded-[20px] bg-[#1C1C1E] p-[6px] shadow-[0_18px_34px_-12px_rgba(0,0,0,0.34)] ring-1 ring-black/20 transition-transform duration-300 group-hover:scale-[1.02] dark:bg-[#222225] dark:ring-white/15">
-											<span
-												aria-hidden="true"
-												className="absolute left-1/2 top-[2.5px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#3A3A3C]"
-											/>
-											<span className="relative block h-full w-full overflow-hidden rounded-[14px] bg-[#FFF8EB]">
+										<span className="relative block w-full max-w-[296px] drop-shadow-[0_18px_32px_rgba(0,0,0,0.28)] transition-transform duration-300 group-hover:scale-[1.02]">
+											<IpadProLandscapeFrame
+												screenClassName="bg-[#FFF8EB]"
+												sizes="(max-width: 1024px) 90vw, 296px"
+											>
 												<Image
 													src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
 													alt="WordCatch bilingual vocabulary gameplay screen"
 													fill
-													sizes="(max-width: 1024px) 100vw, 308px"
+													sizes="(max-width: 1024px) 84vw, 280px"
 													className="scale-[1.07] object-cover object-bottom"
 												/>
-											</span>
-											<span className="pointer-events-none absolute -bottom-2.5 -left-2.5 z-20 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] ring-2 ring-white dark:ring-[#161616]">
+											</IpadProLandscapeFrame>
+											<span className="pointer-events-none absolute -bottom-2 -left-2 z-30 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] ring-2 ring-white dark:ring-[#161616]">
 												<Image
 													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 													alt="WordCatch app icon"
@@ -1775,74 +1779,75 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[248px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pt-12 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-										<span className="block w-full max-w-[308px] rounded-t-[34px] bg-gradient-to-b from-[#3A3A3D] via-[#222224] to-[#1A1A1C] p-[7px] pb-0 shadow-[0_18px_36px_-10px_rgba(0,0,0,0.32)] ring-1 ring-black/20 transition-transform duration-300 group-hover:-translate-y-1 dark:from-[#424246] dark:via-[#262629] dark:to-[#18181A] dark:ring-white/15">
-											<span className="flex w-full flex-col rounded-t-[27px] bg-[#F3F3F3] px-3.5 pb-4 pt-3 dark:bg-[#1C1C1E] sm:px-4">
-												<span
-													aria-hidden="true"
-													className="mx-auto block h-[14px] w-[62px] shrink-0 rounded-full bg-[#121212] dark:bg-black"
-												/>
+									<span className="flex min-h-[248px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pt-10 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+										<span className="-mb-[256px] block w-[274px] shrink-0 drop-shadow-[0_22px_40px_rgba(0,0,0,0.32)] transition-transform duration-300 group-hover:-translate-y-1.5">
+											<IphoneProFrame
+												finish="black"
+												screenClassName="bg-[#F3F3F3] dark:bg-[#1C1C1E]"
+												sizes="276px"
+											>
+												<span className="flex h-full w-full flex-col px-3.5 pb-4 pt-11 sm:px-4">
+													<span className="flex items-center justify-between gap-2">
+														<span className="flex min-w-0 items-center gap-2">
+															<span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06]">
+																<Image
+																	src="/images/projects/spam-check-hero.png"
+																	alt="SMS Guard app icon"
+																	fill
+																	sizes="32px"
+																	className="object-contain p-1"
+																/>
+															</span>
+															<span className="min-w-0">
+																<span className="block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#121212] dark:text-white">
+																	SMS Guard
+																</span>
+																<span className="block whitespace-nowrap text-[10px] leading-[1.25] text-[#666666] dark:text-[#9E9E9E]">
+																	Core ML · 0 KB sent
+																</span>
+															</span>
+														</span>
 
-												<span className="mt-4 flex items-center justify-between gap-2">
-													<span className="flex min-w-0 items-center gap-2">
-														<span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06]">
-															<Image
-																src="/images/projects/spam-check-hero.png"
-																alt="SMS Guard app icon"
-																fill
-																sizes="32px"
-																className="object-contain p-1"
+														<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-semibold leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:text-white dark:ring-white/10">
+															<span
+																aria-hidden="true"
+																className="h-2 w-2 rounded-full bg-[#3DDC84]"
 															/>
-														</span>
-														<span className="min-w-0">
-															<span className="block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#121212] dark:text-white">
-																SMS Guard
-															</span>
-															<span className="block whitespace-nowrap text-[10px] leading-[1.25] text-[#666666] dark:text-[#9E9E9E] sm:text-[11px]">
-																Core ML · 0 KB sent
-															</span>
+															<span>Local</span>
 														</span>
 													</span>
 
-													<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-semibold leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:text-white dark:ring-white/10 sm:text-[11px]">
-														<span
-															aria-hidden="true"
-															className="h-2 w-2 rounded-full bg-[#3DDC84]"
-														/>
-														<span>Local</span>
-													</span>
-												</span>
+													<span className="mt-3 flex flex-col gap-2">
+														<span className="flex flex-col rounded-xl bg-white p-2.5 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
+																“Claim urgent reward link now”
+															</span>
+															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
+																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
+																	Spam Filtered
+																</span>
+																<span className="rounded-full bg-[#F3F3F3] px-2 py-1 text-[11px] font-semibold leading-none text-[#121212] tabular-nums dark:bg-[#222222] dark:text-white">
+																	97.7%
+																</span>
+															</span>
+														</span>
 
-												<span className="mt-3 flex flex-col gap-2">
-													<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-														<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-															“Claim urgent reward link now”
-														</span>
-														<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-															<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																Spam Filtered
+														<span className="flex flex-col rounded-xl bg-white p-2.5 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
+																“BCA OTP 492104 — do not share”
 															</span>
-															<span className="rounded-full bg-[#F3F3F3] px-2 py-1 text-[11px] font-semibold leading-none text-[#121212] tabular-nums dark:bg-[#222222] dark:text-white">
-																97.7%
-															</span>
-														</span>
-													</span>
-
-													<span className="flex flex-col rounded-xl bg-white p-3 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-														<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-															“BCA OTP 492104 — do not share”
-														</span>
-														<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-															<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																Inbox Allowed
-															</span>
-															<span className="rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
-																Safe
+															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
+																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
+																	Inbox Allowed
+																</span>
+																<span className="rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
+																	Safe
+																</span>
 															</span>
 														</span>
 													</span>
 												</span>
-											</span>
+											</IphoneProFrame>
 										</span>
 									</span>
 

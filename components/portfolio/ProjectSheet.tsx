@@ -13,6 +13,11 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { parseProjectMarkdown } from "@/lib/project-markdown";
+import {
+	IpadProLandscapeFrame,
+	IphoneProFrame,
+	MacBookPro16Frame,
+} from "@/components/portfolio/AppleDeviceFrames";
 import { AppStoreGlossyMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
 import {
@@ -94,13 +99,6 @@ type AdaVideoConfig =
 			alt: string;
 			caption: string;
 	  };
-
-const ADA_MAC_SCREEN_INSET = {
-	left: "10.8966%",
-	top: "6.4626%",
-	width: "78.2414%",
-	height: "80.7256%",
-} as const;
 
 const ADA_SECTION_MEDIA: Record<AdaViewId, AdaVideoConfig> = {
 	"mac-overview": {
@@ -269,8 +267,13 @@ function SheetReelViewport({
 				className="relative flex h-full w-full items-center justify-center p-4 sm:p-6"
 			>
 				{slide.frame === "iphone" ? (
-					<div className="relative h-full max-h-[380px] aspect-[472/1024] rounded-[26px] bg-gradient-to-b from-[#606B78] via-[#242A32] to-[#14171C] p-[5px] shadow-[0_24px_48px_rgba(0,0,0,0.48)] ring-1 ring-white/25">
-						<div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#00263c] ring-1 ring-black/60">
+					<div className="relative h-full max-h-[388px] drop-shadow-[0_24px_46px_rgba(0,0,0,0.42)]">
+						<IphoneProFrame
+							finish="black"
+							className="h-full"
+							screenClassName="bg-[#FAF8F4]"
+							sizes="220px"
+						>
 							<Image
 								src={slide.src}
 								alt={slide.alt}
@@ -279,7 +282,7 @@ function SheetReelViewport({
 								sizes="220px"
 								className="object-cover object-top"
 							/>
-						</div>
+						</IphoneProFrame>
 					</div>
 				) : slide.frame === "mac" ? (
 					<div className="relative w-full max-w-[660px]">
@@ -435,26 +438,18 @@ function AdaPenyuSheetShowcase({
 						className="relative flex h-full w-full items-center justify-center p-4 sm:p-6"
 					>
 						{media.kind === "mac-video" ? (
-							<div className="relative aspect-[1600/973] w-full max-w-[660px]">
-								<Image
-									src="/showcase-assets/01-adapenyu/mac-frame-shell.webp"
-									alt="MacBook Pro hardware frame"
-									fill
+							<div className="relative w-full max-w-[650px] drop-shadow-[0_24px_48px_rgba(0,0,0,0.68)]">
+								<MacBookPro16Frame
 									priority
-									sizes="(max-width: 840px) 92vw, 660px"
-									className="z-0 object-contain drop-shadow-[0_22px_44px_rgba(0,0,0,0.62)]"
-								/>
-								<div
-									style={ADA_MAC_SCREEN_INSET}
-									className="absolute z-10 overflow-hidden rounded-[2px] bg-[#08131F]"
+									sizes="(max-width: 840px) 92vw, 650px"
 								>
 									{reducedMotion ? (
 										<Image
 											src={media.poster}
 											alt={media.alt}
 											fill
-											sizes="(max-width: 840px) 78vw, 520px"
-											className="object-cover object-bottom"
+											sizes="(max-width: 840px) 78vw, 540px"
+											className="object-cover object-top"
 										/>
 									) : (
 										<video
@@ -467,14 +462,19 @@ function AdaPenyuSheetShowcase({
 											playsInline
 											preload="auto"
 											aria-label={media.alt}
-											className="h-full w-full object-cover object-bottom"
+											className="h-full w-full object-cover object-top"
 										/>
 									)}
-								</div>
+								</MacBookPro16Frame>
 							</div>
 						) : media.kind === "iphone-video" ? (
-							<div className="relative h-full max-h-[388px] aspect-[540/1174] rounded-[30px] bg-gradient-to-b from-[#666C75] via-[#26292E] to-[#15171B] p-[5.5px] shadow-[0_26px_54px_rgba(0,0,0,0.62)] ring-1 ring-white/25">
-								<div className="relative h-full w-full overflow-hidden rounded-[24.5px] bg-[#0B1218] ring-1 ring-black/75">
+							<div className="relative h-full max-h-[396px] drop-shadow-[0_28px_54px_rgba(0,0,0,0.72)]">
+								<IphoneProFrame
+									finish="silver"
+									priority
+									className="h-full"
+									sizes="220px"
+								>
 									{reducedMotion ? (
 										<Image
 											src={media.poster}
@@ -497,7 +497,7 @@ function AdaPenyuSheetShowcase({
 											className="h-full w-full object-cover object-top"
 										/>
 									)}
-								</div>
+								</IphoneProFrame>
 							</div>
 						) : (
 							<div className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_20px_42px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
@@ -1095,23 +1095,26 @@ export function ProjectSheet({
 							) : isDodoro ? (
 								<DodoroSheetShowcase reducedMotion={Boolean(reducedMotion)} />
 							) : isWordCatch ? (
-								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
-									<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#1C1C1E] p-2 shadow-[0_20px_42px_rgba(0,0,0,0.22)] ring-1 ring-black/15 dark:ring-white/15">
-										<div className="relative h-full w-full overflow-hidden rounded-[12px] bg-[#FFF8EB]">
+								<div className="relative mt-8 flex items-center justify-center overflow-hidden rounded-3xl bg-[#F3F3F3] p-6 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-8">
+									<div className="relative w-full max-w-[600px] drop-shadow-[0_22px_42px_rgba(0,0,0,0.28)]">
+										<IpadProLandscapeFrame
+											screenClassName="bg-[#FFF8EB]"
+											sizes="(max-width: 840px) 92vw, 600px"
+										>
 											<Image
 												src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
 												alt="WordCatch bilingual vocabulary gameplay screen"
 												fill
-												sizes="(max-width: 840px) 100vw, 792px"
+												sizes="(max-width: 840px) 88vw, 560px"
 												className="scale-[1.07] object-cover object-bottom"
 											/>
-										</div>
-										<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-lg ring-1 ring-black/10">
+										</IpadProLandscapeFrame>
+										<div className="pointer-events-none absolute -bottom-2 -left-2 z-30 h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-2 ring-white dark:ring-[#141414]">
 											<Image
 												src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 												alt="WordCatch app icon"
 												fill
-												sizes="48px"
+												sizes="56px"
 												className="object-cover"
 											/>
 										</div>

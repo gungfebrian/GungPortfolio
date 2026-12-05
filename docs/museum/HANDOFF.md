@@ -16,27 +16,29 @@ Four remote branches exist on `origin`:
 
 ### What is shipped on `/` & supporting routes
 
-- **Unified Curated Asset Repository (`public/showcase-assets/`):**
-  - `01-adapenyu/` — web-optimized real screen-recording `.mp4` reels (`adapenyu-ios-reel.mp4` 1.52 MB, `adapenyu-mac-reel.mp4` 1.01 MB, `adapenyu-map-reel.mp4` 460 KB) + poster frames, photorealistic `mac-frame-shell.webp` (`1600×973`), and unframed fallback screens.
-  - `02-botcil/` — real physical workbench photos, pixel `botcil-logo.png`, transparent 3D-printed `botcil-robot-cutout.png`, and live Xcode-captured `BocilDashboard` screens (`main`, `bocam`, `calendar`, `settings`).
-  - `03-dodoro/`, `04-wordcatch/`, `05-other/` — Dodoro spin-wheel/poster/strip, WordCatch gameplay & real orange-paw `wordcatch-real-icon.png`, VirtualButton ESP32 wiring schematic & icon, LockIn & Spam Check assets.
-- **AdaPenyu Real-Video One-at-a-Time Bento Stage (`AdaPenyuBentoStage.tsx`) + `ProjectSheet` Video Mockups:**
-  - Clean neutral dark monochrome studio card (`bg-[#111214]`, zero ocean-blue gradient/waves, zero inner HUD capsules).
-  - **One device at a time (iPhone first → MacBook Pro next), zero-blip handoff:** Both `<video>` elements stay permanently mounted & pre-decoded (`preload="auto"`) so handoffs never flicker or flash.
-    1. **Act 1 — Titanium iPhone 16 Pro:** plays `adapenyu-ios-reel.mp4` (Kuta Beach map → underwater Identify camera → `94% Adelotte` match → dark-mode interactive glowing facial-scale Compare).
-    2. **Act 2 — Photorealistic MacBook Pro (`mac-frame-shell.webp`):** smoothly glides in on `onEnded` and plays `adapenyu-mac-reel.mp4` (Overview chart scrubbing → Uber H3 Bali–Penida hex zoom → live side-by-side facial-scale verification).
-  - Inside `ProjectSheet`, AdaPenyu uses a clean neutral studio container (`bg-[#F3F3F3] dark:bg-[#141414]`) with real looping video mockups for `macOS App` (`adapenyu-mac-reel.mp4`), `iOS Field App` (`adapenyu-ios-reel.mp4`), `Sighting Map` (`adapenyu-map-reel.mp4`), and clean browser view for `Website`, plus cleaned-up links (`Website`, `iOS App Store` with glossy `AppStoreGlossyMark`, `Request macOS App`).
-- **Botcil / Buddy Animated Bento Stage (`BotcilBentoStage.tsx`) + Multi-Tab `ProjectSheet`:**
-  - Built in Botcil's `#EAF9FF` / `#0D141E` dot-grid and `#78D8F8` cyan OLED design language, alternating between live `BocilDashboard` screens + floating 3D-printed `botcil-robot-cutout.png` with blinking cyan eyes and real desk-robot photography (`botcil-photo-1.jpg`).
-- **Row 3 & Row 4 Bento Layout + Single-Letter Monogram Placeholders:**
-  - **Row 3 (`4+4+4`):** **Botcil / Buddy**, **Dodoro** (`dodoro-ios-spin-wheel.jpg`), and **WordCatch** (`wordcatch-gameplay.png` cropped cleanly + real orange-paw `wordcatch-real-icon.png`).
-  - **Row 4 (`6+6`):** **Spam Check** (`97.7%` offline Core ML SMS Guard UI) and **VirtualButton** (`virtualbutton-wiring.png` + `virtualbutton-icon.png`).
-  - **Imageless projects everywhere (`More projects`, `/projects`, `ProjectSheet`):** Minimalist single-letter initial monograms (`A`, `S`, `T`, `G`, `H`, etc.) with zero `"Preview coming"` clutter.
-- **Hero, 3D Bust, Experience Timeline & Full `/projects` Archive:**
-  - Borderless F-pattern Hero (`GfMark` + Bali WITA clock, `Projects`/`Experience` links, Sun/Moon switch, kinetic H1, `From` + `Apple Academy` & `ITS Computer Eng.`, `Copy email` `gunkfebrian@gmail.com`, `adapenyu.com ↗`) paired with rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`).
-  - Reverse-chronological clickable `Experience.` rows expand into `rounded-[28px]` Bento cards.
-  - Persistent Light/Night `/projects` directory, `/?mode=creative`, `/projects/[slug]`, `/contact`, `/admin` remain intact.
-- Protected files (`components/sections/BeyondTheCode.tsx`, `pnpm-workspace.yaml`) remain untouched.
+- **Official Open-Source Apple Hardware Mockups (`public/showcase-assets/device-frames/` + `AppleDeviceFrames.tsx`):**
+  - Replaced every hand-rolled CSS device bezel across the portfolio with official open-source Apple Design Resources transparent PNG/WebP hardware bezels (`jamesjingyi/mockup-device-frames`), tightly trimmed, alpha-preserved (`12.7–15.4 KB` each), and pixel-measured (`frames-metadata.json`, `layeringMode: "screen-behind-bezel"`):
+    - **`iphone-pro-frame.webp`** — iPhone 17 Pro (Silver, `680×1400`)
+    - **`iphone-pro-dark.webp`** — iPhone 16 Pro (Black Titanium, `678×1400`)
+    - **`macbook-pro-frame.webp`** — MacBook Pro 16 (Silver, `1600×978`)
+    - **`ipad-pro-landscape.webp`** — iPad Pro 11 M4 & M5 Landscape (Space Black, `1600×1140`)
+  - Reusable phrasing-element primitives (`<IphoneProFrame>`, `<MacBookPro16Frame>`, `<IpadProLandscapeFrame>`) in `components/portfolio/AppleDeviceFrames.tsx` power AdaPenyu, Dodoro, WordCatch, Spam Check, and `ProjectSheet`.
+- **AdaPenyu Cinematic Product Films + Rack-Focus Dual-Device Stage (`AdaPenyuBentoStage.tsx` + `ProjectSheet.tsx`):**
+  - Clean monochrome dark studio card (`bg-[#111214]`, zero blue wave clutter, zero inner HUD capsules).
+  - **Cinematically edited H.264 films** (`public/showcase-assets/01-adapenyu/`):
+    - `adapenyu-ios-reel.mp4` (`600×1304`, `11.0s`, `2.47 MiB`): Restored spotless iPhone 17 Pro Dynamic Island & full battery (`max_red_px = 0` — zero red screen-recording dot across all 330 frames), with cubic-bezier macro push-ins onto underwater `Identify`, `94% Adelotte` match, glowing numbered facial-scale `Compare` polygons (`1.38x`), and Kuta Beach Apple Map.
+    - `adapenyu-mac-reel.mp4` (`1280×824`, `10.5s`, `2.65 MiB`): Clean cropped AdaPenyu macOS workspace (raw menu bar & scrollbar removed) with smooth pull-out on Overview (`440` turtles / `1,548` sightings), `1.28x` Bali–Penida Uber H3 spatial zoom dissolving seamlessly across tile reload into Nusa Lembongan pins, and `1.34x` macro push on dual facial-scale verification.
+    - `adapenyu-map-reel.mp4` (`1280×824`, `6.5s`, `1.79 MiB`): Dedicated Bali–Penida Uber H3 zoom reel for `ProjectSheet`'s `Sighting Map` tab.
+  - **Dual-Device Cinematic Rack-Focus (`AdaPenyuBentoStage.tsx`):**
+    - **Act 1 (iOS Hero):** MacBook Pro 16 stays softly dimmed on the left (`opacity: 0.36`, `blur(1.4px)`, `scale: 0.86`) while iPhone 17 Pro stands sharp in foreground hero focus playing `adapenyu-ios-reel.mp4`.
+    - **Act 2 (Mac Hero):** Smooth `0.88s` cubic-bezier rack-focus glide brings MacBook Pro 16 into full sharp center focus playing `adapenyu-mac-reel.mp4`, while iPhone 17 Pro retreats cleanly to the right edge (`opacity: 0.28`, `blur(1.6px)`, `scale: 0.78`) with zero screen overlap and zero z-pop. Both `<video>` elements stay mounted and pre-decoded (`readyState: 4`).
+- **Botcil / Buddy Animated Stage (`BotcilBentoStage.tsx`) + Row 3 / Row 4 Bento Cards:**
+  - **Row 3 (`4+4+4`):** **Botcil / Buddy** (Botcil dot-grid `#EAF9FF`/`#0D141E`, live `BocilDashboard` screens + floating 3D-printed robot cutout with blinking `#78D8F8` cyan eyes + real workbench photography), **Dodoro** (official iPhone 16 Pro Black Titanium framing `dodoro-ios-spin-wheel.jpg`), and **WordCatch** (official Space Black iPad Pro 11 M4/M5 Landscape framing cropped gameplay + real orange-paw `wordcatch-real-icon.png`).
+  - **Row 4 (`6+6`):** **Spam Check** (official iPhone 16 Pro Black Titanium framing SMS Guard UI) and **VirtualButton** (`virtualbutton-wiring.png` + `virtualbutton-icon.png`).
+  - **Imageless projects everywhere (`More projects`, `/projects`, `ProjectSheet`):** Clean sculptural single-letter initial monograms (`A`, `S`, `T`, `G`, `H`, etc.).
+- **Hero, Rigged 3D Bust, Clickable `Experience.` Timeline & Full `/projects` Archive:**
+  - Borderless F-pattern Hero paired with rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`).
+  - Protected files (`components/sections/BeyondTheCode.tsx`, `pnpm-workspace.yaml`) remain untouched.
 
 ---
 
@@ -50,9 +52,8 @@ npm run build                               # clean, 18 Contentlayer docs, 32/32
 ```
 
 Headless Chrome CDP QA verified against production build (`next start -p 3001`):
-- Both AdaPenyu `<video>` reels pre-decoded (`readyState: 4`), playing live (`paused: false`), and handing off seamlessly on `onEnded` (`iPhone → MacBook Pro`) with `0` console errors and `0` exceptions.
-- Desktop `1440×920` & Mobile `390×844` verified with `0px` horizontal overflow and `0` broken images.
-- Verified real orange-paw `wordcatch-real-icon.png` renders cleanly after busting Next.js image cache.
+- Verified both AdaPenyu rack-focus acts visually (`Act 1`: Mac dimmed left + iPhone 17 Pro sharp foreground; `Act 2`: MacBook Pro 16 sharp center + iPhone 17 Pro dimmed right), both `<video>` reels pre-decoded (`readyState: 4`), playing live, and handing off cleanly with `0` blipping.
+- Verified zero red screen-recording dot (`max_red_px = 0`), official open-source Apple hardware bezels across AdaPenyu, Dodoro, WordCatch, Spam Check, and `ProjectSheet`, `0` broken images, `0px` horizontal overflow (desktop `1440×920` & mobile `390×844`), and `0` console errors.
 
 ---
 

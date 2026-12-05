@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { IphoneProFrame, MacBookPro16Frame } from "./AppleDeviceFrames";
 
 type AdaPenyuBentoStageProps = {
 	reducedMotion: boolean;
@@ -10,31 +11,26 @@ type AdaPenyuBentoStageProps = {
 
 type ActiveDevice = "ios" | "mac";
 
-const HANDOFF_EASE = [0.22, 1, 0.36, 1] as const;
+const CINEMA_EASE = [0.22, 1, 0.36, 1] as const;
 
-// Measured pixel-exact screen glass opening inside mac-frame-shell.webp (1600x973)
-const MAC_SCREEN_INSET = {
-	left: "10.8966%",
-	top: "6.4626%",
-	width: "78.2414%",
-	height: "80.7256%",
-} as const;
-
-// Safety fallback durations in case a browser throttles or drops `ended` events
-const IOS_FALLBACK_MS = 11200;
-const MAC_FALLBACK_MS = 10800;
+// Safety fallback durations if a browser throttles or drops `ended` events
+const IOS_FALLBACK_MS = 11600;
+const MAC_FALLBACK_MS = 11200;
 
 /**
- * Zero-blip, one-device-at-a-time product film stage for AdaPenyu:
- *   1) Titanium iPhone 16 Pro — plays the real edited iOS field & interactive
- *      facial-scale Compare reel (`adapenyu-ios-reel.mp4`)
- *   2) MacBook Pro — smoothly hands off to the photorealistic Mac hardware shell
- *      (`mac-frame-shell.webp`) playing the real macOS Overview, Uber H3
- *      Bali-Penida zoom & side-by-side verification reel (`adapenyu-mac-reel.mp4`)
+ * Agency-grade dual-device cinematic rack-focus stage for AdaPenyu:
+ *   - Uses real official open-source Apple hardware bezels:
+ *     iPhone 17 Pro (Silver) + MacBook Pro 16 (Silver)
+ *   - Act 1 (iOS Hero): MacBook Pro 16 rests softly dimmed on the left
+ *     (`opacity: 0.36`, subtle depth blur) while iPhone 17 Pro takes sharp
+ *     center-right hero focus playing `adapenyu-ios-reel.mp4` (11.0s).
+ *   - Act 2 (Mac Hero): Seamless 0.9s rack-focus glide brings MacBook Pro 16
+ *     into full sharp center focus playing `adapenyu-mac-reel.mp4` (10.5s),
+ *     while iPhone 17 Pro retreats gently to the right edge (`opacity: 0.28`,
+ *     subtle depth blur) with zero overlap across Mac's screen and zero z-pop.
  *
- * Both `<video>` elements stay mounted so decoded frames are always warm and
- * handoffs never flash, flicker, or unmount. Uses strictly phrasing/embedded
- * elements (`<span>`, `<Image>`, `<video>`) inside the card's `<button>`.
+ * Both `<video>` elements stay permanently mounted with `preload="auto"` so
+ * decoded frames stay warm and transitions never flash or unmount.
  */
 export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 	const stageRef = useRef<HTMLSpanElement | null>(null);
@@ -80,7 +76,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		return () => document.removeEventListener("visibilitychange", onVis);
 	}, [reducedMotion]);
 
-	// Synchronize active <video> playback with device handoff + visibility.
+	// Synchronize active <video> playback with rack-focus handoff + visibility.
 	useEffect(() => {
 		const activeVideo =
 			activeDevice === "ios" ? iosVideoRef.current : macVideoRef.current;
@@ -107,7 +103,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		const playPromise = activeVideo.play();
 		if (playPromise && typeof playPromise.catch === "function") {
 			playPromise.catch(() => {
-				// Autoplay blocked — fallback timer still advances smoothly
+				// Autoplay blocked — fallback timer still advances cleanly
 			});
 		}
 
@@ -123,51 +119,38 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		};
 	}, [activeDevice, canPlay, advanceTo]);
 
-	// Reduced motion: calm static composition showing both hardware frames cleanly.
+	// Reduced motion: calm static composition of both official Apple devices.
 	if (reducedMotion) {
 		return (
 			<span
 				ref={stageRef}
-				className="relative my-2 flex min-h-[268px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[304px] sm:pt-8"
+				className="relative my-2 flex min-h-[272px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[314px] sm:pt-8"
 			>
-				<span className="relative flex w-full max-w-[540px] items-end justify-center gap-3 px-2">
-					<span className="relative block aspect-[1600/973] w-[74%] max-w-[410px] shrink-0">
-						<Image
-							src="/showcase-assets/01-adapenyu/mac-frame-shell.webp"
-							alt="AdaPenyu for MacBook Pro"
-							fill
-							priority
-							sizes="(max-width: 1024px) 74vw, 410px"
-							className="object-contain drop-shadow-[0_22px_42px_rgba(0,0,0,0.62)]"
-						/>
-						<span
-							style={MAC_SCREEN_INSET}
-							className="absolute z-10 block overflow-hidden rounded-[2px] bg-[#08131F]"
-						>
+				<span className="relative flex w-full max-w-[560px] items-end justify-center px-2">
+					<span className="relative block w-[74%] max-w-[420px] shrink-0 opacity-90 drop-shadow-[0_24px_46px_rgba(0,0,0,0.68)]">
+						<MacBookPro16Frame priority sizes="(max-width: 1024px) 74vw, 420px">
 							<Image
 								src="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
 								alt="AdaPenyu for Mac dashboard overview"
 								fill
 								priority
-								sizes="(max-width: 1024px) 60vw, 330px"
-								className="object-cover object-bottom"
+								sizes="(max-width: 1024px) 62vw, 350px"
+								className="object-cover object-top"
 							/>
-						</span>
+						</MacBookPro16Frame>
 					</span>
 
-					<span className="relative -ml-10 mb-0.5 block w-[23%] max-w-[122px] shrink-0">
-						<span className="relative block rounded-[22px] bg-gradient-to-b from-[#555B64] via-[#24272C] to-[#16181C] p-[4px] shadow-[0_22px_44px_rgba(0,0,0,0.72)] ring-1 ring-white/20">
-							<span className="relative block aspect-[540/1174] w-full overflow-hidden rounded-[18px] bg-[#0B1218]">
-								<Image
-									src="/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg"
-									alt="AdaPenyu iOS facial-scale comparison"
-									fill
-									priority
-									sizes="122px"
-									className="object-cover object-top"
-								/>
-							</span>
-						</span>
+					<span className="relative z-20 -ml-10 mb-0.5 block w-[24%] max-w-[130px] shrink-0 drop-shadow-[0_26px_48px_rgba(0,0,0,0.78)]">
+						<IphoneProFrame finish="silver" priority sizes="130px">
+							<Image
+								src="/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg"
+								alt="AdaPenyu iOS facial-scale comparison"
+								fill
+								priority
+								sizes="130px"
+								className="object-cover object-top"
+							/>
+						</IphoneProFrame>
 					</span>
 				</span>
 			</span>
@@ -179,50 +162,88 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 	return (
 		<span
 			ref={stageRef}
-			className="relative my-2 flex min-h-[272px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[312px] sm:pt-8"
+			className="relative my-2 flex min-h-[276px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[318px] sm:pt-8"
 		>
-			{/* Subtle neutral studio spotlight behind active hardware */}
+			{/* Soft neutral studio spotlight behind foreground hero hardware */}
 			<span
 				aria-hidden="true"
 				className="pointer-events-none absolute inset-x-0 top-4 bottom-2 opacity-85"
 				style={{
 					background:
-						"radial-gradient(ellipse 58% 54% at 50% 54%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 48%, transparent 74%)",
+						"radial-gradient(ellipse 62% 56% at 50% 54%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 48%, transparent 74%)",
 				}}
 			/>
 
-			<span className="relative z-10 block h-[248px] w-full max-w-[540px] sm:h-[282px]">
-				{/* ACT 1: Titanium iPhone 16 Pro (stays mounted so video never flashes) */}
+			<span className="relative z-10 block h-[252px] w-full max-w-[580px] sm:h-[292px]">
+				{/* MacBook Pro 16 (Silver) — Left ambient dimmed depth in iOS Act; sharp center hero in Mac Act */}
 				<motion.span
-					aria-hidden={!isIos}
 					initial={false}
 					animate={
 						isIos
-							? { opacity: 1, x: 0, scale: 1 }
-							: { opacity: 0, x: -28, scale: 0.95 }
+							? {
+									opacity: 0.36,
+									x: "-12%",
+									y: 8,
+									scale: 0.86,
+									filter: "blur(1.4px)",
+							  }
+							: {
+									opacity: 1,
+									x: "-4%",
+									y: 0,
+									scale: 1,
+									filter: "blur(0px)",
+							  }
 					}
-					transition={{
-						duration: 0.65,
-						delay: isIos ? 0.16 : 0,
-						ease: HANDOFF_EASE,
-					}}
-					className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
+					transition={{ duration: 0.88, ease: CINEMA_EASE }}
+					className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center will-change-transform"
 				>
-					<span className="relative block h-[242px] aspect-[540/1174] rounded-[28px] bg-gradient-to-b from-[#666C75] via-[#26292E] to-[#15171B] p-[5px] shadow-[0_28px_56px_rgba(0,0,0,0.72)] ring-1 ring-white/25 transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[274px] sm:rounded-[32px] sm:p-[5.5px]">
-						<span
-							aria-hidden="true"
-							className="pointer-events-none absolute -right-[2px] top-[24%] h-9 w-[2px] rounded-r-full bg-white/25"
-						/>
-						<span
-							aria-hidden="true"
-							className="pointer-events-none absolute -left-[2px] top-[20%] h-6 w-[2px] rounded-l-full bg-white/20"
-						/>
-						<span
-							aria-hidden="true"
-							className="pointer-events-none absolute -left-[2px] top-[31%] h-8 w-[2px] rounded-l-full bg-white/20"
-						/>
+					<span className="relative block w-[78%] max-w-[446px] drop-shadow-[0_28px_52px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-0.5">
+						<MacBookPro16Frame priority sizes="(max-width: 1024px) 78vw, 446px">
+							<video
+								ref={macVideoRef}
+								src="/showcase-assets/01-adapenyu/adapenyu-mac-reel.mp4"
+								poster="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
+								muted
+								playsInline
+								preload="auto"
+								onEnded={() => advanceTo("ios")}
+								className="h-full w-full object-cover object-top"
+							/>
+						</MacBookPro16Frame>
+					</span>
+				</motion.span>
 
-						<span className="relative block h-full w-full overflow-hidden rounded-[23px] bg-[#0B1218] ring-1 ring-black/75 sm:rounded-[26.5px]">
+				{/* iPhone 17 Pro (Silver) — Sharp center-right hero in iOS Act; dimmed right ambient companion in Mac Act */}
+				<motion.span
+					initial={false}
+					animate={
+						isIos
+							? {
+									opacity: 1,
+									x: "16%",
+									y: -2,
+									scale: 1,
+									filter: "blur(0px)",
+							  }
+							: {
+									opacity: 0.28,
+									x: "40%",
+									y: 12,
+									scale: 0.78,
+									filter: "blur(1.6px)",
+							  }
+					}
+					transition={{ duration: 0.88, ease: CINEMA_EASE }}
+					className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center will-change-transform"
+				>
+					<span className="relative block h-[242px] shrink-0 drop-shadow-[0_30px_58px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[280px]">
+						<IphoneProFrame
+							finish="silver"
+							priority
+							className="h-full"
+							sizes="(max-width: 1024px) 34vw, 150px"
+						>
 							<video
 								ref={iosVideoRef}
 								src="/showcase-assets/01-adapenyu/adapenyu-ios-reel.mp4"
@@ -233,51 +254,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 								onEnded={() => advanceTo("mac")}
 								className="h-full w-full object-cover object-top"
 							/>
-						</span>
-					</span>
-				</motion.span>
-
-				{/* ACT 2: Photorealistic MacBook Pro Hardware Shell (stays mounted so video never flashes) */}
-				<motion.span
-					aria-hidden={isIos}
-					initial={false}
-					animate={
-						isIos
-							? { opacity: 0, x: 28, scale: 0.95 }
-							: { opacity: 1, x: 0, scale: 1 }
-					}
-					transition={{
-						duration: 0.65,
-						delay: isIos ? 0 : 0.16,
-						ease: HANDOFF_EASE,
-					}}
-					className="pointer-events-none absolute inset-0 flex items-center justify-center px-2 will-change-transform"
-				>
-					<span className="relative block aspect-[1600/973] w-[92%] max-w-[454px] transition-transform duration-300 group-hover:-translate-y-0.5">
-						<Image
-							src="/showcase-assets/01-adapenyu/mac-frame-shell.webp"
-							alt="MacBook Pro displaying AdaPenyu for macOS"
-							fill
-							priority
-							sizes="(max-width: 1024px) 90vw, 454px"
-							className="z-0 object-contain drop-shadow-[0_28px_52px_rgba(0,0,0,0.7)]"
-						/>
-
-						<span
-							style={MAC_SCREEN_INSET}
-							className="absolute z-10 block overflow-hidden rounded-[2px] bg-[#08131F]"
-						>
-							<video
-								ref={macVideoRef}
-								src="/showcase-assets/01-adapenyu/adapenyu-mac-reel.mp4"
-								poster="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
-								muted
-								playsInline
-								preload="auto"
-								onEnded={() => advanceTo("ios")}
-								className="h-full w-full object-cover object-bottom"
-							/>
-						</span>
+						</IphoneProFrame>
 					</span>
 				</motion.span>
 			</span>

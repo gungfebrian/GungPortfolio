@@ -1033,3 +1033,29 @@ product far better when presented one device at a time.
 - `WordCatch` (with its real orange-paw `wordcatch-real-icon.png`, cache-busted
   via filename) moves up into Row 3 alongside Botcil and Dodoro, while `Spam
   Check` pairs with `VirtualButton` in Row 4.
+
+### Official open-source Apple hardware bezels + rack-focus cinematic reels replace homemade CSS frames — 2026-12-05
+
+**Was:** iPhone and iPad mockups were hand-rolled with CSS `rounded-[32px]`
+borders, the inactive AdaPenyu device faded completely to `opacity: 0`, and the
+first video pass still carried raw screen-recording artifacts (red Dynamic
+Island recording dot, `10%` red battery, flat unkeyframed pacing).
+
+**Why it changed:** Owner audit flagged that homemade CSS bezels looked
+amateur/non-iPhone, hiding the Mac completely lost multi-platform presence, and
+flat raw screen recordings read like a student project rather than agency work.
+
+**Now:**
+- All iPhone, MacBook Pro, and iPad mockups across `SimplePortfolio`,
+  `AdaPenyuBentoStage`, and `ProjectSheet` use official open-source Apple Design
+  Resources transparent WebP hardware bezels (`jamesjingyi/mockup-device-frames`,
+  stored in `public/showcase-assets/device-frames/` with pixel-measured screen
+  openings in `frames-metadata.json` and wrapped in `AppleDeviceFrames.tsx`).
+- `AdaPenyuBentoStage` keeps the MacBook Pro 16 visible on the left at lowered
+  opacity (`0.36`, `blur(1.4px)`) while the iPhone 17 Pro takes foreground focus,
+  then glides smoothly into Act 2 rack-focus (MacBook Pro 16 sharp center,
+  iPhone 17 Pro dimmed right at `0.28` with zero overlap).
+- All three AdaPenyu `.mp4` reels were re-rendered through a subpixel virtual
+  camera rig with restored spotless iOS status bar (`max_red_px = 0`), cropped
+  macOS toolbar, and cubic-bezier macro zooms into facial-scale polygons and
+  Uber H3 clusters.
