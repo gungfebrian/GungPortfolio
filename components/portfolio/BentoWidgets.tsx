@@ -110,6 +110,10 @@ export function BottomViewportBlur() {
 	return (
 		<div className="bottom-gradient-blur" aria-hidden="true">
 			<div />
+			<div />
+			<div />
+			<div />
+			<div />
 		</div>
 	);
 }
