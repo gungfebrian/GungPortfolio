@@ -143,7 +143,7 @@ export function Gung3DBust({
 			className={cn(
 				isStage
 					? "relative h-full w-full select-none overflow-hidden"
-					: "relative h-[304px] sm:h-[320px] w-full overflow-hidden rounded-3xl lg:rounded-[32px] ring-1 ring-black/[0.05] dark:ring-white/10 select-none bg-[#D8DDD2] dark:bg-[#121514] transition-colors duration-500",
+					: "relative h-[304px] sm:h-[320px] w-full overflow-hidden rounded-[32px] lg:rounded-[36px] ring-1 ring-black/[0.04] dark:ring-white/[0.08] select-none bg-[#D8DDD2] dark:bg-[#121514] transition-colors duration-500",
 				className,
 			)}
 			style={

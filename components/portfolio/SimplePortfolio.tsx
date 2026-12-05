@@ -224,7 +224,7 @@ const VISION_GLYPHS = Array.from("vision").map((char, position) => ({
 }));
 
 const BENTO_BUTTON_BASE =
-	"group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-white p-6 text-left ring-1 ring-black/[0.05] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px]";
+	"group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[32px] bg-white p-7 text-left ring-1 ring-black/[0.04] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/[0.08] sm:p-8 lg:rounded-[36px] lg:p-9";
 
 type BaliTimeSnapshot = {
 	time: string;
@@ -1431,13 +1431,13 @@ export function SimplePortfolio({
 								<button
 									type="button"
 									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
-									className="group relative isolate flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#0E0F12] p-6 text-left text-white ring-1 ring-black/[0.08] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#111215] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
+									className="group relative isolate flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[32px] bg-[#0E0F12] p-7 text-left text-white ring-1 ring-black/[0.06] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#111215] dark:ring-white/[0.08] sm:p-8 lg:rounded-[36px] lg:p-9"
 								>
-									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+									<span className="pointer-events-none absolute right-7 top-7 z-20 lg:right-8 lg:top-8">
 										<GlassPill
 											as="span"
 											tint="dark"
-											contentClassName="px-3.5 py-2 text-[12px] font-medium leading-none"
+											contentClassName="px-4 py-2 text-[12px] font-medium leading-none"
 										>
 											<span>Nikoi trial · 233 tests</span>
 										</GlassPill>
@@ -1446,11 +1446,11 @@ export function SimplePortfolio({
 									{/* 3-Phase Spotlight Choreography: Balanced -> iPhone Spotlight -> Mac Spotlight */}
 									<AdaPenyuBentoStage reducedMotion={reducedMotion} />
 
-									<span className="relative z-10 block min-w-0">
-										<span className="block truncate text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-white">
+									<span className="relative z-10 mt-6 block min-w-0">
+										<span className="block truncate text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-white sm:text-[22px]">
 											AdaPenyu
 										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-white/65">
+										<span className="mt-1.5 block truncate text-[15px] leading-[1.45] text-white/65">
 											AI turtle face ID across iOS, macOS &amp; web.
 										</span>
 									</span>
@@ -1469,7 +1469,7 @@ export function SimplePortfolio({
 								onLeave={handleCardLeave}
 								className="lg:col-span-4"
 							>
-								<div className="flex h-full flex-col justify-between rounded-3xl bg-white p-6 text-[#121212] ring-1 ring-black/[0.06] transition-colors duration-300 dark:bg-[#161616] dark:text-white dark:ring-white/10 lg:rounded-[32px] lg:p-7">
+								<div className="flex h-full flex-col justify-between rounded-[32px] bg-white p-7 text-[#121212] ring-1 ring-black/[0.04] transition-colors duration-300 dark:bg-[#161616] dark:text-white dark:ring-white/[0.08] sm:p-8 lg:rounded-[36px] lg:p-9">
 									<div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 										<span className="truncate">In the press · AdaPenyu</span>
 										<span className="shrink-0 tabular-nums opacity-70">
@@ -1481,7 +1481,7 @@ export function SimplePortfolio({
 										<p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[24px]">
 											Featured in 3 national outlets
 										</p>
-										<p className="mt-2.5 text-[14px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
+										<p className="mt-2.5 text-[15px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											Field trials with Nikoi &amp; Cempedak teams.
 										</p>
 									</div>
@@ -1538,19 +1538,19 @@ export function SimplePortfolio({
 									onClick={() => openProjectBySlug("dodoro")}
 									className={BENTO_BUTTON_BASE}
 								>
-									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+									<span className="pointer-events-none absolute right-7 top-7 z-20 lg:right-8 lg:top-8">
 										<GlassPill
 											as="span"
 											tint={isDark ? "dark" : "default"}
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+											contentClassName="gap-2 px-3.5 py-2 text-[12px] font-medium leading-none"
 										>
 											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#60A5FA]" />
 											<span>SwiftUI</span>
 										</GlassPill>
 									</span>
 
-									<span className="relative flex w-full flex-1 items-center justify-center pb-2 pt-12 lg:pb-4 lg:pt-14">
-										<span className="relative block h-[380px] shrink-0 drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5 dark:drop-shadow-[0_26px_46px_rgba(0,0,0,0.72)] sm:h-[420px] lg:h-[510px]">
+									<span className="relative flex w-full flex-1 items-center justify-center pb-8 pt-16 sm:pb-10 sm:pt-[72px] lg:pb-12 lg:pt-[76px]">
+										<span className="relative block h-[390px] shrink-0 drop-shadow-[0_14px_26px_rgba(0,0,0,0.09)] transition-transform duration-300 group-hover:-translate-y-1.5 dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.7)] sm:h-[440px] lg:h-[520px]">
 											<IphoneProFrame
 												finish="silver"
 												className="h-full"
@@ -1568,11 +1568,11 @@ export function SimplePortfolio({
 										</span>
 									</span>
 
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+									<span className="block min-w-0">
+										<span className="block truncate text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[22px]">
 											Dodoro
 										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+										<span className="mt-1.5 block truncate text-[15px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											Spin-wheel focus timer.
 										</span>
 									</span>
@@ -1596,33 +1596,33 @@ export function SimplePortfolio({
 									onClick={() => openProjectBySlug("word-catch")}
 									className={BENTO_BUTTON_BASE}
 								>
-									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+									<span className="pointer-events-none absolute right-7 top-7 z-20 lg:right-8 lg:top-8">
 										<GlassPill
 											as="span"
 											tint={isDark ? "dark" : "default"}
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+											contentClassName="gap-2 px-3.5 py-2 text-[12px] font-medium leading-none"
 										>
 											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#60A5FA]" />
 											<span>Apple Vision · ML</span>
 										</GlassPill>
 									</span>
 
-									<span className="relative flex min-h-[248px] w-full flex-1 items-center justify-center px-2 pb-2 pt-12 lg:min-h-[268px] lg:px-6 lg:pt-12">
-										<span className="relative block w-full max-w-[490px] drop-shadow-[0_20px_36px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:scale-[1.015] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.72)]">
+									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center px-2 pb-6 pt-16 sm:pb-8 sm:pt-[68px] lg:min-h-[296px] lg:px-8">
+										<span className="relative block w-full max-w-[520px] drop-shadow-[0_14px_26px_rgba(0,0,0,0.09)] transition-transform duration-300 group-hover:scale-[1.015] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.7)]">
 											<IphoneProLandscapeFrame
 												screenClassName="bg-[#FAF8F4]"
-												sizes="(max-width: 1024px) 90vw, 490px"
+												sizes="(max-width: 1024px) 90vw, 520px"
 											>
 												<ViewportVideo
 													src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
 													poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
 													alt="WordCatch live two-player open-palm hand-tracking iOS gameplay"
 													reducedMotion={reducedMotion}
-													sizes="(max-width: 1024px) 84vw, 470px"
+													sizes="(max-width: 1024px) 84vw, 500px"
 													className="h-full w-full object-cover object-center"
 												/>
 											</IphoneProLandscapeFrame>
-											<span className="pointer-events-none absolute -bottom-2.5 -left-2 z-30 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_10px_20px_-4px_rgba(0,0,0,0.28)] ring-2 ring-white dark:ring-[#161616]">
+											<span className="pointer-events-none absolute -bottom-2.5 -left-2 z-30 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.22)] ring-2 ring-white dark:ring-[#161616]">
 												<Image
 													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 													alt="WordCatch app icon"
@@ -1634,11 +1634,11 @@ export function SimplePortfolio({
 										</span>
 									</span>
 
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+									<span className="block min-w-0">
+										<span className="block truncate text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[22px]">
 											WordCatch
 										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+										<span className="mt-1.5 block truncate text-[15px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											On-device ML hand-tracking game.
 										</span>
 									</span>
@@ -1662,11 +1662,11 @@ export function SimplePortfolio({
 									onClick={() => openProjectBySlug("botcil-buddy")}
 									className={BENTO_BUTTON_BASE}
 								>
-									<span className="pointer-events-none absolute right-8 top-8 z-30">
+									<span className="pointer-events-none absolute right-10 top-10 z-30 lg:right-12 lg:top-12">
 										<GlassPill
 											as="span"
 											tint={isDark ? "dark" : "default"}
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+											contentClassName="gap-2 px-3.5 py-2 text-[12px] font-medium leading-none"
 										>
 											<Esp32Mark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#78D8F8]" />
 											<span>ESP32 · macOS</span>
@@ -1678,11 +1678,11 @@ export function SimplePortfolio({
 										reducedMotion={reducedMotion}
 									/>
 
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+									<span className="mt-6 block min-w-0">
+										<span className="block truncate text-[20px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[22px]">
 											Botcil / Buddy
 										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+										<span className="mt-1.5 block truncate text-[15px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											AI desk companion robot.
 										</span>
 									</span>

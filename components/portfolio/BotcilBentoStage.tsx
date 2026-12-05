@@ -145,7 +145,7 @@ export function BotcilBentoStage({
 	return (
 		<span
 			ref={stageRef}
-			className="relative flex min-h-[252px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] transition-colors duration-300 dark:bg-[#0D141E] dark:ring-[#2B3D4F] lg:min-h-[268px]"
+			className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-[24px] bg-[#EAF9FF] transition-colors duration-300 dark:bg-[#0D141E] lg:min-h-[280px]"
 		>
 			{/* Botcil signature dot-grid canvas */}
 			<span
