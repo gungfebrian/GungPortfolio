@@ -660,11 +660,11 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 	const currentSlide = DODORO_REEL[slideIndex] ?? DODORO_REEL[0];
 
 	return (
-		<div className="mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
-			<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#0E0F12] ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10">
+		<div className="mt-8 overflow-hidden rounded-[28px] bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+			<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F7F6F2] ring-1 ring-black/[0.05] dark:bg-[#1B1B1E] dark:ring-white/10">
 				{activeTab === "demo" ? (
 					<div className="relative flex h-full w-full items-center justify-center p-4 sm:p-6">
-						<div className="relative h-full max-h-[396px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+						<div className="relative h-full max-h-[396px] drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_26px_50px_rgba(0,0,0,0.7)]">
 							<IphoneProFrame
 								finish="silver"
 								priority
@@ -682,7 +682,7 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 									/>
 								) : (
 									<video
-										src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4"
+										src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
 										poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
 										autoPlay
 										muted
@@ -990,26 +990,46 @@ export function ProjectSheet({
 		<AnimatePresence>
 			{project ? (
 				<motion.div
+					key="project-sheet-backdrop"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+					transition={{ duration: reducedMotion ? 0 : 0.34, ease: REEL_EASE }}
+					className="fixed inset-0 z-[295] bg-black/25 backdrop-blur-[2px]"
+					aria-hidden="true"
+				/>
+			) : null}
+			{project ? (
+				<motion.div
 					key="project-sheet-drawer"
 					ref={drawerRef}
 					role="dialog"
 					aria-modal="true"
 					aria-labelledby="sheet-title"
 					tabIndex={-1}
-					initial={{ y: "100%" }}
-					animate={{ y: 0 }}
-					exit={{ y: "100%" }}
+					initial={reducedMotion ? false : { y: "100%", borderRadius: 32 }}
+					animate={{ y: 0, borderRadius: 0 }}
+					exit={reducedMotion ? undefined : { y: "100%", borderRadius: 32 }}
 					transition={{
-						ease: DRAWER_EASE,
-						duration: reducedMotion ? 0 : 0.64,
+						ease: REEL_EASE,
+						duration: reducedMotion ? 0 : 0.56,
 					}}
-					className="fixed inset-0 z-[300] overflow-hidden bg-white font-jakarta text-[#121212] transition-colors duration-300 focus:outline-none dark:bg-[#0A0A0A] dark:text-white"
+					className="fixed inset-0 z-[300] overflow-hidden bg-white font-jakarta text-[#121212] shadow-[0_-24px_80px_rgba(0,0,0,0.18)] transition-colors duration-300 focus:outline-none dark:bg-[#0A0A0A] dark:text-white dark:shadow-[0_-24px_80px_rgba(0,0,0,0.75)]"
 				>
 					{/* Floating Top-Left Index Badge + Full Docs Glass Pill */}
-					<div className="fixed left-4 top-6 z-[320] flex items-center gap-2.5 sm:left-8 sm:top-8">
+					<motion.div
+						initial={reducedMotion ? false : { opacity: 0, y: -10 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: { duration: 0.42, delay: 0.14, ease: REEL_EASE }
+						}
+						className="fixed left-4 top-6 z-[320] flex items-center gap-2.5 sm:left-8 sm:top-8"
+					>
 						<GlassPill
 							as="div"
-							className="h-12"
+							className="h-11"
 							contentClassName="px-4 text-[12px] font-medium tabular-nums"
 							ariaLabel={`Project ${activeIndex + 1} of ${totalProjects}`}
 						>
@@ -1019,48 +1039,85 @@ export function ProjectSheet({
 						<GlassPill
 							as="a"
 							href={`/projects/${project.slug}`}
-							className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+							className="h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
 							contentClassName="gap-1.5 px-4 text-[13px] font-medium whitespace-nowrap"
 							ariaLabel={`Open full documentation page for ${project.title}`}
 						>
 							<span>More</span>
 							<span aria-hidden="true">↗</span>
 						</GlassPill>
-					</div>
+					</motion.div>
 
-					{/* Floating Top-Right Theme Toggle & Close Button */}
-					<div className="fixed right-4 top-6 z-[320] flex items-center gap-3 sm:right-8 sm:top-8">
-						<GlassPill
-							as="button"
+					{/* Floating Top-Right Dousanmiao Sliding Sun/Moon Switch & Close Button */}
+					<motion.div
+						initial={reducedMotion ? false : { opacity: 0, y: -10 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: { duration: 0.42, delay: 0.14, ease: REEL_EASE }
+						}
+						className="fixed right-4 top-6 z-[320] flex items-center gap-2.5 sm:right-8 sm:top-8"
+					>
+						<button
 							type="button"
-							onClick={onToggleDark}
-							ariaLabel={
+							role="switch"
+							aria-checked={isDark}
+							aria-label={
 								isDark ? "Switch to light mode" : "Switch to dark mode"
 							}
-							ariaPressed={isDark}
-							className="h-12 w-12 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+							onClick={onToggleDark}
+							className="shrink-0 cursor-pointer rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
 						>
-							{isDark ? (
-								<Sun
-									className="h-[18px] w-[18px]"
-									strokeWidth={1.75}
+							<GlassPill
+								as="span"
+								className="h-11 w-[78px]"
+								contentClassName="relative h-full w-full p-0"
+							>
+								<motion.span
 									aria-hidden="true"
+									className="pointer-events-none absolute left-[5px] top-[5px] z-0 h-[34px] w-[34px] rounded-full bg-white shadow-md"
+									initial={false}
+									animate={{ x: isDark ? 34 : 0 }}
+									transition={
+										reducedMotion
+											? { duration: 0 }
+											: { type: "spring", stiffness: 500, damping: 24 }
+									}
 								/>
-							) : (
-								<Moon
-									className="h-[18px] w-[18px]"
-									strokeWidth={1.75}
+								<span
 									aria-hidden="true"
-								/>
-							)}
-						</GlassPill>
+									className={`pointer-events-none absolute left-[5px] top-[5px] z-10 flex h-[34px] w-[34px] items-center justify-center transition-colors duration-200 ${
+										isDark ? "text-[#9E9E9E]" : "text-[#121212]"
+									}`}
+								>
+									<Sun
+										className="h-4 w-4"
+										strokeWidth={1.75}
+										aria-hidden="true"
+									/>
+								</span>
+								<span
+									aria-hidden="true"
+									className={`pointer-events-none absolute right-[5px] top-[5px] z-10 flex h-[34px] w-[34px] items-center justify-center transition-colors duration-200 ${
+										isDark ? "text-[#121212]" : "text-[#666666]"
+									}`}
+								>
+									<Moon
+										className="h-4 w-4"
+										strokeWidth={1.75}
+										aria-hidden="true"
+									/>
+								</span>
+							</GlassPill>
+						</button>
 
 						<GlassPill
 							as="button"
 							type="button"
 							onClick={onClose}
 							ariaLabel="Close case study"
-							className="h-12 w-12 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+							className="h-11 w-11 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
 						>
 							<X
 								className="h-[18px] w-[18px]"
@@ -1068,10 +1125,19 @@ export function ProjectSheet({
 								aria-hidden="true"
 							/>
 						</GlassPill>
-					</div>
+					</motion.div>
 
 					{/* Floating Bottom-Right Prev / Next Navigation */}
-					<div className="fixed bottom-6 right-4 z-[320] flex items-center gap-3 sm:bottom-8 sm:right-8">
+					<motion.div
+						initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: { duration: 0.42, delay: 0.18, ease: REEL_EASE }
+						}
+						className="fixed bottom-6 right-4 z-[320] flex items-center gap-3 sm:bottom-8 sm:right-8"
+					>
 						<GlassPill
 							as="button"
 							type="button"
@@ -1107,424 +1173,459 @@ export function ProjectSheet({
 								aria-hidden="true"
 							/>
 						</GlassPill>
-					</div>
+					</motion.div>
 
 					{/* Scrollable Case Study Content */}
 					<div
 						ref={scrollContainerRef}
 						className="h-full overflow-y-auto px-4 pb-24 pt-24 sm:px-8"
 					>
-						<motion.article
-							key={project.slug}
-							initial={
-								reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }
-							}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{
-								duration: reducedMotion ? 0 : 0.5,
-								ease: DRAWER_EASE,
-							}}
-							className="mx-auto max-w-[840px]"
-						>
-							{/* Metadata Row */}
-							<div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-								<span>{project.platform || primaryDiscipline(project)}</span>
-								<span
-									aria-hidden="true"
-									className="text-black/25 dark:text-white/25"
-								>
-									·
-								</span>
-								<span className="tabular-nums">{catalogYear(project)}</span>
-								{project.status && (
-									<>
-										<span
-											aria-hidden="true"
-											className="text-black/25 dark:text-white/25"
-										>
-											·
-										</span>
-										<span>{project.status}</span>
-									</>
-								)}
-							</div>
-
-							{/* Display Title */}
-							<h2
-								id="sheet-title"
-								className="mt-2 text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#121212] dark:text-white sm:text-[44px]"
+						<AnimatePresence mode="wait" initial={false}>
+							<motion.article
+								key={project.slug}
+								initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={reducedMotion ? undefined : { opacity: 0, y: -14 }}
+								transition={{
+									duration: reducedMotion ? 0 : 0.46,
+									ease: REEL_EASE,
+								}}
+								className="mx-auto max-w-[880px]"
 							>
-								{project.title}
-							</h2>
-
-							{/* Summary */}
-							{(project.description || project.teaser) && (
-								<p className="mt-4 text-[16px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA]">
-									{project.description || project.teaser}
-								</p>
-							)}
-
-							{/* Visual Showcase */}
-							{isAdaPenyu ? (
-								<AdaPenyuSheetShowcase
-									activeViewId={activeAdaViewId}
-									onSelectView={setActiveAdaViewId}
-									reducedMotion={Boolean(reducedMotion)}
-								/>
-							) : isBotcil ? (
-								<BotcilSheetShowcase
-									isDark={isDark}
-									reducedMotion={Boolean(reducedMotion)}
-								/>
-							) : isDodoro ? (
-								<DodoroSheetShowcase reducedMotion={Boolean(reducedMotion)} />
-							) : isWordCatch ? (
-								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
-									<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] p-5 ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10 sm:p-8">
-										<div className="relative w-full max-w-[640px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
-											<IphoneProLandscapeFrame
-												priority
-												screenClassName="bg-[#111214]"
-												sizes="(max-width: 840px) 92vw, 640px"
-											>
-												{reducedMotion ? (
-													<Image
-														src="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
-														alt="WordCatch live open-palm hand-tracking iOS gameplay"
-														fill
-														sizes="(max-width: 840px) 88vw, 610px"
-														className="object-cover object-center"
-													/>
-												) : (
-													<video
-														src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4"
-														poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
-														autoPlay
-														muted
-														loop
-														playsInline
-														preload="auto"
-														aria-label="WordCatch live two-player open-palm hand-tracking gameplay demo"
-														className="h-full w-full object-cover object-center"
-													/>
-												)}
-											</IphoneProLandscapeFrame>
-											<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-[52px] w-[52px] overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#0E0F12]">
-												<Image
-													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
-													alt="WordCatch app icon"
-													fill
-													sizes="52px"
-													className="object-cover"
-												/>
-											</div>
-										</div>
-									</div>
-									<p className="mt-3.5 px-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-										iOS demo · 60 FPS Apple Vision dual-player hand tracking
-										&amp; open-palm gameplay
-									</p>
-								</div>
-							) : isVirtualButton ? (
-								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
-									<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] dark:bg-[#18191D] dark:ring-white/10">
-										<Image
-											src="/showcase-assets/05-other/virtualbutton-wiring.png"
-											alt="VirtualButton ESP32-WROOM GPIO wiring schematic"
-											fill
-											sizes="(max-width: 840px) 100vw, 792px"
-											className="object-contain p-5"
-										/>
-										<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-md ring-1 ring-black/10">
-											<Image
-												src="/showcase-assets/05-other/virtualbutton-icon.png"
-												alt="VirtualButton iOS app icon"
-												fill
-												sizes="48px"
-												className="object-cover"
-											/>
-										</div>
-									</div>
-								</div>
-							) : isPlaceholderSheet ? (
-								<div className="relative mt-8 flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-[#F3F3F1] ring-1 ring-black/[0.06] dark:bg-[#141518] dark:ring-white/10">
-									<div
-										aria-hidden="true"
-										className="pointer-events-none absolute inset-0"
-										style={{
-											background: isDark
-												? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), transparent 68%)"
-												: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.85), transparent 68%)",
-										}}
-									/>
-									<span
-										aria-hidden="true"
-										className="relative select-none text-[104px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 dark:text-white/85 sm:text-[128px]"
-									>
-										{projectInitial(project.title)}
-									</span>
-									<div className="relative mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] font-medium leading-none text-[#555555] ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:text-[#A1A1AA] dark:ring-white/10">
-										<span>
-											{project.platform || primaryDiscipline(project)}
-										</span>
-										{project.status && (
-											<>
+								{/* Dousanmiao-style Title + Horizontal Status Header */}
+								<motion.div
+									initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={
+										reducedMotion
+											? { duration: 0 }
+											: { duration: 0.5, delay: 0.06, ease: REEL_EASE }
+									}
+								>
+									<div className="flex flex-wrap items-start justify-between gap-4">
+										<div className="min-w-0 flex-1">
+											<div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+												<span>
+													{project.platform || primaryDiscipline(project)}
+												</span>
 												<span
 													aria-hidden="true"
 													className="text-black/25 dark:text-white/25"
 												>
 													·
 												</span>
+												<span className="tabular-nums">
+													{catalogYear(project)}
+												</span>
+											</div>
+
+											<h2
+												id="sheet-title"
+												className="mt-2 text-[34px] font-semibold leading-[1.08] tracking-[-0.038em] text-[#121212] dark:text-white sm:text-[48px]"
+											>
+												{project.title}
+											</h2>
+										</div>
+
+										{project.status && (
+											<GlassPill
+												as="div"
+												className="mt-2 h-9 shrink-0"
+												contentClassName="px-4 text-[12px] font-medium"
+											>
 												<span>{project.status}</span>
-											</>
+											</GlassPill>
 										)}
 									</div>
-								</div>
-							) : project.image ? (
-								<div
-									className={`relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-3xl ring-1 ring-black/[0.06] dark:ring-white/10 ${
-										isDarkBackdrop
-											? "bg-[#141416]"
-											: "bg-[#F3F3F3] dark:bg-[#141414]"
-									}`}
-								>
-									<Image
-										src={project.image}
-										alt={`${project.title} preview`}
-										fill
-										sizes="(max-width: 840px) 100vw, 840px"
-										className={
-											isContainedImage ? "object-contain p-4" : "object-cover"
-										}
-									/>
-								</div>
-							) : null}
 
-							{/* Direct Links Row */}
-							{references.length > 0 && (
-								<motion.div
-									initial={subBlockInitial}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
-									transition={subBlockTransition}
-									className="mt-8 flex flex-wrap gap-3"
-								>
-									{references.map((reference, index) => {
-										const isAppStore =
-											reference.href.includes("apps.apple.com") ||
-											reference.label.toLowerCase().includes("app store");
-										return (
-											<GlassPill
-												key={reference.href}
-												as="a"
-												href={reference.href}
-												target="_blank"
-												rel="noopener noreferrer"
-												tint={index === firstPrimaryIndex ? "green" : "default"}
-												className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
-												contentClassName="gap-2 px-5 text-[14px] font-medium"
-											>
-												{isAppStore && (
-													<AppStoreGlossyMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_2px_6px_rgba(12,94,224,0.45)]" />
-												)}
-												<span>{reference.label}</span>
-												<span aria-hidden="true">↗</span>
-											</GlassPill>
-										);
-									})}
+									{/* Summary */}
+									{(project.description || project.teaser) && (
+										<p className="mt-4 max-w-[66ch] text-[16px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA] sm:text-[17px]">
+											{project.description || project.teaser}
+										</p>
+									)}
 								</motion.div>
-							)}
 
-							{/* Highlights */}
-							{project.highlights && project.highlights.length > 0 && (
-								<motion.section
-									aria-label="Project highlights"
-									initial={subBlockInitial}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
-									transition={subBlockTransition}
-									className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
+								{/* Visual Showcase with Staggered Keynote Rise */}
+								<motion.div
+									initial={
+										reducedMotion ? false : { opacity: 0, y: 30, scale: 0.98 }
+									}
+									animate={{ opacity: 1, y: 0, scale: 1 }}
+									transition={
+										reducedMotion
+											? { duration: 0 }
+											: { duration: 0.6, delay: 0.14, ease: REEL_EASE }
+									}
 								>
-									<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-										Highlights
-									</p>
-									<ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[#121212] dark:text-[#E5E5E5]">
-										{project.highlights.map((item) => (
-											<li key={item} className="flex items-start gap-3">
-												<span
-													aria-hidden="true"
-													className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black/30 dark:bg-white/35"
+									{isAdaPenyu ? (
+										<AdaPenyuSheetShowcase
+											activeViewId={activeAdaViewId}
+											onSelectView={setActiveAdaViewId}
+											reducedMotion={Boolean(reducedMotion)}
+										/>
+									) : isBotcil ? (
+										<BotcilSheetShowcase
+											isDark={isDark}
+											reducedMotion={Boolean(reducedMotion)}
+										/>
+									) : isDodoro ? (
+										<DodoroSheetShowcase
+											reducedMotion={Boolean(reducedMotion)}
+										/>
+									) : isWordCatch ? (
+										<div className="relative mt-8 overflow-hidden rounded-[28px] bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+											<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F5F5F7] p-5 ring-1 ring-black/[0.05] dark:bg-[#1A1A1E] dark:ring-white/10 sm:p-8">
+												<div className="relative w-full max-w-[640px] drop-shadow-[0_22px_40px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+													<IphoneProLandscapeFrame
+														priority
+														screenClassName="bg-[#FAF8F4]"
+														sizes="(max-width: 840px) 92vw, 640px"
+													>
+														{reducedMotion ? (
+															<Image
+																src="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+																alt="WordCatch live open-palm hand-tracking iOS gameplay"
+																fill
+																sizes="(max-width: 840px) 88vw, 610px"
+																className="object-cover object-center"
+															/>
+														) : (
+															<video
+																src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
+																poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+																autoPlay
+																muted
+																loop
+																playsInline
+																preload="auto"
+																aria-label="WordCatch live two-player open-palm hand-tracking gameplay demo"
+																className="h-full w-full object-cover object-center"
+															/>
+														)}
+													</IphoneProLandscapeFrame>
+													<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-[52px] w-[52px] overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#F5F5F7] dark:ring-[#1A1A1E]">
+														<Image
+															src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
+															alt="WordCatch app icon"
+															fill
+															sizes="52px"
+															className="object-cover"
+														/>
+													</div>
+												</div>
+											</div>
+											<p className="mt-3.5 px-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+												iOS demo · On-device Apple Vision ML hand-pose tracking
+												&amp; open-palm gameplay
+											</p>
+										</div>
+									) : isVirtualButton ? (
+										<div className="relative mt-8 overflow-hidden rounded-[28px] bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+											<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.05] dark:bg-[#18191D] dark:ring-white/10">
+												<Image
+													src="/showcase-assets/05-other/virtualbutton-wiring.png"
+													alt="VirtualButton ESP32-WROOM GPIO wiring schematic"
+													fill
+													sizes="(max-width: 840px) 100vw, 792px"
+													className="object-contain p-5"
 												/>
-												<span>{item}</span>
-											</li>
-										))}
-									</ul>
-								</motion.section>
-							)}
+												<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-md ring-1 ring-black/10">
+													<Image
+														src="/showcase-assets/05-other/virtualbutton-icon.png"
+														alt="VirtualButton iOS app icon"
+														fill
+														sizes="48px"
+														className="object-cover"
+													/>
+												</div>
+											</div>
+										</div>
+									) : isPlaceholderSheet ? (
+										<div className="relative mt-8 flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-[28px] bg-[#F3F3F1] ring-1 ring-black/[0.06] dark:bg-[#141518] dark:ring-white/10">
+											<div
+												aria-hidden="true"
+												className="pointer-events-none absolute inset-0"
+												style={{
+													background: isDark
+														? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), transparent 68%)"
+														: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.85), transparent 68%)",
+												}}
+											/>
+											<span
+												aria-hidden="true"
+												className="relative select-none text-[104px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 dark:text-white/85 sm:text-[128px]"
+											>
+												{projectInitial(project.title)}
+											</span>
+											<div className="relative mt-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] font-medium leading-none text-[#555555] ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:text-[#A1A1AA] dark:ring-white/10">
+												<span>
+													{project.platform || primaryDiscipline(project)}
+												</span>
+												{project.status && (
+													<>
+														<span
+															aria-hidden="true"
+															className="text-black/25 dark:text-white/25"
+														>
+															·
+														</span>
+														<span>{project.status}</span>
+													</>
+												)}
+											</div>
+										</div>
+									) : project.image ? (
+										<div
+											className={`relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-[28px] ring-1 ring-black/[0.06] dark:ring-white/10 ${
+												isDarkBackdrop
+													? "bg-[#141416]"
+													: "bg-[#F3F3F3] dark:bg-[#141414]"
+											}`}
+										>
+											<Image
+												src={project.image}
+												alt={`${project.title} preview`}
+												fill
+												sizes="(max-width: 840px) 100vw, 840px"
+												className={
+													isContainedImage
+														? "object-contain p-4"
+														: "object-cover"
+												}
+											/>
+										</div>
+									) : null}
+								</motion.div>
 
-							{/* Press Citations */}
-							{pressCitations.length > 0 && (
-								<motion.section
-									aria-label="In the press"
-									initial={subBlockInitial}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.15 }}
-									transition={subBlockTransition}
-									className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
-								>
-									<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-										In the press
-									</p>
-									<ul className="mt-4 space-y-3">
-										{pressCitations.map((item) => (
-											<li key={item.href}>
-												<a
-													href={item.href}
+								{/* Direct Links Row */}
+								{references.length > 0 && (
+									<motion.div
+										initial={subBlockInitial}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.15 }}
+										transition={subBlockTransition}
+										className="mt-8 flex flex-wrap gap-3"
+									>
+										{references.map((reference, index) => {
+											const isAppStore =
+												reference.href.includes("apps.apple.com") ||
+												reference.label.toLowerCase().includes("app store");
+											return (
+												<GlassPill
+													key={reference.href}
+													as="a"
+													href={reference.href}
 													target="_blank"
 													rel="noopener noreferrer"
-													className="group flex min-h-14 items-center justify-between gap-4 rounded-2xl bg-[#F3F3F3] px-4 py-3 ring-1 ring-black/[0.06] transition-colors hover:bg-[#EAEAEA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#141414] dark:ring-white/10 dark:hover:bg-[#1C1C1C]"
+													tint={
+														index === firstPrimaryIndex ? "green" : "default"
+													}
+													className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+													contentClassName="gap-2 px-5 text-[14px] font-medium"
 												>
-													<span className="flex min-w-0 flex-wrap items-center gap-3">
-														<span className="inline-flex shrink-0 items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold leading-[1.33] text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#222222] dark:text-white dark:ring-white/10">
-															{item.outlet}
-														</span>
-														<span className="text-[14px] leading-[1.5] text-[#555555] transition-colors group-hover:text-[#121212] dark:text-[#A1A1AA] dark:group-hover:text-white">
-															{item.title}
-														</span>
-													</span>
-													<span
-														aria-hidden="true"
-														className="shrink-0 text-[15px] text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#121212] dark:text-[#9E9E9E] dark:group-hover:text-white"
-													>
-														↗
-													</span>
-												</a>
-											</li>
-										))}
-									</ul>
-								</motion.section>
-							)}
-
-							{/* Technical Case Study */}
-							{caseStudyBlocks.length > 0 && (
-								<motion.section
-									aria-label="Technical case study"
-									initial={subBlockInitial}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true, amount: 0.08 }}
-									transition={subBlockTransition}
-									className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
-								>
-									<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
-										Technical Case Study
-									</p>
-									<div className="mt-5 space-y-4">
-										{caseStudyBlocks.map((block, blockIdx) => {
-											if (block.type === "heading") {
-												if (block.level === 2) {
-													return (
-														<h3
-															key={`b-${blockIdx}`}
-															className="pt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#121212] first:pt-0 dark:text-white"
-														>
-															{block.text}
-														</h3>
-													);
-												}
-												return (
-													<h4
-														key={`b-${blockIdx}`}
-														className="pt-2 text-[15px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#121212] dark:text-white"
-													>
-														{block.text}
-													</h4>
-												);
-											}
-
-											if (block.type === "paragraph") {
-												return (
-													<p
-														key={`b-${blockIdx}`}
-														className="text-[15px] leading-[1.7] text-[#444444] dark:text-[#C4C4C9]"
-													>
-														{renderInlineMarkdown(block.text)}
-													</p>
-												);
-											}
-
-											if (block.type === "list") {
-												const ListTag = block.ordered ? "ol" : "ul";
-												return (
-													<ListTag
-														key={`b-${blockIdx}`}
-														className={
-															block.ordered
-																? "list-decimal space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
-																: "space-y-2.5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
-														}
-													>
-														{block.items.map((item, itemIdx) => (
-															<li
-																key={`li-${itemIdx}`}
-																className={
-																	block.ordered
-																		? "pl-1"
-																		: "flex items-start gap-3"
-																}
-															>
-																{!block.ordered && (
-																	<span
-																		aria-hidden="true"
-																		className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black/25 dark:bg-white/30"
-																	/>
-																)}
-																<span>{renderInlineMarkdown(item)}</span>
-															</li>
-														))}
-													</ListTag>
-												);
-											}
-
-											return (
-												<div
-													key={`b-${blockIdx}`}
-													className="overflow-x-auto rounded-2xl bg-[#F6F6F7] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10"
-												>
-													<table className="w-full min-w-[420px] border-collapse text-left text-[13px]">
-														<thead>
-															<tr className="border-b border-black/[0.06] bg-black/[0.02] text-[#121212] dark:border-white/10 dark:bg-white/[0.03] dark:text-white">
-																{block.headers.map((header, hIdx) => (
-																	<th
-																		key={`h-${hIdx}`}
-																		className="px-4 py-3 font-semibold"
-																	>
-																		{renderInlineMarkdown(header)}
-																	</th>
-																))}
-															</tr>
-														</thead>
-														<tbody className="divide-y divide-black/[0.05] text-[#444444] dark:divide-white/10 dark:text-[#C4C4C9]">
-															{block.rows.map((row, rIdx) => (
-																<tr key={`r-${rIdx}`}>
-																	{row.map((cell, cIdx) => (
-																		<td
-																			key={`c-${cIdx}`}
-																			className="px-4 py-3 align-top"
-																		>
-																			{renderInlineMarkdown(cell)}
-																		</td>
-																	))}
-																</tr>
-															))}
-														</tbody>
-													</table>
-												</div>
+													{isAppStore && (
+														<AppStoreGlossyMark className="h-[22px] w-[22px] shrink-0 drop-shadow-[0_2px_6px_rgba(12,94,224,0.45)]" />
+													)}
+													<span>{reference.label}</span>
+													<span aria-hidden="true">↗</span>
+												</GlassPill>
 											);
 										})}
-									</div>
-								</motion.section>
-							)}
-						</motion.article>
+									</motion.div>
+								)}
+
+								{/* Highlights */}
+								{project.highlights && project.highlights.length > 0 && (
+									<motion.section
+										aria-label="Project highlights"
+										initial={subBlockInitial}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.15 }}
+										transition={subBlockTransition}
+										className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
+									>
+										<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+											Highlights
+										</p>
+										<ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[#121212] dark:text-[#E5E5E5]">
+											{project.highlights.map((item) => (
+												<li key={item} className="flex items-start gap-3">
+													<span
+														aria-hidden="true"
+														className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black/30 dark:bg-white/35"
+													/>
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</motion.section>
+								)}
+
+								{/* Press Citations */}
+								{pressCitations.length > 0 && (
+									<motion.section
+										aria-label="In the press"
+										initial={subBlockInitial}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.15 }}
+										transition={subBlockTransition}
+										className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
+									>
+										<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+											In the press
+										</p>
+										<ul className="mt-4 space-y-3">
+											{pressCitations.map((item) => (
+												<li key={item.href}>
+													<a
+														href={item.href}
+														target="_blank"
+														rel="noopener noreferrer"
+														className="group flex min-h-14 items-center justify-between gap-4 rounded-2xl bg-[#F3F3F3] px-4 py-3 ring-1 ring-black/[0.06] transition-colors hover:bg-[#EAEAEA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#141414] dark:ring-white/10 dark:hover:bg-[#1C1C1C]"
+													>
+														<span className="flex min-w-0 flex-wrap items-center gap-3">
+															<span className="inline-flex shrink-0 items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold leading-[1.33] text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#222222] dark:text-white dark:ring-white/10">
+																{item.outlet}
+															</span>
+															<span className="text-[14px] leading-[1.5] text-[#555555] transition-colors group-hover:text-[#121212] dark:text-[#A1A1AA] dark:group-hover:text-white">
+																{item.title}
+															</span>
+														</span>
+														<span
+															aria-hidden="true"
+															className="shrink-0 text-[15px] text-[#666666] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#121212] dark:text-[#9E9E9E] dark:group-hover:text-white"
+														>
+															↗
+														</span>
+													</a>
+												</li>
+											))}
+										</ul>
+									</motion.section>
+								)}
+
+								{/* Technical Case Study */}
+								{caseStudyBlocks.length > 0 && (
+									<motion.section
+										aria-label="Technical case study"
+										initial={subBlockInitial}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true, amount: 0.08 }}
+										transition={subBlockTransition}
+										className="mt-8 border-t border-black/10 pt-8 dark:border-white/10"
+									>
+										<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
+											Technical Case Study
+										</p>
+										<div className="mt-5 space-y-4">
+											{caseStudyBlocks.map((block, blockIdx) => {
+												if (block.type === "heading") {
+													if (block.level === 2) {
+														return (
+															<h3
+																key={`b-${blockIdx}`}
+																className="pt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#121212] first:pt-0 dark:text-white"
+															>
+																{block.text}
+															</h3>
+														);
+													}
+													return (
+														<h4
+															key={`b-${blockIdx}`}
+															className="pt-2 text-[15px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#121212] dark:text-white"
+														>
+															{block.text}
+														</h4>
+													);
+												}
+
+												if (block.type === "paragraph") {
+													return (
+														<p
+															key={`b-${blockIdx}`}
+															className="text-[15px] leading-[1.7] text-[#444444] dark:text-[#C4C4C9]"
+														>
+															{renderInlineMarkdown(block.text)}
+														</p>
+													);
+												}
+
+												if (block.type === "list") {
+													const ListTag = block.ordered ? "ol" : "ul";
+													return (
+														<ListTag
+															key={`b-${blockIdx}`}
+															className={
+																block.ordered
+																	? "list-decimal space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+																	: "space-y-2.5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+															}
+														>
+															{block.items.map((item, itemIdx) => (
+																<li
+																	key={`li-${itemIdx}`}
+																	className={
+																		block.ordered
+																			? "pl-1"
+																			: "flex items-start gap-3"
+																	}
+																>
+																	{!block.ordered && (
+																		<span
+																			aria-hidden="true"
+																			className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-black/25 dark:bg-white/30"
+																		/>
+																	)}
+																	<span>{renderInlineMarkdown(item)}</span>
+																</li>
+															))}
+														</ListTag>
+													);
+												}
+
+												return (
+													<div
+														key={`b-${blockIdx}`}
+														className="overflow-x-auto rounded-2xl bg-[#F6F6F7] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10"
+													>
+														<table className="w-full min-w-[420px] border-collapse text-left text-[13px]">
+															<thead>
+																<tr className="border-b border-black/[0.06] bg-black/[0.02] text-[#121212] dark:border-white/10 dark:bg-white/[0.03] dark:text-white">
+																	{block.headers.map((header, hIdx) => (
+																		<th
+																			key={`h-${hIdx}`}
+																			className="px-4 py-3 font-semibold"
+																		>
+																			{renderInlineMarkdown(header)}
+																		</th>
+																	))}
+																</tr>
+															</thead>
+															<tbody className="divide-y divide-black/[0.05] text-[#444444] dark:divide-white/10 dark:text-[#C4C4C9]">
+																{block.rows.map((row, rIdx) => (
+																	<tr key={`r-${rIdx}`}>
+																		{row.map((cell, cIdx) => (
+																			<td
+																				key={`c-${cIdx}`}
+																				className="px-4 py-3 align-top"
+																			>
+																				{renderInlineMarkdown(cell)}
+																			</td>
+																		))}
+																	</tr>
+																))}
+															</tbody>
+														</table>
+													</div>
+												);
+											})}
+										</div>
+									</motion.section>
+								)}
+							</motion.article>
+						</AnimatePresence>
 					</div>
 				</motion.div>
 			) : null}

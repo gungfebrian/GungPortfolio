@@ -598,8 +598,8 @@ function ProjectVisualPlate({
 	if (project.slug === "dodoro") {
 		return (
 			<div className="overflow-hidden rounded-[28px] bg-white p-4 ring-1 ring-black/[0.06] dark:bg-[#141416] dark:ring-white/10 sm:p-6">
-				<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] p-4 ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10 sm:p-6">
-					<div className="relative h-full max-h-[420px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+				<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F7F6F2] p-4 ring-1 ring-black/[0.05] dark:bg-[#1B1B1E] dark:ring-white/10 sm:p-6">
+					<div className="relative h-full max-h-[420px] drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_26px_50px_rgba(0,0,0,0.7)]">
 						<IphoneProFrame
 							finish="silver"
 							priority
@@ -617,7 +617,7 @@ function ProjectVisualPlate({
 								/>
 							) : (
 								<video
-									src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4"
+									src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
 									poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
 									autoPlay
 									muted
@@ -641,11 +641,11 @@ function ProjectVisualPlate({
 	if (project.slug === "word-catch") {
 		return (
 			<div className="overflow-hidden rounded-[28px] bg-white p-4 ring-1 ring-black/[0.06] dark:bg-[#141416] dark:ring-white/10 sm:p-6">
-				<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] p-6 ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10 sm:p-10">
-					<div className="relative w-full max-w-[660px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+				<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F5F5F7] p-6 ring-1 ring-black/[0.05] dark:bg-[#1A1A1E] dark:ring-white/10 sm:p-10">
+					<div className="relative w-full max-w-[660px] drop-shadow-[0_22px_40px_rgba(0,0,0,0.16)] dark:drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
 						<IphoneProLandscapeFrame
 							priority
-							screenClassName="bg-[#111214]"
+							screenClassName="bg-[#FAF8F4]"
 							sizes="(max-width: 880px) 92vw, 660px"
 						>
 							{reducedMotion ? (
@@ -658,19 +658,19 @@ function ProjectVisualPlate({
 								/>
 							) : (
 								<video
-									src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4"
+									src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
 									poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
 									autoPlay
 									muted
 									loop
 									playsInline
 									preload="auto"
-									aria-label="WordCatch 60 FPS Apple Vision hand-tracking gameplay demo"
+									aria-label="WordCatch on-device Apple Vision ML hand-tracking gameplay demo"
 									className="h-full w-full object-cover object-center"
 								/>
 							)}
 						</IphoneProLandscapeFrame>
-						<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#0E0F12]">
+						<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#F5F5F7] dark:ring-[#1A1A1E]">
 							<Image
 								src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 								alt="WordCatch app icon"
@@ -682,7 +682,7 @@ function ProjectVisualPlate({
 					</div>
 				</div>
 				<p className="mt-3.5 px-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-					iOS demo · 60 FPS Apple Vision dual-player hand tracking &amp;
+					iOS demo · On-device Apple Vision ML hand-pose tracking &amp;
 					open-palm gameplay
 				</p>
 			</div>
@@ -818,7 +818,16 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 			>
 				<div className="mx-auto max-w-[920px] px-4 py-6 sm:px-8 lg:py-10">
 					{/* Top Bar: Home + All Projects + Theme Toggle */}
-					<header className="flex flex-wrap items-center justify-between gap-3">
+					<motion.header
+						initial={reducedMotion ? false : { opacity: 0, y: -10 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: { duration: 0.42, ease: REEL_EASE }
+						}
+						className="flex flex-wrap items-center justify-between gap-3"
+					>
 						<nav
 							aria-label="Breadcrumb navigation"
 							className="flex flex-wrap items-center gap-2.5"
@@ -898,11 +907,19 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 								</span>
 							</GlassPill>
 						</button>
-					</header>
+					</motion.header>
 
 					{/* Hero Header */}
 					<article className="mt-10 pb-20">
-						<header>
+						<motion.header
+							initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={
+								reducedMotion
+									? { duration: 0 }
+									: { duration: 0.52, delay: 0.06, ease: REEL_EASE }
+							}
+						>
 							<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 								<span>{platform}</span>
 								<span aria-hidden="true" className="opacity-35">
@@ -991,21 +1008,42 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 									})}
 								</div>
 							)}
-						</header>
+						</motion.header>
 
 						{/* Visual Showcase Plate */}
-						<section aria-label="Visual showcase" className="mt-9">
+						<motion.section
+							aria-label="Visual showcase"
+							initial={
+								reducedMotion ? false : { opacity: 0, y: 30, scale: 0.98 }
+							}
+							animate={{ opacity: 1, y: 0, scale: 1 }}
+							transition={
+								reducedMotion
+									? { duration: 0 }
+									: { duration: 0.6, delay: 0.14, ease: REEL_EASE }
+							}
+							className="mt-9"
+						>
 							<ProjectVisualPlate
 								project={project}
 								isDark={isDark}
 								reducedMotion={reducedMotion}
 							/>
-						</section>
+						</motion.section>
 
 						{/* Highlights & Press Citations */}
 						{(project.highlights && project.highlights.length > 0) ||
 						pressCitations.length > 0 ? (
-							<div className="mt-8 space-y-6">
+							<motion.div
+								initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={
+									reducedMotion
+										? { duration: 0 }
+										: { duration: 0.56, delay: 0.22, ease: REEL_EASE }
+								}
+								className="mt-8 space-y-6"
+							>
 								{project.highlights && project.highlights.length > 0 && (
 									<section
 										aria-label="Project highlights"
@@ -1065,19 +1103,26 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 										</ul>
 									</section>
 								)}
-							</div>
+							</motion.div>
 						) : null}
 
 						{/* Full Documentation Body (MDX) */}
-						<section
+						<motion.section
 							aria-label="Project documentation"
+							initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={
+								reducedMotion
+									? { duration: 0 }
+									: { duration: 0.56, delay: 0.28, ease: REEL_EASE }
+							}
 							className="doc-mdx-body mt-8 rounded-[28px] bg-white p-6 text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141416] dark:text-[#E5E5E5] dark:ring-white/10 sm:p-10"
 						>
 							<p className="mb-6 text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
 								Documentation &amp; Case Study
 							</p>
 							<Mdx code={project.body.code} />
-						</section>
+						</motion.section>
 
 						{/* Footer Navigation */}
 						<nav

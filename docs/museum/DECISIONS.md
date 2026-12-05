@@ -1083,3 +1083,39 @@ WordCatch used static screenshots.
   upgraded Dodoro (`dodoro-ios-reel.mp4` in Silver iPhone 17 Pro) and WordCatch
   (`wordcatch-reel.mp4` in Landscape Silver iPhone 17 Pro) to offscreen-pausing
   cinematic video mockups.
+
+### Zero-zoom `1.0x` reels, borderless tall/wide Bento geometry, zero colored dots, and Dousanmiao open animations — 2026-12-05
+
+**Was:** Dodoro and WordCatch reels applied camera zoom-in/out ramps, sat inside
+dark `#0E0F12` boxes inside white Bento cards in an equal 4+4+4 row, WordCatch
+led with a `60 FPS` badge instead of Apple Vision ML, `Experience.` rendered a
+vertical timeline rail with black dots, and colored status dots appeared on
+AdaPenyu (`Nikoi trial · 233 tests`) and `Portfolio in progress`.
+
+**Why it changed:** Owner review rejected the zoom camera motion (*"keliatan
+jelek"*), dark inner border boxes around iPhones inside light cards, equal-width
+portrait framing for iPhones, `60 FPS` positioning on WordCatch, timeline dots
+on `Experience.`, and green/orange status dots, referencing
+`dousanmiao.com/#/private-space` for open/entrance motion polish.
+
+**Now:**
+- Re-encoded `dodoro-ios-reel.mp4` (`1.74 MiB`) and `wordcatch-reel.mp4`
+  (`1.92 MiB`) at constant **`1.0x` native full-screen framing** (zero zoom/pan,
+  `max_red_px = 0`, `max_green_px = 0`, 11-frame cross-dissolves, `?v=2`).
+- Removed dark `#0E0F12` inner boxes behind Dodoro and WordCatch across the
+  homepage Bento, `ProjectSheet`, and `/projects/[slug]`.
+- Re-laid Row 3 & 4 into an asymmetric **tall portrait (`lg:col-span-4
+  lg:row-span-2` for Dodoro) + wide landscape stack (`lg:col-span-8` WordCatch
+  over `lg:col-span-8` Botcil)** so portrait and landscape hardware sit at
+  natural proportions directly on clean studio surfaces.
+- Repositioned WordCatch around **`Apple Vision · ML`** / on-device ML hand
+  tracking across Bento pill, captions, and `content/projects/word-catch.mdx`.
+- Removed the vertical scroll rail & black dots from `Experience.` (also
+  dropping `useScroll`/`useTransform`, cutting `/` First Load JS to `178 kB`)
+  and stripped all green/orange status dots (replacing `Portfolio in progress`
+  indicators with a subtle monochrome `<Wrench />` icon).
+- Upgraded `ProjectSheet` and `/projects/[slug]` with Dousanmiao-inspired open
+  and route-entrance animations: dimmed backdrop, rounded-to-full-bleed sheet
+  glide, sliding Sun/Moon `GlassPill` switch + `×` top-right chrome, horizontal
+  title + status pill header, `<AnimatePresence mode="wait">` cross-project
+  swaps, and staggered showcase elevation.

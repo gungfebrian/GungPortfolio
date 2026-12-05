@@ -145,7 +145,7 @@ export function BotcilBentoStage({
 	return (
 		<span
 			ref={stageRef}
-			className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] transition-colors duration-300 dark:bg-[#0D141E] dark:ring-[#2B3D4F]"
+			className="relative flex min-h-[252px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] transition-colors duration-300 dark:bg-[#0D141E] dark:ring-[#2B3D4F] lg:min-h-[268px]"
 		>
 			{/* Botcil signature dot-grid canvas */}
 			<span
@@ -183,116 +183,118 @@ export function BotcilBentoStage({
 			</span>
 
 			{/* Live macOS BocilDashboard + Floating 3D-Printed Botcil Cutout */}
-			<span className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14">
-				{/* Crisp macOS Window Frame */}
-				<span className="relative block w-[82%] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F]">
-					{/* Slim macOS Window Header */}
-					<span className="flex h-4 items-center gap-1 border-b border-[#D8ECFA] bg-[#F5FCFF] px-2 dark:border-[#1E2D3D] dark:bg-[#101824]">
-						<span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]/80" />
-						<span className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]/80" />
-						<span className="h-1.5 w-1.5 rounded-full bg-[#28C840]/80" />
+			<span className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14 lg:justify-center lg:px-8 lg:pb-5 lg:pt-12">
+				<span className="relative flex w-full max-w-[560px] items-end justify-start">
+					{/* Crisp macOS Window Frame */}
+					<span className="relative block w-[82%] max-w-[430px] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F]">
+						{/* Slim macOS Window Header */}
+						<span className="flex h-4 items-center gap-1 border-b border-[#D8ECFA] bg-[#F5FCFF] px-2 dark:border-[#1E2D3D] dark:bg-[#101824]">
+							<span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]/80" />
+							<span className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]/80" />
+							<span className="h-1.5 w-1.5 rounded-full bg-[#28C840]/80" />
+						</span>
+
+						{/* Fixed 2880/1794 Dashboard Screen Viewport */}
+						<span className="relative block aspect-[2880/1794] w-full overflow-hidden bg-[#EAF9FF]">
+							{DASHBOARD_SLIDES.map((slide) => {
+								const isActive = currentSlide === slide.id;
+								return (
+									<motion.span
+										key={slide.id}
+										aria-hidden={!isActive}
+										initial={false}
+										animate={{
+											opacity: isActive ? 1 : 0,
+										}}
+										transition={
+											reducedMotion
+												? { duration: 0 }
+												: { duration: 0.45, ease: SMOOTH_EASE }
+										}
+										className={`pointer-events-none absolute inset-0 block ${
+											isActive ? "z-10" : "z-0"
+										}`}
+									>
+										<Image
+											src={slide.src}
+											alt={slide.alt}
+											fill
+											priority={slide.id === "main"}
+											loading="eager"
+											sizes="(max-width: 1024px) 78vw, 430px"
+											className="object-cover object-top"
+										/>
+									</motion.span>
+								);
+							})}
+						</span>
 					</span>
 
-					{/* Fixed 2880/1794 Dashboard Screen Viewport */}
-					<span className="relative block aspect-[2880/1794] w-full overflow-hidden bg-[#EAF9FF]">
-						{DASHBOARD_SLIDES.map((slide) => {
-							const isActive = currentSlide === slide.id;
-							return (
-								<motion.span
-									key={slide.id}
-									aria-hidden={!isActive}
-									initial={false}
-									animate={{
-										opacity: isActive ? 1 : 0,
-									}}
-									transition={
-										reducedMotion
-											? { duration: 0 }
-											: { duration: 0.45, ease: SMOOTH_EASE }
-									}
-									className={`pointer-events-none absolute inset-0 block ${
-										isActive ? "z-10" : "z-0"
-									}`}
-								>
-									<Image
-										src={slide.src}
-										alt={slide.alt}
-										fill
-										priority={slide.id === "main"}
-										loading="eager"
-										sizes="(max-width: 1024px) 78vw, 310px"
-										className="object-cover object-top"
-									/>
-								</motion.span>
-							);
-						})}
-					</span>
-				</span>
-
-				{/* Foreground Floating 3D-Printed Botcil Cutout with Live Blinking Cyan OLED Eyes */}
-				<motion.span
-					initial={false}
-					animate={reducedMotion ? { y: 0 } : { y: [0, -4, 0] }}
-					transition={
-						reducedMotion
-							? { duration: 0 }
-							: {
-									duration: 3.4,
-									repeat: Number.POSITIVE_INFINITY,
-									ease: "easeInOut",
-							  }
-					}
-					className="pointer-events-none absolute bottom-1.5 right-2 z-20 block aspect-[896/1185] w-[36%] max-w-[126px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)] will-change-transform"
-				>
-					<Image
-						src="/showcase-assets/02-botcil/botcil-robot-cutout.png"
-						alt="3D-printed Botcil desk companion robot chassis"
-						fill
-						priority
-						loading="eager"
-						sizes="126px"
-						className="object-contain"
-					/>
-
-					{/* Live Glowing #78D8F8 Cyan OLED Eyes mapped cleanly onto Botcil's matte-black screen */}
-					<span
-						aria-hidden="true"
-						className="absolute left-[18%] top-[33%] flex h-[25%] w-[36%] -rotate-[1.5deg] items-center justify-center gap-[18%]"
+					{/* Foreground Floating 3D-Printed Botcil Cutout with Live Blinking Cyan OLED Eyes */}
+					<motion.span
+						initial={false}
+						animate={reducedMotion ? { y: 0 } : { y: [0, -4, 0] }}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: {
+										duration: 3.4,
+										repeat: Number.POSITIVE_INFINITY,
+										ease: "easeInOut",
+								  }
+						}
+						className="pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)] will-change-transform lg:right-2 lg:max-w-[152px]"
 					>
-						<motion.span
-							animate={
-								reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
-							}
-							transition={
-								reducedMotion
-									? { duration: 0 }
-									: {
-											duration: 3.6,
-											times: [0, 0.86, 0.9, 0.94, 1],
-											repeat: Number.POSITIVE_INFINITY,
-											ease: "easeInOut",
-									  }
-							}
-							className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
+						<Image
+							src="/showcase-assets/02-botcil/botcil-robot-cutout.png"
+							alt="3D-printed Botcil desk companion robot chassis"
+							fill
+							priority
+							loading="eager"
+							sizes="152px"
+							className="object-contain"
 						/>
-						<motion.span
-							animate={
-								reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
-							}
-							transition={
-								reducedMotion
-									? { duration: 0 }
-									: {
-											duration: 3.6,
-											times: [0, 0.86, 0.9, 0.94, 1],
-											repeat: Number.POSITIVE_INFINITY,
-											ease: "easeInOut",
-									  }
-							}
-							className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
-						/>
-					</span>
-				</motion.span>
+
+						{/* Live Glowing #78D8F8 Cyan OLED Eyes mapped cleanly onto Botcil's matte-black screen */}
+						<span
+							aria-hidden="true"
+							className="absolute left-[18%] top-[33%] flex h-[25%] w-[36%] -rotate-[1.5deg] items-center justify-center gap-[18%]"
+						>
+							<motion.span
+								animate={
+									reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
+								}
+								transition={
+									reducedMotion
+										? { duration: 0 }
+										: {
+												duration: 3.6,
+												times: [0, 0.86, 0.9, 0.94, 1],
+												repeat: Number.POSITIVE_INFINITY,
+												ease: "easeInOut",
+										  }
+								}
+								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
+							/>
+							<motion.span
+								animate={
+									reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
+								}
+								transition={
+									reducedMotion
+										? { duration: 0 }
+										: {
+												duration: 3.6,
+												times: [0, 0.86, 0.9, 0.94, 1],
+												repeat: Number.POSITIVE_INFINITY,
+												ease: "easeInOut",
+										  }
+								}
+								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
+							/>
+						</span>
+					</motion.span>
+				</span>
 			</span>
 		</span>
 	);

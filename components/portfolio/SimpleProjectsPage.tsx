@@ -2,7 +2,7 @@
 
 import "./dousan-glass.css";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowLeft, Moon, Search, Sun, Wrench, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -328,10 +328,11 @@ export function SimpleProjectsPage({
 									<span aria-hidden="true" className="opacity-40">
 										·
 									</span>
-									<span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-[#B45309] dark:text-[#FBBF24]">
-										<span
+									<span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-[#666666] dark:text-[#9E9E9E]">
+										<Wrench
+											className="h-3.5 w-3.5 shrink-0 opacity-65"
+											strokeWidth={1.75}
 											aria-hidden="true"
-											className="inline-block h-1.5 w-1.5 rounded-full bg-[#F59E0B]"
 										/>
 										Portfolio in progress
 									</span>

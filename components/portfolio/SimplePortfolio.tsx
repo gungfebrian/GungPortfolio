@@ -1,14 +1,8 @@
 "use client";
 
 import "./dousan-glass.css";
-import {
-	AnimatePresence,
-	motion,
-	useReducedMotion,
-	useScroll,
-	useTransform,
-} from "framer-motion";
-import { Check, ChevronDown, Mail, Moon, Sun } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Check, ChevronDown, Mail, Moon, Sun, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -88,9 +82,9 @@ const BENTO_RADIAL: Record<BentoCardId, { x: number; y: number }> = {
 	"bust-3d": { x: 64, y: -24 },
 	"ada-flagship": { x: -72, y: 0 },
 	press: { x: 72, y: 0 },
-	botcil: { x: -64, y: 20 },
-	dodoro: { x: 0, y: 28 },
-	wordcatch: { x: 64, y: 20 },
+	dodoro: { x: -64, y: 20 },
+	wordcatch: { x: 64, y: 12 },
+	botcil: { x: 64, y: 28 },
 };
 
 const WORK_FILTERS = [
@@ -681,14 +675,7 @@ export function SimplePortfolio({
 
 	const bentoRef = useRef<HTMLDivElement | null>(null);
 	const cardCentersRef = useRef<Partial<Record<BentoCardId, CardCenter>>>({});
-	const timelineRef = useRef<HTMLDivElement | null>(null);
 	const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-	const { scrollYProgress: timelineProgress } = useScroll({
-		target: timelineRef,
-		offset: ["start 75%", "end 65%"],
-	});
-	const railScaleY = useTransform(timelineProgress, [0, 1], [0, 1]);
 
 	const measureCards = useCallback(() => {
 		const container = bentoRef.current;
@@ -1391,16 +1378,11 @@ export function SimplePortfolio({
 										</div>
 
 										<p className="mt-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-											<span className="relative flex h-2 w-2 shrink-0">
-												<span
-													aria-hidden="true"
-													className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F59E0B] opacity-75 motion-reduce:animate-none"
-												/>
-												<span
-													aria-hidden="true"
-													className="relative inline-flex h-2 w-2 rounded-full bg-[#F59E0B]"
-												/>
-											</span>
+											<Wrench
+												className="h-3.5 w-3.5 shrink-0 opacity-60"
+												strokeWidth={1.75}
+												aria-hidden="true"
+											/>
 											<span>
 												Portfolio in progress · refreshing project visuals
 											</span>
@@ -1455,12 +1437,8 @@ export function SimplePortfolio({
 										<GlassPill
 											as="span"
 											tint="dark"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+											contentClassName="px-3.5 py-2 text-[12px] font-medium leading-none"
 										>
-											<span
-												aria-hidden="true"
-												className="h-2 w-2 shrink-0 rounded-full bg-[#3DDC84]"
-											/>
 											<span>Nikoi trial · 233 tests</span>
 										</GlassPill>
 									</span>
@@ -1542,7 +1520,131 @@ export function SimplePortfolio({
 								</div>
 							</BentoPhysicsItem>
 
-							{/* ROW 3 — VERIFIED HARDWARE & UI TRIO (4 + 4 + 4) */}
+							{/* ROW 3 & 4 — ASYMMETRIC PORTRAIT (4×2) + LANDSCAPE STACK (8 + 8) */}
+							<BentoPhysicsItem
+								id="dodoro"
+								clickable
+								isHovered={hoveredCard === "dodoro"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("dodoro")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-4 lg:row-span-2"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("dodoro")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+										<GlassPill
+											as="span"
+											tint={isDark ? "dark" : "default"}
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#60A5FA]" />
+											<span>SwiftUI</span>
+										</GlassPill>
+									</span>
+
+									<span className="relative flex w-full flex-1 items-center justify-center pb-2 pt-12 lg:pb-4 lg:pt-14">
+										<span className="relative block h-[380px] shrink-0 drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5 dark:drop-shadow-[0_26px_46px_rgba(0,0,0,0.72)] sm:h-[420px] lg:h-[510px]">
+											<IphoneProFrame
+												finish="silver"
+												className="h-full"
+												screenClassName="bg-[#FAF8F4]"
+												sizes="(max-width: 1024px) 220px, 260px"
+											>
+												<ViewportVideo
+													src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
+													poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
+													alt="Dodoro spin-wheel focus timer iOS demo"
+													reducedMotion={reducedMotion}
+													sizes="(max-width: 1024px) 220px, 260px"
+												/>
+											</IphoneProFrame>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											Dodoro
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											Spin-wheel focus timer.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
+							<BentoPhysicsItem
+								id="wordcatch"
+								clickable
+								isHovered={hoveredCard === "wordcatch"}
+								isDesktop={isDesktop}
+								reducedMotion={reducedMotion}
+								entranceDone={entranceDone}
+								offset={getRepulsionOffset("wordcatch")}
+								onEnter={handleCardEnter}
+								onLeave={handleCardLeave}
+								className="lg:col-span-8"
+							>
+								<button
+									type="button"
+									onClick={() => openProjectBySlug("word-catch")}
+									className={BENTO_BUTTON_BASE}
+								>
+									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
+										<GlassPill
+											as="span"
+											tint={isDark ? "dark" : "default"}
+											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
+										>
+											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3] dark:text-[#60A5FA]" />
+											<span>Apple Vision · ML</span>
+										</GlassPill>
+									</span>
+
+									<span className="relative flex min-h-[248px] w-full flex-1 items-center justify-center px-2 pb-2 pt-12 lg:min-h-[268px] lg:px-6 lg:pt-12">
+										<span className="relative block w-full max-w-[490px] drop-shadow-[0_20px_36px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:scale-[1.015] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.72)]">
+											<IphoneProLandscapeFrame
+												screenClassName="bg-[#FAF8F4]"
+												sizes="(max-width: 1024px) 90vw, 490px"
+											>
+												<ViewportVideo
+													src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
+													poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+													alt="WordCatch live two-player open-palm hand-tracking iOS gameplay"
+													reducedMotion={reducedMotion}
+													sizes="(max-width: 1024px) 84vw, 470px"
+													className="h-full w-full object-cover object-center"
+												/>
+											</IphoneProLandscapeFrame>
+											<span className="pointer-events-none absolute -bottom-2.5 -left-2 z-30 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_10px_20px_-4px_rgba(0,0,0,0.28)] ring-2 ring-white dark:ring-[#161616]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
+													alt="WordCatch app icon"
+													fill
+													sizes="44px"
+													className="object-cover"
+												/>
+											</span>
+										</span>
+									</span>
+
+									<span className="mt-4 block min-w-0">
+										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
+											WordCatch
+										</span>
+										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
+											On-device ML hand-tracking game.
+										</span>
+									</span>
+								</button>
+							</BentoPhysicsItem>
+
 							<BentoPhysicsItem
 								id="botcil"
 								clickable
@@ -1553,7 +1655,7 @@ export function SimplePortfolio({
 								offset={getRepulsionOffset("botcil")}
 								onEnter={handleCardEnter}
 								onLeave={handleCardLeave}
-								className="lg:col-span-4"
+								className="lg:col-span-8"
 							>
 								<button
 									type="button"
@@ -1582,130 +1684,6 @@ export function SimplePortfolio({
 										</span>
 										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
 											AI desk companion robot.
-										</span>
-									</span>
-								</button>
-							</BentoPhysicsItem>
-
-							<BentoPhysicsItem
-								id="dodoro"
-								clickable
-								isHovered={hoveredCard === "dodoro"}
-								isDesktop={isDesktop}
-								reducedMotion={reducedMotion}
-								entranceDone={entranceDone}
-								offset={getRepulsionOffset("dodoro")}
-								onEnter={handleCardEnter}
-								onLeave={handleCardLeave}
-								className="lg:col-span-4"
-							>
-								<button
-									type="button"
-									onClick={() => openProjectBySlug("dodoro")}
-									className={BENTO_BUTTON_BASE}
-								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
-										<GlassPill
-											as="span"
-											tint="dark"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-										>
-											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
-											<span>SwiftUI</span>
-										</GlassPill>
-									</span>
-
-									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] px-4 pb-3 pt-11 ring-1 ring-black/[0.08] dark:bg-[#111215] dark:ring-white/10">
-										<span className="relative block h-[228px] shrink-0 drop-shadow-[0_22px_40px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-1">
-											<IphoneProFrame
-												finish="silver"
-												className="h-full"
-												screenClassName="bg-[#FAF8F4]"
-												sizes="120px"
-											>
-												<ViewportVideo
-													src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4"
-													poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
-													alt="Dodoro spin-wheel focus timer iOS demo"
-													reducedMotion={reducedMotion}
-													sizes="120px"
-												/>
-											</IphoneProFrame>
-										</span>
-									</span>
-
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-											Dodoro
-										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-											Spin-wheel focus timer.
-										</span>
-									</span>
-								</button>
-							</BentoPhysicsItem>
-
-							<BentoPhysicsItem
-								id="wordcatch"
-								clickable
-								isHovered={hoveredCard === "wordcatch"}
-								isDesktop={isDesktop}
-								reducedMotion={reducedMotion}
-								entranceDone={entranceDone}
-								offset={getRepulsionOffset("wordcatch")}
-								onEnter={handleCardEnter}
-								onLeave={handleCardLeave}
-								className="lg:col-span-4"
-							>
-								<button
-									type="button"
-									onClick={() => openProjectBySlug("word-catch")}
-									className={BENTO_BUTTON_BASE}
-								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
-										<GlassPill
-											as="span"
-											tint="dark"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-										>
-											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
-											<span>60 FPS</span>
-										</GlassPill>
-									</span>
-
-									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] px-4 pb-4 pt-12 ring-1 ring-black/[0.08] dark:bg-[#111215] dark:ring-white/10">
-										<span className="relative block w-full max-w-[316px] drop-shadow-[0_22px_40px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:scale-[1.02]">
-											<IphoneProLandscapeFrame
-												screenClassName="bg-[#111214]"
-												sizes="(max-width: 1024px) 90vw, 316px"
-											>
-												<ViewportVideo
-													src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4"
-													poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
-													alt="WordCatch live two-player open-palm hand-tracking iOS gameplay"
-													reducedMotion={reducedMotion}
-													sizes="(max-width: 1024px) 84vw, 304px"
-													className="h-full w-full object-cover object-center"
-												/>
-											</IphoneProLandscapeFrame>
-											<span className="pointer-events-none absolute -bottom-2.5 -left-1.5 z-30 block h-10 w-10 overflow-hidden rounded-[11px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.55)] ring-2 ring-[#0E0F12]">
-												<Image
-													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
-													alt="WordCatch app icon"
-													fill
-													sizes="40px"
-													className="object-cover"
-												/>
-											</span>
-										</span>
-									</span>
-
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-											WordCatch
-										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-											Hand-tracking iOS game.
 										</span>
 									</span>
 								</button>
@@ -1811,7 +1789,7 @@ export function SimplePortfolio({
 							)}
 					</motion.section>
 
-					{/* Lower Band 2 — Scroll-Linked Experience Timeline */}
+					{/* Lower Band 2 — Experience Directory */}
 					<motion.section
 						id="mobile-experience"
 						aria-labelledby="experience-heading"
@@ -1826,24 +1804,14 @@ export function SimplePortfolio({
 						</h2>
 
 						<div className="mt-6">
-							<div className="hidden pb-3 pl-6 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E] sm:pl-8 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:gap-6">
+							<div className="hidden pb-3 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E] lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,0.7fr)] lg:gap-6">
 								<span>Position</span>
 								<span>Years</span>
 								<span>Focus</span>
 								<span>Location</span>
 							</div>
 
-							<div ref={timelineRef} className="relative pl-6 sm:pl-8">
-								<span
-									aria-hidden="true"
-									className="absolute bottom-9 left-2 top-9 w-[2px] rounded-full bg-black/10 dark:bg-white/10"
-								/>
-								<motion.span
-									aria-hidden="true"
-									style={{ scaleY: reducedMotion ? 1 : railScaleY }}
-									className="absolute bottom-9 left-2 top-9 w-[2px] origin-top rounded-full bg-[#121212] dark:bg-white"
-								/>
-
+							<div className="relative">
 								<ul className="border-t border-black/[0.06] dark:border-white/10">
 									{SIMPLE_EXPERIENCE.map((entry, idx) => {
 										const entryKey = `${entry.role}-${entry.org}`;
@@ -1875,15 +1843,6 @@ export function SimplePortfolio({
 												}`}
 											>
 												<div className="relative">
-													<span
-														aria-hidden="true"
-														className={`absolute -left-[19px] top-6 z-10 h-2 w-2 rounded-full transition-transform duration-200 ring-4 ring-[#F0F0F0] dark:ring-[#000000] sm:-left-[27px] lg:top-1/2 lg:-translate-y-1/2 ${
-															isExpanded
-																? "scale-125 bg-[#121212] dark:bg-white"
-																: "bg-[#121212] dark:bg-white"
-														}`}
-													/>
-
 													<button
 														type="button"
 														aria-expanded={isExpanded}
