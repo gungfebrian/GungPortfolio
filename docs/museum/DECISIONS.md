@@ -1143,3 +1143,25 @@ hardware inside double-bordered gray boxes with flat tab pills.
   seamless white/obsidian canvas (`max-w-[980px]`), and converted all view
   switchers and pagination buttons to homepage Liquid-Glass `<GlassPill>`
   capsules.
+
+### Keep exact Liquid-Glass `conic-gradient` texture; fix iOS Safari WebKit mask-layer triggers surgically — 2026-12-06
+
+**Was:** On real iOS Safari (`gungfebrian.site`), `.glass-pill-surface::after`
+intermittently dropped its `mask-composite: xor/exclude` mask tile on
+non-`<button>` pills (`<a>`, `<span>`, `<div>`), leaking the `conic-gradient`
+into the pill interior. An earlier attempt replaced the `conic-gradient` rim
+altogether and was reverted at owner's request (*"aku suka glassnya, fix edge
+case bukan ganti glassnya"*).
+
+**Now (zero visual/texture change to `dousan-glass.css`):**
+- Removed `transform: translateZ(0)` on `.glass-pill-shadow::after` and
+  `.glass-pill-surface::after` (prevents WebKit from promoting each masked
+  pseudo-element into its own Metal CALayer where `mask-composite: exclude`
+  drops tiles).
+- Added explicit `mask-repeat: no-repeat` / `-webkit-mask-repeat: no-repeat`.
+- Guarded `:hover` rules (`backdrop-filter: blur(0.01em)` & `--glass-angle-1`)
+  behind `@media (hover: hover) and (pointer: fine)` so touch taps on iOS never
+  trigger stuck hover transitions that invalidate masks.
+- Collapsed `BottomViewportBlur` (`BentoWidgets.tsx`) from 5 stacked fixed
+  `backdrop-filter` layers to 1 masked blur layer to free iOS Safari's GPU tile
+  pool.

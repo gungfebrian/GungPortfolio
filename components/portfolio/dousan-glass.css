@@ -131,14 +131,15 @@
 		linear-gradient(#000 0 0);
 	-webkit-mask-origin: content-box, border-box;
 	-webkit-mask-clip: content-box, border-box;
+	-webkit-mask-repeat: no-repeat;
 	-webkit-mask-composite: xor;
 	mask-image:
 		linear-gradient(#000 0 0),
 		linear-gradient(#000 0 0);
 	mask-origin: content-box, border-box;
 	mask-clip: content-box, border-box;
+	mask-repeat: no-repeat;
 	mask-composite: exclude;
-	transform: translateZ(0);
 	overflow: visible;
 	opacity: 1;
 	transition:
@@ -203,14 +204,15 @@
 		linear-gradient(#000 0 0);
 	-webkit-mask-origin: content-box, border-box;
 	-webkit-mask-clip: content-box, border-box;
+	-webkit-mask-repeat: no-repeat;
 	-webkit-mask-composite: xor;
 	mask-image:
 		linear-gradient(#000 0 0),
 		linear-gradient(#000 0 0);
 	mask-origin: content-box, border-box;
 	mask-clip: content-box, border-box;
+	mask-repeat: no-repeat;
 	mask-composite: exclude;
-	transform: translateZ(0);
 	pointer-events: none;
 	transition:
 		--glass-angle-1 0.5s cubic-bezier(0.25, 1, 0.5, 1),
@@ -328,27 +330,29 @@
 		rgba(150, 240, 190, 0.55);
 }
 
-.glass-pill-root:hover .glass-pill-shadow {
-	filter: blur(clamp(2px, 0.0625em, 6px));
-	-webkit-filter: blur(clamp(2px, 0.0625em, 6px));
-}
+@media (hover: hover) and (pointer: fine) {
+	.glass-pill-root:hover .glass-pill-shadow {
+		filter: blur(clamp(2px, 0.0625em, 6px));
+		-webkit-filter: blur(clamp(2px, 0.0625em, 6px));
+	}
 
-.glass-pill-root:hover .glass-pill-shadow::after {
-	top: calc(var(--glass-shadow-cutoff-fix) - 0.875em);
-}
+	.glass-pill-root:hover .glass-pill-shadow::after {
+		top: calc(var(--glass-shadow-cutoff-fix) - 0.875em);
+	}
 
-.glass-pill-root:hover .glass-pill-surface {
-	box-shadow: var(--glass-surface-shadow-hover);
-	backdrop-filter: blur(0.01em);
-	-webkit-backdrop-filter: blur(0.01em);
-}
+	.glass-pill-root:hover .glass-pill-surface {
+		box-shadow: var(--glass-surface-shadow-hover);
+		backdrop-filter: blur(0.01em);
+		-webkit-backdrop-filter: blur(0.01em);
+	}
 
-.glass-pill-root:hover .glass-pill-surface::after {
-	--glass-angle-1: -125deg;
-}
+	.glass-pill-root:hover .glass-pill-surface::after {
+		--glass-angle-1: -125deg;
+	}
 
-.glass-pill-root:hover .glass-pill-content::after {
-	background-position: 25% 50%;
+	.glass-pill-root:hover .glass-pill-content::after {
+		background-position: 25% 50%;
+	}
 }
 
 .glass-pill-root:has(> button:active),
@@ -384,13 +388,13 @@
 	background-position: 50% 15%;
 }
 
-/* 5-layer progressive bottom viewport blur */
+/* Single-pass bottom viewport blur (preserves soft fade while freeing iOS Safari GPU mask tiles) */
 .bottom-gradient-blur {
 	position: fixed;
 	bottom: 0;
 	left: 0;
 	right: 0;
-	height: 64px;
+	height: 56px;
 	z-index: 40;
 	pointer-events: none;
 }
@@ -398,81 +402,10 @@
 .bottom-gradient-blur > div {
 	position: absolute;
 	inset: 0;
-}
-
-.bottom-gradient-blur > div:nth-child(1) {
-	backdrop-filter: blur(1px);
-	-webkit-backdrop-filter: blur(1px);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
 	mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
 	-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
-}
-
-.bottom-gradient-blur > div:nth-child(2) {
-	backdrop-filter: blur(1px);
-	-webkit-backdrop-filter: blur(1px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 25%,
-		rgba(0, 0, 0, 0.7) 80%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 25%,
-		rgba(0, 0, 0, 0.7) 80%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(3) {
-	backdrop-filter: blur(1.5px);
-	-webkit-backdrop-filter: blur(1.5px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 45%,
-		rgba(0, 0, 0, 0.5) 80%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 45%,
-		rgba(0, 0, 0, 0.5) 80%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(4) {
-	backdrop-filter: blur(2px);
-	-webkit-backdrop-filter: blur(2px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 65%,
-		rgba(0, 0, 0, 0.3) 85%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 65%,
-		rgba(0, 0, 0, 0.3) 85%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(5) {
-	backdrop-filter: blur(2.5px);
-	-webkit-backdrop-filter: blur(2.5px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 80%,
-		rgba(0, 0, 0, 0.2) 90%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 80%,
-		rgba(0, 0, 0, 0.2) 90%,
-		#000 100%
-	);
 }
 
 @media (prefers-reduced-motion: reduce) {
