@@ -9,15 +9,9 @@ type BotcilBentoStageProps = {
 	reducedMotion: boolean;
 };
 
-type DashboardSlideId = "main" | "bocam" | "calendar";
+type DashboardSlideId = "main" | "bocam" | "calendar" | "settings";
 
-type BotcilStageSnapshot = {
-	act: "dashboard" | "hardware";
-	slide: DashboardSlideId;
-};
-
-const DASHBOARD_END_MS = 6200;
-const LOOP_DURATION_MS = 9600;
+const SLIDE_DURATION_MS = 2800;
 
 const DASHBOARD_SLIDES: readonly {
 	id: DashboardSlideId;
@@ -39,33 +33,32 @@ const DASHBOARD_SLIDES: readonly {
 		src: "/showcase-assets/02-botcil/dashboard-calendar.png",
 		alt: "BocilDashboard macOS Calendar timeline and daily tasks workspace",
 	},
+	{
+		id: "settings",
+		src: "/showcase-assets/02-botcil/dashboard-settings.png",
+		alt: "BocilDashboard macOS Settings showing AI personas and robot link",
+	},
 ] as const;
 
+const LOOP_DURATION_MS = SLIDE_DURATION_MS * DASHBOARD_SLIDES.length;
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
-function resolveBotcilStage(elapsedMs: number): BotcilStageSnapshot {
+function resolveSlide(elapsedMs: number): DashboardSlideId {
 	const t =
 		((elapsedMs % LOOP_DURATION_MS) + LOOP_DURATION_MS) % LOOP_DURATION_MS;
-	if (t >= DASHBOARD_END_MS) {
-		return { act: "hardware", slide: "main" };
-	}
-	const progress = t / DASHBOARD_END_MS;
 	const idx = Math.min(
 		DASHBOARD_SLIDES.length - 1,
-		Math.floor(progress * DASHBOARD_SLIDES.length),
+		Math.floor(t / SLIDE_DURATION_MS),
 	);
-	return {
-		act: "dashboard",
-		slide: DASHBOARD_SLIDES[idx].id,
-	};
+	return DASHBOARD_SLIDES[idx].id;
 }
 
 /**
- * Animated two-act Botcil / Buddy Bento stage built in Botcil's own brand
- * language (`#EAF9FF` / `#0D141E` dot-grid, `#78D8F8` cyan OLED eyes):
- * Act 1: Live macOS BocilDashboard screens + floating 3D-printed Botcil cutout
- *        with blinking glowing cyan OLED eyes.
- * Act 2: Authentic workbench desk-robot hardware photography with subtle Ken Burns.
+ * Animated Botcil / Buddy Bento stage built in Botcil's own brand language
+ * (`#EAF9FF` / `#0D141E` dot-grid, `#78D8F8` cyan OLED eyes):
+ * Shows the live macOS BocilDashboard window smoothly cycling views alongside
+ * the floating 3D-printed Botcil cutout with live blinking cyan OLED eyes.
+ * Physical desk-hardware photography is shown when the Botcil sheet is opened.
  *
  * Strictly uses phrasing elements (`<span>`, `<Image>`) so it remains valid HTML
  * inside the Bento card's `<button type="button">` trigger.
@@ -79,10 +72,7 @@ export function BotcilBentoStage({
 	const lastFrameRef = useRef<number | null>(null);
 	const [isInView, setIsInView] = useState(true);
 	const [isPageVisible, setIsPageVisible] = useState(true);
-	const [snapshot, setSnapshot] = useState<BotcilStageSnapshot>({
-		act: "dashboard",
-		slide: "main",
-	});
+	const [activeSlide, setActiveSlide] = useState<DashboardSlideId>("main");
 
 	useEffect(() => {
 		if (reducedMotion) return;
@@ -116,10 +106,10 @@ export function BotcilBentoStage({
 	useEffect(() => {
 		if (reducedMotion) {
 			lastFrameRef.current = null;
-			setSnapshot({ act: "dashboard", slide: "main" });
+			setActiveSlide("main");
 			return;
 		}
-		setSnapshot(resolveBotcilStage(elapsedRef.current));
+		setActiveSlide(resolveSlide(elapsedRef.current));
 	}, [reducedMotion]);
 
 	useEffect(() => {
@@ -137,10 +127,8 @@ export function BotcilBentoStage({
 			}
 			lastFrameRef.current = now;
 
-			const next = resolveBotcilStage(elapsedRef.current);
-			setSnapshot((prev) =>
-				prev.act === next.act && prev.slide === next.slide ? prev : next,
-			);
+			const next = resolveSlide(elapsedRef.current);
+			setActiveSlide((prev) => (prev === next ? prev : next));
 
 			rafId = window.requestAnimationFrame(tick);
 		};
@@ -152,9 +140,7 @@ export function BotcilBentoStage({
 		};
 	}, [reducedMotion, isInView, isPageVisible]);
 
-	const activeAct = reducedMotion ? "dashboard" : snapshot.act;
-	const activeSlide = reducedMotion ? "main" : snapshot.slide;
-	const showHardware = activeAct === "hardware";
+	const currentSlide: DashboardSlideId = reducedMotion ? "main" : activeSlide;
 
 	return (
 		<span
@@ -196,20 +182,8 @@ export function BotcilBentoStage({
 				/>
 			</span>
 
-			{/* ACT 1: Live macOS BocilDashboard + Floating 3D-Printed Botcil Cutout */}
-			<motion.span
-				initial={false}
-				animate={{
-					opacity: showHardware ? 0 : 1,
-					scale: showHardware ? 0.96 : 1,
-				}}
-				transition={
-					reducedMotion
-						? { duration: 0 }
-						: { duration: 0.55, ease: SMOOTH_EASE }
-				}
-				className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14 will-change-transform"
-			>
+			{/* Live macOS BocilDashboard + Floating 3D-Printed Botcil Cutout */}
+			<span className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14">
 				{/* Crisp macOS Window Frame */}
 				<span className="relative block w-[82%] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F]">
 					{/* Slim macOS Window Header */}
@@ -222,7 +196,7 @@ export function BotcilBentoStage({
 					{/* Fixed 2880/1794 Dashboard Screen Viewport */}
 					<span className="relative block aspect-[2880/1794] w-full overflow-hidden bg-[#EAF9FF]">
 						{DASHBOARD_SLIDES.map((slide) => {
-							const isActive = activeSlide === slide.id;
+							const isActive = currentSlide === slide.id;
 							return (
 								<motion.span
 									key={slide.id}
@@ -230,14 +204,13 @@ export function BotcilBentoStage({
 									initial={false}
 									animate={{
 										opacity: isActive ? 1 : 0,
-										scale: isActive ? 1 : 1.02,
 									}}
 									transition={
 										reducedMotion
 											? { duration: 0 }
 											: { duration: 0.45, ease: SMOOTH_EASE }
 									}
-									className={`pointer-events-none absolute inset-0 block will-change-transform ${
+									className={`pointer-events-none absolute inset-0 block ${
 										isActive ? "z-10" : "z-0"
 									}`}
 								>
@@ -320,41 +293,7 @@ export function BotcilBentoStage({
 						/>
 					</span>
 				</motion.span>
-			</motion.span>
-
-			{/* ACT 2: Authentic Physical Workbench Hardware Photo */}
-			<motion.span
-				aria-hidden={!showHardware}
-				initial={false}
-				animate={{
-					opacity: showHardware ? 1 : 0,
-					scale: showHardware ? 1 : 1.05,
-				}}
-				transition={
-					reducedMotion
-						? { duration: 0 }
-						: {
-								opacity: { duration: 0.6, ease: SMOOTH_EASE },
-								scale: { duration: 3.2, ease: "easeOut" },
-						  }
-				}
-				className={`pointer-events-none absolute inset-0 block will-change-transform ${
-					showHardware ? "z-20" : "z-0"
-				}`}
-			>
-				<Image
-					src="/showcase-assets/02-botcil/botcil-photo-1.jpg"
-					alt="Physical 3D-printed Botcil desk robot with glowing cyan OLED eyes on the workbench"
-					fill
-					loading="eager"
-					sizes="(max-width: 1024px) 100vw, 420px"
-					className="object-cover object-[50%_76%]"
-				/>
-				<span
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/35 to-transparent"
-				/>
-			</motion.span>
+			</span>
 		</span>
 	);
 }
