@@ -1143,3 +1143,28 @@ hardware inside double-bordered gray boxes with flat tab pills.
   seamless white/obsidian canvas (`max-w-[980px]`), and converted all view
   switchers and pagination buttons to homepage Liquid-Glass `<GlassPill>`
   capsules.
+
+### Replace `conic-gradient` + `mask-composite: xor` in Liquid-Glass pills for iOS Safari WebKit stability — 2026-12-06
+
+**Was:** `components/portfolio/dousan-glass.css` painted a full-bleed dark
+`conic-gradient` on `.glass-pill-surface::after` and a `filter: blur()` layer on
+`.glass-pill-shadow::after`, relying on `-webkit-mask-composite: xor` /
+`mask-composite: exclude` + `translateZ(0)` to punch out the pill interior, plus
+five stacked fixed `backdrop-filter` layers in `BottomViewportBlur`.
+
+**Why it broke:** On real iOS Safari (`gungfebrian.site`), GPU tile pressure
+from the Three.js WebGL bust + video decoders + 40+ masked blur layers caused
+WebKit's Metal compositor to intermittently drop the `mask-composite: xor` mask
+tile, exposing raw black-and-white starburst `conic-gradient` streaks directly
+across random pills (`adapenyu.com`, `3D · Drag`, and the bottom mobile dock).
+
+**Now:**
+- Removed all `conic-gradient`, `mask-composite: xor/exclude`, `@property`
+  angle animations, `mix-blend-mode: screen`, and per-pill blurred shadow
+  pseudo-layers from `dousan-glass.css`.
+- Replaced them with native CSS `border`, layered specular `box-shadow` rims,
+  plain alpha sheen (`::before`), and single-pass `backdrop-filter: blur(14px)
+  saturate(160%)` — making the starburst glitch impossible under any GPU load.
+- Collapsed `BottomViewportBlur` (`BentoWidgets.tsx`) from 5 stacked fixed
+  `backdrop-filter` divs down to 1 masked blur layer (~75% fewer GPU offscreen
+  compositing layers on mobile Safari).

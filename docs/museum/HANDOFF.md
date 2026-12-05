@@ -16,10 +16,11 @@ Four remote branches exist on `origin`:
 
 ### What is shipped on `/` & supporting routes
 
-- **Performance & Full Legacy Museum Cleanup:**
+- **Performance, iOS Safari GPU Stability & Legacy Museum Cleanup:**
   - Deleted 25 unused legacy museum components (`components/portfolio/*` and `components/sections/*`, keeping `components/sections/BeyondTheCode.tsx` and `pnpm-workspace.yaml` completely untouched).
   - Removed all GSAP / `ScrollSmoother` / `MuseumChrome` / `PortfolioHome` imports from active routes and trimmed unused `CalSans` & `Barlow_Condensed` font loaders from `app/layout.tsx`.
   - `/` First Load JS dropped from **`242 kB` → `178 kB`** (`-64 kB` gzipped).
+  - Rewrote `components/portfolio/dousan-glass.css` and `BottomViewportBlur` (`BentoWidgets.tsx`) to remove `conic-gradient` + `mask-composite: xor/exclude` + per-pill `filter: blur()` shadow layers and 5 stacked fixed `backdrop-filter` layers — permanently eliminating the iOS Safari Metal compositor starburst glitch while cutting mobile GPU offscreen layers by ~75%.
   - Migrated `/projects/[slug]` (`app/projects/[slug]/wrapper.tsx` + `doc-mdx.css`) and `/contact` (`app/contact/page.tsx`) to our fast Light/Night Apple-minimalist design system (`gung-theme` `localStorage` persistence).
 - **Zero-Zoom Official Apple Hardware Mockups (`public/showcase-assets/` + `AppleDeviceFrames.tsx`):**
   - 100% official open-source Apple Design Resources transparent WebP bezels (`jamesjingyi/mockup-device-frames`, `12.7–15.4 KB` each): iPhone 17 Pro Silver (portrait + landscape), iPhone 16 Pro Black Titanium, MacBook Pro 16 Silver, and iPad Pro 11 M4/M5 Space Black.

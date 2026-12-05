@@ -1,14 +1,13 @@
 /*
- * Reverse-engineered specular Liquid-Glass pills/chips and 5-layer progressive
- * bottom viewport blur for SimplePortfolio. Scoped here so `app/globals.css`
- * never grows.
+ * Specular Liquid-Glass pills/chips & bottom viewport blur for SimplePortfolio.
+ *
+ * Preserves the exact crystal-clear translucent Liquid-Glass aesthetic
+ * (transparent 0.05–0.22 tint, blur(4px), 3D pillow inset bevels, diagonal
+ * specular rim & hover sheen) while avoiding `conic-gradient` +
+ * `mask-composite: xor/exclude` + per-pill blurred mask layers that cause iOS
+ * Safari's Metal compositor to intermittently drop mask tiles under GPU
+ * pressure and leak starburst stripes across pills.
  */
-
-@property --glass-angle-1 {
-	syntax: "<angle>";
-	inherits: false;
-	initial-value: -75deg;
-}
 
 @property --glass-angle-2 {
 	syntax: "<angle>";
@@ -18,28 +17,38 @@
 
 .glass-pill-root {
 	--glass-border-width: clamp(1px, 0.0625em, 4px);
-	--glass-shadow-cutoff-fix: 2em;
-	--glass-shadow-offset-top: calc(var(--glass-shadow-cutoff-fix) - 0.5em);
-	--glass-shadow-offset-left: calc(var(--glass-shadow-cutoff-fix) - 0.875em);
 	--glass-surface-background: linear-gradient(
 		-75deg,
 		rgba(255, 255, 255, 0.05),
 		rgba(255, 255, 255, 0.22),
 		rgba(255, 255, 255, 0.05)
 	);
+	--glass-rim-border: rgba(255, 255, 255, 0.52);
 	--glass-surface-shadow:
+		inset 1px 1px 0 rgba(0, 0, 0, 0.16),
+		inset -1px -1px 0 rgba(0, 0, 0, 0.16),
+		inset -1px 1px 0 rgba(255, 255, 255, 0.72),
+		inset 1px -1px 0 rgba(255, 255, 255, 0.72),
 		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
 		0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.2),
 		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.2),
-		0 0 0 0 #ffffff;
+		0 0.32em 0.75em -0.2em rgba(0, 0, 0, 0.16);
 	--glass-surface-shadow-hover:
+		inset 1px 1px 0 rgba(0, 0, 0, 0.22),
+		inset -1px -1px 0 rgba(0, 0, 0, 0.22),
+		inset -1px 1px 0 rgba(255, 255, 255, 0.85),
+		inset 1px -1px 0 rgba(255, 255, 255, 0.85),
 		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
 		0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.25),
 		0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
-		0 0 0 0 #ffffff;
+		0 0.22em 0.55em -0.15em rgba(0, 0, 0, 0.18);
 	--glass-surface-shadow-active:
+		inset 1px 1px 0 rgba(0, 0, 0, 0.18),
+		inset -1px -1px 0 rgba(0, 0, 0, 0.18),
+		inset -1px 1px 0 rgba(255, 255, 255, 0.72),
+		inset 1px -1px 0 rgba(255, 255, 255, 0.72),
 		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
 		0 0.125em 0.125em -0.125em rgba(0, 0, 0, 0.2),
@@ -47,11 +56,6 @@
 		0 0.225em 0.05em 0 rgba(0, 0, 0, 0.05),
 		0 0.25em 0 0 rgba(255, 255, 255, 0.75),
 		inset 0 0.25em 0.05em 0 rgba(0, 0, 0, 0.15);
-	--glass-shadow-background: linear-gradient(
-		180deg,
-		rgba(0, 0, 0, 0.22),
-		rgba(0, 0, 0, 0.1)
-	);
 	z-index: 2;
 	isolation: isolate;
 	box-sizing: border-box;
@@ -71,19 +75,30 @@
 		rgba(255, 255, 255, 0.08),
 		rgba(255, 255, 255, 0.02)
 	);
+	--glass-rim-border: rgba(255, 255, 255, 0.16);
 	--glass-surface-shadow:
+		inset 1px 1px 0 rgba(255, 255, 255, 0.46),
+		inset -1px -1px 0 rgba(255, 255, 255, 0.34),
+		inset -1px 1px 0 rgba(255, 255, 255, 0.1),
+		inset 1px -1px 0 rgba(255, 255, 255, 0.1),
 		inset 0 0.125em 0.125em rgba(255, 255, 255, 0.08),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.25),
 		0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.65),
 		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.12),
-		0 0 0 0 rgba(255, 255, 255, 0);
+		0 0.35em 0.85em -0.2em rgba(0, 0, 0, 0.72);
 	--glass-surface-shadow-hover:
+		inset 1px 1px 0 rgba(255, 255, 255, 0.6),
+		inset -1px -1px 0 rgba(255, 255, 255, 0.48),
+		inset -1px 1px 0 rgba(255, 255, 255, 0.16),
+		inset 1px -1px 0 rgba(255, 255, 255, 0.16),
 		inset 0 0.125em 0.125em rgba(255, 255, 255, 0.12),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.35),
 		0 0.15em 0.05em -0.1em rgba(0, 0, 0, 0.8),
 		0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.35),
-		0 0 0 0 rgba(255, 255, 255, 0);
+		0 0.3em 0.75em -0.15em rgba(0, 0, 0, 0.78);
 	--glass-surface-shadow-active:
+		inset 1px 1px 0 rgba(255, 255, 255, 0.42),
+		inset -1px -1px 0 rgba(255, 255, 255, 0.3),
 		inset 0 0.125em 0.125em rgba(255, 255, 255, 0.08),
 		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.25),
 		0 0.125em 0.125em -0.125em rgba(0, 0, 0, 0.7),
@@ -91,59 +106,52 @@
 		0 0.225em 0.05em 0 rgba(0, 0, 0, 0.3),
 		0 0.25em 0 0 rgba(255, 255, 255, 0.2),
 		inset 0 0.25em 0.05em 0 rgba(0, 0, 0, 0.35);
-	--glass-shadow-background: linear-gradient(
-		180deg,
-		rgba(0, 0, 0, 0.85),
-		rgba(0, 0, 0, 0.55)
-	);
 	background: transparent;
 	color: #ffffff;
 }
 
-.glass-pill-shadow {
-	position: absolute;
-	z-index: 1;
-	width: calc(100% + var(--glass-shadow-cutoff-fix));
-	height: calc(100% + var(--glass-shadow-cutoff-fix));
-	top: calc(0% - var(--glass-shadow-cutoff-fix) / 2);
-	left: calc(0% - var(--glass-shadow-cutoff-fix) / 2);
-	filter: blur(clamp(2px, 0.125em, 12px));
-	-webkit-filter: blur(clamp(2px, 0.125em, 12px));
-	overflow: visible;
-	pointer-events: none;
-	transition: filter 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+.glass-pill-root.glass-pill-green,
+.dark .glass-pill-root.glass-pill-green {
+	--glass-surface-background: linear-gradient(
+		-75deg,
+		rgba(61, 220, 132, 0.88),
+		#6eeba5,
+		rgba(61, 220, 132, 0.88)
+	);
+	--glass-rim-border: rgba(150, 240, 190, 0.65);
+	--glass-surface-shadow:
+		inset 1px 1px 0 rgba(200, 255, 222, 0.88),
+		inset -1px -1px 0 rgba(15, 120, 70, 0.32),
+		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
+		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+		0 0.25em 0.125em -0.125em rgba(15, 81, 50, 0.32),
+		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.22),
+		0 0.32em 0.75em -0.2em rgba(15, 81, 50, 0.28);
+	--glass-surface-shadow-hover:
+		inset 1px 1px 0 rgba(220, 255, 235, 0.95),
+		inset -1px -1px 0 rgba(15, 120, 70, 0.38),
+		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.06),
+		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.6),
+		0 0.15em 0.05em -0.1em rgba(15, 81, 50, 0.38),
+		0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.45),
+		0 0.24em 0.6em -0.15em rgba(15, 81, 50, 0.32);
+	--glass-surface-shadow-active:
+		inset 1px 1px 0 rgba(200, 255, 222, 0.85),
+		inset -1px -1px 0 rgba(15, 120, 70, 0.32),
+		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.06),
+		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
+		0 0.125em 0.125em -0.125em rgba(15, 81, 50, 0.32),
+		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.22),
+		0 0.225em 0.05em 0 rgba(15, 81, 50, 0.12),
+		0 0.25em 0 0 rgba(200, 255, 222, 0.55),
+		inset 0 0.25em 0.05em 0 rgba(15, 81, 50, 0.18);
+	background: transparent;
+	color: #0f3d22;
 }
 
-.glass-pill-shadow::after {
-	content: "";
-	position: absolute;
-	z-index: 0;
-	border-radius: 9999px;
-	background: var(--glass-shadow-background);
-	width: calc(100% - var(--glass-shadow-cutoff-fix) - 0.25em);
-	height: calc(100% - var(--glass-shadow-cutoff-fix) - 0.25em);
-	top: var(--glass-shadow-offset-top);
-	left: var(--glass-shadow-offset-left);
-	padding: 0.125em;
-	box-sizing: border-box;
-	-webkit-mask-image:
-		linear-gradient(#000 0 0),
-		linear-gradient(#000 0 0);
-	-webkit-mask-origin: content-box, border-box;
-	-webkit-mask-clip: content-box, border-box;
-	-webkit-mask-composite: xor;
-	mask-image:
-		linear-gradient(#000 0 0),
-		linear-gradient(#000 0 0);
-	mask-origin: content-box, border-box;
-	mask-clip: content-box, border-box;
-	mask-composite: exclude;
-	transform: translateZ(0);
-	overflow: visible;
-	opacity: 1;
-	transition:
-		top 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-		opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+/* Kept hidden so existing GlassPill DOM stays intact without extra blurred GPU mask layers */
+.glass-pill-shadow {
+	display: none;
 }
 
 .glass-pill-surface {
@@ -156,7 +164,7 @@
 	height: 100%;
 	margin: 0;
 	padding: 0;
-	border: 0;
+	border: 1px solid var(--glass-rim-border);
 	border-radius: 9999px;
 	box-sizing: border-box;
 	background: var(--glass-surface-background);
@@ -169,72 +177,6 @@
 		backdrop-filter 0.4s cubic-bezier(0.25, 1, 0.5, 1),
 		-webkit-backdrop-filter 0.4s cubic-bezier(0.25, 1, 0.5, 1),
 		background 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.glass-pill-surface::after {
-	content: "";
-	position: absolute;
-	z-index: 1;
-	width: calc(100% + var(--glass-border-width));
-	height: calc(100% + var(--glass-border-width));
-	top: calc(0% - var(--glass-border-width) / 2);
-	left: calc(0% - var(--glass-border-width) / 2);
-	padding: var(--glass-border-width);
-	box-sizing: border-box;
-	border-radius: 9999px;
-	background:
-		conic-gradient(
-			from var(--glass-angle-1) at 50% 50%,
-			rgba(0, 0, 0, 0.5),
-			transparent 5% 40%,
-			rgba(0, 0, 0, 0.5) 50%,
-			transparent 60% 95%,
-			rgba(0, 0, 0, 0.5)
-		),
-		linear-gradient(
-			180deg,
-			rgba(255, 255, 255, 0.5),
-			rgba(255, 255, 255, 0.5)
-		);
-	box-shadow: inset 0 0 0 calc(var(--glass-border-width) / 2)
-		rgba(255, 255, 255, 0.5);
-	-webkit-mask-image:
-		linear-gradient(#000 0 0),
-		linear-gradient(#000 0 0);
-	-webkit-mask-origin: content-box, border-box;
-	-webkit-mask-clip: content-box, border-box;
-	-webkit-mask-composite: xor;
-	mask-image:
-		linear-gradient(#000 0 0),
-		linear-gradient(#000 0 0);
-	mask-origin: content-box, border-box;
-	mask-clip: content-box, border-box;
-	mask-composite: exclude;
-	transform: translateZ(0);
-	pointer-events: none;
-	transition:
-		--glass-angle-1 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-		box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.dark .glass-pill-root .glass-pill-surface::after,
-.glass-pill-dark .glass-pill-surface::after {
-	background:
-		conic-gradient(
-			from var(--glass-angle-1) at 50% 50%,
-			rgba(255, 255, 255, 0.7),
-			transparent 5% 40%,
-			rgba(255, 255, 255, 0.7) 50%,
-			transparent 60% 95%,
-			rgba(255, 255, 255, 0.7)
-		),
-		linear-gradient(
-			180deg,
-			rgba(255, 255, 255, 0.2),
-			rgba(255, 255, 255, 0.1)
-		);
-	box-shadow: inset 0 0 0 calc(var(--glass-border-width) / 2)
-		rgba(255, 255, 255, 0.25);
 }
 
 .glass-pill-content {
@@ -275,80 +217,16 @@
 		--glass-angle-2 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.glass-pill-root.glass-pill-green,
-.dark .glass-pill-root.glass-pill-green {
-	--glass-surface-background: linear-gradient(
-		-75deg,
-		rgba(61, 220, 132, 0.88),
-		#6eeba5,
-		rgba(61, 220, 132, 0.88)
-	);
-	--glass-surface-shadow:
-		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05),
-		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
-		0 0.25em 0.125em -0.125em rgba(15, 81, 50, 0.32),
-		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.22),
-		0 0 0 0 rgba(255, 255, 255, 0);
-	--glass-surface-shadow-hover:
-		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.06),
-		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.6),
-		0 0.15em 0.05em -0.1em rgba(15, 81, 50, 0.38),
-		0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.45),
-		0 0 0 0 rgba(255, 255, 255, 0);
-	--glass-surface-shadow-active:
-		inset 0 0.125em 0.125em rgba(0, 0, 0, 0.06),
-		inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5),
-		0 0.125em 0.125em -0.125em rgba(15, 81, 50, 0.32),
-		0 0 0.1em 0.25em inset rgba(255, 255, 255, 0.22),
-		0 0.225em 0.05em 0 rgba(15, 81, 50, 0.12),
-		0 0.25em 0 0 rgba(200, 255, 222, 0.55),
-		inset 0 0.25em 0.05em 0 rgba(15, 81, 50, 0.18);
-	--glass-shadow-background: rgba(15, 81, 50, 0.35);
-	background: transparent;
-	color: #0f3d22;
-}
+@media (hover: hover) and (pointer: fine) {
+	.glass-pill-root:hover .glass-pill-surface {
+		box-shadow: var(--glass-surface-shadow-hover);
+		backdrop-filter: blur(0.01em);
+		-webkit-backdrop-filter: blur(0.01em);
+	}
 
-.glass-pill-root.glass-pill-green .glass-pill-surface::after,
-.dark .glass-pill-root.glass-pill-green .glass-pill-surface::after {
-	background:
-		conic-gradient(
-			from var(--glass-angle-1) at 50% 50%,
-			rgba(200, 255, 222, 0.95),
-			transparent 5% 40%,
-			rgba(200, 255, 222, 0.95) 50%,
-			transparent 60% 95%,
-			rgba(200, 255, 222, 0.95)
-		),
-		linear-gradient(
-			180deg,
-			rgba(61, 220, 132, 0.55),
-			rgba(15, 120, 70, 0.45)
-		);
-	box-shadow: inset 0 0 0 calc(var(--glass-border-width) / 2)
-		rgba(150, 240, 190, 0.55);
-}
-
-.glass-pill-root:hover .glass-pill-shadow {
-	filter: blur(clamp(2px, 0.0625em, 6px));
-	-webkit-filter: blur(clamp(2px, 0.0625em, 6px));
-}
-
-.glass-pill-root:hover .glass-pill-shadow::after {
-	top: calc(var(--glass-shadow-cutoff-fix) - 0.875em);
-}
-
-.glass-pill-root:hover .glass-pill-surface {
-	box-shadow: var(--glass-surface-shadow-hover);
-	backdrop-filter: blur(0.01em);
-	-webkit-backdrop-filter: blur(0.01em);
-}
-
-.glass-pill-root:hover .glass-pill-surface::after {
-	--glass-angle-1: -125deg;
-}
-
-.glass-pill-root:hover .glass-pill-content::after {
-	background-position: 25% 50%;
+	.glass-pill-root:hover .glass-pill-content::after {
+		background-position: 25% 50%;
+	}
 }
 
 .glass-pill-root:has(> button:active),
@@ -356,26 +234,9 @@
 	transform: scale(0.975);
 }
 
-.glass-pill-root:has(> button:active) .glass-pill-shadow,
-.glass-pill-root:has(> a:active) .glass-pill-shadow {
-	filter: blur(clamp(2px, 0.125em, 12px));
-	-webkit-filter: blur(clamp(2px, 0.125em, 12px));
-}
-
-.glass-pill-root:has(> button:active) .glass-pill-shadow::after,
-.glass-pill-root:has(> a:active) .glass-pill-shadow::after {
-	top: var(--glass-shadow-offset-top);
-	opacity: 0.75;
-}
-
 .glass-pill-root:has(> button:active) .glass-pill-surface,
 .glass-pill-root:has(> a:active) .glass-pill-surface {
 	box-shadow: var(--glass-surface-shadow-active);
-}
-
-.glass-pill-root:has(> button:active) .glass-pill-surface::after,
-.glass-pill-root:has(> a:active) .glass-pill-surface::after {
-	--glass-angle-1: -75deg;
 }
 
 .glass-pill-root:has(> button:active) .glass-pill-content::after,
@@ -384,13 +245,13 @@
 	background-position: 50% 15%;
 }
 
-/* 5-layer progressive bottom viewport blur */
+/* Single-pass bottom viewport blur (replaces 5 stacked fixed backdrop layers for iOS GPU stability) */
 .bottom-gradient-blur {
 	position: fixed;
 	bottom: 0;
 	left: 0;
 	right: 0;
-	height: 64px;
+	height: 56px;
 	z-index: 40;
 	pointer-events: none;
 }
@@ -398,89 +259,15 @@
 .bottom-gradient-blur > div {
 	position: absolute;
 	inset: 0;
-}
-
-.bottom-gradient-blur > div:nth-child(1) {
-	backdrop-filter: blur(1px);
-	-webkit-backdrop-filter: blur(1px);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
 	mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
 	-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
 }
 
-.bottom-gradient-blur > div:nth-child(2) {
-	backdrop-filter: blur(1px);
-	-webkit-backdrop-filter: blur(1px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 25%,
-		rgba(0, 0, 0, 0.7) 80%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 25%,
-		rgba(0, 0, 0, 0.7) 80%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(3) {
-	backdrop-filter: blur(1.5px);
-	-webkit-backdrop-filter: blur(1.5px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 45%,
-		rgba(0, 0, 0, 0.5) 80%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 45%,
-		rgba(0, 0, 0, 0.5) 80%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(4) {
-	backdrop-filter: blur(2px);
-	-webkit-backdrop-filter: blur(2px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 65%,
-		rgba(0, 0, 0, 0.3) 85%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 65%,
-		rgba(0, 0, 0, 0.3) 85%,
-		#000 100%
-	);
-}
-
-.bottom-gradient-blur > div:nth-child(5) {
-	backdrop-filter: blur(2.5px);
-	-webkit-backdrop-filter: blur(2.5px);
-	mask-image: linear-gradient(
-		to bottom,
-		transparent 80%,
-		rgba(0, 0, 0, 0.2) 90%,
-		#000 100%
-	);
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		transparent 80%,
-		rgba(0, 0, 0, 0.2) 90%,
-		#000 100%
-	);
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.glass-pill-root,
-	.glass-pill-shadow,
-	.glass-pill-shadow::after,
 	.glass-pill-surface,
-	.glass-pill-surface::after,
 	.glass-pill-content::after {
 		transition: none !important;
 	}
