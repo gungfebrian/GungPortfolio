@@ -1059,3 +1059,27 @@ flat raw screen recordings read like a student project rather than agency work.
   camera rig with restored spotless iOS status bar (`max_red_px = 0`), cropped
   macOS toolbar, and cubic-bezier macro zooms into facial-scale polygons and
   Uber H3 clusters.
+
+### Legacy museum deleted, `/projects/[slug]` migrated, and Safari video-blur washout fixed — 2026-12-05
+
+**Was:** `app/page.tsx` rendered `PortfolioHome`, which statically imported 8
+legacy museum rooms + GSAP `ScrollSmoother`, adding ~60 kB gzipped to `/` while
+`/projects/[slug]` and `/contact` still rendered the old dark museum theme.
+`AdaPenyuBentoStage` used CSS `filter: blur(1.4px)` on `<video>` wrappers,
+causing Safari WebKit to wash out the dark card background to mid-grey. Row 4
+still showed study projects (`Spam Check`, `VirtualButton`), while Dodoro and
+WordCatch used static screenshots.
+
+**Now:**
+- Deleted 25 unused legacy museum components and dropped GSAP + unused `CalSans`
+  / `Barlow_Condensed` fonts from active routes (`/` First Load JS dropped from
+  `242 kB` to `182 kB`).
+- Migrated `/projects/[slug]` (with external `doc-mdx.css` to avoid React 18
+  inline `<style>` hydration mismatches) and `/contact` to the Light/Night
+  portfolio system, linked via a Liquid-Glass `More ↗` pill in `ProjectSheet`.
+- Removed `filter: blur(...)` and `blur-3xl` GPU fog from AdaPenyu (`bg-[#0E0F12]
+  isolate` + clean opacity/scale dimming) to eliminate Safari washout.
+- Removed `VirtualButton` and `Spam Check` from homepage Bento highlights and
+  upgraded Dodoro (`dodoro-ios-reel.mp4` in Silver iPhone 17 Pro) and WordCatch
+  (`wordcatch-reel.mp4` in Landscape Silver iPhone 17 Pro) to offscreen-pausing
+  cinematic video mockups.

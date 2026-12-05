@@ -18,19 +18,19 @@ const IOS_FALLBACK_MS = 11600;
 const MAC_FALLBACK_MS = 11200;
 
 /**
- * Agency-grade dual-device cinematic rack-focus stage for AdaPenyu:
- *   - Uses real official open-source Apple hardware bezels:
+ * Dual-device cinematic rack-focus stage for AdaPenyu:
+ *   - Uses official open-source Apple hardware bezels:
  *     iPhone 17 Pro (Silver) + MacBook Pro 16 (Silver)
- *   - Act 1 (iOS Hero): MacBook Pro 16 rests softly dimmed on the left
- *     (`opacity: 0.36`, subtle depth blur) while iPhone 17 Pro takes sharp
- *     center-right hero focus playing `adapenyu-ios-reel.mp4` (11.0s).
- *   - Act 2 (Mac Hero): Seamless 0.9s rack-focus glide brings MacBook Pro 16
- *     into full sharp center focus playing `adapenyu-mac-reel.mp4` (10.5s),
- *     while iPhone 17 Pro retreats gently to the right edge (`opacity: 0.28`,
- *     subtle depth blur) with zero overlap across Mac's screen and zero z-pop.
+ *   - Act 1 (iOS Hero): MacBook Pro 16 sits calmly dimmed on the left
+ *     (`opacity: 0.34`, `scale: 0.86`) while iPhone 17 Pro takes sharp
+ *     foreground hero focus playing `adapenyu-ios-reel.mp4` (11.0s).
+ *   - Act 2 (Mac Hero): Seamless 0.88s glide brings MacBook Pro 16 into full
+ *     sharp center focus playing `adapenyu-mac-reel.mp4` (10.5s), while
+ *     iPhone 17 Pro retreats cleanly to the right edge (`opacity: 0.28`,
+ *     `scale: 0.78`) without overlapping Mac's display.
  *
- * Both `<video>` elements stay permanently mounted with `preload="auto"` so
- * decoded frames stay warm and transitions never flash or unmount.
+ * Avoids CSS `filter: blur(...)` on live `<video>` layers to prevent Safari
+ * WebKit compositor washout and eliminate per-frame GPU blur repaints.
  */
 export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 	const stageRef = useRef<HTMLSpanElement | null>(null);
@@ -164,41 +164,29 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 			ref={stageRef}
 			className="relative my-2 flex min-h-[276px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[318px] sm:pt-8"
 		>
-			{/* Soft neutral studio spotlight behind foreground hero hardware */}
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-x-0 top-4 bottom-2 opacity-85"
-				style={{
-					background:
-						"radial-gradient(ellipse 62% 56% at 50% 54%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 48%, transparent 74%)",
-				}}
-			/>
-
 			<span className="relative z-10 block h-[252px] w-full max-w-[580px] sm:h-[292px]">
-				{/* MacBook Pro 16 (Silver) — Left ambient dimmed depth in iOS Act; sharp center hero in Mac Act */}
+				{/* MacBook Pro 16 (Silver) — Left dimmed ambient presence in iOS Act; sharp center hero in Mac Act */}
 				<motion.span
 					initial={false}
 					animate={
 						isIos
 							? {
-									opacity: 0.36,
+									opacity: 0.34,
 									x: "-12%",
 									y: 8,
 									scale: 0.86,
-									filter: "blur(1.4px)",
 							  }
 							: {
 									opacity: 1,
 									x: "-4%",
 									y: 0,
 									scale: 1,
-									filter: "blur(0px)",
 							  }
 					}
 					transition={{ duration: 0.88, ease: CINEMA_EASE }}
-					className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center will-change-transform"
+					className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
 				>
-					<span className="relative block w-[78%] max-w-[446px] drop-shadow-[0_28px_52px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-0.5">
+					<span className="relative block w-[78%] max-w-[446px] drop-shadow-[0_24px_44px_rgba(0,0,0,0.68)] transition-transform duration-300 group-hover:-translate-y-0.5">
 						<MacBookPro16Frame priority sizes="(max-width: 1024px) 78vw, 446px">
 							<video
 								ref={macVideoRef}
@@ -214,7 +202,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 					</span>
 				</motion.span>
 
-				{/* iPhone 17 Pro (Silver) — Sharp center-right hero in iOS Act; dimmed right ambient companion in Mac Act */}
+				{/* iPhone 17 Pro (Silver) — Sharp foreground hero in iOS Act; dimmed right companion in Mac Act */}
 				<motion.span
 					initial={false}
 					animate={
@@ -224,20 +212,18 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 									x: "16%",
 									y: -2,
 									scale: 1,
-									filter: "blur(0px)",
 							  }
 							: {
 									opacity: 0.28,
 									x: "40%",
 									y: 12,
 									scale: 0.78,
-									filter: "blur(1.6px)",
 							  }
 					}
 					transition={{ duration: 0.88, ease: CINEMA_EASE }}
-					className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center will-change-transform"
+					className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
 				>
-					<span className="relative block h-[242px] shrink-0 drop-shadow-[0_30px_58px_rgba(0,0,0,0.8)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[280px]">
+					<span className="relative block h-[242px] shrink-0 drop-shadow-[0_26px_50px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[280px]">
 						<IphoneProFrame
 							finish="silver"
 							priority

@@ -1,0 +1,164 @@
+.doc-mdx-body .mdx {
+	color: #3f3f46;
+	font-size: 16px;
+	line-height: 1.75;
+}
+.doc-mdx-body .mdx h1,
+.doc-mdx-body .mdx h2,
+.doc-mdx-body .mdx h3,
+.doc-mdx-body .mdx h4,
+.doc-mdx-body .mdx h5,
+.doc-mdx-body .mdx h6 {
+	color: #121212 !important;
+	letter-spacing: -0.025em;
+}
+.doc-mdx-body .mdx h2 {
+	font-size: 1.5rem;
+	line-height: 1.25;
+	padding-bottom: 0.6rem;
+	border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+.doc-mdx-body .mdx h3 {
+	font-size: 1.2rem;
+	line-height: 1.35;
+}
+.doc-mdx-body .mdx p,
+.doc-mdx-body .mdx ul,
+.doc-mdx-body .mdx ol,
+.doc-mdx-body .mdx li {
+	color: #3f3f46 !important;
+}
+.doc-mdx-body .mdx strong {
+	color: #121212 !important;
+	font-weight: 600;
+}
+.doc-mdx-body .mdx a {
+	color: #0071e3 !important;
+	text-decoration-color: rgba(0, 113, 227, 0.35);
+}
+.doc-mdx-body .mdx a:hover {
+	color: #005bb5 !important;
+	text-decoration-color: #005bb5;
+}
+.doc-mdx-body .mdx blockquote {
+	border-left-color: rgba(0, 0, 0, 0.18) !important;
+	color: #3f3f46 !important;
+}
+.doc-mdx-body .mdx blockquote > * {
+	color: #52525b !important;
+}
+.doc-mdx-body .mdx hr {
+	border-color: rgba(0, 0, 0, 0.08) !important;
+}
+.doc-mdx-body .mdx img {
+	border-color: rgba(0, 0, 0, 0.08) !important;
+}
+.doc-mdx-body .mdx div:has(> table) {
+	border-color: rgba(0, 0, 0, 0.08) !important;
+	border-radius: 1rem;
+}
+.doc-mdx-body .mdx tr {
+	border-color: rgba(0, 0, 0, 0.07) !important;
+}
+.doc-mdx-body .mdx tr:nth-child(even) {
+	background-color: rgba(0, 0, 0, 0.02) !important;
+}
+.doc-mdx-body .mdx tr:hover {
+	background-color: rgba(0, 0, 0, 0.035) !important;
+}
+.doc-mdx-body .mdx th {
+	background-color: #f6f6f7 !important;
+	color: #121212 !important;
+	border-color: rgba(0, 0, 0, 0.08) !important;
+}
+.doc-mdx-body .mdx td {
+	color: #3f3f46 !important;
+	border-color: rgba(0, 0, 0, 0.08) !important;
+}
+.doc-mdx-body .mdx :not(pre) > code {
+	background-color: rgba(0, 0, 0, 0.05) !important;
+	border-color: rgba(0, 0, 0, 0.08) !important;
+	color: #121212 !important;
+	font-size: 0.875em;
+}
+.doc-mdx-body .mdx pre {
+	background-color: #141416 !important;
+	border-color: rgba(0, 0, 0, 0.1) !important;
+	padding: 1rem 1.25rem !important;
+	border-radius: 1rem;
+}
+.doc-mdx-body .mdx pre code {
+	background: transparent !important;
+	border: 0 !important;
+	color: #e4e4e7 !important;
+	padding: 0 !important;
+}
+
+.dark .doc-mdx-body .mdx {
+	color: #d4d4d8;
+}
+.dark .doc-mdx-body .mdx h1,
+.dark .doc-mdx-body .mdx h2,
+.dark .doc-mdx-body .mdx h3,
+.dark .doc-mdx-body .mdx h4,
+.dark .doc-mdx-body .mdx h5,
+.dark .doc-mdx-body .mdx h6 {
+	color: #ffffff !important;
+}
+.dark .doc-mdx-body .mdx h2 {
+	border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark .doc-mdx-body .mdx p,
+.dark .doc-mdx-body .mdx ul,
+.dark .doc-mdx-body .mdx ol,
+.dark .doc-mdx-body .mdx li {
+	color: #d4d4d8 !important;
+}
+.dark .doc-mdx-body .mdx strong {
+	color: #ffffff !important;
+}
+.dark .doc-mdx-body .mdx a {
+	color: #60a5fa !important;
+	text-decoration-color: rgba(96, 165, 250, 0.4);
+}
+.dark .doc-mdx-body .mdx a:hover {
+	color: #93c5fd !important;
+	text-decoration-color: #93c5fd;
+}
+.dark .doc-mdx-body .mdx blockquote {
+	border-left-color: rgba(255, 255, 255, 0.2) !important;
+	color: #d4d4d8 !important;
+}
+.dark .doc-mdx-body .mdx blockquote > * {
+	color: #a1a1aa !important;
+}
+.dark .doc-mdx-body .mdx hr,
+.dark .doc-mdx-body .mdx img,
+.dark .doc-mdx-body .mdx div:has(> table),
+.dark .doc-mdx-body .mdx tr,
+.dark .doc-mdx-body .mdx th,
+.dark .doc-mdx-body .mdx td {
+	border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.dark .doc-mdx-body .mdx tr:nth-child(even) {
+	background-color: rgba(255, 255, 255, 0.025) !important;
+}
+.dark .doc-mdx-body .mdx tr:hover {
+	background-color: rgba(255, 255, 255, 0.045) !important;
+}
+.dark .doc-mdx-body .mdx th {
+	background-color: #1c1c20 !important;
+	color: #ffffff !important;
+}
+.dark .doc-mdx-body .mdx td {
+	color: #d4d4d8 !important;
+}
+.dark .doc-mdx-body .mdx :not(pre) > code {
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	border-color: rgba(255, 255, 255, 0.12) !important;
+	color: #f4f4f5 !important;
+}
+.dark .doc-mdx-body .mdx pre {
+	background-color: #0b0b0d !important;
+	border-color: rgba(255, 255, 255, 0.1) !important;
+}

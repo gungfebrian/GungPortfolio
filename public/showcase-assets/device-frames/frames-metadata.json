@@ -153,6 +153,46 @@
       "finish": "Space Black",
       "sourcePath": "Exports/iPadOS/iPad Pro/M4 & M5/11/iPad Pro 11 M4 & M5 - Landscape - Space Black.png",
       "fileSizeBytes": 12988
+    },
+    "iphone-pro-landscape": {
+      "width": 1400,
+      "height": 680,
+      "aspectRatio": 2.05882,
+      "screenTransparent": true,
+      "layeringMode": "screen-behind-bezel",
+      "screen": {
+        "leftPct": 1.786,
+        "topPct": 4.412,
+        "widthPct": 96.429,
+        "heightPct": 91.176,
+        "borderRadiusPct": 6.963,
+        "borderRadiusXPct": 6.963,
+        "borderRadiusYPct": 15.161,
+        "bottomBorderRadiusXPct": 6.963,
+        "bottomBorderRadiusYPct": 15.161,
+        "borderRadiusCss": "6.963% / 15.161%",
+        "screenAspectRatio": 2.17742,
+        "pixelBounds": {
+          "x": 25,
+          "y": 30,
+          "w": 1350,
+          "h": 620,
+          "topRadiusPx": 94,
+          "bottomRadiusPx": 94
+        }
+      },
+      "topCutout": null,
+      "leftCutout": {
+        "leftPctOfScreen": 1.556,
+        "topPctOfScreen": 34.355,
+        "widthPctOfScreen": 4.148,
+        "heightPctOfScreen": 31.29
+      },
+      "file": "/showcase-assets/device-frames/iphone-pro-landscape.webp",
+      "model": "iPhone 17 Pro Landscape",
+      "finish": "Silver",
+      "sourcePath": "Derived via 90\u00b0 CCW rotation of Exports/iOS/17 Pro/17 Pro - Silver.png (Dynamic Island on left)",
+      "fileSizeBytes": 15754
     }
   }
 }

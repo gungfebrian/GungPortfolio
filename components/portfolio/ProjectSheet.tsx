@@ -14,8 +14,8 @@ import {
 import { createPortal } from "react-dom";
 import { parseProjectMarkdown } from "@/lib/project-markdown";
 import {
-	IpadProLandscapeFrame,
 	IphoneProFrame,
+	IphoneProLandscapeFrame,
 	MacBookPro16Frame,
 } from "@/components/portfolio/AppleDeviceFrames";
 import { AppStoreGlossyMark } from "@/components/portfolio/BrandIcons";
@@ -651,45 +651,118 @@ function BotcilSheetShowcase({
 }
 
 function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
+	const [activeTab, setActiveTab] = useState<"demo" | "screens">("demo");
 	const [slideIndex, setSlideIndex] = useReelIndex(
 		DODORO_REEL.length,
-		"dodoro",
+		`dodoro-${activeTab}`,
 		reducedMotion,
 	);
 	const currentSlide = DODORO_REEL[slideIndex] ?? DODORO_REEL[0];
 
 	return (
-		<div className="mt-8 overflow-hidden rounded-3xl bg-[#FAF8F4] p-4 ring-1 ring-black/[0.06] dark:bg-[#161514] dark:ring-white/10 sm:p-6">
-			<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#F3EFE8] dark:bg-[#1E1C1A]">
-				<SheetReelViewport
-					slide={currentSlide}
-					reducedMotion={reducedMotion}
-					variant="neutral"
-				/>
+		<div className="mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+			<div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#0E0F12] ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10">
+				{activeTab === "demo" ? (
+					<div className="relative flex h-full w-full items-center justify-center p-4 sm:p-6">
+						<div className="relative h-full max-h-[396px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+							<IphoneProFrame
+								finish="silver"
+								priority
+								className="h-full"
+								screenClassName="bg-[#FAF8F4]"
+								sizes="220px"
+							>
+								{reducedMotion ? (
+									<Image
+										src="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
+										alt="Dodoro Timer tactile iOS spin wheel"
+										fill
+										sizes="220px"
+										className="object-cover object-top"
+									/>
+								) : (
+									<video
+										src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4"
+										poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
+										autoPlay
+										muted
+										loop
+										playsInline
+										preload="auto"
+										aria-label="Dodoro iOS spin-wheel, Belanjo shop, and break timer walkthrough"
+										className="h-full w-full object-cover object-top"
+									/>
+								)}
+							</IphoneProFrame>
+						</div>
+					</div>
+				) : (
+					<SheetReelViewport
+						slide={currentSlide}
+						reducedMotion={reducedMotion}
+						variant="neutral"
+					/>
+				)}
 			</div>
+
 			<div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
-				<p className="text-[12px] font-medium text-[#57534E] dark:text-[#A8A29E]">
-					{currentSlide.caption}
+				<p className="text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+					{activeTab === "demo"
+						? "iOS demo · Tactile spin wheel, Belanjo pointer shop & break timer"
+						: currentSlide.caption}
 				</p>
-				<div className="flex items-center gap-1.5">
-					{DODORO_REEL.map((slide, idx) => {
-						const active = idx === slideIndex;
-						return (
-							<button
-								key={slide.id}
-								type="button"
-								aria-label={`Show ${slide.caption}`}
-								aria-pressed={active}
-								onClick={() => setSlideIndex(idx)}
-								className={`h-2 cursor-pointer rounded-full transition-all ${
-									active
-										? "w-6 bg-[#EA580C] dark:bg-[#FB923C]"
-										: "w-2 bg-black/15 hover:bg-black/30 dark:bg-white/25 dark:hover:bg-white/45"
-								}`}
-							/>
-						);
-					})}
-				</div>
+				{activeTab === "screens" && (
+					<div className="flex items-center gap-1.5">
+						{DODORO_REEL.map((slide, idx) => {
+							const active = idx === slideIndex;
+							return (
+								<button
+									key={slide.id}
+									type="button"
+									aria-label={`Show ${slide.caption}`}
+									aria-pressed={active}
+									onClick={() => setSlideIndex(idx)}
+									className={`h-2 cursor-pointer rounded-full transition-all ${
+										active
+											? "w-6 bg-[#121212] dark:bg-white"
+											: "w-2 bg-black/15 hover:bg-black/30 dark:bg-white/25 dark:hover:bg-white/45"
+									}`}
+								/>
+							);
+						})}
+					</div>
+				)}
+			</div>
+
+			<div
+				role="tablist"
+				aria-label="Dodoro views"
+				className="mt-3.5 flex flex-wrap gap-2"
+			>
+				{(
+					[
+						{ id: "demo", label: "App Demo" },
+						{ id: "screens", label: "Screens" },
+					] as const
+				).map((tab) => {
+					const isActive = activeTab === tab.id;
+					return (
+						<button
+							key={tab.id}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => setActiveTab(tab.id)}
+							className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
+								isActive
+									? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
+									: "bg-white text-[#555555] ring-1 ring-black/[0.06] hover:text-[#121212] dark:bg-[#1E1E1E] dark:text-[#A1A1AA] dark:ring-white/10 dark:hover:text-white"
+							}`}
+						>
+							{tab.label}
+						</button>
+					);
+				})}
 			</div>
 		</div>
 	);
@@ -932,8 +1005,8 @@ export function ProjectSheet({
 					}}
 					className="fixed inset-0 z-[300] overflow-hidden bg-white font-jakarta text-[#121212] transition-colors duration-300 focus:outline-none dark:bg-[#0A0A0A] dark:text-white"
 				>
-					{/* Floating Top-Left Index Badge */}
-					<div className="fixed left-4 top-6 z-[320] sm:left-8 sm:top-8">
+					{/* Floating Top-Left Index Badge + Full Docs Glass Pill */}
+					<div className="fixed left-4 top-6 z-[320] flex items-center gap-2.5 sm:left-8 sm:top-8">
 						<GlassPill
 							as="div"
 							className="h-12"
@@ -941,6 +1014,17 @@ export function ProjectSheet({
 							ariaLabel={`Project ${activeIndex + 1} of ${totalProjects}`}
 						>
 							<span>{indexLabel}</span>
+						</GlassPill>
+
+						<GlassPill
+							as="a"
+							href={`/projects/${project.slug}`}
+							className="h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+							contentClassName="gap-1.5 px-4 text-[13px] font-medium whitespace-nowrap"
+							ariaLabel={`Open full documentation page for ${project.title}`}
+						>
+							<span>More</span>
+							<span aria-hidden="true">↗</span>
 						</GlassPill>
 					</div>
 
@@ -1095,30 +1179,51 @@ export function ProjectSheet({
 							) : isDodoro ? (
 								<DodoroSheetShowcase reducedMotion={Boolean(reducedMotion)} />
 							) : isWordCatch ? (
-								<div className="relative mt-8 flex items-center justify-center overflow-hidden rounded-3xl bg-[#F3F3F3] p-6 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-8">
-									<div className="relative w-full max-w-[600px] drop-shadow-[0_22px_42px_rgba(0,0,0,0.28)]">
-										<IpadProLandscapeFrame
-											screenClassName="bg-[#FFF8EB]"
-											sizes="(max-width: 840px) 92vw, 600px"
-										>
-											<Image
-												src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
-												alt="WordCatch bilingual vocabulary gameplay screen"
-												fill
-												sizes="(max-width: 840px) 88vw, 560px"
-												className="scale-[1.07] object-cover object-bottom"
-											/>
-										</IpadProLandscapeFrame>
-										<div className="pointer-events-none absolute -bottom-2 -left-2 z-30 h-14 w-14 overflow-hidden rounded-2xl shadow-lg ring-2 ring-white dark:ring-[#141414]">
-											<Image
-												src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
-												alt="WordCatch app icon"
-												fill
-												sizes="56px"
-												className="object-cover"
-											/>
+								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">
+									<div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] p-5 ring-1 ring-black/10 dark:bg-[#0B0C0E] dark:ring-white/10 sm:p-8">
+										<div className="relative w-full max-w-[640px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.72)]">
+											<IphoneProLandscapeFrame
+												priority
+												screenClassName="bg-[#111214]"
+												sizes="(max-width: 840px) 92vw, 640px"
+											>
+												{reducedMotion ? (
+													<Image
+														src="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+														alt="WordCatch live open-palm hand-tracking iOS gameplay"
+														fill
+														sizes="(max-width: 840px) 88vw, 610px"
+														className="object-cover object-center"
+													/>
+												) : (
+													<video
+														src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4"
+														poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+														autoPlay
+														muted
+														loop
+														playsInline
+														preload="auto"
+														aria-label="WordCatch live two-player open-palm hand-tracking gameplay demo"
+														className="h-full w-full object-cover object-center"
+													/>
+												)}
+											</IphoneProLandscapeFrame>
+											<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-[52px] w-[52px] overflow-hidden rounded-2xl shadow-lg ring-2 ring-[#0E0F12]">
+												<Image
+													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
+													alt="WordCatch app icon"
+													fill
+													sizes="52px"
+													className="object-cover"
+												/>
+											</div>
 										</div>
 									</div>
+									<p className="mt-3.5 px-1 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+										iOS demo · 60 FPS Apple Vision dual-player hand tracking
+										&amp; open-palm gameplay
+									</p>
 								</div>
 							) : isVirtualButton ? (
 								<div className="relative mt-8 overflow-hidden rounded-3xl bg-[#F3F3F3] p-4 ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10 sm:p-6">

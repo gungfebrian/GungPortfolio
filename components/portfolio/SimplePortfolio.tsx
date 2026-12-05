@@ -29,14 +29,16 @@ import {
 	SIMPLE_EXPERIENCE,
 } from "@/lib/portfolio-content";
 import { AdaPenyuBentoStage } from "./AdaPenyuBentoStage";
-import { IpadProLandscapeFrame, IphoneProFrame } from "./AppleDeviceFrames";
+import {
+	IphoneProFrame,
+	IphoneProLandscapeFrame,
+	ViewportVideo,
+} from "./AppleDeviceFrames";
 import { BottomViewportBlur } from "./BentoWidgets";
 import { BotcilBentoStage } from "./BotcilBentoStage";
 import {
 	AiesecEmblem,
 	AppleMark,
-	BluetoothMark,
-	CoreMLMark,
 	Esp32Mark,
 	GfMark,
 	GitHubMark,
@@ -64,8 +66,6 @@ const BENTO_CARD_IDS = [
 	"botcil",
 	"dodoro",
 	"wordcatch",
-	"spam",
-	"virtual",
 ] as const;
 
 type BentoCardId = typeof BENTO_CARD_IDS[number];
@@ -91,8 +91,6 @@ const BENTO_RADIAL: Record<BentoCardId, { x: number; y: number }> = {
 	botcil: { x: -64, y: 20 },
 	dodoro: { x: 0, y: 28 },
 	wordcatch: { x: 64, y: 20 },
-	spam: { x: -64, y: 32 },
-	virtual: { x: 64, y: 32 },
 };
 
 const WORK_FILTERS = [
@@ -108,9 +106,7 @@ const FEATURED_BENTO_SLUGS = new Set([
 	"ada-penyu",
 	"botcil-buddy",
 	"dodoro",
-	"on-device-spam-check",
 	"word-catch",
-	"virtual-button",
 ]);
 
 const MORE_PRIORITY_SLUGS = [
@@ -341,41 +337,6 @@ function ExperienceEmblem({ org }: { org: string }) {
 		);
 	}
 	return <AiesecEmblem className="h-5 w-5" />;
-}
-
-/**
- * Studio schematic showcase plate for VirtualButton pairing its real ESP32
- * breadboard wiring schematic with the tactile VirtualButton iOS app icon.
- */
-function VirtualButtonStudioPlate({ compact = false }: { compact?: boolean }) {
-	return (
-		<span
-			className={`relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10 ${
-				compact ? "h-full p-3" : "min-h-[248px] flex-1 px-5 pb-5 pt-12"
-			}`}
-		>
-			<span className="relative block h-full w-full max-w-[356px] overflow-hidden rounded-[18px] bg-white shadow-[0_14px_28px_-12px_rgba(0,0,0,0.22)] ring-1 ring-black/[0.06] transition-transform duration-300 group-hover:scale-[1.015] dark:bg-[#191B20] dark:ring-white/10">
-				<span className="relative block aspect-[16/10] h-full w-full">
-					<Image
-						src="/showcase-assets/05-other/virtualbutton-wiring.png"
-						alt="VirtualButton ESP32-WROOM breadboard GPIO wiring schematic"
-						fill
-						sizes="(max-width: 1024px) 100vw, 356px"
-						className="object-contain p-3.5"
-					/>
-				</span>
-				<span className="pointer-events-none absolute bottom-3 left-3 block h-10 w-10 overflow-hidden rounded-xl shadow-md ring-1 ring-black/10">
-					<Image
-						src="/showcase-assets/05-other/virtualbutton-icon.png"
-						alt="VirtualButton iOS app icon"
-						fill
-						sizes="40px"
-						className="object-cover"
-					/>
-				</span>
-			</span>
-		</span>
-	);
 }
 
 /**
@@ -1488,13 +1449,8 @@ export function SimplePortfolio({
 								<button
 									type="button"
 									onClick={() => openProjectBySlug("ada-penyu", "mac-overview")}
-									className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#111214] p-6 text-left text-white ring-1 ring-black/[0.08] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#141416] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
+									className="group relative isolate flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#0E0F12] p-6 text-left text-white ring-1 ring-black/[0.08] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#111215] dark:ring-white/10 lg:rounded-[32px] lg:p-7"
 								>
-									<span
-										aria-hidden="true"
-										className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[75%] -translate-x-1/2 rounded-full bg-white/[0.04] blur-3xl"
-									/>
-
 									<span className="pointer-events-none absolute right-6 top-6 z-20 lg:right-7 lg:top-7">
 										<GlassPill
 											as="span"
@@ -1651,26 +1607,28 @@ export function SimplePortfolio({
 									<span className="pointer-events-none absolute right-8 top-8 z-20">
 										<GlassPill
 											as="span"
+											tint="dark"
 											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
 										>
-											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<SwiftUIMark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
 											<span>SwiftUI</span>
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[256px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#FAF8F4] px-4 pt-10 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
-										<span className="-mb-[215px] block w-[218px] shrink-0 drop-shadow-[0_20px_36px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:-translate-y-1.5">
+									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] px-4 pb-3 pt-11 ring-1 ring-black/[0.08] dark:bg-[#111215] dark:ring-white/10">
+										<span className="relative block h-[228px] shrink-0 drop-shadow-[0_22px_40px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-1">
 											<IphoneProFrame
-												finish="black"
+												finish="silver"
+												className="h-full"
 												screenClassName="bg-[#FAF8F4]"
-												sizes="220px"
+												sizes="120px"
 											>
-												<Image
-													src="/showcase-assets/03-dodoro/dodoro-ios-spin-wheel.jpg"
-													alt="Dodoro Timer tactile iOS spin wheel screen"
-													fill
-													sizes="210px"
-													className="object-cover object-top"
+												<ViewportVideo
+													src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4"
+													poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
+													alt="Dodoro spin-wheel focus timer iOS demo"
+													reducedMotion={reducedMotion}
+													sizes="120px"
 												/>
 											</IphoneProFrame>
 										</span>
@@ -1707,33 +1665,35 @@ export function SimplePortfolio({
 									<span className="pointer-events-none absolute right-8 top-8 z-20">
 										<GlassPill
 											as="span"
+											tint="dark"
 											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
 										>
-											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+											<VisionMark className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
 											<span>60 FPS</span>
 										</GlassPill>
 									</span>
 
-									<span className="flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-4 pb-5 pt-14 ring-1 ring-black/[0.04] dark:bg-[#141414] dark:ring-white/[0.06]">
-										<span className="relative block w-full max-w-[296px] drop-shadow-[0_18px_32px_rgba(0,0,0,0.28)] transition-transform duration-300 group-hover:scale-[1.02]">
-											<IpadProLandscapeFrame
-												screenClassName="bg-[#FFF8EB]"
-												sizes="(max-width: 1024px) 90vw, 296px"
+									<span className="relative flex min-h-[256px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#0E0F12] px-4 pb-4 pt-12 ring-1 ring-black/[0.08] dark:bg-[#111215] dark:ring-white/10">
+										<span className="relative block w-full max-w-[316px] drop-shadow-[0_22px_40px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:scale-[1.02]">
+											<IphoneProLandscapeFrame
+												screenClassName="bg-[#111214]"
+												sizes="(max-width: 1024px) 90vw, 316px"
 											>
-												<Image
-													src="/showcase-assets/04-wordcatch/wordcatch-gameplay.png"
-													alt="WordCatch bilingual vocabulary gameplay screen"
-													fill
-													sizes="(max-width: 1024px) 84vw, 280px"
-													className="scale-[1.07] object-cover object-bottom"
+												<ViewportVideo
+													src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4"
+													poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+													alt="WordCatch live two-player open-palm hand-tracking iOS gameplay"
+													reducedMotion={reducedMotion}
+													sizes="(max-width: 1024px) 84vw, 304px"
+													className="h-full w-full object-cover object-center"
 												/>
-											</IpadProLandscapeFrame>
-											<span className="pointer-events-none absolute -bottom-2 -left-2 z-30 block h-11 w-11 overflow-hidden rounded-[12px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.35)] ring-2 ring-white dark:ring-[#161616]">
+											</IphoneProLandscapeFrame>
+											<span className="pointer-events-none absolute -bottom-2.5 -left-1.5 z-30 block h-10 w-10 overflow-hidden rounded-[11px] shadow-[0_8px_18px_-4px_rgba(0,0,0,0.55)] ring-2 ring-[#0E0F12]">
 												<Image
 													src="/showcase-assets/04-wordcatch/wordcatch-real-icon.png"
 													alt="WordCatch app icon"
 													fill
-													sizes="44px"
+													sizes="40px"
 													className="object-cover"
 												/>
 											</span>
@@ -1746,157 +1706,6 @@ export function SimplePortfolio({
 										</span>
 										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
 											Hand-tracking iOS game.
-										</span>
-									</span>
-								</button>
-							</BentoPhysicsItem>
-
-							{/* ROW 4 — ON-DEVICE ML & BLE HARDWARE PAIR (6 + 6) */}
-							<BentoPhysicsItem
-								id="spam"
-								clickable
-								isHovered={hoveredCard === "spam"}
-								isDesktop={isDesktop}
-								reducedMotion={reducedMotion}
-								entranceDone={entranceDone}
-								offset={getRepulsionOffset("spam")}
-								onEnter={handleCardEnter}
-								onLeave={handleCardLeave}
-								className="lg:col-span-6"
-							>
-								<button
-									type="button"
-									onClick={() => openProjectBySlug("on-device-spam-check")}
-									className={BENTO_BUTTON_BASE}
-								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
-										<GlassPill
-											as="span"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-										>
-											<CoreMLMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-											<span>Core ML</span>
-										</GlassPill>
-									</span>
-
-									<span className="flex min-h-[248px] w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-[#F3F3F3] px-5 pt-10 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-										<span className="-mb-[256px] block w-[274px] shrink-0 drop-shadow-[0_22px_40px_rgba(0,0,0,0.32)] transition-transform duration-300 group-hover:-translate-y-1.5">
-											<IphoneProFrame
-												finish="black"
-												screenClassName="bg-[#F3F3F3] dark:bg-[#1C1C1E]"
-												sizes="276px"
-											>
-												<span className="flex h-full w-full flex-col px-3.5 pb-4 pt-11 sm:px-4">
-													<span className="flex items-center justify-between gap-2">
-														<span className="flex min-w-0 items-center gap-2">
-															<span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.06]">
-																<Image
-																	src="/images/projects/spam-check-hero.png"
-																	alt="SMS Guard app icon"
-																	fill
-																	sizes="32px"
-																	className="object-contain p-1"
-																/>
-															</span>
-															<span className="min-w-0">
-																<span className="block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#121212] dark:text-white">
-																	SMS Guard
-																</span>
-																<span className="block whitespace-nowrap text-[10px] leading-[1.25] text-[#666666] dark:text-[#9E9E9E]">
-																	Core ML · 0 KB sent
-																</span>
-															</span>
-														</span>
-
-														<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[10px] font-semibold leading-none text-[#121212] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:text-white dark:ring-white/10">
-															<span
-																aria-hidden="true"
-																className="h-2 w-2 rounded-full bg-[#3DDC84]"
-															/>
-															<span>Local</span>
-														</span>
-													</span>
-
-													<span className="mt-3 flex flex-col gap-2">
-														<span className="flex flex-col rounded-xl bg-white p-2.5 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-																“Claim urgent reward link now”
-															</span>
-															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																	Spam Filtered
-																</span>
-																<span className="rounded-full bg-[#F3F3F3] px-2 py-1 text-[11px] font-semibold leading-none text-[#121212] tabular-nums dark:bg-[#222222] dark:text-white">
-																	97.7%
-																</span>
-															</span>
-														</span>
-
-														<span className="flex flex-col rounded-xl bg-white p-2.5 ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-															<span className="block text-[11px] leading-[1.35] text-[#666666] dark:text-[#9E9E9E]">
-																“BCA OTP 492104 — do not share”
-															</span>
-															<span className="mt-2 flex items-center justify-between gap-2 border-t border-black/[0.06] pt-2 dark:border-white/10">
-																<span className="text-[11px] font-semibold text-[#121212] dark:text-white">
-																	Inbox Allowed
-																</span>
-																<span className="rounded-full bg-[#3DDC84]/20 px-2 py-1 text-[11px] font-semibold leading-none text-[#15803D] dark:text-[#4ADE80]">
-																	Safe
-																</span>
-															</span>
-														</span>
-													</span>
-												</span>
-											</IphoneProFrame>
-										</span>
-									</span>
-
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-											Spam Check
-										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-											97.7% offline Core ML filter.
-										</span>
-									</span>
-								</button>
-							</BentoPhysicsItem>
-
-							<BentoPhysicsItem
-								id="virtual"
-								clickable
-								isHovered={hoveredCard === "virtual"}
-								isDesktop={isDesktop}
-								reducedMotion={reducedMotion}
-								entranceDone={entranceDone}
-								offset={getRepulsionOffset("virtual")}
-								onEnter={handleCardEnter}
-								onLeave={handleCardLeave}
-								className="lg:col-span-6"
-							>
-								<button
-									type="button"
-									onClick={() => openProjectBySlug("virtual-button")}
-									className={BENTO_BUTTON_BASE}
-								>
-									<span className="pointer-events-none absolute right-8 top-8 z-20">
-										<GlassPill
-											as="span"
-											contentClassName="gap-2 px-3 py-2 text-[12px] font-medium leading-none"
-										>
-											<BluetoothMark className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
-											<span>CoreBLE</span>
-										</GlassPill>
-									</span>
-
-									<VirtualButtonStudioPlate />
-
-									<span className="mt-4 block min-w-0">
-										<span className="block truncate text-[18px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#121212] dark:text-white">
-											VirtualButton
-										</span>
-										<span className="mt-1 block truncate text-[14px] leading-[1.4] text-[#666666] dark:text-[#9E9E9E]">
-											iOS BLE controller for ESP32.
 										</span>
 									</span>
 								</button>

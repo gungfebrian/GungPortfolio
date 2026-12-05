@@ -1,11 +1,5 @@
 import "./globals.css";
-import {
-	Barlow_Condensed,
-	IBM_Plex_Mono,
-	Inter,
-	Plus_Jakarta_Sans,
-} from "next/font/google";
-import LocalFont from "next/font/local";
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import ClientLayout from "./client-layout";
@@ -54,17 +48,6 @@ const inter = Inter({
 	variable: "--font-inter",
 });
 
-const calSans = LocalFont({
-	src: "../public/fonts/CalSans-SemiBold.ttf",
-	variable: "--font-calsans",
-});
-
-const barlowCondensed = Barlow_Condensed({
-	subsets: ["latin"],
-	weight: ["500", "600", "700"],
-	variable: "--font-barlow-condensed",
-});
-
 const plusJakartaSans = Plus_Jakarta_Sans({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
@@ -87,8 +70,6 @@ export default function RootLayout({
 			lang="en"
 			className={[
 				inter.variable,
-				calSans.variable,
-				barlowCondensed.variable,
 				plusJakartaSans.variable,
 				ibmPlexMono.variable,
 			].join(" ")}
@@ -96,7 +77,7 @@ export default function RootLayout({
 			<head>
 				<Analytics />
 			</head>
-			<body className="bg-black">
+			<body className="bg-[#F0F0F0] dark:bg-black">
 				<ClientLayout>{children}</ClientLayout>
 			</body>
 		</html>

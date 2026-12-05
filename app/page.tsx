@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PortfolioHome } from "@/components/portfolio/PortfolioHome";
+import { SimplePortfolio } from "@/components/portfolio/SimplePortfolio";
 import type { CatalogProject } from "@/lib/archive";
 import { sanitizeProjectMdxBody } from "@/lib/project-markdown";
 import { allProjects } from "contentlayer/generated";
@@ -45,6 +45,6 @@ export default function Home() {
 		});
 
 	return (
-		<PortfolioHome projects={projects} hasCustom3dModel={hasCustom3dModel} />
+		<SimplePortfolio projects={projects} hasCustom3dModel={hasCustom3dModel} />
 	);
 }
