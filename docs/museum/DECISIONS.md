@@ -1119,3 +1119,27 @@ on `Experience.`, and green/orange status dots, referencing
   glide, sliding Sun/Moon `GlassPill` switch + `×` top-right chrome, horizontal
   title + status pill header, `<AnimatePresence mode="wait">` cross-project
   swaps, and staggered showcase elevation.
+
+### Zero preloaded 3D raster photos, solid non-bleeding AdaPenyu rack-focus, and seamless borderless opened views — 2026-12-05
+
+**Was:** `Gung3DBust` preloaded two raster portrait images (`gung-3d-light.jpg`
+and `gung-3d-dark.jpg`) before WebGL mounted; `AdaPenyuBentoStage` dimmed the
+inactive device with parent CSS `opacity` while keeping the iPhone fixed at
+`z-20`, causing the iPhone to ghost transparently over the MacBook on narrow
+mobile screens and mid-transition; opened sheets and `/projects/[slug]` wrapped
+hardware inside double-bordered gray boxes with flat tab pills.
+
+**Now:**
+- Removed both preloaded raster `<img>` elements from `Gung3DBust.tsx` (verified
+  `loaded3dRaster: []` via Performance API), showing a lightweight studio
+  shimmer while `gung.glb` streams in.
+- Kept both devices in `AdaPenyuBentoStage.tsx` 100% solid (`opacity: 1`),
+  swapped dynamic stacking (`z-20` active / `z-10` inactive), applied internal
+  `#0E0F12` matte studio veils for separated dimmed depth ("mengabu", zero
+  see-through bleed even mid-transition on mobile), enlarged both devices, and
+  lengthened the Keynote glide to `1.12s`.
+- Stripped all nested border boxes from `ProjectSheet.tsx` and
+  `app/projects/[slug]/wrapper.tsx`, enlarged floating hardware on a unified
+  seamless white/obsidian canvas (`max-w-[980px]`), and converted all view
+  switchers and pagination buttons to homepage Liquid-Glass `<GlassPill>`
+  capsules.

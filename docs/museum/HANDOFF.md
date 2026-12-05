@@ -26,18 +26,18 @@ Four remote branches exist on `origin`:
   - Shared `<ViewportVideo>` pauses videos automatically offscreen (`IntersectionObserver`) and on hidden tabs (`visibilitychange`).
   - `dodoro-ios-reel.mp4` (`1.74 MiB`, `10.0s`) and `wordcatch-reel.mp4` (`1.92 MiB`, `10.0s`) re-encoded at locked **`1.0x` native full-screen framing** (zero camera zoom/pan, spotless Dynamic Island with `max_red_px = 0`, `max_green_px = 0`, smooth 11-frame cross-dissolves, `?v=2` cache-bust).
 - **Asymmetric Portrait + Landscape Flagship Bento Grid (`SimplePortfolio.tsx`):**
-  - **Row 1 (`7+5`):** Borderless F-pattern Hero (`Portfolio in progress · refreshing project visuals` uses a clean monochrome `<Wrench />` icon, zero colored status dots) + rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`).
+  - **Row 1 (`7+5`):** Borderless F-pattern Hero (`Portfolio in progress · refreshing project visuals` uses a clean monochrome `<Wrench />` icon, zero colored status dots) + rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`; zero preloaded raster fallback photos in `Gung3DBust.tsx`, using a lightweight studio shimmer until WebGL streams in).
   - **Row 2 (`8+4`):**
-    - **AdaPenyu (`AdaPenyuBentoStage.tsx`):** Safari-safe crisp `#0E0F12` dark card (`Nikoi trial · 233 tests` clean text glass pill, zero green dot) with dual-device rack-focus (dimmed left MacBook Pro 16 + sharp iPhone 17 Pro, swapping to sharp center MacBook Pro 16 + dimmed right iPhone 17 Pro).
+    - **AdaPenyu (`AdaPenyuBentoStage.tsx`):** Safari-safe crisp `#0E0F12` dark card (`Nikoi trial · 233 tests` clean text glass pill, zero green dot) with larger MacBook Pro 16 (`max-w-[548px]`) and iPhone 17 Pro (`h-[350px]`) gliding over a silky `1.12s` Keynote ease. Active hardware always stays 100% solid at `z-20` (`opacity: 1`) while the inactive companion tucks behind at `z-10` under an internal `#0E0F12` matte studio veil — creating separated dimmed depth with zero see-through bleed-through on mobile or desktop.
     - **In the press:** 3 national outlets (`detikINET`, `kumparanTEKNO`, `SuaraGarut.ID`).
   - **Row 3 & 4 (`4×2` tall portrait left + `8` / `8` wide landscape stack right — ZERO black border boxes):**
     - **Dodoro (`lg:col-span-4 lg:row-span-2`):** Tall vertical Bento card displaying the full portrait Silver iPhone 17 Pro directly on the clean card canvas (no dark inner box), playing zero-zoom `dodoro-ios-reel.mp4?v=2`.
     - **WordCatch (`lg:col-span-8`):** Wide horizontal Bento card displaying the landscape Silver iPhone 17 Pro directly on the clean card canvas (no dark inner box), playing zero-zoom `wordcatch-reel.mp4?v=2`, real orange-paw `wordcatch-real-icon.png`, and **`Apple Vision · ML`** badge (`On-device ML hand-tracking game.`).
     - **Botcil / Buddy (`lg:col-span-8`):** Wide dot-grid `BocilDashboard` + blinking cyan OLED cutout (physical workbench hardware photography shown when opened in `ProjectSheet` / `/projects/botcil-buddy`).
   - **Experience (`SimplePortfolio.tsx`):** Clean border-divided rows without vertical timeline rail or black dots.
-- **Dousanmiao-Inspired Entrance & Open Animations (`ProjectSheet.tsx` & `/projects/[slug]/wrapper.tsx`):**
-  - Opening any project dims the backdrop (`bg-black/25 backdrop-blur-[2px]`), gently recedes the Bento grid, glides the sheet up (`borderRadius: 32 → 0`), floats in top-left `01 / 17` + `More ↗` and Dousanmiao's top-right sliding Sun/Moon `GlassPill` switch + `×` close button, aligns the title + horizontal status pill, and staggers the clean studio showcase (`y: 30, scale: 0.98 → y: 0, scale: 1`).
-  - Matching staggered Keynote entrance on `/projects/[slug]` route load and smooth `<AnimatePresence mode="wait">` transitions on prev/next project navigation.
+- **Seamless Borderless Opened Views & Homepage Liquid-Glass Capsules (`ProjectSheet.tsx` & `/projects/[slug]/wrapper.tsx`):**
+  - Opening any project dims the backdrop (`bg-black/25 backdrop-blur-[2px]`), gently recedes the Bento grid, glides the sheet up (`borderRadius: 32 → 0`), floats in top-left `01 / 17` + `More ↗` and Dousanmiao's top-right sliding Sun/Moon `GlassPill` switch + `×` close button, aligns the title + horizontal status pill, and presents grand-scale borderless hardware (`max-w-[840px]` MacBook, `h-[540px]` portrait iPhone, `max-w-[780px]` landscape iPhone) directly on the clean white/obsidian canvas with zero nested gray boxes or borders.
+  - All view-switcher tabs (`AdaPenyu`, `Botcil`, `Dodoro`) and `/projects/[slug]` pagination controls use homepage-style Liquid-Glass `<GlassPill>` capsules; `/projects/[slug]` shares the exact seamless pure-white/obsidian surface and hairline dividers with matching staggered Keynote route entrance.
 
 ---
 

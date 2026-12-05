@@ -16,9 +16,6 @@ const Gung3DBustCanvas = dynamic(() => import("./Gung3DBustCanvas"), {
 	ssr: false,
 });
 
-const LIGHT_BUST_SRC = "/images/profile/gung-3d-light.jpg";
-const DARK_BUST_SRC = "/images/profile/gung-3d-dark.jpg";
-
 export type Gung3DBustProps = {
 	isDark: boolean;
 	hasCustomModel?: boolean;
@@ -73,9 +70,6 @@ function detectWebGLSupport(): boolean {
 		return false;
 	}
 }
-
-const STAGE_UNDERLAYER_MASK =
-	"radial-gradient(ellipse 68% 82% at 50% 50%, #000 58%, rgba(0,0,0,0.85) 76%, transparent 98%)";
 
 export function Gung3DBust({
 	isDark,
@@ -139,7 +133,7 @@ export function Gung3DBust({
 		setWebglReady("no");
 	}, []);
 
-	const showUnderlayer = !canvasReady || webglReady !== "yes";
+	const isLoadingCanvas = !canvasReady && webglReady !== "no";
 
 	return (
 		<div
@@ -162,55 +156,21 @@ export function Gung3DBust({
 					: undefined
 			}
 		>
-			{/* Instant Frame-0 Artwork Underlayer + Zero-Flash WebGL-Disabled Fallback */}
-			<div
-				aria-hidden="true"
-				className={cn(
-					"pointer-events-none absolute inset-0 z-0 transition-opacity duration-300",
-					showUnderlayer ? "opacity-100" : "opacity-0",
-				)}
-				style={
-					isStage
-						? {
-								maskImage: STAGE_UNDERLAYER_MASK,
-								WebkitMaskImage: STAGE_UNDERLAYER_MASK,
-						  }
-						: undefined
-				}
-			>
-				<img
-					src={LIGHT_BUST_SRC}
-					alt=""
-					decoding="async"
-					draggable={false}
-					className={cn(
-						"absolute inset-0 h-full w-full select-none transition-opacity duration-500",
-						isStage
-							? "scale-[1.04] object-contain object-center"
-							: "scale-[1.06] object-cover object-center",
-						isDark ? "opacity-0" : "opacity-100",
-					)}
-				/>
-				<img
-					src={DARK_BUST_SRC}
-					alt=""
-					decoding="async"
-					draggable={false}
-					className={cn(
-						"absolute inset-0 h-full w-full select-none transition-opacity duration-500",
-						isStage
-							? "scale-[1.04] object-contain object-center"
-							: "scale-[1.06] object-cover object-center",
-						isDark ? "opacity-100" : "opacity-0",
-					)}
-				/>
-			</div>
+			{/* Lightweight Studio Shimmer While 3D Model Streams (zero preloaded raster photos) */}
+			{isLoadingCanvas ? (
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+				>
+					<span className="h-36 w-36 animate-pulse rounded-full bg-black/[0.045] dark:bg-white/[0.05] motion-reduce:animate-none" />
+				</div>
+			) : null}
 
-			{/* Interactive Three.js WebGL 2.5D Clay Shader Layer */}
+			{/* Interactive Three.js WebGL Clay Bust Layer */}
 			{webglReady === "yes" ? (
 				<div
 					className={cn(
-						"relative z-[1] h-full w-full transition-opacity duration-200",
+						"relative z-[1] h-full w-full transition-opacity duration-300",
 						canvasReady ? "opacity-100" : "opacity-0",
 					)}
 				>
