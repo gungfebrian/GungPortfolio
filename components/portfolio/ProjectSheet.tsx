@@ -666,7 +666,7 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 		<div className="mt-10">
 			<div className="relative flex min-h-[440px] w-full items-center justify-center py-2 sm:min-h-[540px]">
 				{activeTab === "demo" ? (
-					<div className="relative h-[450px] shrink-0 drop-shadow-[0_16px_30px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px]">
+					<div className="relative h-[450px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px]">
 						<IphoneProFrame
 							finish="silver"
 							priority
@@ -1279,7 +1279,7 @@ export function ProjectSheet({
 									) : isWordCatch ? (
 										<div className="relative mt-10">
 											<div className="relative flex w-full items-center justify-center py-4 sm:py-8">
-												<div className="relative w-full max-w-[780px] drop-shadow-[0_16px_32px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
+												<div className="relative w-full max-w-[780px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
 													<IphoneProLandscapeFrame
 														priority
 														screenClassName="bg-[#FAF8F4]"
