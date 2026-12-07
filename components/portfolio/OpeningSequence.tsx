@@ -263,24 +263,8 @@ export function OpeningSequence({
 							</motion.p>
 						</div>
 
-						{/* Split-mask discipline subtitle */}
-						<div className="mt-1.5 overflow-hidden">
-							<motion.p
-								initial={{ y: "115%", opacity: 0 }}
-								animate={{ y: "0%", opacity: 1 }}
-								transition={{
-									duration: 0.48,
-									delay: 0.24,
-									ease: EDITORIAL_EASE,
-								}}
-								className="text-[13px] font-medium tracking-[0.01em] text-[#666666] dark:text-[#8E8E93] sm:text-[14px]"
-							>
-								iOS · Vision · Robotics
-							</motion.p>
-						</div>
-
 						{/* Whisper-thin architectural hairline progress sweep */}
-						<div className="mt-7 h-[1.5px] w-24 overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.12]">
+						<div className="mt-6 h-[1.5px] w-24 overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.12]">
 							<motion.div
 								initial={{ scaleX: 0 }}
 								animate={{ scaleX: 1 }}
@@ -293,20 +277,6 @@ export function OpeningSequence({
 							/>
 						</div>
 					</motion.div>
-
-					{/* Quiet studio coordinate whisper at bottom */}
-					<motion.p
-						initial={{ opacity: 0, y: 8 }}
-						animate={isLifting ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
-						transition={{
-							duration: isLifting ? 0.3 : 0.44,
-							delay: isLifting ? 0.08 : 0.3,
-							ease: EDITORIAL_EASE,
-						}}
-						className="pointer-events-none absolute bottom-8 text-[11px] font-medium tracking-[0.04em] text-[#777777] dark:text-[#71717A]"
-					>
-						Bali, Indonesia · 2026
-					</motion.p>
 				</motion.div>
 			) : null}
 		</AnimatePresence>

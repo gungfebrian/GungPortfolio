@@ -1180,11 +1180,11 @@ the monochrome Apple / Liquid-Glass design language or blocking interaction.
 **Now:**
 - Added `components/portfolio/OpeningSequence.tsx` — a 3-Act architectural
   curtain (`#F0F0F0` Light / `#000000` Dark) that reveals the geometric `GF.`
-  monogram (`G` → `F` → spring `.`), split-mask `Gung Febrian` &
-  `iOS · Vision · Robotics`, a `1.5px` hairline sweep, and `Bali, Indonesia ·
-  2026` while `Gung3DBust` streams `public/models/gung.glb` underneath
-  (`onReady` callback syncs curtain lift between `MIN_DWELL_MS = 1160` and
-  `MAX_WAIT_MS = 1660`).
+  monogram (`G` → `F` → spring `.`), split-mask `Gung Febrian`, and a `1.5px`
+  hairline sweep (kept strictly minimal with zero subtitle or location footer
+  per owner feedback) while `Gung3DBust` streams `public/models/gung.glb`
+  underneath (`onReady` callback syncs curtain lift between `MIN_DWELL_MS =
+  1160` and `MAX_WAIT_MS = 1660`).
 - Unified the lift phase (`780ms`, `cubic-bezier(0.76, 0, 0.24, 1)`): the sheet
   sweeps off the top (`y: 0% → -112%`, bottom corners softening to `44px`,
   hairline bottom edge) while the centerpiece stays crisp and rides upward with
