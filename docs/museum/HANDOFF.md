@@ -4,7 +4,7 @@
 *if I sat down right now, what is true?* History belongs in `DECISIONS.md`;
 dated session records live in `changelog/`.
 
-Last updated: 2026-12-05.
+Last updated: 2026-12-07.
 
 ## Branches & Live State (`main` = `a-stage`)
 

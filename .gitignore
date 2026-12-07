@@ -82,3 +82,6 @@ next-env.d.ts
 .playwright-mcp/
 .playwright-cli/
 CODEX SS/
+
+# Cloudflare Wrangler local state
+.wrangler/
