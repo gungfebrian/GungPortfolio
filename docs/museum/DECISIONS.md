@@ -1165,3 +1165,41 @@ case bukan ganti glassnya"*).
 - Collapsed `BottomViewportBlur` (`BentoWidgets.tsx`) from 5 stacked fixed
   `backdrop-filter` layers to 1 masked blur layer to free iOS Safari's GPU tile
   pool.
+
+### 3-Act Keynote opening curtain synced to 3D bust readiness with zero dark-mode flash — 2026-12-07
+
+**Was:** `/` loaded cold directly into an uncoordinated radial scatter of Bento
+cards (`BENTO_RADIAL`), with no signature arrival, while `gung.glb` popped in
+late after the cards settled and Night Mode flashed `#F0F0F0` before React
+hydrated `localStorage`.
+
+**Why it changed:** Owner requested a dramatically better opening sequence
+(*"now is no opening at all right make it much much better"*) without breaking
+the monochrome Apple / Liquid-Glass design language or blocking interaction.
+
+**Now:**
+- Added `components/portfolio/OpeningSequence.tsx` — a 3-Act architectural
+  curtain (`#F0F0F0` Light / `#000000` Dark) that reveals the geometric `GF.`
+  monogram (`G` → `F` → spring `.`), split-mask `Gung Febrian` &
+  `iOS · Vision · Robotics`, a `1.5px` hairline sweep, and `Bali, Indonesia ·
+  2026` while `Gung3DBust` streams `public/models/gung.glb` underneath
+  (`onReady` callback syncs curtain lift between `MIN_DWELL_MS = 1160` and
+  `MAX_WAIT_MS = 1660`).
+- Unified the lift phase (`780ms`, `cubic-bezier(0.76, 0, 0.24, 1)`): the sheet
+  sweeps off the top (`y: 0% → -112%`, bottom corners softening to `44px`,
+  hairline bottom edge) while the centerpiece stays crisp and rides upward with
+  `-44px` parallax (avoiding the pre-lift dim ghost caught on our first CDP QA
+  pass).
+- Replaced `BENTO_RADIAL` scatter in `SimplePortfolio.tsx` with a coordinated
+  Act 3 reveal timed to the rising curtain edge: top glass strip (`0.26s`),
+  line-by-line masked Hero `<h1>` (`0.22 / 0.30 / 0.38s`), `KineticIosAppsWord`
+  shimmer (`420ms` post-reveal), bottom CTA strip (`0.46s`), and vertical Bento
+  cascade (`0.20s → 0.52s`), unlocking desktop hover neighbor-repulsion springs
+  at `1120ms`.
+- Added a static pre-paint `<script>` in `app/layout.tsx` `<head>` (with
+  `suppressHydrationWarning` on `<html>`) plus a `themeHydrated` guard in
+  `SimplePortfolio.tsx` so Night Mode holds `html.dark` continuously from Frame
+  0 with `darkDrops: 0`.
+- Bypasses automatically on in-tab SPA return from `/projects`,
+  `?project=<slug>` deep links, and `prefers-reduced-motion: reduce`; supports
+  instant click/tap/`Escape`/`Space`/`Enter` skip and `?intro=1` replay.

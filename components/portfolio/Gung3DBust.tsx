@@ -20,6 +20,7 @@ export type Gung3DBustProps = {
 	isDark: boolean;
 	hasCustomModel?: boolean;
 	onOpenAdaPenyu?: () => void;
+	onReady?: () => void;
 	variant?: "card" | "stage";
 	className?: string;
 };
@@ -75,6 +76,7 @@ export function Gung3DBust({
 	isDark,
 	hasCustomModel = false,
 	onOpenAdaPenyu,
+	onReady,
 	variant = "card",
 	className,
 }: Gung3DBustProps): JSX.Element {
@@ -89,7 +91,11 @@ export function Gung3DBust({
 	const isStage = variant === "stage";
 
 	useEffect(() => {
-		setWebglReady(detectWebGLSupport() ? "yes" : "no");
+		const supported = detectWebGLSupport();
+		setWebglReady(supported ? "yes" : "no");
+		if (!supported) {
+			onReady?.();
+		}
 
 		if (typeof window !== "undefined" && "matchMedia" in window) {
 			const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -101,7 +107,7 @@ export function Gung3DBust({
 			return () => mq.removeEventListener("change", handleChange);
 		}
 		return undefined;
-	}, []);
+	}, [onReady]);
 
 	useEffect(() => {
 		const node = containerRef.current;
@@ -126,12 +132,14 @@ export function Gung3DBust({
 
 	const handleCanvasReady = useCallback(() => {
 		setCanvasReady(true);
-	}, []);
+		onReady?.();
+	}, [onReady]);
 
 	const handleWebGLFallback = useCallback(() => {
 		setCanvasReady(false);
 		setWebglReady("no");
-	}, []);
+		onReady?.();
+	}, [onReady]);
 
 	const isLoadingCanvas = !canvasReady && webglReady !== "no";
 

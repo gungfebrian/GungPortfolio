@@ -68,6 +68,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
+			suppressHydrationWarning
 			className={[
 				inter.variable,
 				plusJakartaSans.variable,
@@ -75,6 +76,13 @@ export default function RootLayout({
 			].join(" ")}
 		>
 			<head>
+				<script
+					// rome-ignore lint/security/noDangerouslySetInnerHtml: static literal prevents dark-mode flash before first paint
+					dangerouslySetInnerHTML={{
+						__html:
+							'try{if(localStorage.getItem("gung-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}',
+					}}
+				/>
 				<Analytics />
 			</head>
 			<body className="bg-[#F0F0F0] dark:bg-black">

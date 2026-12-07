@@ -16,45 +16,40 @@ Four remote branches exist on `origin`:
 
 ### What is shipped on `/` & supporting routes
 
-- **Performance & Full Legacy Museum Cleanup:**
-  - Deleted 25 unused legacy museum components (`components/portfolio/*` and `components/sections/*`, keeping `components/sections/BeyondTheCode.tsx` and `pnpm-workspace.yaml` completely untouched).
-  - Removed all GSAP / `ScrollSmoother` / `MuseumChrome` / `PortfolioHome` imports from active routes and trimmed unused `CalSans` & `Barlow_Condensed` font loaders from `app/layout.tsx`.
-  - `/` First Load JS dropped from **`242 kB` → `178 kB`** (`-64 kB` gzipped).
-  - Migrated `/projects/[slug]` (`app/projects/[slug]/wrapper.tsx` + `doc-mdx.css`) and `/contact` (`app/contact/page.tsx`) to our fast Light/Night Apple-minimalist design system (`gung-theme` `localStorage` persistence).
+- **3-Act Architectural Keynote Opening Sequence (`OpeningSequence.tsx` + `SimplePortfolio.tsx` + `Gung3DBust.tsx` + `app/layout.tsx`):**
+  - **Act 1 — Signature Arrival (`0 → 1.16s` min dwell, `1.66s` hard ceiling):** Full-viewport monochrome studio curtain (`#F0F0F0` Light / `#000000` Dark) animates the geometric `GF.` monogram (`G` rises → `F` follows → square period `.` pops with spring), split-mask `Gung Febrian` & `iOS · Vision · Robotics`, a `1.5px` architectural hairline sweep, and `Bali, Indonesia · 2026` at the bottom while Three.js streams `public/models/gung.glb` underneath (`Gung3DBust` `onReady` sync) so the 3D bust is already live on frame 1 of reveal.
+  - **Act 2 — Unified Curved Curtain Sweep (`0.78s`, `cubic-bezier(0.76, 0, 0.24, 1)`):** The sheet sweeps smoothly off the top (`y: 0% → -112%`, bottom corners softening `0px → 44px`, hairline bottom edge + subtle diffused shadow) while the centerpiece stays crisp and rides upward with `-44px` parallax, firing `onRevealStart()` immediately so Act 3 overlaps with zero dead pause; completely unmounts on completion.
+  - **Act 3 — Coordinated Hero & Bento Cascade (`SimplePortfolio.tsx`):** Top glass strip glides in (`0.26s`), 3-line Hero `<h1>` rises line-by-line out of overflow masks (`0.22 / 0.30 / 0.38s`, switching to `overflow-visible` once `entranceDone` unlocks so hover bounce never clips), `KineticIosAppsWord` triggers its pastel shimmer `420ms` into reveal, bottom credential/CTA strip rises (`0.46s`), and Bento cards glide up in a unified vertical cascade (`bust-3d` `0.20s` → `botcil` `0.52s`) before unlocking desktop hover neighbor-repulsion springs cleanly at `1120ms`.
+  - **Zero-Flash Night Mode & Smart Bypasses:** A 1-line inline theme script in `app/layout.tsx` (`<head>`, with `suppressHydrationWarning` on `<html>`) applies `html.dark` before first paint, and `SimplePortfolio` gates its `html.dark` sync `useEffect` on `themeHydrated` so Dark Mode has `0` theme drops from Frame 0 through settle. Plays on every fresh load/refresh, skips on in-tab SPA return from `/projects` (`hasPlayedOpeningInTab`), bypasses immediately on `?project=<slug>` deep links and `prefers-reduced-motion: reduce`, supports instant click/tap/`Escape`/`Space`/`Enter` skip, and replays on demand via `?intro=1`.
+- **Liquid-Glass Texture & Safari WebKit Mask Stability (`dousan-glass.css` + `BentoWidgets.tsx`):**
+  - Preserves 100% of the original `conic-gradient` Liquid-Glass visual texture while surgically removing `transform: translateZ(0)` on masked pseudo-elements, setting `mask-repeat: no-repeat`, guarding `:hover` behind `@media (hover: hover) and (pointer: fine)`, and collapsing `BottomViewportBlur` to 1 masked blur layer.
 - **Zero-Zoom Official Apple Hardware Mockups (`public/showcase-assets/` + `AppleDeviceFrames.tsx`):**
-  - 100% official open-source Apple Design Resources transparent WebP bezels (`jamesjingyi/mockup-device-frames`, `12.7–15.4 KB` each): iPhone 17 Pro Silver (portrait + landscape), iPhone 16 Pro Black Titanium, MacBook Pro 16 Silver, and iPad Pro 11 M4/M5 Space Black.
-  - Shared `<ViewportVideo>` pauses videos automatically offscreen (`IntersectionObserver`) and on hidden tabs (`visibilitychange`).
-  - `dodoro-ios-reel.mp4` (`1.74 MiB`, `10.0s`) and `wordcatch-reel.mp4` (`1.92 MiB`, `10.0s`) re-encoded at locked **`1.0x` native full-screen framing** (zero camera zoom/pan, spotless Dynamic Island with `max_red_px = 0`, `max_green_px = 0`, smooth 11-frame cross-dissolves, `?v=2` cache-bust).
+  - 100% official open-source Apple Design Resources transparent WebP bezels (`iPhone 17 Pro Silver`, `iPhone 16 Pro Black Titanium`, `MacBook Pro 16 Silver`, `iPad Pro 11 M4/M5 Space Black`).
+  - Shared `<ViewportVideo>` pauses offscreen (`IntersectionObserver`) and on hidden tabs (`visibilitychange`).
+  - `dodoro-ios-reel.mp4` (`1.74 MiB`) and `wordcatch-reel.mp4` (`1.92 MiB`) at constant **`1.0x` native full-screen framing** (`?v=2`, zero camera zoom/pan, zero dark inner boxes).
 - **Asymmetric Portrait + Landscape Flagship Bento Grid (`SimplePortfolio.tsx`):**
-  - **Row 1 (`7+5`):** Borderless F-pattern Hero (`Portfolio in progress · refreshing project visuals` uses a clean monochrome `<Wrench />` icon, zero colored status dots) + rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`; zero preloaded raster fallback photos in `Gung3DBust.tsx`, using a lightweight studio shimmer until WebGL streams in).
-  - **Row 2 (`8+4`):**
-    - **AdaPenyu (`AdaPenyuBentoStage.tsx`):** Safari-safe crisp `#0E0F12` dark card (`Nikoi trial · 233 tests` clean text glass pill, zero green dot) with larger MacBook Pro 16 (`max-w-[548px]`) and iPhone 17 Pro (`h-[350px]`) gliding over a silky `1.12s` Keynote ease. Active hardware always stays 100% solid at `z-20` (`opacity: 1`) while the inactive companion tucks behind at `z-10` under an internal `#0E0F12` matte studio veil — creating separated dimmed depth with zero see-through bleed-through on mobile or desktop.
-    - **In the press:** 3 national outlets (`detikINET`, `kumparanTEKNO`, `SuaraGarut.ID`).
-  - **Row 3 & 4 (`4×2` tall portrait left + `8` / `8` wide landscape stack right — ZERO black border boxes):**
-    - **Dodoro (`lg:col-span-4 lg:row-span-2`):** Tall vertical Bento card displaying the full portrait Silver iPhone 17 Pro directly on the clean card canvas (no dark inner box), playing zero-zoom `dodoro-ios-reel.mp4?v=2`.
-    - **WordCatch (`lg:col-span-8`):** Wide horizontal Bento card displaying the landscape Silver iPhone 17 Pro directly on the clean card canvas (no dark inner box), playing zero-zoom `wordcatch-reel.mp4?v=2`, real orange-paw `wordcatch-real-icon.png`, and **`Apple Vision · ML`** badge (`On-device ML hand-tracking game.`).
-    - **Botcil / Buddy (`lg:col-span-8`):** Wide dot-grid `BocilDashboard` + blinking cyan OLED cutout (physical workbench hardware photography shown when opened in `ProjectSheet` / `/projects/botcil-buddy`).
-  - **Experience (`SimplePortfolio.tsx`):** Clean border-divided rows without vertical timeline rail or black dots.
-- **Seamless Borderless Opened Views & Homepage Liquid-Glass Capsules (`ProjectSheet.tsx` & `/projects/[slug]/wrapper.tsx`):**
-  - Opening any project dims the backdrop (`bg-black/25 backdrop-blur-[2px]`), gently recedes the Bento grid, glides the sheet up (`borderRadius: 32 → 0`), floats in top-left `01 / 17` + `More ↗` and Dousanmiao's top-right sliding Sun/Moon `GlassPill` switch + `×` close button, aligns the title + horizontal status pill, and presents grand-scale borderless hardware (`max-w-[840px]` MacBook, `h-[540px]` portrait iPhone, `max-w-[780px]` landscape iPhone) directly on the clean white/obsidian canvas with zero nested gray boxes or borders.
-  - All view-switcher tabs (`AdaPenyu`, `Botcil`, `Dodoro`) and `/projects/[slug]` pagination controls use homepage-style Liquid-Glass `<GlassPill>` capsules; `/projects/[slug]` shares the exact seamless pure-white/obsidian surface and hairline dividers with matching staggered Keynote route entrance.
+  - **Row 1 (`7+5`):** Borderless F-pattern Hero + rigged Hunyuan3D-2.1 clay 3D bust (`public/models/gung.glb`; zero preloaded raster fallback photos).
+  - **Row 2 (`8+4`):** **AdaPenyu** (`AdaPenyuBentoStage.tsx`, crisp `#0E0F12` dark card, solid `opacity: 1` devices with `z-20`/`z-10` + internal `#0E0F12` dim veils) + **In the press** (3 national outlets).
+  - **Row 3 & 4 (`4×2` tall portrait left + `8` / `8` wide landscape stack right):** **Dodoro** (`lg:col-span-4 lg:row-span-2`), **WordCatch** (`lg:col-span-8`, `Apple Vision · ML`), and **Botcil / Buddy** (`lg:col-span-8`).
+  - **Experience & Seamless Opened Views:** Clean dotless `Experience.` rows, borderless grand-scale hardware in `ProjectSheet.tsx` and `/projects/[slug]/wrapper.tsx` with Liquid-Glass `<GlassPill>` tabs and Dousanmiao open/entrance animations.
 
 ---
 
 ## Verification — latest run
 
 ```bash
-./node_modules/.bin/rome check --apply ...  # clean
+./node_modules/.bin/rome check app/layout.tsx components/portfolio/Gung3DBust.tsx components/portfolio/OpeningSequence.tsx components/portfolio/SimplePortfolio.tsx  # clean (0 errors)
 npx tsc --noEmit                            # clean (0 errors)
 npm test                                    # 55/55 pass
-npm run build                               # clean, 18 Contentlayer docs, 32/32 routes, / = 178 kB First Load JS
+npm run build                               # clean, 18 Contentlayer docs, 32/32 routes, / = 180 kB First Load JS
 ```
 
-Headless Chrome CDP visual QA verified on production server (`next start -p 3011`):
-- Desktop `1440×900` & Mobile `390×844` verified across `/`, `?project=word-catch`, `?project=dodoro`, `/projects/word-catch`, and `/projects` (`0` JS/console errors, `0` broken images, `0px` horizontal overflow).
-- Visually verified all 8 screenshots: tall vertical Dodoro card, wide `Apple Vision · ML` WordCatch card, wide Botcil card, zero black inner borders, zero green/orange status dots, clean dotless `Experience.` rows, and Dousanmiao sheet chrome.
-
-Local dev server restarted cleanly on `http://localhost:3000`.
+Headless Chrome CDP visual & runtime QA verified on production server (`next start -p 3017`):
+- **Desktop Light (`1440×900`):** Verified `curtain` hold → physical bottom-edge lift sweep → unmounted settled state (`curtainPresent: false`, `overflowStyle: ""`, `scrollOverflowX: 0`, `hasCanvas: true`, `0` console/hydration errors).
+- **Desktop Dark (`1440×900`):** Verified obsidian `#000000` curtain from Frame 0 (`darkAtBoot: true`, **`darkDrops: 0`** across hydration/mount/reveal) with pure white `GF.` & typography, `0` errors.
+- **Mobile Light (`390×844` @ 2x) & Mobile Dark:** Verified centered curtain framing, `MobileGlassDock` hidden during curtain and restored on reveal, `0px` horizontal overflow, `0` errors.
+- **Deep-link bypass (`/?project=ada-penyu`):** Verified `ProjectSheet` opens immediately (`dialogOpen: true`, `curtainPresent: false`, `0` errors).
+- **Click-to-skip:** Verified click during dwell immediately transitions `curtain` → `lifting` and unmounts cleanly (`0` errors).
 
 ---
 

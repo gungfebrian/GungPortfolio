@@ -43,7 +43,25 @@ import {
 import { GlassPill } from "./GlassPill";
 import { Gung3DBust } from "./Gung3DBust";
 import { MobileGlassDock } from "./MobileGlassDock";
+import { OpeningSequence } from "./OpeningSequence";
 import { ProjectSheet } from "./ProjectSheet";
+
+let hasPlayedOpeningInTab = false;
+
+const OPENING_EASE = [0.16, 1, 0.3, 1] as const;
+
+const BENTO_ENTRANCE_CONFIG: Record<
+	BentoCardId,
+	{ y: number; scale: number; delay: number }
+> = {
+	hero: { y: 0, scale: 1, delay: 0 },
+	"bust-3d": { y: 28, scale: 0.94, delay: 0.2 },
+	"ada-flagship": { y: 38, scale: 0.97, delay: 0.28 },
+	press: { y: 38, scale: 0.97, delay: 0.34 },
+	dodoro: { y: 40, scale: 0.97, delay: 0.4 },
+	wordcatch: { y: 40, scale: 0.97, delay: 0.46 },
+	botcil: { y: 40, scale: 0.97, delay: 0.52 },
+};
 
 type SimplePortfolioProps = {
 	projects: readonly CatalogProject[];
@@ -64,27 +82,9 @@ const BENTO_CARD_IDS = [
 
 type BentoCardId = typeof BENTO_CARD_IDS[number];
 
-const BENTO_CARD_INDEX: Record<BentoCardId, number> = BENTO_CARD_IDS.reduce(
-	(acc, id, index) => {
-		acc[id] = index;
-		return acc;
-	},
-	{} as Record<BentoCardId, number>,
-);
-
 type CardCenter = {
 	cx: number;
 	cy: number;
-};
-
-const BENTO_RADIAL: Record<BentoCardId, { x: number; y: number }> = {
-	hero: { x: -64, y: -24 },
-	"bust-3d": { x: 64, y: -24 },
-	"ada-flagship": { x: -72, y: 0 },
-	press: { x: 72, y: 0 },
-	dodoro: { x: -64, y: 20 },
-	wordcatch: { x: 64, y: 12 },
-	botcil: { x: 64, y: 28 },
 };
 
 const WORK_FILTERS = [
@@ -422,23 +422,31 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 function KineticIosAppsWord({
 	isDark,
 	reducedMotion,
+	revealReady,
 }: {
 	isDark: boolean;
 	reducedMotion: boolean;
+	revealReady: boolean;
 }) {
 	const [hovered, setHovered] = useState(false);
-	const [revealActive, setRevealActive] = useState(!reducedMotion);
+	const [revealActive, setRevealActive] = useState(false);
 
 	useEffect(() => {
-		if (reducedMotion) {
+		if (reducedMotion || !revealReady) {
 			setRevealActive(false);
 			return;
 		}
-		const timer = window.setTimeout(() => {
+		const startTimer = window.setTimeout(() => {
+			setRevealActive(true);
+		}, 420);
+		const stopTimer = window.setTimeout(() => {
 			setRevealActive(false);
-		}, 1650);
-		return () => window.clearTimeout(timer);
-	}, [reducedMotion]);
+		}, 2150);
+		return () => {
+			window.clearTimeout(startTimer);
+			window.clearTimeout(stopTimer);
+		};
+	}, [reducedMotion, revealReady]);
 
 	if (reducedMotion) {
 		return <span>iOS apps</span>;
@@ -571,6 +579,7 @@ type BentoPhysicsItemProps = {
 	isHovered: boolean;
 	isDesktop: boolean;
 	reducedMotion: boolean;
+	revealReady: boolean;
 	entranceDone: boolean;
 	offset: { x: number; y: number };
 	onEnter: (id: BentoCardId) => void;
@@ -593,6 +602,7 @@ function BentoPhysicsItem({
 	isHovered,
 	isDesktop,
 	reducedMotion,
+	revealReady,
 	entranceDone,
 	offset,
 	onEnter,
@@ -601,8 +611,8 @@ function BentoPhysicsItem({
 	innerClassName,
 	children,
 }: BentoPhysicsItemProps) {
-	const radial = BENTO_RADIAL[id];
-	const index = BENTO_CARD_INDEX[id];
+	const entrance = BENTO_ENTRANCE_CONFIG[id];
+	const isHeroSlot = id === "hero";
 	const scale =
 		entranceDone && isDesktop && !reducedMotion && hoverScale && isHovered
 			? 1.02
@@ -625,21 +635,24 @@ function BentoPhysicsItem({
 		>
 			<motion.div
 				initial={
-					reducedMotion
+					reducedMotion || isHeroSlot
 						? false
-						: { opacity: 0, x: radial.x, y: radial.y, scale: 1 }
+						: { opacity: 0, x: 0, y: entrance.y, scale: entrance.scale }
 				}
-				animate={{ opacity: 1, x: offset.x, y: offset.y, scale }}
+				animate={
+					reducedMotion || isHeroSlot || revealReady
+						? { opacity: 1, x: offset.x, y: offset.y, scale }
+						: { opacity: 0, x: 0, y: entrance.y, scale: entrance.scale }
+				}
 				transition={
 					reducedMotion
 						? { duration: 0 }
 						: entranceDone
 						? { type: "spring", stiffness: 300, damping: 25 }
 						: {
-								type: "spring",
-								stiffness: 60,
-								damping: 15,
-								delay: 0.1 + index * 0.035,
+								duration: 0.76,
+								delay: revealReady ? entrance.delay : 0,
+								ease: OPENING_EASE,
 						  }
 				}
 				whileTap={clickable && !reducedMotion ? { scale: 0.98 } : undefined}
@@ -660,7 +673,11 @@ export function SimplePortfolio({
 	const reducedMotion = Boolean(useReducedMotion());
 
 	const [isDark, setIsDark] = useState(false);
+	const [themeHydrated, setThemeHydrated] = useState(false);
 	const [isDesktop, setIsDesktop] = useState(false);
+	const [showOpening, setShowOpening] = useState(() => !hasPlayedOpeningInTab);
+	const [revealReady, setRevealReady] = useState(() => hasPlayedOpeningInTab);
+	const [bustReady, setBustReady] = useState(false);
 	const [entranceDone, setEntranceDone] = useState(false);
 	const [hoveredCard, setHoveredCard] = useState<BentoCardId | null>(null);
 	const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -676,6 +693,38 @@ export function SimplePortfolio({
 	const bentoRef = useRef<HTMLDivElement | null>(null);
 	const cardCentersRef = useRef<Partial<Record<BentoCardId, CardCenter>>>({});
 	const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	const handleOpeningRevealStart = useCallback(() => {
+		hasPlayedOpeningInTab = true;
+		setRevealReady(true);
+	}, []);
+
+	const handleOpeningComplete = useCallback(() => {
+		hasPlayedOpeningInTab = true;
+		setShowOpening(false);
+	}, []);
+
+	const handleBustReady = useCallback(() => {
+		setBustReady(true);
+	}, []);
+
+	// Bypass opening curtain on deep-linked `?project=<slug>` or reduced motion;
+	// support `?intro=1` to replay on demand.
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		if (params.get("intro") === "1" && !reducedMotion) {
+			setShowOpening(true);
+			setRevealReady(false);
+			setEntranceDone(false);
+			return;
+		}
+		if (params.has("project") || reducedMotion) {
+			hasPlayedOpeningInTab = true;
+			setShowOpening(false);
+			setRevealReady(true);
+			setEntranceDone(true);
+		}
+	}, [reducedMotion]);
 
 	const measureCards = useCallback(() => {
 		const container = bentoRef.current;
@@ -723,20 +772,21 @@ export function SimplePortfolio({
 		};
 	}, []);
 
-	// Radial converge mount entrance (900ms), then unlock instant repulsion.
+	// Coordinated editorial cascade after opening curtain lifts, then unlock instant repulsion.
 	useEffect(() => {
 		if (reducedMotion) {
 			setEntranceDone(true);
 			return;
 		}
+		if (!revealReady) return;
 		const timer = window.setTimeout(() => {
 			setEntranceDone(true);
 			measureCards();
-		}, 900);
+		}, 1120);
 		return () => {
 			window.clearTimeout(timer);
 		};
-	}, [measureCards, reducedMotion]);
+	}, [measureCards, reducedMotion, revealReady]);
 
 	// Keep card centers fresh via ResizeObserver (bentoRef only), resize, and font load.
 	useEffect(() => {
@@ -771,6 +821,8 @@ export function SimplePortfolio({
 	}, [measureCards]);
 
 	// Hydrate persisted Light/Night mode preference on mount (default: Light).
+	// Wait until hydrated before syncing `html.dark` so the pre-paint `<head>`
+	// script never gets clobbered for one frame on dark-mode page loads.
 	useEffect(() => {
 		try {
 			const stored = window.localStorage.getItem("gung-theme");
@@ -781,11 +833,14 @@ export function SimplePortfolio({
 			}
 		} catch {
 			// Ignore storage errors in privacy-restricted contexts
+		} finally {
+			setThemeHydrated(true);
 		}
 	}, []);
 
 	// Sync html `.dark` class and body canvas ground with `isDark`.
 	useEffect(() => {
+		if (!themeHydrated) return;
 		const bg = isDark ? "#000000" : "#F0F0F0";
 		document.documentElement.classList.toggle("dark", isDark);
 		document.body.style.backgroundColor = bg;
@@ -797,7 +852,7 @@ export function SimplePortfolio({
 		return () => {
 			window.cancelAnimationFrame(rafId);
 		};
-	}, [isDark]);
+	}, [isDark, themeHydrated]);
 
 	// Clean up `.dark` class on unmount.
 	useEffect(() => {
@@ -1050,7 +1105,24 @@ export function SimplePortfolio({
 					className={activeSlug ? "pointer-events-none" : undefined}
 				>
 					{/* Whisper-minimal Mobile Header (< 1024px only; zero desktop navbar) */}
-					<header className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-5 sm:px-8 lg:hidden">
+					<motion.header
+						initial={reducedMotion ? false : { opacity: 0, y: -12 }}
+						animate={
+							reducedMotion || revealReady
+								? { opacity: 1, y: 0 }
+								: { opacity: 0, y: -12 }
+						}
+						transition={
+							reducedMotion
+								? { duration: 0 }
+								: {
+										duration: 0.56,
+										delay: revealReady ? 0.26 : 0,
+										ease: OPENING_EASE,
+								  }
+						}
+						className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-5 sm:px-8 lg:hidden"
+					>
 						<a
 							href="#mobile-home"
 							className="inline-flex min-h-10 items-center gap-2.5 text-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:text-white"
@@ -1122,9 +1194,9 @@ export function SimplePortfolio({
 								)}
 							</AnimatePresence>
 						</GlassPill>
-					</header>
+					</motion.header>
 
-					{/* Asymmetric 12-Column Editorial F-Pattern Bento (7+5 -> 8+4 -> 4+4+4 -> 6+6) */}
+					{/* Asymmetric 12-Column Editorial F-Pattern Bento (7+5 -> 8+4 -> 4×2 + 8/8) */}
 					<section
 						aria-label="Featured work and introduction"
 						className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8 lg:px-12 lg:pt-10"
@@ -1143,6 +1215,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "hero"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("hero")}
 								onEnter={handleCardEnter}
@@ -1151,7 +1224,24 @@ export function SimplePortfolio({
 							>
 								<div className="flex h-full flex-col justify-between px-1 py-2 lg:px-2 lg:py-4">
 									{/* Desktop Top Strip: Separate Liquid-Glass Capsules (left) + Original Sun/Moon Switch (right) */}
-									<div className="hidden items-center justify-between gap-3 lg:flex">
+									<motion.div
+										initial={reducedMotion ? false : { opacity: 0, y: -14 }}
+										animate={
+											reducedMotion || revealReady
+												? { opacity: 1, y: 0 }
+												: { opacity: 0, y: -14 }
+										}
+										transition={
+											reducedMotion
+												? { duration: 0 }
+												: {
+														duration: 0.56,
+														delay: revealReady ? 0.26 : 0,
+														ease: OPENING_EASE,
+												  }
+										}
+										className="hidden items-center justify-between gap-3 lg:flex"
+									>
 										<div className="flex min-w-0 items-center gap-2.5">
 											<GlassPill
 												as="div"
@@ -1261,26 +1351,123 @@ export function SimplePortfolio({
 												</span>
 											</GlassPill>
 										</button>
-									</div>
+									</motion.div>
 
-									{/* Center Hero Display — 3 crisp lines, zero orphan */}
+									{/* Center Hero Display — Masked line-by-line Keynote reveal */}
 									<div className="my-5 lg:my-8">
 										<h1 className="text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#121212] dark:text-white sm:text-[48px] xl:text-[56px]">
-											Hi, I’m Gung.
-											<br />
-											I build{" "}
-											<KineticIosAppsWord
-												isDark={isDark}
-												reducedMotion={reducedMotion}
-											/>
-											<br />
-											and <KineticVisionWord reducedMotion={reducedMotion} />{" "}
-											systems.
+											<span
+												className={`block pb-[0.06em] -mb-[0.06em] ${
+													entranceDone ? "overflow-visible" : "overflow-hidden"
+												}`}
+											>
+												<motion.span
+													initial={
+														reducedMotion ? false : { y: "110%", opacity: 0 }
+													}
+													animate={
+														reducedMotion || revealReady
+															? { y: "0%", opacity: 1 }
+															: { y: "110%", opacity: 0 }
+													}
+													transition={
+														reducedMotion
+															? { duration: 0 }
+															: {
+																	duration: 0.66,
+																	delay: revealReady ? 0.22 : 0,
+																	ease: OPENING_EASE,
+															  }
+													}
+													className="block will-change-transform"
+												>
+													Hi, I’m Gung.
+												</motion.span>
+											</span>
+											<span
+												className={`block pb-[0.06em] -mb-[0.06em] ${
+													entranceDone ? "overflow-visible" : "overflow-hidden"
+												}`}
+											>
+												<motion.span
+													initial={
+														reducedMotion ? false : { y: "110%", opacity: 0 }
+													}
+													animate={
+														reducedMotion || revealReady
+															? { y: "0%", opacity: 1 }
+															: { y: "110%", opacity: 0 }
+													}
+													transition={
+														reducedMotion
+															? { duration: 0 }
+															: {
+																	duration: 0.66,
+																	delay: revealReady ? 0.3 : 0,
+																	ease: OPENING_EASE,
+															  }
+													}
+													className="block will-change-transform"
+												>
+													I build{" "}
+													<KineticIosAppsWord
+														isDark={isDark}
+														reducedMotion={reducedMotion}
+														revealReady={revealReady}
+													/>
+												</motion.span>
+											</span>
+											<span
+												className={`block pb-[0.06em] -mb-[0.06em] ${
+													entranceDone ? "overflow-visible" : "overflow-hidden"
+												}`}
+											>
+												<motion.span
+													initial={
+														reducedMotion ? false : { y: "110%", opacity: 0 }
+													}
+													animate={
+														reducedMotion || revealReady
+															? { y: "0%", opacity: 1 }
+															: { y: "110%", opacity: 0 }
+													}
+													transition={
+														reducedMotion
+															? { duration: 0 }
+															: {
+																	duration: 0.66,
+																	delay: revealReady ? 0.38 : 0,
+																	ease: OPENING_EASE,
+															  }
+													}
+													className="block will-change-transform"
+												>
+													and{" "}
+													<KineticVisionWord reducedMotion={reducedMotion} />{" "}
+													systems.
+												</motion.span>
+											</span>
 										</h1>
 									</div>
 
 									{/* Bottom Proof + Action Strip */}
-									<div>
+									<motion.div
+										initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+										animate={
+											reducedMotion || revealReady
+												? { opacity: 1, y: 0 }
+												: { opacity: 0, y: 18 }
+										}
+										transition={
+											reducedMotion
+												? { duration: 0 }
+												: {
+														duration: 0.6,
+														delay: revealReady ? 0.46 : 0,
+														ease: OPENING_EASE,
+												  }
+										}
+									>
 										<div className="mt-6 flex flex-wrap items-center gap-2 text-[14px] font-medium text-[#666666] dark:text-[#9E9E9E]">
 											<span>From</span>
 											<span className="inline-flex -rotate-2 items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold leading-none text-[#121212] shadow-sm ring-1 ring-black/[0.06] dark:bg-[#1E1E1E] dark:text-white dark:ring-white/10">
@@ -1387,7 +1574,7 @@ export function SimplePortfolio({
 												Portfolio in progress · refreshing project visuals
 											</span>
 										</p>
-									</div>
+									</motion.div>
 								</div>
 							</BentoPhysicsItem>
 
@@ -1398,6 +1585,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "bust-3d"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("bust-3d")}
 								onEnter={handleCardEnter}
@@ -1408,6 +1596,7 @@ export function SimplePortfolio({
 									variant="card"
 									isDark={isDark}
 									hasCustomModel={hasCustom3dModel}
+									onReady={handleBustReady}
 									onOpenAdaPenyu={() =>
 										openProjectBySlug("ada-penyu", "mac-overview")
 									}
@@ -1422,6 +1611,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "ada-flagship"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("ada-flagship")}
 								onEnter={handleCardEnter}
@@ -1463,6 +1653,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "press"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("press")}
 								onEnter={handleCardEnter}
@@ -1527,6 +1718,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "dodoro"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("dodoro")}
 								onEnter={handleCardEnter}
@@ -1585,6 +1777,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "wordcatch"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("wordcatch")}
 								onEnter={handleCardEnter}
@@ -1651,6 +1844,7 @@ export function SimplePortfolio({
 								isHovered={hoveredCard === "botcil"}
 								isDesktop={isDesktop}
 								reducedMotion={reducedMotion}
+								revealReady={revealReady}
 								entranceDone={entranceDone}
 								offset={getRepulsionOffset("botcil")}
 								onEnter={handleCardEnter}
@@ -2065,8 +2259,15 @@ export function SimplePortfolio({
 				</motion.div>
 			</main>
 
+			<OpeningSequence
+				active={showOpening}
+				bustReady={bustReady}
+				reducedMotion={reducedMotion}
+				onRevealStart={handleOpeningRevealStart}
+				onComplete={handleOpeningComplete}
+			/>
 			<BottomViewportBlur />
-			<MobileGlassDock hidden={activeSlug !== null} />
+			<MobileGlassDock hidden={activeSlug !== null || !revealReady} />
 			<ProjectSheet
 				projects={projects}
 				activeSlug={activeSlug}
