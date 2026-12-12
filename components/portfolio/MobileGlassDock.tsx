@@ -63,12 +63,58 @@ export function MobileGlassDock({ hidden = false }: MobileGlassDockProps) {
 	}, []);
 
 	useEffect(() => {
-		updateActiveFromScroll();
-		window.addEventListener("scroll", updateActiveFromScroll, {
-			passive: true,
-		});
+		if (typeof window === "undefined" || !("matchMedia" in window)) return;
+
+		const mq = window.matchMedia("(max-width: 1023px)");
+		let rafId = 0;
+		let listening = false;
+
+		const handleScroll = () => {
+			if (rafId !== 0) return;
+			rafId = window.requestAnimationFrame(() => {
+				rafId = 0;
+				updateActiveFromScroll();
+			});
+		};
+
+		const attach = () => {
+			if (listening) return;
+			listening = true;
+			updateActiveFromScroll();
+			window.addEventListener("scroll", handleScroll, {
+				passive: true,
+			});
+		};
+
+		const detach = () => {
+			if (!listening) return;
+			listening = false;
+			window.removeEventListener("scroll", handleScroll);
+			if (rafId !== 0) {
+				window.cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
+		};
+
+		const sync = (matches: boolean) => {
+			if (matches) {
+				attach();
+			} else {
+				detach();
+			}
+		};
+
+		sync(mq.matches);
+
+		const handleMediaChange = (event: MediaQueryListEvent) => {
+			sync(event.matches);
+		};
+
+		mq.addEventListener("change", handleMediaChange);
+
 		return () => {
-			window.removeEventListener("scroll", updateActiveFromScroll);
+			mq.removeEventListener("change", handleMediaChange);
+			detach();
 		};
 	}, [updateActiveFromScroll]);
 

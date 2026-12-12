@@ -17,9 +17,14 @@ import {
 	IphoneProFrame,
 	IphoneProLandscapeFrame,
 	MacBookPro16Frame,
+	ViewportVideo,
 } from "@/components/portfolio/AppleDeviceFrames";
 import { AppStoreGlossyMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
+import {
+	DeviceScreenSkeleton,
+	MediaWellSkeleton,
+} from "@/components/portfolio/PortfolioSkeleton";
 import {
 	type CatalogProject,
 	buildProjectReferences,
@@ -127,7 +132,7 @@ const ADA_SECTION_MEDIA: Record<AdaViewId, AdaVideoConfig> = {
 	},
 	website: {
 		kind: "browser-image",
-		src: "/images/projects/ada-penyu/web-desktop.webp",
+		src: "/images/projects/ada-penyu/web-desktop.png",
 		alt: "AdaPenyu public conservation web portal",
 		caption: "adapenyu.com · Public conservation showcase & team onboarding",
 	},
@@ -245,6 +250,55 @@ function useReelIndex(
 	return [index % Math.max(1, length), setIndex];
 }
 
+function ShowcaseImage({
+	src,
+	alt,
+	sizes,
+	className,
+	skeletonClassName,
+	skeletonVariant,
+	skeletonTone = "light",
+}: {
+	src: string;
+	alt: string;
+	sizes: string;
+	className?: string;
+	skeletonClassName?: string;
+	skeletonVariant?: "mac" | "iphone-portrait" | "iphone-landscape";
+	skeletonTone?: "dark" | "light";
+}) {
+	const [loaded, setLoaded] = useState(false);
+
+	useEffect(() => {
+		setLoaded(false);
+	}, [src]);
+
+	return (
+		<>
+			{skeletonVariant ? (
+				<DeviceScreenSkeleton
+					tone={skeletonTone}
+					variant={skeletonVariant}
+					visible={!loaded}
+				/>
+			) : (
+				<MediaWellSkeleton loaded={loaded} className={skeletonClassName} />
+			)}
+			<Image
+				src={src}
+				alt={alt}
+				fill
+				sizes={sizes}
+				onLoad={() => setLoaded(true)}
+				onError={() => setLoaded(true)}
+				className={`transition-opacity duration-300 ${
+					loaded ? "opacity-100" : "opacity-0"
+				} ${className ?? ""}`}
+			/>
+		</>
+	);
+}
+
 function SheetReelViewport({
 	slide,
 	reducedMotion,
@@ -274,13 +328,13 @@ function SheetReelViewport({
 							screenClassName="bg-[#FAF8F4]"
 							sizes="220px"
 						>
-							<Image
+							<ShowcaseImage
 								src={slide.src}
 								alt={slide.alt}
-								fill
-								loading="eager"
 								sizes="220px"
-								className="object-cover object-top"
+								skeletonVariant="iphone-portrait"
+								skeletonTone="light"
+								className="z-[1] object-cover object-top"
 							/>
 						</IphoneProFrame>
 					</div>
@@ -305,11 +359,9 @@ function SheetReelViewport({
 									variant === "botcil" ? "" : "rounded-[9px]"
 								}`}
 							>
-								<Image
+								<ShowcaseImage
 									src={slide.src}
 									alt={slide.alt}
-									fill
-									loading="eager"
 									sizes="(max-width: 840px) 92vw, 660px"
 									className="object-cover object-top"
 								/>
@@ -338,11 +390,9 @@ function SheetReelViewport({
 							</span>
 						</div>
 						<div className="relative aspect-[1024/361] w-full overflow-hidden rounded-xl bg-white ring-1 ring-[#00263c]/10">
-							<Image
+							<ShowcaseImage
 								src={slide.src}
 								alt={slide.alt}
-								fill
-								loading="eager"
 								sizes="(max-width: 840px) 90vw, 620px"
 								className="object-contain p-2"
 							/>
@@ -350,44 +400,37 @@ function SheetReelViewport({
 					</div>
 				) : slide.frame === "browser" ? (
 					<div className="relative h-full w-full overflow-hidden rounded-xl shadow-[0_20px_42px_rgba(0,0,0,0.4)] ring-1 ring-white/15">
-						<Image
+						<ShowcaseImage
 							src={slide.src}
 							alt={slide.alt}
-							fill
-							loading="eager"
 							sizes="(max-width: 840px) 92vw, 760px"
 							className="object-cover object-top"
 						/>
 					</div>
 				) : slide.frame === "cutout" ? (
 					<div className="relative h-full max-h-[340px] w-full max-w-[260px]">
-						<Image
+						<ShowcaseImage
 							src={slide.src}
 							alt={slide.alt}
-							fill
-							loading="eager"
 							sizes="260px"
+							skeletonClassName="rounded-2xl"
 							className="object-contain drop-shadow-[0_20px_34px_rgba(0,0,0,0.35)]"
 						/>
 					</div>
 				) : slide.frame === "photo" ? (
 					<div className="relative h-full w-full overflow-hidden rounded-2xl shadow-[0_18px_36px_rgba(0,0,0,0.28)] ring-1 ring-black/10 dark:ring-white/10">
-						<Image
+						<ShowcaseImage
 							src={slide.src}
 							alt={slide.alt}
-							fill
-							loading="eager"
 							sizes="(max-width: 840px) 92vw, 760px"
 							className="object-cover object-[50%_76%]"
 						/>
 					</div>
 				) : (
 					<div className="relative h-full w-full overflow-hidden rounded-xl bg-white/95 shadow-sm ring-1 ring-black/[0.06] dark:bg-[#16181D] dark:ring-white/10">
-						<Image
+						<ShowcaseImage
 							src={slide.src}
 							alt={slide.alt}
-							fill
-							loading="eager"
 							sizes="(max-width: 840px) 92vw, 760px"
 							className="object-contain p-2.5 sm:p-3.5"
 						/>
@@ -443,28 +486,17 @@ function AdaPenyuSheetShowcase({
 									priority
 									sizes="(max-width: 980px) 94vw, 840px"
 								>
-									{reducedMotion ? (
-										<Image
-											src={media.poster}
-											alt={media.alt}
-											fill
-											sizes="(max-width: 980px) 84vw, 720px"
-											className="object-cover object-top"
-										/>
-									) : (
-										<video
-											key={media.src}
-											src={media.src}
-											poster={media.poster}
-											autoPlay
-											muted
-											loop
-											playsInline
-											preload="auto"
-											aria-label={media.alt}
-											className="h-full w-full object-cover object-top"
-										/>
-									)}
+									<ViewportVideo
+										key={media.src}
+										src={media.src}
+										poster={media.poster}
+										alt={media.alt}
+										reducedMotion={reducedMotion}
+										skeletonTone="dark"
+										skeletonVariant="mac"
+										sizes="(max-width: 980px) 84vw, 720px"
+										className="h-full w-full object-cover object-top"
+									/>
 								</MacBookPro16Frame>
 							</div>
 						) : media.kind === "iphone-video" ? (
@@ -475,37 +507,24 @@ function AdaPenyuSheetShowcase({
 									className="h-full"
 									sizes="270px"
 								>
-									{reducedMotion ? (
-										<Image
-											src={media.poster}
-											alt={media.alt}
-											fill
-											sizes="270px"
-											className="object-cover object-top"
-										/>
-									) : (
-										<video
-											key={media.src}
-											src={media.src}
-											poster={media.poster}
-											autoPlay
-											muted
-											loop
-											playsInline
-											preload="auto"
-											aria-label={media.alt}
-											className="h-full w-full object-cover object-top"
-										/>
-									)}
+									<ViewportVideo
+										key={media.src}
+										src={media.src}
+										poster={media.poster}
+										alt={media.alt}
+										reducedMotion={reducedMotion}
+										skeletonTone="dark"
+										skeletonVariant="iphone-portrait"
+										sizes="270px"
+										className="h-full w-full object-cover object-top"
+									/>
 								</IphoneProFrame>
 							</div>
 						) : (
-							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)]">
-								<Image
+							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:bg-[#141416] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)]">
+								<ShowcaseImage
 									src={media.src}
 									alt={media.alt}
-									fill
-									loading="eager"
 									sizes="(max-width: 980px) 94vw, 880px"
 									className="object-cover object-top"
 								/>
@@ -674,27 +693,16 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 							screenClassName="bg-[#FAF8F4]"
 							sizes="270px"
 						>
-							{reducedMotion ? (
-								<Image
-									src="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
-									alt="Dodoro Timer tactile iOS spin wheel"
-									fill
-									sizes="270px"
-									className="object-cover object-top"
-								/>
-							) : (
-								<video
-									src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
-									poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
-									autoPlay
-									muted
-									loop
-									playsInline
-									preload="auto"
-									aria-label="Dodoro iOS spin-wheel, Belanjo shop, and break timer walkthrough"
-									className="h-full w-full object-cover object-top"
-								/>
-							)}
+							<ViewportVideo
+								src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
+								poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
+								alt="Dodoro iOS spin-wheel, Belanjo shop, and break timer walkthrough"
+								reducedMotion={reducedMotion}
+								skeletonTone="light"
+								skeletonVariant="iphone-portrait"
+								sizes="270px"
+								className="h-full w-full object-cover object-top"
+							/>
 						</IphoneProFrame>
 					</div>
 				) : (
@@ -1285,27 +1293,16 @@ export function ProjectSheet({
 														screenClassName="bg-[#FAF8F4]"
 														sizes="(max-width: 980px) 94vw, 780px"
 													>
-														{reducedMotion ? (
-															<Image
-																src="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
-																alt="WordCatch live open-palm hand-tracking iOS gameplay"
-																fill
-																sizes="(max-width: 980px) 90vw, 750px"
-																className="object-cover object-center"
-															/>
-														) : (
-															<video
-																src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
-																poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
-																autoPlay
-																muted
-																loop
-																playsInline
-																preload="auto"
-																aria-label="WordCatch live two-player open-palm hand-tracking gameplay demo"
-																className="h-full w-full object-cover object-center"
-															/>
-														)}
+														<ViewportVideo
+															src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
+															poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
+															alt="WordCatch live two-player open-palm hand-tracking gameplay demo"
+															reducedMotion={Boolean(reducedMotion)}
+															skeletonTone="light"
+															skeletonVariant="iphone-landscape"
+															sizes="(max-width: 980px) 90vw, 750px"
+															className="h-full w-full object-cover object-center"
+														/>
 													</IphoneProLandscapeFrame>
 													<div className="pointer-events-none absolute -bottom-3 -left-2 z-30 h-[56px] w-[56px] overflow-hidden rounded-2xl shadow-xl ring-2 ring-white dark:ring-[#0A0A0A]">
 														<Image
@@ -1326,14 +1323,13 @@ export function ProjectSheet({
 									) : isVirtualButton ? (
 										<div className="relative mt-10">
 											<div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#FAFAFA] dark:bg-[#141518]">
-												<Image
+												<ShowcaseImage
 													src="/showcase-assets/05-other/virtualbutton-wiring.png"
 													alt="VirtualButton ESP32-WROOM GPIO wiring schematic"
-													fill
 													sizes="(max-width: 980px) 100vw, 940px"
 													className="object-contain p-5"
 												/>
-												<div className="pointer-events-none absolute bottom-4 left-4 h-12 w-12 overflow-hidden rounded-xl shadow-md">
+												<div className="pointer-events-none absolute bottom-4 left-4 z-20 h-12 w-12 overflow-hidden rounded-xl shadow-md">
 													<Image
 														src="/showcase-assets/05-other/virtualbutton-icon.png"
 														alt="VirtualButton iOS app icon"
@@ -1392,10 +1388,9 @@ export function ProjectSheet({
 													: "bg-[#F5F5F7] dark:bg-[#141416]"
 											}`}
 										>
-											<Image
+											<ShowcaseImage
 												src={project.image}
 												alt={`${project.title} preview`}
-												fill
 												sizes="(max-width: 980px) 100vw, 940px"
 												className={
 													isContainedImage

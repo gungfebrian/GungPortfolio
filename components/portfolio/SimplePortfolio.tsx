@@ -3,6 +3,7 @@
 import "./dousan-glass.css";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, Mail, Moon, Sun, Wrench } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -44,7 +45,15 @@ import { GlassPill } from "./GlassPill";
 import { Gung3DBust } from "./Gung3DBust";
 import { MobileGlassDock } from "./MobileGlassDock";
 import { OpeningSequence } from "./OpeningSequence";
-import { ProjectSheet } from "./ProjectSheet";
+import { MediaWellSkeleton, ProjectSheetSkeleton } from "./PortfolioSkeleton";
+
+const ProjectSheet = dynamic(
+	() => import("./ProjectSheet").then((mod) => mod.ProjectSheet),
+	{
+		ssr: false,
+		loading: () => <ProjectSheetSkeleton />,
+	},
+);
 
 let hasPlayedOpeningInTab = false;
 
@@ -340,17 +349,28 @@ function ExperienceEmblem({ org }: { org: string }) {
  */
 function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 	const verified = VERIFIED_PROJECT_ARTWORK[project.slug];
+	const verifiedSrc = verified?.src;
+	const [loaded, setLoaded] = useState(false);
+
+	useEffect(() => {
+		setLoaded(false);
+	}, [verifiedSrc]);
 
 	if (verified) {
+		const imageFadeClass = loaded ? "opacity-100" : "opacity-0";
+
 		if (verified.mode === "cover-top") {
 			return (
 				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#F3F3F3] ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
+					<MediaWellSkeleton loaded={loaded} />
 					<Image
 						src={verified.src}
 						alt={verified.alt}
 						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-						className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+						onLoad={() => setLoaded(true)}
+						onError={() => setLoaded(true)}
+						className={`object-cover object-top transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
 					/>
 				</span>
 			);
@@ -359,12 +379,15 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 		if (verified.mode === "botcil") {
 			return (
 				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] dark:bg-[#0D141E] dark:ring-[#2B3D4F]">
+					<MediaWellSkeleton loaded={loaded} />
 					<Image
 						src={verified.src}
 						alt={verified.alt}
 						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-						className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+						onLoad={() => setLoaded(true)}
+						onError={() => setLoaded(true)}
+						className={`object-cover object-top transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
 					/>
 				</span>
 			);
@@ -373,12 +396,15 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 		if (verified.mode === "cropped-bottom") {
 			return (
 				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#FFF8EB] ring-1 ring-black/[0.05] dark:bg-[#1B1916] dark:ring-white/10">
+					<MediaWellSkeleton loaded={loaded} />
 					<Image
 						src={verified.src}
 						alt={verified.alt}
 						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-						className="scale-[1.07] object-cover object-bottom transition-transform duration-300 group-hover:scale-[1.1]"
+						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+						onLoad={() => setLoaded(true)}
+						onError={() => setLoaded(true)}
+						className={`scale-[1.07] object-cover object-bottom transition-[transform,opacity] duration-300 group-hover:scale-[1.1] ${imageFadeClass}`}
 					/>
 				</span>
 			);
@@ -392,12 +418,15 @@ function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
 						: "bg-white dark:bg-[#17181C]"
 				}`}
 			>
+				<MediaWellSkeleton loaded={loaded} />
 				<Image
 					src={verified.src}
 					alt={verified.alt}
 					fill
-					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
-					className="object-contain p-5 transition-transform duration-300 group-hover:scale-[1.03]"
+					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+					onLoad={() => setLoaded(true)}
+					onError={() => setLoaded(true)}
+					className={`object-contain p-5 transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
 				/>
 			</span>
 		);
@@ -880,7 +909,7 @@ export function SimplePortfolio({
 		};
 
 		update();
-		const intervalId = window.setInterval(update, 1000);
+		const intervalId = window.setInterval(update, 15000);
 		return () => {
 			window.clearInterval(intervalId);
 		};
@@ -1596,6 +1625,7 @@ export function SimplePortfolio({
 									variant="card"
 									isDark={isDark}
 									hasCustomModel={hasCustom3dModel}
+									paused={activeSlug !== null}
 									onReady={handleBustReady}
 									onOpenAdaPenyu={() =>
 										openProjectBySlug("ada-penyu", "mac-overview")
@@ -1634,7 +1664,10 @@ export function SimplePortfolio({
 									</span>
 
 									{/* 3-Phase Spotlight Choreography: Balanced -> iPhone Spotlight -> Mac Spotlight */}
-									<AdaPenyuBentoStage reducedMotion={reducedMotion} />
+									<AdaPenyuBentoStage
+										reducedMotion={reducedMotion}
+										paused={activeSlug !== null}
+									/>
 
 									<span className="relative z-10 block min-w-0">
 										<span className="block truncate text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-white">
@@ -1754,6 +1787,9 @@ export function SimplePortfolio({
 													poster="/showcase-assets/03-dodoro/dodoro-ios-poster.jpg"
 													alt="Dodoro spin-wheel focus timer iOS demo"
 													reducedMotion={reducedMotion}
+													paused={activeSlug !== null}
+													skeletonTone="light"
+													skeletonVariant="iphone-portrait"
 													sizes="(max-width: 1024px) 220px, 260px"
 												/>
 											</IphoneProFrame>
@@ -1811,6 +1847,9 @@ export function SimplePortfolio({
 													poster="/showcase-assets/04-wordcatch/wordcatch-poster.jpg"
 													alt="WordCatch live two-player open-palm hand-tracking iOS gameplay"
 													reducedMotion={reducedMotion}
+													paused={activeSlug !== null}
+													skeletonTone="light"
+													skeletonVariant="iphone-landscape"
 													sizes="(max-width: 1024px) 84vw, 470px"
 													className="h-full w-full object-cover object-center"
 												/>
@@ -2268,15 +2307,17 @@ export function SimplePortfolio({
 			/>
 			<BottomViewportBlur />
 			<MobileGlassDock hidden={activeSlug !== null || !revealReady} />
-			<ProjectSheet
-				projects={projects}
-				activeSlug={activeSlug}
-				initialAdaViewId={initialAdaViewId}
-				isDark={isDark}
-				onToggleDark={toggleDark}
-				onNavigate={handleNavigateProject}
-				onClose={handleCloseSheet}
-			/>
+			{activeSlug !== null && (
+				<ProjectSheet
+					projects={projects}
+					activeSlug={activeSlug}
+					initialAdaViewId={initialAdaViewId}
+					isDark={isDark}
+					onToggleDark={toggleDark}
+					onNavigate={handleNavigateProject}
+					onClose={handleCloseSheet}
+				/>
+			)}
 		</>
 	);
 }

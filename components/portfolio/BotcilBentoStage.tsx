@@ -40,18 +40,7 @@ const DASHBOARD_SLIDES: readonly {
 	},
 ] as const;
 
-const LOOP_DURATION_MS = SLIDE_DURATION_MS * DASHBOARD_SLIDES.length;
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
-
-function resolveSlide(elapsedMs: number): DashboardSlideId {
-	const t =
-		((elapsedMs % LOOP_DURATION_MS) + LOOP_DURATION_MS) % LOOP_DURATION_MS;
-	const idx = Math.min(
-		DASHBOARD_SLIDES.length - 1,
-		Math.floor(t / SLIDE_DURATION_MS),
-	);
-	return DASHBOARD_SLIDES[idx].id;
-}
 
 /**
  * Animated Botcil / Buddy Bento stage built in Botcil's own brand language
@@ -68,22 +57,29 @@ export function BotcilBentoStage({
 	reducedMotion,
 }: BotcilBentoStageProps) {
 	const stageRef = useRef<HTMLSpanElement | null>(null);
-	const elapsedRef = useRef(0);
-	const lastFrameRef = useRef<number | null>(null);
-	const [isInView, setIsInView] = useState(true);
+	const [isInView, setIsInView] = useState(false);
+	const [hasEntered, setHasEntered] = useState(false);
 	const [isPageVisible, setIsPageVisible] = useState(true);
-	const [activeSlide, setActiveSlide] = useState<DashboardSlideId>("main");
+	const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+	const [dashboardLoaded, setDashboardLoaded] = useState(false);
+	const [robotLoaded, setRobotLoaded] = useState(false);
 
 	useEffect(() => {
-		if (reducedMotion) return;
 		const node = stageRef.current;
-		if (!node || typeof IntersectionObserver === "undefined") return;
+		if (!node || typeof IntersectionObserver === "undefined") {
+			setIsInView(true);
+			setHasEntered(true);
+			return;
+		}
 
 		const observer = new IntersectionObserver(
 			(entries) => {
 				const entry = entries[0];
 				if (entry) {
 					setIsInView(entry.isIntersecting);
+					if (entry.isIntersecting) {
+						setHasEntered(true);
+					}
 				}
 			},
 			{ threshold: 0.15 },
@@ -91,56 +87,37 @@ export function BotcilBentoStage({
 
 		observer.observe(node);
 		return () => observer.disconnect();
-	}, [reducedMotion]);
+	}, []);
 
 	useEffect(() => {
-		if (reducedMotion || typeof document === "undefined") return;
+		if (typeof document === "undefined") return;
 		const handleVisibility = () => setIsPageVisible(!document.hidden);
 		handleVisibility();
 		document.addEventListener("visibilitychange", handleVisibility);
 		return () => {
 			document.removeEventListener("visibilitychange", handleVisibility);
 		};
-	}, [reducedMotion]);
+	}, []);
+
+	const shouldAnimate = isInView && isPageVisible && !reducedMotion;
 
 	useEffect(() => {
 		if (reducedMotion) {
-			lastFrameRef.current = null;
-			setActiveSlide("main");
-			return;
+			setActiveSlideIndex(0);
 		}
-		setActiveSlide(resolveSlide(elapsedRef.current));
 	}, [reducedMotion]);
 
 	useEffect(() => {
-		if (reducedMotion || !isInView || !isPageVisible) {
-			lastFrameRef.current = null;
-			return;
-		}
+		if (!shouldAnimate) return;
+		const intervalId = window.setInterval(() => {
+			setActiveSlideIndex((prev) => (prev + 1) % DASHBOARD_SLIDES.length);
+		}, SLIDE_DURATION_MS);
+		return () => window.clearInterval(intervalId);
+	}, [shouldAnimate]);
 
-		let rafId = 0;
-
-		const tick = (now: number) => {
-			if (lastFrameRef.current !== null) {
-				const delta = Math.min(now - lastFrameRef.current, 100);
-				elapsedRef.current = (elapsedRef.current + delta) % LOOP_DURATION_MS;
-			}
-			lastFrameRef.current = now;
-
-			const next = resolveSlide(elapsedRef.current);
-			setActiveSlide((prev) => (prev === next ? prev : next));
-
-			rafId = window.requestAnimationFrame(tick);
-		};
-
-		rafId = window.requestAnimationFrame(tick);
-		return () => {
-			window.cancelAnimationFrame(rafId);
-			lastFrameRef.current = null;
-		};
-	}, [reducedMotion, isInView, isPageVisible]);
-
-	const currentSlide: DashboardSlideId = reducedMotion ? "main" : activeSlide;
+	const currentSlide: DashboardSlideId = reducedMotion
+		? "main"
+		: DASHBOARD_SLIDES[activeSlideIndex].id;
 
 	return (
 		<span
@@ -176,7 +153,6 @@ export function BotcilBentoStage({
 					src="/showcase-assets/02-botcil/botcil-logo.png"
 					alt="Botcil app icon"
 					fill
-					loading="eager"
 					sizes="28px"
 					className="object-cover"
 				/>
@@ -195,8 +171,17 @@ export function BotcilBentoStage({
 						</span>
 
 						{/* Fixed 2880/1794 Dashboard Screen Viewport */}
-						<span className="relative block aspect-[2880/1794] w-full overflow-hidden bg-[#EAF9FF]">
-							{DASHBOARD_SLIDES.map((slide) => {
+						<span className="relative block aspect-[2880/1794] w-full overflow-hidden bg-[#EAF9FF] dark:bg-[#101824]">
+							<span
+								aria-hidden="true"
+								data-loaded={dashboardLoaded ? "true" : undefined}
+								className={`skeleton-shimmer pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 ${
+									dashboardLoaded ? "opacity-0" : "opacity-100"
+								}`}
+							/>
+							{DASHBOARD_SLIDES.filter(
+								(slide) => hasEntered || slide.id === "main",
+							).map((slide) => {
 								const isActive = currentSlide === slide.id;
 								return (
 									<motion.span
@@ -219,9 +204,12 @@ export function BotcilBentoStage({
 											src={slide.src}
 											alt={slide.alt}
 											fill
-											priority={slide.id === "main"}
-											loading="eager"
-											sizes="(max-width: 1024px) 78vw, 430px"
+											sizes="(max-width: 1024px) 82vw, 430px"
+											onLoad={() => {
+												if (slide.id === "main" || isActive) {
+													setDashboardLoaded(true);
+												}
+											}}
 											className="object-cover object-top"
 										/>
 									</motion.span>
@@ -233,62 +221,74 @@ export function BotcilBentoStage({
 					{/* Foreground Floating 3D-Printed Botcil Cutout with Live Blinking Cyan OLED Eyes */}
 					<motion.span
 						initial={false}
-						animate={reducedMotion ? { y: 0 } : { y: [0, -4, 0] }}
+						animate={shouldAnimate ? { y: [0, -4, 0] } : { y: 0 }}
 						transition={
-							reducedMotion
-								? { duration: 0 }
-								: {
+							shouldAnimate
+								? {
 										duration: 3.4,
 										repeat: Number.POSITIVE_INFINITY,
 										ease: "easeInOut",
 								  }
+								: { duration: 0 }
 						}
-						className="pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)] will-change-transform lg:right-2 lg:max-w-[152px]"
+						className={`pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] lg:right-2 lg:max-w-[152px] ${
+							robotLoaded ? "drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)]" : ""
+						} ${shouldAnimate ? "will-change-transform" : ""}`}
 					>
+						<span
+							aria-hidden="true"
+							data-loaded={robotLoaded ? "true" : undefined}
+							className={`pointer-events-none absolute inset-2 z-20 rounded-[22px] bg-[#BCE7FA]/45 ring-1 ring-[#8CCDF0]/45 transition-opacity duration-300 dark:bg-white/[0.05] dark:ring-white/10 ${
+								robotLoaded
+									? "opacity-0"
+									: "animate-pulse opacity-100 motion-reduce:animate-none"
+							}`}
+						/>
 						<Image
 							src="/showcase-assets/02-botcil/botcil-robot-cutout.png"
 							alt="3D-printed Botcil desk companion robot chassis"
 							fill
-							priority
-							loading="eager"
-							sizes="152px"
+							sizes="(max-width: 1024px) 34vw, 160px"
+							onLoad={() => setRobotLoaded(true)}
 							className="object-contain"
 						/>
 
 						{/* Live Glowing #78D8F8 Cyan OLED Eyes mapped cleanly onto Botcil's matte-black screen */}
 						<span
 							aria-hidden="true"
-							className="absolute left-[18%] top-[33%] flex h-[25%] w-[36%] -rotate-[1.5deg] items-center justify-center gap-[18%]"
+							className={`absolute left-[18%] top-[33%] flex h-[25%] w-[36%] -rotate-[1.5deg] items-center justify-center gap-[18%] transition-opacity duration-300 ${
+								robotLoaded ? "opacity-100" : "opacity-0"
+							}`}
 						>
 							<motion.span
 								animate={
-									reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
+									shouldAnimate ? { scaleY: [1, 1, 0.14, 1, 1] } : { scaleY: 1 }
 								}
 								transition={
-									reducedMotion
-										? { duration: 0 }
-										: {
+									shouldAnimate
+										? {
 												duration: 3.6,
 												times: [0, 0.86, 0.9, 0.94, 1],
 												repeat: Number.POSITIVE_INFINITY,
 												ease: "easeInOut",
 										  }
+										: { duration: 0 }
 								}
 								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
 							/>
 							<motion.span
 								animate={
-									reducedMotion ? { scaleY: 1 } : { scaleY: [1, 1, 0.14, 1, 1] }
+									shouldAnimate ? { scaleY: [1, 1, 0.14, 1, 1] } : { scaleY: 1 }
 								}
 								transition={
-									reducedMotion
-										? { duration: 0 }
-										: {
+									shouldAnimate
+										? {
 												duration: 3.6,
 												times: [0, 0.86, 0.9, 0.94, 1],
 												repeat: Number.POSITIVE_INFINITY,
 												ease: "easeInOut",
 										  }
+										: { duration: 0 }
 								}
 								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
 							/>

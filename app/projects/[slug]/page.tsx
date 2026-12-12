@@ -60,15 +60,13 @@ export default async function PostPage({ params }: Props) {
 	}
 
 	/*
-	 * Accession numbers are a property of the whole collection, so they are
-	 * computed here from every published work rather than from this one — the
-	 * same map the archive wall uses, so a work carries one number everywhere.
+	 * Catalog accession IDs belong to the full published index, so they are
+	 * computed from every published project using the same map as `/projects`.
 	 */
 	const published = allProjects.filter((p) => p.published);
 	const accession = buildAccessionMap(published).get(slug) ?? "GF·——·——";
 
-	/* "Next in the collection" follows accession order, so it is the next object
-	 * on the wall rather than an arbitrary one. */
+	/* Next project follows canonical chronological catalog order. */
 	const ordered = sortByAccession(published);
 	const position = ordered.findIndex((p) => p.slug === slug);
 	const following = ordered[(position + 1) % ordered.length];

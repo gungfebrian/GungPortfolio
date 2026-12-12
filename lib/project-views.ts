@@ -11,12 +11,17 @@ export function projectViewTotals(
 	return Object.fromEntries(
 		slugs.map((slug, index) => {
 			const value = values[index];
-			return [slug, typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : 0];
+			return [
+				slug,
+				typeof value === "number" && Number.isSafeInteger(value) && value >= 0
+					? value
+					: 0,
+			];
 		}),
 	);
 }
 
-/** Optional analytics must never interrupt the exhibit journey. */
+/** Optional analytics must never interrupt project pages. */
 export async function recordProjectView(
 	request: Request,
 	publishedSlugs: readonly string[],

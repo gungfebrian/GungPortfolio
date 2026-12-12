@@ -3,17 +3,32 @@
 import "./dousan-glass.css";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Moon, Search, Sun, Wrench, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GfMark } from "@/components/portfolio/BrandIcons";
 import { GlassPill } from "@/components/portfolio/GlassPill";
-import { ProjectSheet } from "@/components/portfolio/ProjectSheet";
+import {
+	MediaWellSkeleton,
+	ProjectSheetSkeleton,
+} from "@/components/portfolio/PortfolioSkeleton";
 import {
 	type CatalogProject,
 	catalogYear,
 	primaryDiscipline,
 } from "@/lib/archive";
+
+const ProjectSheet = dynamic(
+	() =>
+		import("@/components/portfolio/ProjectSheet").then(
+			(mod) => mod.ProjectSheet,
+		),
+	{
+		ssr: false,
+		loading: () => <ProjectSheetSkeleton />,
+	},
+);
 
 const PROJECT_FILTERS = [
 	"All",
@@ -129,6 +144,48 @@ function matchesFilter(
 	);
 }
 
+function ProjectCardThumbnail({
+	cardMedia,
+	title,
+}: {
+	cardMedia: ProjectCardMedia;
+	title: string;
+}) {
+	const [loaded, setLoaded] = useState(false);
+
+	useEffect(() => {
+		setLoaded(false);
+	}, [cardMedia.src]);
+
+	return (
+		<>
+			<MediaWellSkeleton loaded={loaded} />
+			<Image
+				src={cardMedia.src}
+				alt={title}
+				fill
+				sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+				onLoad={() => setLoaded(true)}
+				onError={() => setLoaded(true)}
+				className={`${cardMedia.className} transition-[transform,opacity] ${
+					loaded ? "opacity-100" : "opacity-0"
+				}`}
+			/>
+			{cardMedia.badgeSrc && (
+				<span className="pointer-events-none absolute bottom-3 left-3 z-20 block h-9 w-9 overflow-hidden rounded-[10px] shadow-md ring-2 ring-white/95 dark:ring-[#121212]">
+					<Image
+						src={cardMedia.badgeSrc}
+						alt={cardMedia.badgeAlt ?? ""}
+						fill
+						sizes="36px"
+						className="object-cover"
+					/>
+				</span>
+			)}
+		</>
+	);
+}
+
 export function SimpleProjectsPage({
 	projects,
 }: {
@@ -136,6 +193,7 @@ export function SimpleProjectsPage({
 }) {
 	const reducedMotion = Boolean(useReducedMotion());
 	const [isDark, setIsDark] = useState(false);
+	const [themeHydrated, setThemeHydrated] = useState(false);
 	const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
 	const [query, setQuery] = useState("");
 	const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -147,14 +205,17 @@ export function SimpleProjectsPage({
 			else if (stored === "light") setIsDark(false);
 		} catch {
 			// Ignore storage restrictions
+		} finally {
+			setThemeHydrated(true);
 		}
 	}, []);
 
 	useEffect(() => {
+		if (!themeHydrated) return;
 		const bg = isDark ? "#000000" : "#F0F0F0";
 		document.documentElement.classList.toggle("dark", isDark);
 		document.body.style.backgroundColor = bg;
-	}, [isDark]);
+	}, [isDark, themeHydrated]);
 
 	const toggleDark = useCallback(() => {
 		setIsDark((prev) => {
@@ -440,36 +501,15 @@ export function SimpleProjectsPage({
 												}`}
 											>
 												{cardMedia ? (
-													<>
-														<Image
-															src={cardMedia.src}
-															alt={project.title}
-															fill
-															sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-															className={cardMedia.className}
-														/>
-														{cardMedia.badgeSrc && (
-															<span className="pointer-events-none absolute bottom-3 left-3 z-10 block h-9 w-9 overflow-hidden rounded-[10px] shadow-md ring-2 ring-white/95 dark:ring-[#121212]">
-																<Image
-																	src={cardMedia.badgeSrc}
-																	alt={cardMedia.badgeAlt ?? ""}
-																	fill
-																	sizes="36px"
-																	className="object-cover"
-																/>
-															</span>
-														)}
-													</>
+													<ProjectCardThumbnail
+														cardMedia={cardMedia}
+														title={project.title}
+													/>
 												) : (
 													<div className="relative flex h-full w-full items-center justify-center bg-[#F3F3F1] dark:bg-[#16171A]">
 														<span
 															aria-hidden="true"
-															className="pointer-events-none absolute inset-0"
-															style={{
-																background: isDark
-																	? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), transparent 68%)"
-																	: "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.85), transparent 68%)",
-															}}
+															className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.85),transparent_68%)] dark:bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.06),transparent_68%)]"
 														/>
 														<span
 															aria-hidden="true"
@@ -529,14 +569,16 @@ export function SimpleProjectsPage({
 				</div>
 			</main>
 
-			<ProjectSheet
-				projects={projects}
-				activeSlug={activeSlug}
-				isDark={isDark}
-				onToggleDark={toggleDark}
-				onNavigate={handleNavigate}
-				onClose={handleClose}
-			/>
+			{activeSlug !== null && (
+				<ProjectSheet
+					projects={projects}
+					activeSlug={activeSlug}
+					isDark={isDark}
+					onToggleDark={toggleDark}
+					onNavigate={handleNavigate}
+					onClose={handleClose}
+				/>
+			)}
 		</>
 	);
 }

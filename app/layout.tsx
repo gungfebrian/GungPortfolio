@@ -1,5 +1,5 @@
 import "./globals.css";
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import ClientLayout from "./client-layout";
@@ -43,21 +43,10 @@ export const metadata: Metadata = {
 		shortcut: "/favicon.png",
 	},
 };
-const inter = Inter({
-	subsets: ["latin"],
-	variable: "--font-inter",
-});
-
 const plusJakartaSans = Plus_Jakarta_Sans({
 	subsets: ["latin"],
 	weight: ["400", "500", "600", "700"],
 	variable: "--font-jakarta",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-	subsets: ["latin"],
-	weight: ["400", "500"],
-	variable: "--font-plex-mono",
 });
 
 export default function RootLayout({
@@ -69,11 +58,7 @@ export default function RootLayout({
 		<html
 			lang="en"
 			suppressHydrationWarning
-			className={[
-				inter.variable,
-				plusJakartaSans.variable,
-				ibmPlexMono.variable,
-			].join(" ")}
+			className={plusJakartaSans.variable}
 		>
 			<head>
 				<script

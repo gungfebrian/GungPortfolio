@@ -3,10 +3,13 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import { IphoneProFrame, MacBookPro16Frame } from "./AppleDeviceFrames";
+import { DeviceScreenSkeleton } from "./PortfolioSkeleton";
 
 type AdaPenyuBentoStageProps = {
 	reducedMotion: boolean;
+	paused?: boolean;
 };
 
 type ActiveDevice = "ios" | "mac";
@@ -28,19 +31,46 @@ const MAC_FALLBACK_MS = 11200;
  *   - Avoids CSS `filter: blur(...)` on live `<video>` layers to prevent Safari
  *     WebKit compositor washout and keep transitions buttery smooth.
  */
-export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
+export function AdaPenyuBentoStage({
+	reducedMotion,
+	paused = false,
+}: AdaPenyuBentoStageProps) {
 	const stageRef = useRef<HTMLSpanElement | null>(null);
 	const iosVideoRef = useRef<HTMLVideoElement | null>(null);
 	const macVideoRef = useRef<HTMLVideoElement | null>(null);
+	const lastActiveDeviceRef = useRef<ActiveDevice | null>(null);
 
 	const [activeDevice, setActiveDevice] = useState<ActiveDevice>("ios");
+	const [hasActivatedMac, setHasActivatedMac] = useState(false);
 	const [isInView, setIsInView] = useState(true);
 	const [isPageVisible, setIsPageVisible] = useState(true);
+	const [iosPosterLoaded, setIosPosterLoaded] = useState(false);
+	const [macPosterLoaded, setMacPosterLoaded] = useState(false);
+	const [iosVideoReady, setIosVideoReady] = useState(false);
+	const [macVideoReady, setMacVideoReady] = useState(false);
 
-	const canPlay = !reducedMotion && isInView && isPageVisible;
+	const canPlay = !reducedMotion && isInView && isPageVisible && !paused;
 
 	const advanceTo = useCallback((next: ActiveDevice) => {
+		if (next === "mac") {
+			setHasActivatedMac(true);
+		}
 		setActiveDevice(next);
+	}, []);
+
+	useEffect(() => {
+		if (activeDevice === "mac") {
+			setHasActivatedMac(true);
+		}
+	}, [activeDevice]);
+
+	useEffect(() => {
+		if (iosVideoRef.current && iosVideoRef.current.readyState >= 2) {
+			setIosVideoReady(true);
+		}
+		if (macVideoRef.current && macVideoRef.current.readyState >= 2) {
+			setMacVideoReady(true);
+		}
 	}, []);
 
 	// Pause video playback automatically when scrolled offscreen.
@@ -72,28 +102,32 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		return () => document.removeEventListener("visibilitychange", onVis);
 	}, [reducedMotion]);
 
-	// Synchronize active <video> playback with rack-focus handoff + visibility.
+	// Synchronize active <video> playback with rack-focus handoff, visibility & pause state.
 	useEffect(() => {
-		const activeVideo =
-			activeDevice === "ios" ? iosVideoRef.current : macVideoRef.current;
-		const inactiveVideo =
-			activeDevice === "ios" ? macVideoRef.current : iosVideoRef.current;
+		const iosVideo = iosVideoRef.current;
+		const macVideo = macVideoRef.current;
+		const activeVideo = activeDevice === "ios" ? iosVideo : macVideo;
+		const inactiveVideo = activeDevice === "ios" ? macVideo : iosVideo;
 
 		if (inactiveVideo && !inactiveVideo.paused) {
 			inactiveVideo.pause();
 		}
 
-		if (!activeVideo) return;
-
 		if (!canPlay) {
-			activeVideo.pause();
+			if (iosVideo && !iosVideo.paused) iosVideo.pause();
+			if (macVideo && !macVideo.paused) macVideo.pause();
 			return;
 		}
 
-		try {
-			activeVideo.currentTime = 0;
-		} catch {
-			// Ignore seek before metadata is loaded
+		if (!activeVideo) return;
+
+		if (lastActiveDeviceRef.current !== activeDevice) {
+			lastActiveDeviceRef.current = activeDevice;
+			try {
+				activeVideo.currentTime = 0;
+			} catch {
+				// Ignore seek before metadata is loaded
+			}
 		}
 
 		const playPromise = activeVideo.play();
@@ -120,31 +154,51 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 		return (
 			<span
 				ref={stageRef}
-				className="relative my-2 flex min-h-[300px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[364px] sm:pt-8"
+				className="relative my-2 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8"
 			>
 				<span className="relative flex w-full max-w-[680px] items-end justify-center px-2">
 					<span className="relative block w-[82%] max-w-[520px] shrink-0 opacity-95 drop-shadow-[0_24px_46px_rgba(0,0,0,0.68)]">
 						<MacBookPro16Frame priority sizes="(max-width: 1024px) 82vw, 520px">
+							<DeviceScreenSkeleton
+								tone="dark"
+								variant="mac"
+								visible={!macPosterLoaded}
+							/>
 							<Image
 								src="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
 								alt="AdaPenyu for Mac dashboard overview"
 								fill
 								priority
 								sizes="(max-width: 1024px) 68vw, 430px"
-								className="object-cover object-top"
+								onLoad={() => setMacPosterLoaded(true)}
+								onError={() => setMacPosterLoaded(true)}
+								className={cn(
+									"z-[1] object-cover object-top transition-opacity duration-300",
+									macPosterLoaded ? "opacity-100" : "opacity-0",
+								)}
 							/>
 						</MacBookPro16Frame>
 					</span>
 
 					<span className="relative z-20 -ml-12 mb-0.5 block w-[26%] max-w-[158px] shrink-0 drop-shadow-[0_26px_48px_rgba(0,0,0,0.78)]">
 						<IphoneProFrame finish="silver" priority sizes="158px">
+							<DeviceScreenSkeleton
+								tone="dark"
+								variant="iphone-portrait"
+								visible={!iosPosterLoaded}
+							/>
 							<Image
 								src="/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg"
 								alt="AdaPenyu iOS facial-scale comparison"
 								fill
 								priority
 								sizes="158px"
-								className="object-cover object-top"
+								onLoad={() => setIosPosterLoaded(true)}
+								onError={() => setIosPosterLoaded(true)}
+								className={cn(
+									"z-[1] object-cover object-top transition-opacity duration-300",
+									iosPosterLoaded ? "opacity-100" : "opacity-0",
+								)}
 							/>
 						</IphoneProFrame>
 					</span>
@@ -158,7 +212,7 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 	return (
 		<span
 			ref={stageRef}
-			className="relative my-1 flex min-h-[300px] w-full flex-1 items-center justify-center pt-10 pb-2 sm:min-h-[364px] sm:pt-8 lg:min-h-[384px]"
+			className="relative my-1 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8 lg:min-h-[384px]"
 		>
 			<span className="relative z-10 block h-[284px] w-full max-w-[700px] sm:h-[344px] lg:h-[364px]">
 				{/* MacBook Pro 16 (Silver) — 100% solid hardware (never semi-transparent/nembus); internal dark studio veil dims screen cleanly when inactive */}
@@ -188,15 +242,37 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 							screenClassName="bg-[#0E0F12]"
 							sizes="(max-width: 1024px) 88vw, 548px"
 						>
+							<DeviceScreenSkeleton
+								tone="dark"
+								variant="mac"
+								visible={!macVideoReady && !macPosterLoaded}
+							/>
+							<Image
+								src="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
+								alt="AdaPenyu for Mac dashboard overview"
+								fill
+								priority
+								sizes="(max-width: 1024px) 72vw, 460px"
+								onLoad={() => setMacPosterLoaded(true)}
+								onError={() => setMacPosterLoaded(true)}
+								className={cn(
+									"z-[1] object-cover object-top transition-opacity duration-300",
+									macPosterLoaded ? "opacity-100" : "opacity-0",
+								)}
+							/>
 							<video
 								ref={macVideoRef}
 								src="/showcase-assets/01-adapenyu/adapenyu-mac-reel.mp4"
-								poster="/showcase-assets/01-adapenyu/adapenyu-mac-poster.jpg"
 								muted
 								playsInline
-								preload="auto"
+								preload={hasActivatedMac ? "metadata" : "none"}
+								onLoadedData={() => setMacVideoReady(true)}
+								onCanPlay={() => setMacVideoReady(true)}
 								onEnded={() => advanceTo("ios")}
-								className="h-full w-full object-cover object-top"
+								className={cn(
+									"relative z-[2] h-full w-full object-cover object-top transition-opacity duration-300",
+									macVideoReady ? "opacity-100" : "opacity-0",
+								)}
 							/>
 							<motion.span
 								aria-hidden="true"
@@ -246,15 +322,37 @@ export function AdaPenyuBentoStage({ reducedMotion }: AdaPenyuBentoStageProps) {
 							screenClassName="bg-[#0E0F12]"
 							sizes="(max-width: 1024px) 38vw, 180px"
 						>
+							<DeviceScreenSkeleton
+								tone="dark"
+								variant="iphone-portrait"
+								visible={!iosVideoReady && !iosPosterLoaded}
+							/>
+							<Image
+								src="/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg"
+								alt="AdaPenyu iOS facial-scale comparison"
+								fill
+								priority
+								sizes="(max-width: 1024px) 34vw, 170px"
+								onLoad={() => setIosPosterLoaded(true)}
+								onError={() => setIosPosterLoaded(true)}
+								className={cn(
+									"z-[1] object-cover object-top transition-opacity duration-300",
+									iosPosterLoaded ? "opacity-100" : "opacity-0",
+								)}
+							/>
 							<video
 								ref={iosVideoRef}
 								src="/showcase-assets/01-adapenyu/adapenyu-ios-reel.mp4"
-								poster="/showcase-assets/01-adapenyu/adapenyu-ios-poster.jpg"
 								muted
 								playsInline
-								preload="auto"
+								preload="metadata"
+								onLoadedData={() => setIosVideoReady(true)}
+								onCanPlay={() => setIosVideoReady(true)}
 								onEnded={() => advanceTo("mac")}
-								className="h-full w-full object-cover object-top"
+								className={cn(
+									"relative z-[2] h-full w-full object-cover object-top transition-opacity duration-300",
+									iosVideoReady ? "opacity-100" : "opacity-0",
+								)}
 							/>
 							<motion.span
 								aria-hidden="true"

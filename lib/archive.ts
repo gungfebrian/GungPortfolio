@@ -1,11 +1,10 @@
 /*
- * Catalog logic for the archive room.
+ * Project catalog and archive metadata utilities.
  *
- * A museum labels every object with an accession number, and that number has to
- * mean something — it is the one piece of metadata a visitor trusts without
- * checking. These are derived from real facts (the year a system was built, and
- * its position in the collection ordered by date), never invented, so the same
- * work always carries the same number.
+ * Every published project receives a deterministic catalog identifier derived
+ * from real facts (the year a project is dated and its oldest-first position in
+ * the collection), so adding or filtering projects never renumbers existing
+ * records.
  */
 
 export type CatalogProject = {
@@ -100,9 +99,9 @@ export function sortByAccession<T extends CatalogProject>(
 }
 
 /**
- * `GF·2025·04` — collector's initials, the year the work is dated, and its
- * two-digit position in the collection. Undated works get `····` for the year
- * rather than a guess.
+ * `GF·2025·04` — initials, the year the project is dated, and its two-digit
+ * chronological position in the catalog. Undated projects use `····` instead
+ * of a guessed year.
  */
 export function accessionNumber(
 	project: CatalogProject,
@@ -128,9 +127,9 @@ export function buildAccessionMap(
 }
 
 /**
- * The single discipline shown on a catalog label. A work usually spans several,
- * but a label that lists four disciplines has told the visitor nothing — the
- * full tag list appears under "materials" instead.
+ * Primary discipline displayed on project cards and filters. A project often
+ * spans several tags, so cards show one primary discipline while the full tag
+ * list appears in the case-study metadata.
  */
 export function primaryDiscipline(project: CatalogProject): string {
 	const tags = (project.tags ?? []).map((tag) => tag.trim().toLowerCase());
@@ -142,8 +141,8 @@ export function primaryDiscipline(project: CatalogProject): string {
 }
 
 /**
- * Materials, in the museum sense: what the thing is actually made of. `Featured`
- * is a curatorial flag, not a material, so it never appears on a label.
+ * Stack and technical tags for a project. `Featured` is a highlight flag rather
+ * than a technology tag, so it is filtered out.
  */
 export function materials(project: CatalogProject): string[] {
 	const seen = new Set<string>();
@@ -157,7 +156,7 @@ export function materials(project: CatalogProject): string[] {
 		});
 }
 
-/** The year alone, for wall labels. */
+/** The UTC year string used on project cards and case-study headers. */
 export function catalogYear(project: CatalogProject): string {
 	const date = project.date ? new Date(project.date) : null;
 	if (!date || Number.isNaN(date.getTime())) return "Undated";

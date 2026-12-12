@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+import { DeviceScreenSkeleton } from "./PortfolioSkeleton";
 
 /**
  * Pixel-exact transparent screen cutouts measured off the official Apple
@@ -93,7 +95,7 @@ export function IphoneProFrame({
 				aria-hidden="true"
 				fill
 				priority={priority}
-				loading="eager"
+				loading={priority ? "eager" : "lazy"}
 				sizes={sizes}
 				className="pointer-events-none relative z-20 object-contain select-none"
 			/>
@@ -128,7 +130,7 @@ export function IphoneProLandscapeFrame({
 				aria-hidden="true"
 				fill
 				priority={priority}
-				loading="eager"
+				loading={priority ? "eager" : "lazy"}
 				sizes={sizes}
 				className="pointer-events-none relative z-20 object-contain select-none"
 			/>
@@ -163,7 +165,7 @@ export function MacBookPro16Frame({
 				aria-hidden="true"
 				fill
 				priority={priority}
-				loading="eager"
+				loading={priority ? "eager" : "lazy"}
 				sizes={sizes}
 				className="pointer-events-none relative z-20 object-contain select-none"
 			/>
@@ -198,7 +200,7 @@ export function IpadProLandscapeFrame({
 				aria-hidden="true"
 				fill
 				priority={priority}
-				loading="eager"
+				loading={priority ? "eager" : "lazy"}
 				sizes={sizes}
 				className="pointer-events-none relative z-20 object-contain select-none"
 			/>
@@ -207,15 +209,20 @@ export function IpadProLandscapeFrame({
 }
 
 /**
- * Performance-first looping showcase `<video>` that automatically pauses when
- * scrolled offscreen or when the browser tab is hidden, and renders a crisp
- * static poster `<Image>` when `reducedMotion` is enabled.
+ * Performance-first looping showcase `<video>` that waits to load/play until
+ * scrolled into view, automatically pauses offscreen, when the browser tab is
+ * hidden, or when `paused` is true, and renders a crisp `<DeviceScreenSkeleton>`
+ * + poster image underneath until frame 0 paints (or statically under
+ * `reducedMotion`).
  */
 export function ViewportVideo({
 	src,
 	poster,
 	alt,
 	reducedMotion,
+	paused = false,
+	skeletonTone = "dark",
+	skeletonVariant = "iphone-portrait",
 	sizes = "320px",
 	className = "h-full w-full object-cover object-top",
 }: {
@@ -223,22 +230,49 @@ export function ViewportVideo({
 	poster: string;
 	alt: string;
 	reducedMotion: boolean;
+	paused?: boolean;
+	skeletonTone?: "dark" | "light";
+	skeletonVariant?: "mac" | "iphone-portrait" | "iphone-landscape";
 	sizes?: string;
 	className?: string;
 }) {
 	const wrapRef = useRef<HTMLSpanElement | null>(null);
 	const videoRef = useRef<HTMLVideoElement | null>(null);
-	const [isInView, setIsInView] = useState(true);
+	const [isInView, setIsInView] = useState(false);
+	const [hasEntered, setHasEntered] = useState(false);
 	const [isPageVisible, setIsPageVisible] = useState(true);
+	const [posterLoaded, setPosterLoaded] = useState(false);
+	const [isFrameReady, setIsFrameReady] = useState(false);
+
+	useEffect(() => {
+		const video = videoRef.current;
+		if (video && video.readyState >= 2) {
+			setIsFrameReady(true);
+		} else {
+			setIsFrameReady(false);
+		}
+	}, [src]);
+
+	useEffect(() => {
+		setPosterLoaded(false);
+	}, [poster]);
 
 	useEffect(() => {
 		if (reducedMotion) return;
 		const node = wrapRef.current;
-		if (!node || typeof IntersectionObserver === "undefined") return;
+		if (!node || typeof IntersectionObserver === "undefined") {
+			setIsInView(true);
+			setHasEntered(true);
+			return;
+		}
 		const observer = new IntersectionObserver(
 			(entries) => {
 				const entry = entries[0];
-				if (entry) setIsInView(entry.isIntersecting);
+				if (!entry) return;
+				setIsInView(entry.isIntersecting);
+				if (entry.isIntersecting) {
+					setHasEntered(true);
+				}
 			},
 			{ threshold: 0.15 },
 		);
@@ -257,7 +291,7 @@ export function ViewportVideo({
 	useEffect(() => {
 		const video = videoRef.current;
 		if (!video || reducedMotion) return;
-		if (isInView && isPageVisible) {
+		if (isInView && isPageVisible && !paused) {
 			const p = video.play();
 			if (p && typeof p.catch === "function") {
 				p.catch(() => {
@@ -267,17 +301,28 @@ export function ViewportVideo({
 		} else if (!video.paused) {
 			video.pause();
 		}
-	}, [isInView, isPageVisible, reducedMotion]);
+	}, [isInView, isPageVisible, paused, reducedMotion, src]);
 
 	if (reducedMotion) {
 		return (
 			<span className="relative block h-full w-full">
+				<DeviceScreenSkeleton
+					tone={skeletonTone}
+					variant={skeletonVariant}
+					visible={!posterLoaded}
+				/>
 				<Image
 					src={poster}
 					alt={alt}
 					fill
 					sizes={sizes}
-					className={className}
+					onLoad={() => setPosterLoaded(true)}
+					onError={() => setPosterLoaded(true)}
+					className={cn(
+						className,
+						"z-[1] transition-opacity duration-300",
+						posterLoaded ? "opacity-100" : "opacity-0",
+					)}
 				/>
 			</span>
 		);
@@ -285,17 +330,39 @@ export function ViewportVideo({
 
 	return (
 		<span ref={wrapRef} className="relative block h-full w-full">
+			<DeviceScreenSkeleton
+				tone={skeletonTone}
+				variant={skeletonVariant}
+				visible={!posterLoaded && !isFrameReady}
+			/>
+			<Image
+				src={poster}
+				alt={alt}
+				fill
+				sizes={sizes}
+				onLoad={() => setPosterLoaded(true)}
+				onError={() => setPosterLoaded(true)}
+				className={cn(
+					className,
+					"z-[1] transition-opacity duration-300",
+					posterLoaded ? "opacity-100" : "opacity-0",
+				)}
+			/>
 			<video
 				ref={videoRef}
 				src={src}
-				poster={poster}
 				muted
 				loop
 				playsInline
-				autoPlay
-				preload="metadata"
+				preload={hasEntered ? "metadata" : "none"}
+				onLoadedData={() => setIsFrameReady(true)}
+				onCanPlay={() => setIsFrameReady(true)}
 				aria-label={alt}
-				className={className}
+				className={cn(
+					"relative z-[2] transition-opacity duration-300",
+					className,
+					isFrameReady ? "opacity-100" : "opacity-0",
+				)}
 			/>
 		</span>
 	);

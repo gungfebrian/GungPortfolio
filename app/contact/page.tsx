@@ -1,7 +1,6 @@
 "use client";
 
 import "@/components/portfolio/dousan-glass.css";
-import { motion, useReducedMotion } from "framer-motion";
 import {
 	ArrowLeft,
 	ArrowUpRight,
@@ -45,8 +44,8 @@ const SOCIAL_PROFILES = [
 ];
 
 export default function ContactPage() {
-	const reducedMotion = Boolean(useReducedMotion());
 	const [isDark, setIsDark] = useState(false);
+	const [themeHydrated, setThemeHydrated] = useState(false);
 	const [copied, setCopied] = useState(false);
 
 	useEffect(() => {
@@ -56,14 +55,17 @@ export default function ContactPage() {
 			else if (stored === "light") setIsDark(false);
 		} catch {
 			// Ignore storage restrictions
+		} finally {
+			setThemeHydrated(true);
 		}
 	}, []);
 
 	useEffect(() => {
+		if (!themeHydrated) return;
 		const bg = isDark ? "#000000" : "#F0F0F0";
 		document.documentElement.classList.toggle("dark", isDark);
 		document.body.style.backgroundColor = bg;
-	}, [isDark]);
+	}, [isDark, themeHydrated]);
 
 	const toggleDark = useCallback(() => {
 		setIsDark((prev) => {
@@ -139,16 +141,11 @@ export default function ContactPage() {
 							className="h-10 w-[76px]"
 							contentClassName="relative h-full w-full p-0"
 						>
-							<motion.span
+							<span
 								aria-hidden="true"
-								className="pointer-events-none absolute left-[5px] top-[5px] z-0 h-[30px] w-[30px] rounded-full bg-white shadow-md"
-								initial={false}
-								animate={{ x: isDark ? 36 : 0 }}
-								transition={
-									reducedMotion
-										? { duration: 0 }
-										: { type: "spring", stiffness: 500, damping: 24 }
-								}
+								className={`pointer-events-none absolute left-[5px] top-[5px] z-0 h-[30px] w-[30px] rounded-full bg-white shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none ${
+									isDark ? "translate-x-9" : "translate-x-0"
+								}`}
 							/>
 							<span
 								aria-hidden="true"

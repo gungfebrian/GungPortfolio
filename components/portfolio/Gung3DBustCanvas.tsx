@@ -23,7 +23,6 @@ import {
 	useState,
 } from "react";
 import * as THREE from "three";
-import { clone as cloneSkinnedScene } from "three/examples/jsm/utils/SkeletonUtils.js";
 
 export type Gung3DBustCanvasProps = {
 	isDark: boolean;
@@ -31,6 +30,7 @@ export type Gung3DBustCanvasProps = {
 	onOpenAdaPenyu?: () => void;
 	variant?: "card" | "stage";
 	inView: boolean;
+	paused?: boolean;
 	reducedMotion: boolean;
 	onReady?: () => void;
 	onContextLost?: () => void;
@@ -718,19 +718,24 @@ function CustomGlbBust({
 	const tempEulerRef = useRef(new THREE.Euler(0, 0, 0, "YXZ"));
 	const offsetQuatRef = useRef(new THREE.Quaternion());
 	const targetQuatRef = useRef(new THREE.Quaternion());
+	const readyCalledRef = useRef(false);
 
 	useEffect(() => {
 		gl.toneMapping = THREE.ACESFilmicToneMapping;
 		gl.toneMappingExposure = isDark ? 1.16 : 1.12;
 		invalidate();
+		if (readyCalledRef.current) return undefined;
 		const rafId = window.requestAnimationFrame(() => {
-			onReady?.();
+			if (!readyCalledRef.current) {
+				readyCalledRef.current = true;
+				onReady?.();
+			}
 		});
 		return () => window.cancelAnimationFrame(rafId);
 	}, [gl, invalidate, isDark, onReady]);
 
 	const { sceneClone, rigDiscovery, baseY } = useMemo(() => {
-		const clone = cloneSkinnedScene(gltf.scene);
+		const clone = gltf.scene.clone(true);
 		clone.updateMatrixWorld(true);
 
 		const foundEyes: { object: THREE.Object3D; worldX: number }[] = [];
@@ -778,8 +783,6 @@ function CustomGlbBust({
 			}
 
 			if (child instanceof THREE.Mesh) {
-				child.castShadow = true;
-				child.receiveShadow = true;
 				if (child.morphTargetDictionary && child.morphTargetInfluences) {
 					morphMeshes.push({
 						mesh: child,
@@ -1297,12 +1300,27 @@ export default function Gung3DBustCanvas({
 	onOpenAdaPenyu,
 	variant = "card",
 	inView,
+	paused = false,
 	reducedMotion,
 	onReady,
 	onContextLost,
 }: Gung3DBustCanvasProps) {
 	const stageRef = useRef<HTMLDivElement>(null);
+	const stageRectRef = useRef<{
+		left: number;
+		top: number;
+		right: number;
+		bottom: number;
+		width: number;
+		height: number;
+	} | null>(null);
 	const [isDraggingUi, setIsDraggingUi] = useState(false);
+	const [isPageVisible, setIsPageVisible] = useState(true);
+	const [isNarrowViewport, setIsNarrowViewport] = useState(() =>
+		typeof window !== "undefined" && "matchMedia" in window
+			? window.matchMedia("(max-width: 767px)").matches
+			: false,
+	);
 
 	const rigRef = useRef<PointerRigState>({
 		targetX: 0,
@@ -1348,11 +1366,78 @@ export default function Gung3DBustCanvas({
 	}, [hasCustomModel]);
 
 	useEffect(() => {
-		const handlePointerMove = (event: PointerEvent) => {
+		if (typeof document === "undefined") return;
+		const handleVisibilityChange = () => {
+			setIsPageVisible(!document.hidden);
+		};
+		handleVisibilityChange();
+		document.addEventListener("visibilitychange", handleVisibilityChange);
+		return () => {
+			document.removeEventListener("visibilitychange", handleVisibilityChange);
+		};
+	}, []);
+
+	useEffect(() => {
+		if (typeof window === "undefined" || !("matchMedia" in window)) return;
+		const mq = window.matchMedia("(max-width: 767px)");
+		setIsNarrowViewport(mq.matches);
+		const handleChange = (event: MediaQueryListEvent) => {
+			setIsNarrowViewport(event.matches);
+		};
+		mq.addEventListener("change", handleChange);
+		return () => mq.removeEventListener("change", handleChange);
+	}, []);
+
+	const isActive = inView && isPageVisible && !paused;
+
+	useEffect(() => {
+		if (!isActive) {
+			if (dragAnchorRef.current.active) {
+				dragAnchorRef.current.active = false;
+				rigRef.current.isDragging = false;
+				rigRef.current.dragYaw = 0;
+				rigRef.current.dragPitch = 0;
+				rigRef.current.dragHoldUntil = 0;
+				setIsDraggingUi(false);
+			}
+			return;
+		}
+
+		const updateStageRect = () => {
 			const el = stageRef.current;
 			if (!el) return;
 			const rect = el.getBoundingClientRect();
-			if (rect.width === 0 || rect.height === 0) return;
+			stageRectRef.current = {
+				left: rect.left,
+				top: rect.top,
+				right: rect.right,
+				bottom: rect.bottom,
+				width: rect.width,
+				height: rect.height,
+			};
+		};
+
+		let rectRafId = 0;
+		const scheduleRectUpdate = () => {
+			if (rectRafId !== 0) return;
+			rectRafId = window.requestAnimationFrame(() => {
+				rectRafId = 0;
+				updateStageRect();
+			});
+		};
+
+		updateStageRect();
+
+		let resizeObserver: ResizeObserver | null = null;
+		const stageEl = stageRef.current;
+		if (stageEl && typeof ResizeObserver !== "undefined") {
+			resizeObserver = new ResizeObserver(updateStageRect);
+			resizeObserver.observe(stageEl);
+		}
+
+		const handlePointerMove = (event: PointerEvent) => {
+			const rect = stageRectRef.current;
+			if (!rect || rect.width === 0 || rect.height === 0) return;
 
 			const cx = rect.left + rect.width * 0.5;
 			const cy = rect.top + rect.height * 0.5;
@@ -1453,6 +1538,8 @@ export default function Gung3DBustCanvas({
 			handlePointerCancel();
 		};
 
+		window.addEventListener("resize", scheduleRectUpdate, { passive: true });
+		window.addEventListener("scroll", scheduleRectUpdate, { passive: true });
 		window.addEventListener("pointermove", handlePointerMove, {
 			passive: true,
 		});
@@ -1461,15 +1548,35 @@ export default function Gung3DBustCanvas({
 		window.addEventListener("blur", handleWindowBlur);
 
 		return () => {
+			resizeObserver?.disconnect();
+			if (rectRafId !== 0) {
+				window.cancelAnimationFrame(rectRafId);
+			}
+			window.removeEventListener("resize", scheduleRectUpdate);
+			window.removeEventListener("scroll", scheduleRectUpdate);
 			window.removeEventListener("pointermove", handlePointerMove);
 			window.removeEventListener("pointerup", handlePointerUp);
 			window.removeEventListener("pointercancel", handlePointerCancel);
 			window.removeEventListener("blur", handleWindowBlur);
 		};
-	}, [hasCustomModel, reducedMotion, variant]);
+	}, [hasCustomModel, isActive, reducedMotion, variant]);
 
 	const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-		if (event.button !== 0) return;
+		if (event.button !== 0 || !isActive) return;
+		if (!stageRectRef.current || stageRectRef.current.width === 0) {
+			const el = stageRef.current;
+			if (el) {
+				const rect = el.getBoundingClientRect();
+				stageRectRef.current = {
+					left: rect.left,
+					top: rect.top,
+					right: rect.right,
+					bottom: rect.bottom,
+					width: rect.width,
+					height: rect.height,
+				};
+			}
+		}
 		dragAnchorRef.current = {
 			active: true,
 			startX: event.clientX,
@@ -1495,7 +1602,12 @@ export default function Gung3DBustCanvas({
 		/>
 	);
 
-	const frameloop = inView ? (reducedMotion ? "demand" : "always") : "never";
+	const canvasDpr = useMemo<[number, number]>(
+		() => (isNarrowViewport ? [1, 1.5] : [1, 2]),
+		[isNarrowViewport],
+	);
+
+	const frameloop = isActive ? (reducedMotion ? "demand" : "always") : "never";
 
 	return (
 		<div
@@ -1509,7 +1621,7 @@ export default function Gung3DBustCanvas({
 		>
 			<Canvas
 				flat={!hasCustomModel}
-				dpr={[1, 2]}
+				dpr={canvasDpr}
 				frameloop={frameloop}
 				camera={{
 					fov: hasCustomModel ? GLB_CAMERA_FOV : CAMERA_FOV,
@@ -1520,7 +1632,7 @@ export default function Gung3DBustCanvas({
 				gl={{
 					antialias: true,
 					alpha: true,
-					powerPreference: "high-performance",
+					powerPreference: "default",
 					toneMapping: hasCustomModel
 						? THREE.ACESFilmicToneMapping
 						: THREE.NoToneMapping,
@@ -1540,7 +1652,7 @@ export default function Gung3DBustCanvas({
 			>
 				{hasCustomModel ? (
 					<GlbLoadBoundary fallback={shaderStage}>
-						<Suspense fallback={shaderStage}>
+						<Suspense fallback={null}>
 							<CustomGlbBust
 								isDark={isDark}
 								variant={variant}

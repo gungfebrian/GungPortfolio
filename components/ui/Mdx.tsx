@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMDXComponent } from "next-contentlayer/hooks";
 
-function clsx(...args: any) {
+function clsx(...args: Array<string | false | null | undefined>) {
 	return args.filter(Boolean).join(" ");
 }
 
@@ -15,6 +15,7 @@ function YouTube({ id }: { id: string }) {
 			<iframe
 				src={`https://www.youtube.com/embed/${id}`}
 				title="YouTube video player"
+				loading="lazy"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
 				allowFullScreen
 				className="absolute top-0 left-0 w-full h-full"
@@ -126,14 +127,18 @@ const components = {
 	),
 	img: ({
 		className,
-		alt,
+		alt = "",
+		loading = "lazy",
+		decoding = "async",
 		...props
 	}: React.ImgHTMLAttributes<HTMLImageElement>) => (
 		// eslint-disable-next-line @next/next/no-img-element
 		<img
+			{...props}
 			className={clsx("rounded-xl border border-zinc-800", className)}
 			alt={alt}
-			{...props}
+			loading={loading}
+			decoding={decoding}
 		/>
 	),
 	hr: ({ ...props }) => (

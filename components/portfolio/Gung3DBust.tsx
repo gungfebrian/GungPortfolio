@@ -10,6 +10,7 @@ import {
 	useState,
 } from "react";
 import { GlassPill } from "@/components/portfolio/GlassPill";
+import { BustStageSkeleton } from "@/components/portfolio/PortfolioSkeleton";
 import { cn } from "@/lib/utils";
 
 const Gung3DBustCanvas = dynamic(() => import("./Gung3DBustCanvas"), {
@@ -19,6 +20,7 @@ const Gung3DBustCanvas = dynamic(() => import("./Gung3DBustCanvas"), {
 export type Gung3DBustProps = {
 	isDark: boolean;
 	hasCustomModel?: boolean;
+	paused?: boolean;
 	onOpenAdaPenyu?: () => void;
 	onReady?: () => void;
 	variant?: "card" | "stage";
@@ -75,6 +77,7 @@ function detectWebGLSupport(): boolean {
 export function Gung3DBust({
 	isDark,
 	hasCustomModel = false,
+	paused = false,
 	onOpenAdaPenyu,
 	onReady,
 	variant = "card",
@@ -141,7 +144,7 @@ export function Gung3DBust({
 		onReady?.();
 	}, [onReady]);
 
-	const isLoadingCanvas = !canvasReady && webglReady !== "no";
+	const showStaticFallback = webglReady === "no";
 
 	return (
 		<div
@@ -151,28 +154,20 @@ export function Gung3DBust({
 			className={cn(
 				isStage
 					? "relative h-full w-full select-none overflow-hidden"
-					: "relative h-[304px] sm:h-[320px] w-full overflow-hidden rounded-3xl lg:rounded-[32px] ring-1 ring-black/[0.05] dark:ring-white/10 select-none bg-[#D8DDD2] dark:bg-[#121514] transition-colors duration-500",
+					: "relative h-[304px] sm:h-[320px] w-full overflow-hidden rounded-3xl lg:rounded-[32px] ring-1 ring-black/[0.05] dark:ring-white/10 select-none bg-[#D8DDD2] dark:bg-[#121514] bg-[radial-gradient(circle_at_46%_36%,#EAEBE2_0%,#DCE1D6_68%,#CFD7C9_100%)] dark:bg-[radial-gradient(circle_at_50%_40%,#1F2723_0%,#111413_78%,#0C0E0D_100%)] transition-colors duration-500",
 				className,
 			)}
-			style={
-				!isStage
-					? {
-							background: isDark
-								? "radial-gradient(circle at 50% 40%, #1F2723 0%, #111413 78%, #0C0E0D 100%)"
-								: "radial-gradient(circle at 46% 36%, #EAEBE2 0%, #DCE1D6 68%, #CFD7C9 100%)",
-					  }
-					: undefined
-			}
 		>
-			{/* Lightweight Studio Shimmer While 3D Model Streams (zero preloaded raster photos) */}
-			{isLoadingCanvas ? (
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
-				>
-					<span className="h-36 w-36 animate-pulse rounded-full bg-black/[0.045] dark:bg-white/[0.05] motion-reduce:animate-none" />
-				</div>
-			) : null}
+			{/* Architectural Sculpted Bust Skeleton While 3D Streams (or Calm Static Fallback Without WebGL; zero preloaded raster photos) */}
+			<div
+				aria-hidden="true"
+				className={cn(
+					"pointer-events-none absolute inset-0 z-0 transition-opacity duration-300",
+					!showStaticFallback && canvasReady ? "opacity-0" : "opacity-100",
+				)}
+			>
+				<BustStageSkeleton staticFallback={showStaticFallback || canvasReady} />
+			</div>
 
 			{/* Interactive Three.js WebGL Clay Bust Layer */}
 			{webglReady === "yes" ? (
@@ -186,6 +181,7 @@ export function Gung3DBust({
 						<Gung3DBustCanvas
 							isDark={isDark}
 							hasCustomModel={hasCustomModel}
+							paused={paused}
 							onOpenAdaPenyu={onOpenAdaPenyu}
 							variant={variant}
 							inView={inView}

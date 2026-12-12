@@ -11,7 +11,7 @@ export const ReportView: React.FC<{ slug: string }> = ({ slug }) => {
 			},
 			body: JSON.stringify({ slug }),
 		}).catch(() => {
-			// View counting is optional; offline visitors can still read the exhibit.
+			// View counting is optional; offline visitors can still read the case study.
 		});
 	}, [slug]);
 

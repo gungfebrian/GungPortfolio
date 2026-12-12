@@ -41,12 +41,12 @@ Source code for **[gungfebrian.site](https://gungfebrian.site)** — a personal 
 
 ### Highlights
 
-- **Asymmetric 12-Column Bento Grid** — Responsive desktop & mobile Bento layout with subtle neighbor-repulsion physics, Light/Night theme persistence (`gung-theme`), and zero horizontal overflow.
-- **Interactive 3D Clay Bust** — Custom Three.js / React Three Fiber WebGL stage (`public/models/gung.glb`) with cursor parallax, drag-to-tilt, click bounce, and zero preloaded raster fallback overhead.
-- **Official Apple Hardware Showcases** — Pixel-measured transparent WebP bezels (iPhone 17 Pro portrait & landscape, MacBook Pro 16, iPad Pro) paired with H.264 highlight reels that automatically pause offscreen (`IntersectionObserver`) and on hidden tabs.
-- **Seamless Case-Study Sheets & Full MDX Docs** — Slide-up `ProjectSheet` previews with keyboard navigation (`←`, `→`, `Esc`) and a `More ↗` handoff into full static-generated MDX documentation at `/projects/[slug]`.
-- **Liquid-Glass Chrome** — Specular `GlassPill` capsules, sliding Sun/Moon theme switch, live Bali (WITA) clock, and a responsive mobile glass dock.
-- **Lean Production Footprint** — `/` First Load JS at **178 kB**, 32 statically pre-rendered routes, and 55 automated unit tests using Node's native test runner.
+- **3-Act Keynote Opening Curtain** — Full-viewport monochrome arrival (`OpeningSequence.tsx`) synced to 3D bust readiness with zero Night Mode flash (`gung-theme`), instant skip, and smart SPA/deep-link bypasses.
+- **Asymmetric 12-Column Bento Grid** — Responsive desktop & mobile Bento layout (`7+5`, `8+4`, `4×2 + 8/8`) with static-slot neighbor-repulsion physics, Light/Night persistence, and zero horizontal overflow.
+- **Interactive 3D Clay Bust** — Custom Three.js / React Three Fiber WebGL stage (`public/models/gung.glb`) with cursor parallax, 360° drag-to-tilt, click bounce, and zero preloaded raster fallback overhead.
+- **Official Apple Hardware Showcases** — Pixel-measured transparent WebP bezels (iPhone 17 Pro portrait & landscape, MacBook Pro 16, iPad Pro) paired with `1.0x` native H.264 highlight reels that automatically pause offscreen (`IntersectionObserver`) and on hidden tabs.
+- **Seamless Case-Study Sheets & Full MDX Docs** — Slide-up `ProjectSheet` previews with keyboard navigation (`←`, `→`, `Esc`) and a `More ↗` handoff into pure white/obsidian static MDX documentation at `/projects/[slug]`.
+- **Liquid-Glass Chrome & Zero-CLS Skeletons** — Specular `GlassPill` capsules (`dousan-glass.css`), sliding Sun/Moon theme switch, live Bali (WITA) clock, responsive mobile glass dock, and geometry-matched loading skeletons (`PortfolioSkeleton.tsx`, `app/**/loading.tsx`).
 
 ---
 
@@ -90,19 +90,21 @@ All **17 published projects** are searchable and filterable by discipline at [`/
 │   └── api/                         # View counter & local admin endpoints
 ├── components/portfolio/
 │   ├── SimplePortfolio.tsx          # Homepage Bento grid, filters & experience
+│   ├── OpeningSequence.tsx          # 3-Act Keynote opening curtain
 │   ├── AdaPenyuBentoStage.tsx       # Dual-device Mac + iPhone rack-focus stage
 │   ├── BotcilBentoStage.tsx         # Dot-grid macOS dashboard + OLED robot stage
 │   ├── AppleDeviceFrames.tsx        # Official Apple bezels + ViewportVideo
 │   ├── Gung3DBust.tsx               # WebGL 3D clay bust wrapper + canvas
+│   ├── PortfolioSkeleton.tsx        # Zero-CLS route & media skeletons
 │   ├── ProjectSheet.tsx             # Slide-up case-study sheet modal
 │   ├── GlassPill.tsx                # Liquid-Glass capsule primitive
 │   └── dousan-glass.css             # Specular glass & bottom blur styles
-├── content/projects/                # 17 published MDX project records
+├── content/projects/                # Published MDX project records
 ├── public/
 │   ├── models/                      # Rigged 3D bust asset (gung.glb)
 │   └── showcase-assets/             # Curated device frames, reels & captures
-├── lib/                             # Archive utilities, markdown parser & unit tests
-└── docs/museum/                     # Architecture handoff, decisions & design notes
+├── lib/                             # Archive utilities, content & unit tests
+└── docs/portfolio/                  # Design system, handoff & decision log
 ```
 
 ---
@@ -136,9 +138,9 @@ Copy `.env.example` to `.env.local` if you want persistent Upstash Redis project
 ## Verification & Quality Checks
 
 ```bash
-npm test                  # 55 unit tests (lib/*.test.ts)
-npx tsc --noEmit          # TypeScript strict typecheck
-npm run build             # Contentlayer + Next.js static production build (32 routes)
+npm test                           # Unit tests (lib/*.test.ts)
+npx tsc --noEmit                   # TypeScript strict typecheck
+npm run build                      # Contentlayer + Next.js static production build
 ./node_modules/.bin/rome check .   # Lint & formatting check
 ```
 
@@ -156,11 +158,11 @@ Project pages, archive cards, and `/sitemap.xml` are generated from MDX files in
 
 ## Documentation
 
-Internal engineering records live in [`docs/museum/`](docs/museum/README.md):
+Internal engineering records live in [`docs/portfolio/`](docs/portfolio/README.md):
 
-- [`HANDOFF.md`](docs/museum/HANDOFF.md) — Current shipped state & latest verification evidence
-- [`DECISIONS.md`](docs/museum/DECISIONS.md) — Architectural & motion decision log (including reverted experiments)
-- [`DESIGN_SYSTEM.md`](docs/museum/DESIGN_SYSTEM.md) & [`SIMPLE_DESIGN_SYSTEM.md`](docs/museum/SIMPLE_DESIGN_SYSTEM.md) — Visual tokens & typography
+- [`HANDOFF.md`](docs/portfolio/HANDOFF.md) — Current shipped state & latest verification notes
+- [`DESIGN_SYSTEM.md`](docs/portfolio/DESIGN_SYSTEM.md) — Palette tokens, Bento geometry, 3-Act Opening, Liquid-Glass, Apple hardware frames & skeletons
+- [`DECISIONS.md`](docs/portfolio/DECISIONS.md) — Architectural, motion & Safari/WebGL decision log
 
 ---
 

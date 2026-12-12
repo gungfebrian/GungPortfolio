@@ -149,10 +149,7 @@ function formToPayload(form: ProjectFormState): AdminProjectPayload {
 }
 
 function projectInitials(title: string, slug: string): string {
-	const words = (title || slug)
-		.trim()
-		.split(/[\s_-]+/)
-		.filter(Boolean);
+	const words = (title || slug).trim().split(/[\s_-]+/).filter(Boolean);
 	if (words.length >= 2) {
 		return `${words[0][0]}${words[1][0]}`.toUpperCase();
 	}
@@ -685,14 +682,7 @@ export function AdminDashboard() {
 							href="/"
 							className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#111111] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#111111]/80"
 						>
-							Back to Simple Site
-							<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-						</a>
-						<a
-							href="/?mode=creative"
-							className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F5F5F7] px-4 text-[14px] font-medium text-[#111111] ring-1 ring-black/[0.08] transition-colors hover:bg-black/10"
-						>
-							Creative Museum
+							Back to Portfolio
 							<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
 						</a>
 					</div>
@@ -743,7 +733,7 @@ export function AdminDashboard() {
 								href="/"
 								className="inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-[14px] font-medium text-[#6E6E73] transition-colors hover:bg-black/5 hover:text-[#111111]"
 							>
-								Simple Site
+								Portfolio
 								<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
 							</a>
 							<button
@@ -789,15 +779,7 @@ export function AdminDashboard() {
 						rel="noopener noreferrer"
 						className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.03)] ring-1 ring-black/[0.08] transition-colors hover:bg-[#111111]/5"
 					>
-						Simple Site ↗
-					</a>
-					<a
-						href="/?mode=creative"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 text-[14px] font-medium text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.03)] ring-1 ring-black/[0.08] transition-colors hover:bg-[#111111]/5"
-					>
-						Creative Museum ↗
+						Portfolio ↗
 					</a>
 					{auth.mode === "secret" ? (
 						<button
