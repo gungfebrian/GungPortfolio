@@ -1,9 +1,16 @@
 import "./globals.css";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
-import ClientLayout from "./client-layout";
 import { SITE_URL } from "@/lib/site-metadata";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import ClientLayout from "./client-layout";
+
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#F0F0F0" },
+		{ media: "(prefers-color-scheme: dark)", color: "#000000" },
+	],
+};
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),

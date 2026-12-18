@@ -5,7 +5,7 @@
 [`DECISIONS.md`](DECISIONS.md); visual rules live in
 [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-18.
 
 ---
 
@@ -53,12 +53,12 @@ Last updated: 2026-12-17.
   profiles matching the Light/Night Liquid-Glass design system.
 - **`/admin` (`AdminDashboard.tsx`):** Local MDX project studio (`Portfolio ↗`
   quick link, image upload, publish toggle, live preview).
-- **OpenGraph Card (`app/opengraph-image.tsx`) & Sitemap (`app/sitemap.ts`):**
+- **OpenGraph Card (`app/opengraph-image.tsx`), Sitemap (`app/sitemap.ts`), Manifest (`app/manifest.ts`) & 404 (`app/not-found.tsx`):**
   Monochrome Apple Keynote OG card (`#000000`, subtle studio halo, crisp white
   `GF.` mark, `"Gung Febrian"`, `"iOS apps & vision systems."`,
-  `"gungfebrian.site"`), paired with prioritized `sitemap.xml` entries carrying
-  `lastModified` dates and `changeFrequency` hints across static and published
-  MDX routes.
+  `"gungfebrian.site"`), prioritized `sitemap.xml` with `lastModified` /
+  `changeFrequency`, standalone Web App Manifest + Light/Dark `viewport`
+  `themeColor` in `app/layout.tsx`, and a branded Liquid-Glass 404 page.
 
 ### Performance, Media & Zero-CLS Skeletons
 
