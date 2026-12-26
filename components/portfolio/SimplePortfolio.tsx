@@ -14,11 +14,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import {
-	type CatalogProject,
-	catalogYear,
-	primaryDiscipline,
-} from "@/lib/archive";
+import type { CatalogProject } from "@/lib/archive";
 import {
 	ADA_PENYU_SPOTLIGHT,
 	SIMPLE_EXPERIENCE,
@@ -45,7 +41,7 @@ import { GlassPill } from "./GlassPill";
 import { Gung3DBust } from "./Gung3DBust";
 import { MobileGlassDock } from "./MobileGlassDock";
 import { OpeningSequence } from "./OpeningSequence";
-import { MediaWellSkeleton, ProjectSheetSkeleton } from "./PortfolioSkeleton";
+import { ProjectSheetSkeleton } from "./PortfolioSkeleton";
 
 const ProjectSheet = dynamic(
 	() => import("./ProjectSheet").then((mod) => mod.ProjectSheet),
@@ -96,122 +92,6 @@ type CardCenter = {
 	cy: number;
 };
 
-const WORK_FILTERS = [
-	"All",
-	"iOS & macOS",
-	"Vision & AI",
-	"Robotics & IoT",
-] as const;
-
-type WorkFilter = typeof WORK_FILTERS[number];
-
-const FEATURED_BENTO_SLUGS = new Set([
-	"ada-penyu",
-	"botcil-buddy",
-	"dodoro",
-	"word-catch",
-]);
-
-const MORE_PRIORITY_SLUGS = [
-	"albert-dog-robot",
-	"sea-turtle-photo-id",
-] as const;
-
-const IOS_MACOS_TAGS = new Set([
-	"ios",
-	"macos",
-	"swift",
-	"swiftui",
-	"core ml",
-	"apple vision",
-	"core bluetooth",
-	"swiftdata",
-	"mapkit",
-	"avfoundation",
-	"naturallanguage",
-]);
-
-const VISION_AI_TAGS = new Set([
-	"computer vision",
-	"ai",
-	"artificial intelligence",
-	"core ml",
-	"apple vision",
-	"ml kit",
-	"metric learning",
-	"deep learning",
-	"roboflow",
-	"opencv",
-	"yolo",
-	"tensorflow.js",
-	"naturallanguage",
-]);
-
-const ROBOTICS_IOT_TAGS = new Set([
-	"robotics",
-	"iot",
-	"esp32",
-	"embedded systems",
-	"electronics",
-	"raspberry pi 4",
-	"autonomous navigation",
-	"3d printing",
-	"core bluetooth",
-	"hardware",
-]);
-
-const VERIFIED_PROJECT_ARTWORK: Record<
-	string,
-	{
-		src: string;
-		mode:
-			| "cover-top"
-			| "contain"
-			| "warm-contain"
-			| "cropped-bottom"
-			| "botcil";
-		alt: string;
-	}
-> = {
-	"ada-penyu": {
-		src: "/showcase-assets/01-adapenyu/mac-overview.webp",
-		mode: "cover-top",
-		alt: "AdaPenyu for Mac analytics workspace",
-	},
-	"botcil-buddy": {
-		src: "/showcase-assets/02-botcil/dashboard-main.png",
-		mode: "botcil",
-		alt: "Botcil / Buddy macOS dashboard and AI desk companion robot",
-	},
-	dodoro: {
-		src: "/showcase-assets/03-dodoro/dodoro-poster.jpg",
-		mode: "cover-top",
-		alt: "Dodoro spin-wheel focus timer showcase",
-	},
-	"on-device-spam-check": {
-		src: "/images/projects/spam-check-hero.png",
-		mode: "contain",
-		alt: "On-Device Spam Check iOS icon",
-	},
-	"word-catch": {
-		src: "/showcase-assets/04-wordcatch/wordcatch-gameplay.png",
-		mode: "cropped-bottom",
-		alt: "WordCatch bilingual vocabulary iOS gameplay",
-	},
-	"virtual-button": {
-		src: "/showcase-assets/05-other/virtualbutton-wiring.png",
-		mode: "contain",
-		alt: "VirtualButton ESP32-WROOM GPIO wiring schematic",
-	},
-};
-
-function projectInitial(title: string): string {
-	const match = title.trim().match(/[A-Za-z0-9]/);
-	return match ? match[0].toUpperCase() : "P";
-}
-
-const INITIAL_MORE_LIMIT = 3;
-
 const PASTEL_SHIMMER = [
 	"#FFD6FF",
 	"#E7C6FF",
@@ -257,57 +137,6 @@ function readBaliTime(formatter: Intl.DateTimeFormat): BaliTimeSnapshot {
 	};
 }
 
-function matchesWorkFilter(
-	project: CatalogProject,
-	filter: WorkFilter,
-): boolean {
-	if (filter === "All") {
-		return true;
-	}
-
-	const normalizedTags = (project.tags ?? []).map((tag) =>
-		tag.trim().toLowerCase(),
-	);
-	const normalizedPlatform = (project.platform ?? "").toLowerCase();
-
-	if (filter === "iOS & macOS") {
-		return (
-			normalizedTags.some((tag) => IOS_MACOS_TAGS.has(tag)) ||
-			normalizedPlatform.includes("ios") ||
-			normalizedPlatform.includes("macos") ||
-			normalizedPlatform.includes("ipados")
-		);
-	}
-
-	if (filter === "Vision & AI") {
-		return normalizedTags.some((tag) => VISION_AI_TAGS.has(tag));
-	}
-
-	return (
-		normalizedTags.some((tag) => ROBOTICS_IOT_TAGS.has(tag)) ||
-		normalizedPlatform.includes("iot") ||
-		normalizedPlatform.includes("robotics") ||
-		normalizedPlatform.includes("embedded") ||
-		normalizedPlatform.includes("esp32")
-	);
-}
-
-function getAllProjectsRank(project: CatalogProject): number {
-	const priorityIndex = MORE_PRIORITY_SLUGS.indexOf(
-		project.slug as typeof MORE_PRIORITY_SLUGS[number],
-	);
-	if (priorityIndex !== -1) {
-		return priorityIndex;
-	}
-	if (project.status === "Upcoming") {
-		return 30;
-	}
-	if (FEATURED_BENTO_SLUGS.has(project.slug)) {
-		return 20;
-	}
-	return 10;
-}
-
 function ExperienceEmblem({ org }: { org: string }) {
 	const normalized = org.toLowerCase();
 
@@ -340,112 +169,6 @@ function ExperienceEmblem({ org }: { org: string }) {
 		);
 	}
 	return <AiesecEmblem className="h-5 w-5" />;
-}
-
-/**
- * Clean real-asset preview or minimalist single-letter initial monogram
- * (`S` for Sentinel, `G` for Green Rover, `H` for Hydra, etc.) for cards
- * without dedicated photography.
- */
-function ProjectPlaceholderVisual({ project }: { project: CatalogProject }) {
-	const verified = VERIFIED_PROJECT_ARTWORK[project.slug];
-	const verifiedSrc = verified?.src;
-	const [loaded, setLoaded] = useState(false);
-
-	useEffect(() => {
-		setLoaded(false);
-	}, [verifiedSrc]);
-
-	if (verified) {
-		const imageFadeClass = loaded ? "opacity-100" : "opacity-0";
-
-		if (verified.mode === "cover-top") {
-			return (
-				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#F3F3F3] ring-1 ring-black/[0.05] dark:bg-[#141414] dark:ring-white/10">
-					<MediaWellSkeleton loaded={loaded} />
-					<Image
-						src={verified.src}
-						alt={verified.alt}
-						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-						onLoad={() => setLoaded(true)}
-						onError={() => setLoaded(true)}
-						className={`object-cover object-top transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
-					/>
-				</span>
-			);
-		}
-
-		if (verified.mode === "botcil") {
-			return (
-				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] dark:bg-[#0D141E] dark:ring-[#2B3D4F]">
-					<MediaWellSkeleton loaded={loaded} />
-					<Image
-						src={verified.src}
-						alt={verified.alt}
-						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-						onLoad={() => setLoaded(true)}
-						onError={() => setLoaded(true)}
-						className={`object-cover object-top transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
-					/>
-				</span>
-			);
-		}
-
-		if (verified.mode === "cropped-bottom") {
-			return (
-				<span className="relative block h-full w-full overflow-hidden rounded-2xl bg-[#FFF8EB] ring-1 ring-black/[0.05] dark:bg-[#1B1916] dark:ring-white/10">
-					<MediaWellSkeleton loaded={loaded} />
-					<Image
-						src={verified.src}
-						alt={verified.alt}
-						fill
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-						onLoad={() => setLoaded(true)}
-						onError={() => setLoaded(true)}
-						className={`scale-[1.07] object-cover object-bottom transition-[transform,opacity] duration-300 group-hover:scale-[1.1] ${imageFadeClass}`}
-					/>
-				</span>
-			);
-		}
-
-		return (
-			<span
-				className={`relative block h-full w-full overflow-hidden rounded-2xl ring-1 ring-black/[0.05] dark:ring-white/10 ${
-					verified.mode === "warm-contain"
-						? "bg-[#FAF8F4] dark:bg-[#191817]"
-						: "bg-white dark:bg-[#17181C]"
-				}`}
-			>
-				<MediaWellSkeleton loaded={loaded} />
-				<Image
-					src={verified.src}
-					alt={verified.alt}
-					fill
-					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-					onLoad={() => setLoaded(true)}
-					onError={() => setLoaded(true)}
-					className={`object-contain p-5 transition-[transform,opacity] duration-300 group-hover:scale-[1.03] ${imageFadeClass}`}
-				/>
-			</span>
-		);
-	}
-
-	return (
-		<span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-[#F3F3F1] ring-1 ring-black/[0.05] dark:bg-[#16171A] dark:ring-white/[0.08]">
-			<span
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.85),transparent_68%)] dark:bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.06),transparent_68%)]"
-			/>
-			<span
-				aria-hidden="true"
-				className="relative select-none text-[60px] font-semibold leading-none tracking-[-0.05em] text-[#121212]/80 transition-transform duration-300 group-hover:scale-105 dark:text-white/85 sm:text-[66px]"
-			>
-				{projectInitial(project.title)}
-			</span>
-		</span>
-	);
 }
 
 function KineticIosAppsWord({
@@ -716,7 +439,6 @@ export function SimplePortfolio({
 		null,
 	);
 	const [copiedEmail, setCopiedEmail] = useState(false);
-	const [activeFilter, setActiveFilter] = useState<WorkFilter>("All");
 	const [baliTime, setBaliTime] = useState<BaliTimeSnapshot | null>(null);
 
 	const bentoRef = useRef<HTMLDivElement | null>(null);
@@ -948,23 +670,6 @@ export function SimplePortfolio({
 		[projects],
 	);
 
-	const filteredProjects = useMemo(() => {
-		const list = projects.filter((project) =>
-			matchesWorkFilter(project, activeFilter),
-		);
-		if (activeFilter === "All") {
-			return [...list].sort(
-				(a, b) => getAllProjectsRank(a) - getAllProjectsRank(b),
-			);
-		}
-		return list;
-	}, [projects, activeFilter]);
-
-	const visibleProjects = useMemo(() => {
-		if (activeFilter !== "All") return filteredProjects;
-		return filteredProjects.slice(0, INITIAL_MORE_LIMIT);
-	}, [activeFilter, filteredProjects]);
-
 	const syncProjectUrl = useCallback(
 		(slug: string | null, historyMode: "push" | "replace") => {
 			if (typeof window === "undefined") return;
@@ -1102,16 +807,6 @@ export function SimplePortfolio({
 			: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
 	};
 
-	const moreCardMotionProps = {
-		whileHover: reducedMotion ? undefined : { y: -4 },
-		whileTap: reducedMotion ? undefined : { scale: 0.98 },
-		transition: {
-			type: "spring" as const,
-			stiffness: 320,
-			damping: 24,
-		},
-	};
-
 	return (
 		<>
 			<main
@@ -1150,7 +845,7 @@ export function SimplePortfolio({
 										ease: OPENING_EASE,
 								  }
 						}
-						className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-5 sm:px-8 lg:hidden"
+						className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 pb-2 pt-5 sm:px-8 lg:hidden 2xl:max-w-[1680px] min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]"
 					>
 						<a
 							href="#mobile-home"
@@ -1228,12 +923,12 @@ export function SimplePortfolio({
 					{/* Asymmetric 12-Column Editorial F-Pattern Bento (7+5 -> 8+4 -> 4×2 + 8/8) */}
 					<section
 						aria-label="Featured work and introduction"
-						className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8 lg:px-12 lg:pt-10"
+						className="mx-auto w-full max-w-[1440px] px-4 pt-4 sm:px-8 lg:px-12 lg:pt-10 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]"
 					>
 						<div
 							ref={bentoRef}
 							onPointerLeave={handleBentoGridLeave}
-							className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
+							className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 2xl:gap-9"
 						>
 							{/* ROW 1 — IDENTITY (7) & 360° 3D BUST (5) */}
 							<BentoPhysicsItem
@@ -1384,7 +1079,7 @@ export function SimplePortfolio({
 
 									{/* Center Hero Display — Masked line-by-line Keynote reveal */}
 									<div className="my-5 lg:my-8">
-										<h1 className="text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#121212] dark:text-white sm:text-[48px] xl:text-[56px]">
+										<h1 className="text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#121212] dark:text-white sm:text-[48px] xl:text-[56px] 2xl:text-[64px] min-[1920px]:text-[72px]">
 											<span
 												className={`block pb-[0.06em] -mb-[0.06em] ${
 													entranceDone ? "overflow-visible" : "overflow-hidden"
@@ -1630,13 +1325,14 @@ export function SimplePortfolio({
 									onOpenAdaPenyu={() =>
 										openProjectBySlug("ada-penyu", "mac-overview")
 									}
-									className="h-[320px] sm:h-[360px] lg:h-full lg:min-h-[380px]"
+									className="h-[320px] sm:h-[360px] lg:h-full lg:min-h-[380px] 2xl:min-h-[440px] min-[1920px]:min-h-[480px]"
 								/>
 							</BentoPhysicsItem>
 
 							{/* ROW 2 — FLAGSHIP ADAPENYU (8) & PRESS (4) */}
 							<BentoPhysicsItem
 								id="ada-flagship"
+								domId="mobile-projects"
 								clickable
 								isHovered={hoveredCard === "ada-flagship"}
 								isDesktop={isDesktop}
@@ -1646,7 +1342,7 @@ export function SimplePortfolio({
 								offset={getRepulsionOffset("ada-flagship")}
 								onEnter={handleCardEnter}
 								onLeave={handleCardLeave}
-								className="lg:col-span-8"
+								className="scroll-mt-6 lg:col-span-8"
 							>
 								<button
 									type="button"
@@ -1703,7 +1399,8 @@ export function SimplePortfolio({
 
 									<div className="my-6">
 										<p className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#121212] dark:text-white sm:text-[24px]">
-											Featured in 3 national outlets
+											Featured in {ADA_PENYU_SPOTLIGHT.press.length} national
+											outlets
 										</p>
 										<p className="mt-2.5 text-[14px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
 											Field trials with Nikoi &amp; Cempedak teams.
@@ -1775,12 +1472,12 @@ export function SimplePortfolio({
 									</span>
 
 									<span className="relative flex w-full flex-1 items-center justify-center pb-2 pt-12 lg:pb-4 lg:pt-14">
-										<span className="relative block h-[380px] shrink-0 drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5 dark:drop-shadow-[0_26px_46px_rgba(0,0,0,0.72)] sm:h-[420px] lg:h-[510px]">
+										<span className="relative block h-[380px] shrink-0 drop-shadow-[0_22px_38px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:-translate-y-1.5 dark:drop-shadow-[0_26px_46px_rgba(0,0,0,0.72)] sm:h-[420px] lg:h-[510px] 2xl:h-[600px] min-[1920px]:h-[650px]">
 											<IphoneProFrame
 												finish="silver"
 												className="h-full"
 												screenClassName="bg-[#FAF8F4]"
-												sizes="(max-width: 1024px) 220px, 260px"
+												sizes="(max-width: 1024px) 220px, (max-width: 1535px) 260px, 340px"
 											>
 												<ViewportVideo
 													src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
@@ -1790,7 +1487,7 @@ export function SimplePortfolio({
 													paused={activeSlug !== null}
 													skeletonTone="light"
 													skeletonVariant="iphone-portrait"
-													sizes="(max-width: 1024px) 220px, 260px"
+													sizes="(max-width: 1024px) 220px, (max-width: 1535px) 260px, 340px"
 												/>
 											</IphoneProFrame>
 										</span>
@@ -1836,11 +1533,11 @@ export function SimplePortfolio({
 										</GlassPill>
 									</span>
 
-									<span className="relative flex min-h-[248px] w-full flex-1 items-center justify-center px-2 pb-2 pt-12 lg:min-h-[268px] lg:px-6 lg:pt-12">
-										<span className="relative block w-full max-w-[490px] drop-shadow-[0_20px_36px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:scale-[1.015] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.72)]">
+									<span className="relative flex min-h-[248px] w-full flex-1 items-center justify-center px-2 pb-2 pt-12 lg:min-h-[268px] lg:px-6 lg:pt-12 2xl:min-h-[316px] min-[1920px]:min-h-[348px]">
+										<span className="relative block w-full max-w-[490px] drop-shadow-[0_20px_36px_rgba(0,0,0,0.16)] transition-transform duration-300 group-hover:scale-[1.015] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.72)] 2xl:max-w-[580px] min-[1920px]:max-w-[640px]">
 											<IphoneProLandscapeFrame
 												screenClassName="bg-[#FAF8F4]"
-												sizes="(max-width: 1024px) 90vw, 490px"
+												sizes="(max-width: 1024px) 90vw, (max-width: 1535px) 490px, 640px"
 											>
 												<ViewportVideo
 													src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
@@ -1850,7 +1547,7 @@ export function SimplePortfolio({
 													paused={activeSlug !== null}
 													skeletonTone="light"
 													skeletonVariant="iphone-landscape"
-													sizes="(max-width: 1024px) 84vw, 470px"
+													sizes="(max-width: 1024px) 84vw, (max-width: 1535px) 470px, 620px"
 													className="h-full w-full object-cover object-center"
 												/>
 											</IphoneProLandscapeFrame>
@@ -1924,109 +1621,33 @@ export function SimplePortfolio({
 						</div>
 					</section>
 
-					{/* Lower Band 1 — Compact More Projects Shelf */}
-					<motion.section
-						id="mobile-projects"
-						aria-labelledby="more-projects-heading"
-						className="mx-auto mt-14 max-w-[1440px] scroll-mt-6 px-4 sm:px-8 lg:mt-16 lg:px-12"
+					{/* Show All Projects CTA Strip */}
+					<motion.div
+						className="mx-auto mt-10 flex w-full max-w-[1440px] justify-center px-4 sm:px-8 lg:mt-12 lg:px-12 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]"
 						{...sectionRevealProps}
 					>
-						<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-							<h2
-								id="more-projects-heading"
-								className="text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#121212] dark:text-white sm:text-[32px]"
+						<Link
+							href="/projects"
+							className="inline-flex rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+						>
+							<GlassPill
+								as="span"
+								className="h-12"
+								contentClassName="gap-1.5 px-6 text-[14px] font-medium"
 							>
-								{activeFilter === "All" ? "More projects" : activeFilter}
-							</h2>
-
-							<div
-								role="group"
-								aria-label="Filter projects by discipline"
-								className="flex flex-wrap items-center gap-2"
-							>
-								{WORK_FILTERS.map((option) => {
-									const isActive = activeFilter === option;
-									return (
-										<button
-											key={option}
-											type="button"
-											aria-pressed={isActive}
-											onClick={() => setActiveFilter(option)}
-											className={`inline-flex h-10 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
-												isActive
-													? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
-													: "bg-white text-[#666666] ring-1 ring-black/[0.05] hover:text-[#121212] dark:bg-[#161616] dark:text-[#9E9E9E] dark:ring-white/10 dark:hover:text-white"
-											}`}
-										>
-											{option}
-										</button>
-									);
-								})}
-							</div>
-						</div>
-
-						<div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-							{visibleProjects.map((project) => (
-								<motion.button
-									key={project.slug}
-									type="button"
-									onClick={() => openProjectBySlug(project.slug)}
-									{...moreCardMotionProps}
-									className="group flex min-w-0 cursor-pointer flex-col rounded-3xl bg-white p-4 text-left ring-1 ring-black/[0.05] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] dark:bg-[#161616] dark:ring-white/10 lg:rounded-[32px]"
-								>
-									<span className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl">
-										<ProjectPlaceholderVisual project={project} />
-									</span>
-
-									<span className="mt-3 flex w-full items-center justify-between gap-2 text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-										<span className="truncate">
-											{project.platform || primaryDiscipline(project)}
-										</span>
-										<span className="shrink-0 tabular-nums">
-											{catalogYear(project)}
-										</span>
-									</span>
-
-									<span className="mt-2 block truncate text-[16px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#121212] dark:text-white">
-										{project.title}
-									</span>
-
-									{(project.teaser || project.description) && (
-										<span className="mt-1 block truncate text-[14px] leading-[1.45] text-[#666666] dark:text-[#9E9E9E]">
-											{project.teaser || project.description}
-										</span>
-									)}
-								</motion.button>
-							))}
-						</div>
-
-						{activeFilter === "All" &&
-							filteredProjects.length > INITIAL_MORE_LIMIT && (
-								<div className="mt-6 flex justify-center">
-									<Link
-										href="/projects"
-										className="inline-flex rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
-									>
-										<GlassPill
-											as="span"
-											className="h-12"
-											contentClassName="gap-1.5 px-6 text-[14px] font-medium"
-										>
-											<span>Show all projects ({projects.length})</span>
-											<span aria-hidden="true" className="opacity-60">
-												↗
-											</span>
-										</GlassPill>
-									</Link>
-								</div>
-							)}
-					</motion.section>
+								<span>Show all projects ({projects.length})</span>
+								<span aria-hidden="true" className="opacity-60">
+									↗
+								</span>
+							</GlassPill>
+						</Link>
+					</motion.div>
 
 					{/* Lower Band 2 — Experience Directory */}
 					<motion.section
 						id="mobile-experience"
 						aria-labelledby="experience-heading"
-						className="mx-auto mt-14 max-w-[1440px] scroll-mt-6 border-t border-black/[0.06] px-4 pt-10 dark:border-white/10 sm:px-8 lg:mt-16 lg:px-12 lg:pt-12"
+						className="mx-auto mt-14 w-full max-w-[1440px] scroll-mt-6 border-t border-black/[0.06] px-4 pt-10 dark:border-white/10 sm:px-8 lg:mt-16 lg:px-12 lg:pt-12 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]"
 						{...sectionRevealProps}
 					>
 						<h2
@@ -2223,7 +1844,7 @@ export function SimplePortfolio({
 					{/* Lower Band 3 — Minimal Footer */}
 					<motion.footer
 						id="mobile-contact"
-						className="mx-auto mt-14 max-w-[1440px] scroll-mt-6 border-t border-black/[0.06] px-4 py-10 pb-28 dark:border-white/10 sm:px-8 lg:mt-16 lg:px-12 lg:py-12 lg:pb-24"
+						className="mx-auto mt-14 w-full max-w-[1440px] scroll-mt-6 border-t border-black/[0.06] px-4 py-10 pb-28 dark:border-white/10 sm:px-8 lg:mt-16 lg:px-12 lg:py-12 lg:pb-24 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]"
 						{...sectionRevealProps}
 					>
 						<div className="flex flex-col items-center text-center">

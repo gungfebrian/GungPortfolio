@@ -164,7 +164,7 @@ function ProjectCardThumbnail({
 				src={cardMedia.src}
 				alt={title}
 				fill
-				sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+				sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1919px) 33vw, 25vw"
 				onLoad={() => setLoaded(true)}
 				onError={() => setLoaded(true)}
 				className={`${cardMedia.className} transition-[transform,opacity] ${
@@ -309,7 +309,7 @@ export function SimpleProjectsPage({
 				tabIndex={-1}
 				className="min-h-screen bg-[#F0F0F0] font-jakarta text-[#121212] transition-colors duration-300 focus:outline-none dark:bg-[#000000] dark:text-white"
 			>
-				<div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-12 lg:py-10">
+				<div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-12 lg:py-10 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]">
 					{/* Top Bar: Back Home Capsule + Sliding Sun/Moon Switch */}
 					<header className="flex items-center justify-between gap-4">
 						<div className="flex items-center gap-2.5">
@@ -480,7 +480,7 @@ export function SimpleProjectsPage({
 								</button>
 							</div>
 						) : (
-							<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+							<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:gap-8 min-[1920px]:grid-cols-4">
 								{filteredProjects.map((project) => {
 									const cardMedia = SHOWCASE_CARD_MEDIA[project.slug];
 									const discipline = primaryDiscipline(project);

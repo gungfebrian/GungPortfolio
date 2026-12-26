@@ -1,8 +1,95 @@
+export type ProjectMarkdownImage = {
+	src: string;
+	alt: string;
+	caption?: string;
+};
+
 export type ProjectMarkdownBlock =
 	| { type: "heading"; level: 2 | 3; text: string }
 	| { type: "paragraph"; text: string }
 	| { type: "list"; ordered: boolean; items: string[] }
-	| { type: "table"; headers: string[]; rows: string[][] };
+	| { type: "table"; headers: string[]; rows: string[][] }
+	| { type: "blockquote"; text: string }
+	| { type: "figure"; image: ProjectMarkdownImage }
+	| { type: "figure-row"; images: ProjectMarkdownImage[]; caption?: string };
+
+const IMAGE_TOKEN_RE =
+	/!\[([^\]]*)\]\(([^)\s]+)(?:\s+(?:"([^"]*)"|'([^']*)'))?\)/g;
+
+function isSafeImageSrc(src: string): boolean {
+	const trimmed = src.trim();
+	return (
+		trimmed.startsWith("/") ||
+		trimmed.startsWith("https://") ||
+		trimmed.startsWith("http://")
+	);
+}
+
+function parseImagesOnLine(line: string): ProjectMarkdownImage[] | null {
+	const trimmed = line.trim();
+	if (!trimmed.startsWith("![")) return null;
+
+	IMAGE_TOKEN_RE.lastIndex = 0;
+	const images: ProjectMarkdownImage[] = [];
+	let cursor = 0;
+
+	let match = IMAGE_TOKEN_RE.exec(trimmed);
+	while (match !== null) {
+		const index = match.index;
+		const gap = trimmed.slice(cursor, index);
+		if (gap.trim().length > 0) {
+			return null;
+		}
+		const alt = (match[1] ?? "").trim();
+		const src = (match[2] ?? "").trim();
+		const title = (match[3] ?? match[4] ?? "").trim();
+		if (!isSafeImageSrc(src)) {
+			return null;
+		}
+		const caption = title || alt || undefined;
+		images.push({ src, alt, ...(caption ? { caption } : {}) });
+		cursor = index + match[0].length;
+		match = IMAGE_TOKEN_RE.exec(trimmed);
+	}
+
+	if (images.length === 0 || trimmed.slice(cursor).trim().length > 0) {
+		return null;
+	}
+
+	return images;
+}
+
+function isFullWidthDiagramSrc(src: string): boolean {
+	return /(pipeline|architecture|diagram|wiring)/i.test(src);
+}
+
+function parseItalicCaption(line: string): string | null {
+	const trimmed = line.trim();
+	if (
+		!trimmed ||
+		trimmed.startsWith("**") ||
+		trimmed.startsWith("__") ||
+		/^[-*+]\s+/.test(trimmed)
+	) {
+		return null;
+	}
+	const starMatch = trimmed.match(/^\*([^*]+)\*$/);
+	if (starMatch) {
+		const text = starMatch[1].trim();
+		return text.length > 0 ? text : null;
+	}
+	if (
+		trimmed.startsWith("_") &&
+		trimmed.endsWith("_") &&
+		!trimmed.startsWith("__") &&
+		!trimmed.endsWith("__") &&
+		trimmed.length > 2
+	) {
+		const text = trimmed.slice(1, -1).trim();
+		return text.length > 0 ? text : null;
+	}
+	return null;
+}
 
 function isTableSeparator(line: string): boolean {
 	const trimmed = line.trim();
@@ -113,8 +200,8 @@ export function parseProjectMarkdown(
 			continue;
 		}
 
-		// Headings (#, ##, ###)
-		const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+		// Headings (#, ##, ###, ####)
+		const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
 		if (headingMatch) {
 			const rawLevel = headingMatch[1].length;
 			const text = headingMatch[2].trim();
@@ -134,6 +221,137 @@ export function parseProjectMarkdown(
 				text,
 			});
 			i += 1;
+			continue;
+		}
+
+		// Standalone Markdown images (single figure or consecutive 2+ image figure-row)
+		const firstLineImages = parseImagesOnLine(trimmed);
+		if (firstLineImages) {
+			// Full-width technical diagrams (pipelines, architectures, wiring schematics)
+			// remain standalone full-width figures so fine annotations stay readable.
+			if (
+				firstLineImages.length === 1 &&
+				isFullWidthDiagramSrc(firstLineImages[0].src)
+			) {
+				let image = firstLineImages[0];
+				i += 1;
+				if (i < lines.length) {
+					const italicCaption = parseItalicCaption(lines[i]);
+					if (italicCaption) {
+						image = { ...image, caption: italicCaption };
+						i += 1;
+					}
+				}
+				blocks.push({ type: "figure", image });
+				continue;
+			}
+
+			const collected: ProjectMarkdownImage[] = [];
+			let sharedCaption: string | undefined;
+			let hadIndividualCaption = false;
+
+			while (i < lines.length) {
+				const lineImages = parseImagesOnLine(lines[i]);
+				if (!lineImages) break;
+				if (
+					collected.length > 0 &&
+					lineImages.length === 1 &&
+					isFullWidthDiagramSrc(lineImages[0].src)
+				) {
+					break;
+				}
+				collected.push(...lineImages);
+				i += 1;
+
+				// Optional italic caption immediately following this image line
+				if (i < lines.length) {
+					const italicCaption = parseItalicCaption(lines[i]);
+					if (italicCaption) {
+						let peekNext = i + 1;
+						while (peekNext < lines.length && !lines[peekNext].trim()) {
+							peekNext += 1;
+						}
+						const hasFollowingImage =
+							peekNext < lines.length &&
+							parseImagesOnLine(lines[peekNext]) !== null;
+						if (collected.length === 1) {
+							collected[0] = { ...collected[0], caption: italicCaption };
+							hadIndividualCaption = true;
+						} else if (
+							lineImages.length === 1 &&
+							(hadIndividualCaption || hasFollowingImage)
+						) {
+							collected[collected.length - 1] = {
+								...collected[collected.length - 1],
+								caption: italicCaption,
+							};
+							hadIndividualCaption = true;
+						} else {
+							sharedCaption = italicCaption;
+						}
+						i += 1;
+					}
+				}
+
+				// Peek past blank lines so consecutive gallery images separated by blank
+				// lines group cleanly into multi-column figure rows (unless a full-width
+				// technical diagram follows).
+				let nextNonEmpty = i;
+				while (nextNonEmpty < lines.length && !lines[nextNonEmpty].trim()) {
+					nextNonEmpty += 1;
+				}
+				if (nextNonEmpty < lines.length) {
+					const nextImages = parseImagesOnLine(lines[nextNonEmpty]);
+					if (
+						nextImages &&
+						!(
+							nextImages.length === 1 &&
+							isFullWidthDiagramSrc(nextImages[0].src)
+						)
+					) {
+						i = nextNonEmpty;
+						continue;
+					}
+				}
+				break;
+			}
+
+			if (collected.length === 1) {
+				blocks.push({ type: "figure", image: collected[0] });
+			} else if (collected.length > 1) {
+				blocks.push({
+					type: "figure-row",
+					images: collected,
+					...(sharedCaption ? { caption: sharedCaption } : {}),
+				});
+			}
+			continue;
+		}
+
+		// Blockquote (> ...)
+		if (/^>\s?/.test(trimmed)) {
+			const quoteParagraphs: string[] = [];
+			let currentPara: string[] = [];
+
+			while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+				const content = lines[i].trim().replace(/^>\s?/, "").trim();
+				if (!content) {
+					if (currentPara.length > 0) {
+						quoteParagraphs.push(currentPara.join(" "));
+						currentPara = [];
+					}
+				} else {
+					currentPara.push(content);
+				}
+				i += 1;
+			}
+			if (currentPara.length > 0) {
+				quoteParagraphs.push(currentPara.join(" "));
+			}
+			const quoteText = quoteParagraphs.join("\n\n").trim();
+			if (quoteText) {
+				blocks.push({ type: "blockquote", text: quoteText });
+			}
 			continue;
 		}
 
@@ -184,9 +402,11 @@ export function parseProjectMarkdown(
 			const cur = lines[i].trim();
 			if (
 				!cur ||
-				/^(#{1,3})\s+/.test(cur) ||
+				/^(#{1,4})\s+/.test(cur) ||
+				/^>\s?/.test(cur) ||
 				/^[-*+]\s+/.test(cur) ||
 				/^\d+\.\s+/.test(cur) ||
+				parseImagesOnLine(cur) !== null ||
 				(cur.includes("|") &&
 					i + 1 < lines.length &&
 					isTableSeparator(lines[i + 1]))

@@ -43,7 +43,7 @@ test("ADA_PENYU_SPOTLIGHT facts, links, and press citations use valid structure 
 		assert.ok(link.href.startsWith("https://"));
 	}
 
-	assert.equal(ADA_PENYU_SPOTLIGHT.press.length, 3);
+	assert.equal(ADA_PENYU_SPOTLIGHT.press.length, 4);
 	for (const item of ADA_PENYU_SPOTLIGHT.press) {
 		assert.ok(item.outlet.trim().length > 0);
 		assert.ok(item.title.trim().length > 0);

@@ -1,7 +1,7 @@
 ---
 title: "WordCatch"
-description: "On-device Apple Vision ML hand-tracking game built with SwiftUI and AVFoundation at Apple Developer Academy Bali."
-teaser: "Open-palm camera hand-tracking game running 100% on-device with Apple Vision ML."
+description: "60 FPS on-device Apple Vision hand-tracking vocabulary game built with SwiftUI, AVFoundation, and AirPlay TV mirroring for older adults (57+) and intergenerational play."
+teaser: "Hands-free 60 FPS Apple Vision vocabulary game tuned for adults 57+ with AirPlay TV mirroring and Solo/Duo play."
 date: "2026-06-11"
 published: true
 image: /images/projects/word-catch.png
@@ -10,27 +10,64 @@ links:
   - "Main iOS Repo|https://github.com/ryansatj/WordCatch"
   - "Prototype Repo|https://github.com/gungfebrian/Project-3-apple-academy"
 tags:
-  - "iOS"
   - "Swift"
   - "SwiftUI"
   - "Apple Vision"
   - "AVFoundation"
+  - "AirPlay"
+  - "iOS"
+  - "iPadOS"
   - "Featured"
 status: "Completed"
 platform: "iOS / iPadOS"
 highlights:
-  - "60 FPS front-camera pipeline: AVFoundation → VisionActor (21 joints/hand) → greedy nearest-neighbor tracking"
-  - "Persistent hand UUID matching across frames with 2-frame debounce (~30 ms) and 6-frame occlusion grace"
-  - "Solo & Duo split-screen modes · 100% offline & on-device · Apple Developer Academy Challenge 3"
+  - "60 FPS on-device pipeline: AVFoundation → VisionActor (21 joints/hand) → persistent UUID tracking (41 commits)"
+  - "Palm-centroid math (wrist + 4 MCP joints, conf > 0.3) & 1.05x open-palm rule across >= 4 fingers with 1.5s readiness gate"
+  - "Elder-first ergonomics (57+): AirPlay TV mirroring, 5–7s fall pace, 22% catch tolerance, 3s hold-to-exit & auto-lock guard"
+  - "Solo (2 hands) & Duo split-screen (4 hands) bilingual play · 100% offline · Learners' Exhibition (June 11, 2026)"
 ---
 
-# 60 FPS On-Device Hand Tracking
+## Overview & Empathy Lens Discovery
 
-WordCatch is a front-camera hand-tracking vocabulary game built at Apple Developer Academy @ BINUS — Bali (Challenge 3), tuned for adults 57+ and bilingual word play. Players hold an open palm to catch falling words and close a fist to skip, calibrated to a 5–7 s fall pace, 22% catch-zone tolerance, and a 3 s hold-to-exit gesture. All inference runs offline on-device across Solo and Duo split-screen modes.
+**WordCatch** (*"Move, Smile, Repeat."*) was built during **Challenge 3 (*Human Empowerment*, May 5 – June 11, 2026)** at Apple Developer Academy @ BINUS — Bali by **Group 19 / Team WONDER** (**Gung, Tio, Ryan, Lori, and Felis**, mentored by **Wais** and **Ivan**).
 
-## Vision & Tracking Architecture (41 Commits)
+Applying the Academy's six-part **Empathy Lens** framework surfaced a form of *normalized exclusion*: society routinely assumes retired older adults (*persona: Linda Wijaya, 66*) *"only need rest."* Desk research and interviews showed the barrier is rarely motivation — it is small phone text, complex touch menus, fear of injury, and lack of play partners. Rather than building a passive medical tracker, Team WONDER designed a joyful, hands-free English–Indonesian vocabulary and gentle upper-body movement game for **adults aged 57+** that works solo or side-by-side with family and grandchildren.
 
-- **4-Stage 60 FPS Pipeline**: `AVFoundation` front-camera capture feeds an actor-isolated `VisionActor` running `VNDetectHumanHandPoseRequest` (21 joints per hand), guarded by monotonic frame timestamps to discard out-of-order deliveries before hitting SwiftUI state.
-- **Persistent Hand Identity**: Apple Vision returns stateless per-frame hand arrays. Implemented palm-centroid greedy nearest-neighbor Euclidean matching (`matchThreshold = 0.08`) to assign stable hand UUIDs frame to frame.
-- **Open-Palm Geometry & Debounce**: Classified open palms using wrist-relative finger extension ratios (`d(tip, wrist) > d(pip, wrist) * 1.05` on at least 4 fingers), smoothed by 2-frame (~30 ms) hysteresis debounce and 6-frame occlusion grace to prevent flicker during brief obstructions.
-- **Mode Bounds**: Enforced deterministic tracking caps for Solo (2 hands) and Duo split-screen (4 hands) without dropping below 60 FPS.
+![Team WONDER Empathy Lens glass-wall discovery board illustrating normalized exclusion insights for retired older adults](/images/projects/word-catch/wonder-discovery-board.webp)
+
+## Elder-First Design & AirPlay TV Mirroring
+
+Every interaction parameter was tuned around physical comfort, visual clarity, and zero setup anxiety:
+
+- **AirPlay TV Mirroring Onboarding:** Guided 3-step Control Center walkthrough (*"WordCatch is Best on Larger Screen!"*) so older players can mirror an iPhone or iPad to a living-room television instead of squinting at a handheld display.
+- **Gentle Pacing & Safety Margins:** Calibrated to a **5–7 second** word fall pace, **2–3 simultaneous words** to avoid cognitive overload, a generous **22% catch-zone tolerance**, high-contrast warm orange typography, and a **3-second `Hold To Exit`** bar so accidental gestures never terminate a session.
+- **Hands-Free Screen Wake Guard:** Because players stand several feet back without touching glass, `UIApplication.shared.isIdleTimerDisabled = true` keeps iOS from dimming or locking mid-round.
+- **Solo & Duo Cooperative Play:** Supports independent daily routines and split-screen two-player sessions — including cooperative mid-screen clapping prompts and a post-round vocabulary definition recap (`k + 1` learning).
+
+![Live Duo split-screen WordCatch gameplay session showing dual-player hand paw overlays, Plants category prompt, and Hold To Exit control](/images/projects/word-catch/live-duo-session.webp)
+
+## 60 FPS On-Device Vision & Hand-Pose Math
+
+Gung owned the front-camera computer vision pipeline, gesture math, readiness calibration, audio feedback, and logic debugging (**41 commits**):
+
+1. **1.5-Second Pre-Game Readiness Calibration:** Standing too close clips raised hands out of frame, making players blame their own reflexes when tracking drops. Before a round starts, each player zone must stay properly framed for **1.5 consecutive seconds** (both zones simultaneously in Duo; stepping out resets the countdown), backed by spoken/audio status cues so players adjust posture without touching the device.
+2. **4-Stage 60 FPS Pipeline:** `AVFoundation` streams front-camera buffers into an actor-isolated `VisionActor` executing `VNDetectHumanHandPoseRequest` (**21 joints per hand**), guarded by monotonic frame timestamps so out-of-order frames are discarded before mutating SwiftUI state.
+3. **Stable Palm-Centroid Estimation:** Instead of tracking a jittery single fingertip, each virtual paw centers on the mean `(x, y)` of the **wrist + 4 MCP knuckle joints** whose confidence exceeds **`0.3`**.
+4. **Open-Palm vs. Fist Classification:** For each finger, both the fingertip and PIP joint (or thumb IP joint) must exceed the confidence threshold and satisfy:
+   - `distance(tip, wrist) > 1.05 × distance(pip, wrist)`
+   - A hand registers as an **open palm** (catch) when **`>= 4` fingers** satisfy the ratio, tolerating one partially bent or occluded finger; closing into a fist skips words cleanly.
+5. **Persistent Hand Identity & Mode Bounds:** Because Apple Vision emits stateless per-frame hand arrays, greedy nearest-neighbor Euclidean matching (`matchThreshold = 0.08`) preserves stable hand UUIDs across frames, smoothed with **2-frame (~30 ms) hysteresis debounce** and **6-frame occlusion grace**. Deterministic caps enforce **Solo (max 2 hands)** and **Duo split-screen (max 4 hands)** at 60 FPS, 100% offline.
+
+![Team WONDER with mentors Wais and Ivan holding their visitor feedback wall and red panda mascot at the June 11, 2026 Learners Exhibition](/images/projects/word-catch/team-exhibition.webp)
+
+## What Worked Well vs. Honest 2D-Projection Tradeoffs
+
+### What Worked Well
+
+- **Staged diagnostic debugging:** When a word failed to catch, splitting checks into (1) camera visibility, (2) open-palm geometry state, and (3) catch-zone intersection pinpointed root causes immediately — a diagnostic habit Gung carried straight into AdaPenyu's CV pipeline.
+- **100% offline privacy & smooth 60 FPS:** Zero cloud inference meant instant feedback and zero camera-frame uploads, validated live with visitors at the **June 11, 2026 Learners' Exhibition**.
+
+### Honest Limitations & 2D-Projection Tradeoffs
+
+- **Sideways palm foreshortening:** Because `VNDetectHumanHandPoseRequest` projects 3D hand anatomy onto a 2D image plane, rotating a palm sideways toward the lens shortens the projected `tip-to-wrist` distance even when fingers are fully straight. Displaying live virtual paw icons lets players visually see the open/closed transition and naturally orient their palms toward the camera.
+- **Lighting sensitivity:** Strong window backlighting or dim rooms reduce joint confidence below `0.3`, occasionally triggering occlusion grace or delaying readiness calibration.

@@ -1,31 +1,61 @@
 ---
 title: "VirtualButton — iOS BLE & ESP32"
-description: "Native SwiftUI Core Bluetooth iPhone controller and 8-part ESP32 firmware lab with bidirectional hardware-to-iOS state sync."
-teaser: "Zero-cloud Core Bluetooth controller and 8-module ESP32 firmware course."
+description: "Zero-cloud Core Bluetooth SwiftUI controller and 8-module ESP32-WROOM / ESP32-C3 firmware workshop co-taught at Apple Developer Academy Bali."
+teaser: "Zero-cloud Core Bluetooth controller and 8-module ESP32 firmware lab from Introduction to IoT Class 101."
 date: "2026-09-02"
 published: true
 image: /images/projects/virtual-button-wiring.png
 repository: gungfebrian/VirtualButtonApp
 tags:
-  - "iOS"
   - "Swift"
   - "SwiftUI"
   - "Core Bluetooth"
-  - "ESP32"
-  - "Embedded Systems"
+  - "ESP32-C3"
+  - "C++"
+  - "BLE GATT"
+  - "IoT"
+  - "Embedded"
 status: "Completed"
 platform: "iOS + ESP32"
 highlights:
-  - "Bidirectional BLE characteristic sync (0x00/0x01/0x02) between physical push button and SwiftUI app"
-  - "8 progressive ESP32-WROOM / ESP32-C3 modules with automated pin and Bluetooth privacy plist checks"
+  - "Co-taught Introduction to IoT Class 101 (Sep 2, 2026) at Apple Developer Academy Bali with Aarief Fawwaz Satriahutama & Yohanes Vito Rizki"
+  - "Bidirectional zero-cloud BLE GATT protocol (0x00 / 0x01 / 0x02) syncing physical push-button presses and SwiftUI state"
+  - "8 progressive ESP32-WROOM & ESP32-C3 firmware modules from GPIO wiring to GATT notifications & command writes"
+  - "Automated pin-assignment validation and iOS Bluetooth privacy Info.plist verification checks"
 ---
 
-# Bidirectional Core Bluetooth & ESP32 Lab
+## Overview & Introduction to IoT Class 101
 
-VirtualButton pairs a zero-cloud SwiftUI Core Bluetooth controller with an 8-part progressive ESP32 firmware lab supporting both ESP32-WROOM and ESP32-C3 boards.
+Building directly on the embedded hardware and motor-control lessons from Challenge 4 (*Botcil*), Gung co-designed and co-taught **Apple IoT & Robotics Academy: Introduction to IoT Class 101 — Understanding IoT Fundamentals and Implementation** on **September 2, 2026** at Apple Developer Academy @ BINUS — Bali alongside fellow learners **Aarief Fawwaz Satriahutama** and **Yohanes Vito Rizki**.
 
-## Protocol & Course Structure
+Most Academy learners came from iOS software, UI/UX design, or product backgrounds and had never wired a breadboard or probed a circuit with a multimeter. Rather than starting with cloud IoT dashboards and Wi-Fi credential headaches, we built **VirtualButton** — an 8-module hands-on lab linking a physical **ESP32-WROOM / ESP32-C3** directly to a native SwiftUI iPhone app over **Core Bluetooth (BLE GATT)** with zero cloud infrastructure.
 
-- **Hardware-to-iOS State Sync**: Bidirectional BLE GATT characteristic protocol (`0x00`, `0x01`, `0x02`) keeps physical push-button presses and SwiftUI state synchronized without an intermediate server.
-- **8 Progressive Modules**: Walks from GPIO wiring through BLE GATT peripheral advertisement, notifications, and command writes.
-- **Automated Verification**: Includes automated pin-assignment validation and iOS Bluetooth privacy `Info.plist` checks to catch configuration errors before flashing or building.
+![Co-instructors Aarief Fawwaz Satriahutama, Gung Febrian, and Yohanes Vito Rizki holding ESP32 breadboard lab kits at Introduction to IoT Class 101 on September 2, 2026](/images/projects/virtual-button/iot-instructors.webp)
+
+![Defining IoT fundamentals and embedded network architecture during the Academy Bali peer-teaching session](/images/projects/virtual-button/iot-presenting.webp)
+
+![Gung explaining electromechanical actuators — stepper motors, brushed DC motors, and SG90 servos — to cross-disciplinary Academy learners](/images/projects/virtual-button/iot-actuators.webp)
+
+## Zero-Cloud Core Bluetooth & 8-Module Lab Architecture
+
+In a workshop room full of laptops and iPhones, shared Wi-Fi captive portals and cloud MQTT brokers routinely stall beginners for an entire session. Using **BLE GATT** kept pairing local, deterministic, and completely offline:
+
+- **Bidirectional State Protocol (`0x00`, `0x01`, `0x02`):** A compact single-byte GATT characteristic keeps the physical breadboard push button and the SwiftUI iPhone toggle synchronized in both directions — hardware presses trigger BLE `NOTIFY` callbacks into SwiftUI, while iPhone taps issue GATT `WRITE` commands back to the ESP32 GPIO output.
+- **8 Progressive Firmware Modules:** Walks learners step by step from basic circuit safety, LED/button GPIO wiring, and actuator fundamentals (DC motors, steppers, servos) through BLE peripheral advertising, GATT service/characteristic discovery, notification subscriptions, and bidirectional state reconciliation.
+- **Automated Preflight Checks:** Because students mixed **ESP32-WROOM** and **ESP32-C3** dev boards across tables, the repository includes automated pin-assignment checks alongside iOS `Info.plist` Bluetooth privacy key verification (`NSBluetoothAlwaysUsageDescription`) so configuration bugs surface before flashing or compiling.
+
+![ESP32 breadboard wiring diagram illustrating push-button input, pull-up logic, and indicator output for the VirtualButton BLE GATT lab](/images/projects/virtual-button-wiring.png)
+
+![Hands-on breadboard troubleshooting with a digital multimeter during the Introduction to IoT Class 101 workshop](/images/projects/virtual-button/iot-lab-multimeter.webp)
+
+## What Worked Well vs. Lab Debugging Lessons
+
+### What Worked Well
+
+- **Zero-cloud BLE pairing:** Every table went from bare breadboard to live iPhone-to-ESP32 control within a single session without creating cloud accounts or wrestling with campus Wi-Fi SSIDs.
+- **Multimeters as debugging multipliers:** Teaching beginners to check continuity and pin voltage first turned "my code doesn't work" stalls into concrete hardware verification within seconds.
+
+### Honest Limitations & Tradeoffs
+
+- **Right protocol for the payload:** BLE GATT excels at compact, low-power control states (`0x00`–`0x02`) and button telemetry, but does not scale to continuous audio or media streaming (the exact boundary that motivated moving Botcil to local Wi-Fi WebSockets).
+- **Board-variant pin drift:** Supporting both ESP32-WROOM and ESP32-C3 boards in one classroom exposed subtle strapping-pin and GPIO numbering traps; strict pin maps and preflight checks were essential to prevent silent boot failures.

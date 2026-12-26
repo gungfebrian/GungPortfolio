@@ -193,7 +193,7 @@ export function Gung3DBust({
 				</div>
 			) : null}
 
-			{/* Card-Only 3D Drag Pill */}
+			{/* Card-Only Bust Name Pill */}
 			{!isStage ? (
 				<div className="pointer-events-none absolute right-4 top-4 z-10">
 					<GlassPill
@@ -202,7 +202,7 @@ export function Gung3DBust({
 						className="h-6 text-[11px] font-medium tracking-tight"
 						contentClassName="px-2.5"
 					>
-						{hasCustomModel ? "3D · Drag" : "3D"}
+						Gung
 					</GlassPill>
 				</div>
 			) : null}

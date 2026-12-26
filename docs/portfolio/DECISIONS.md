@@ -185,6 +185,34 @@ rows were static and misordered.
   MIOT Lab → `2024` AIESEC → `2023` ITS Computer Engineering) with clickable
   accordion drawers and in-page `ProjectSheet` shortcuts.
 
+### Wide-screen Bento scaling, retired homepage `More projects` shelf, `Gung` bust badge, and full report-backed case studies — 2026-12-26
+
+**Was:** Containers capped at `max-w-[1440px]` left wide margins on 1080p/27"/4K
+monitors, a 3-card `More projects` shelf sat between Dodoro/Botcil and
+`Experience.`, the 3D bust card carried a `3D · Drag` badge, `ProjectSheet`
+stripped Markdown images & didn't show tech-stack badges, and flagship MDX docs
+contained only short summaries.
+
+**Now:**
+- Expanded containers progressively above `1440px` (`2xl:max-w-[1680px]`,
+  `min-[1920px]:max-w-[1880px]`, `min-[2400px]:max-w-[2160px]`; case studies
+  `max-w-[980px] 2xl:max-w-[1160px]` with `70ch` prose measure; `/projects` 4
+  columns at `1920px+`) and scaled hero type & hardware stages at `2xl`/`1920px+`
+  while keeping MacBook Pro `1440px` pixel-identical.
+- Archived the `More projects` section to git branch `draft/more-projects-home`
+  and `docs/portfolio/drafts/more-projects-section.md`, replacing it on `/` with
+  a centered `Show all projects (17) ↗` Liquid-Glass pill directly below Dodoro
+  and Botcil (redirecting `#mobile-projects` to the flagship AdaPenyu Bento row).
+- Simplified the 3D bust top-right pill from `3D · Drag` to `Gung`, and updated
+  the homepage press card dynamically to all 4 verified outlets (adding CNBC
+  Indonesia).
+- Built `TechStackBadges.tsx`, upgraded `lib/project-markdown.ts` to render
+  Markdown figures, 2-up/3-up galleries, tables, and blockquotes identically in
+  `ProjectSheet` and `/projects/[slug]`, curated 29 EXIF-normalized WebP/PNG
+  assets from Gung's internship report, logbook, and Downloads folders, and
+  authored deep, honest case studies for `ada-penyu`, `botcil-buddy`,
+  `word-catch`, `virtual-button`, `dodoro`, and `on-device-spam-check`.
+
 ---
 
 ## Durable Platform & Tooling Rules

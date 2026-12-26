@@ -154,11 +154,14 @@ export function AdaPenyuBentoStage({
 		return (
 			<span
 				ref={stageRef}
-				className="relative my-2 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8"
+				className="relative my-2 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8 lg:min-h-[384px] 2xl:min-h-[448px] min-[1920px]:min-h-[490px]"
 			>
-				<span className="relative flex w-full max-w-[680px] items-end justify-center px-2">
-					<span className="relative block w-[82%] max-w-[520px] shrink-0 opacity-95 drop-shadow-[0_24px_46px_rgba(0,0,0,0.68)]">
-						<MacBookPro16Frame priority sizes="(max-width: 1024px) 82vw, 520px">
+				<span className="relative flex w-full max-w-[680px] items-end justify-center px-2 2xl:max-w-[800px] min-[1920px]:max-w-[880px]">
+					<span className="relative block w-[82%] max-w-[520px] shrink-0 opacity-95 drop-shadow-[0_24px_46px_rgba(0,0,0,0.68)] 2xl:max-w-[620px] min-[1920px]:max-w-[690px]">
+						<MacBookPro16Frame
+							priority
+							sizes="(max-width: 1024px) 82vw, (max-width: 1535px) 520px, 690px"
+						>
 							<DeviceScreenSkeleton
 								tone="dark"
 								variant="mac"
@@ -169,7 +172,7 @@ export function AdaPenyuBentoStage({
 								alt="AdaPenyu for Mac dashboard overview"
 								fill
 								priority
-								sizes="(max-width: 1024px) 68vw, 430px"
+								sizes="(max-width: 1024px) 68vw, (max-width: 1535px) 430px, 600px"
 								onLoad={() => setMacPosterLoaded(true)}
 								onError={() => setMacPosterLoaded(true)}
 								className={cn(
@@ -180,8 +183,8 @@ export function AdaPenyuBentoStage({
 						</MacBookPro16Frame>
 					</span>
 
-					<span className="relative z-20 -ml-12 mb-0.5 block w-[26%] max-w-[158px] shrink-0 drop-shadow-[0_26px_48px_rgba(0,0,0,0.78)]">
-						<IphoneProFrame finish="silver" priority sizes="158px">
+					<span className="relative z-20 -ml-12 mb-0.5 block w-[26%] max-w-[158px] shrink-0 drop-shadow-[0_26px_48px_rgba(0,0,0,0.78)] 2xl:max-w-[190px] min-[1920px]:max-w-[210px]">
+						<IphoneProFrame finish="silver" priority sizes="210px">
 							<DeviceScreenSkeleton
 								tone="dark"
 								variant="iphone-portrait"
@@ -192,7 +195,7 @@ export function AdaPenyuBentoStage({
 								alt="AdaPenyu iOS facial-scale comparison"
 								fill
 								priority
-								sizes="158px"
+								sizes="210px"
 								onLoad={() => setIosPosterLoaded(true)}
 								onError={() => setIosPosterLoaded(true)}
 								className={cn(
@@ -212,9 +215,9 @@ export function AdaPenyuBentoStage({
 	return (
 		<span
 			ref={stageRef}
-			className="relative my-1 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8 lg:min-h-[384px]"
+			className="relative my-1 flex min-h-[300px] w-full flex-1 items-center justify-center pb-2 pt-10 sm:min-h-[364px] sm:pt-8 lg:min-h-[384px] 2xl:min-h-[448px] min-[1920px]:min-h-[490px]"
 		>
-			<span className="relative z-10 block h-[284px] w-full max-w-[700px] sm:h-[344px] lg:h-[364px]">
+			<span className="relative z-10 block h-[284px] w-full max-w-[700px] sm:h-[344px] lg:h-[364px] 2xl:h-[428px] 2xl:max-w-[820px] min-[1920px]:h-[468px] min-[1920px]:max-w-[900px]">
 				{/* MacBook Pro 16 (Silver) — 100% solid hardware (never semi-transparent/nembus); internal dark studio veil dims screen cleanly when inactive */}
 				<motion.span
 					initial={false}
@@ -236,11 +239,11 @@ export function AdaPenyuBentoStage({
 						isIos ? "z-10" : "z-20"
 					}`}
 				>
-					<span className="relative block w-[88%] max-w-[548px] drop-shadow-[0_28px_52px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-0.5">
+					<span className="relative block w-[88%] max-w-[548px] drop-shadow-[0_28px_52px_rgba(0,0,0,0.72)] transition-transform duration-300 group-hover:-translate-y-0.5 2xl:max-w-[650px] min-[1920px]:max-w-[720px]">
 						<MacBookPro16Frame
 							priority
 							screenClassName="bg-[#0E0F12]"
-							sizes="(max-width: 1024px) 88vw, 548px"
+							sizes="(max-width: 1024px) 88vw, (max-width: 1535px) 548px, 720px"
 						>
 							<DeviceScreenSkeleton
 								tone="dark"
@@ -252,7 +255,7 @@ export function AdaPenyuBentoStage({
 								alt="AdaPenyu for Mac dashboard overview"
 								fill
 								priority
-								sizes="(max-width: 1024px) 72vw, 460px"
+								sizes="(max-width: 1024px) 72vw, (max-width: 1535px) 460px, 640px"
 								onLoad={() => setMacPosterLoaded(true)}
 								onError={() => setMacPosterLoaded(true)}
 								className={cn(
@@ -314,13 +317,13 @@ export function AdaPenyuBentoStage({
 						isIos ? "z-20" : "z-10"
 					}`}
 				>
-					<span className="relative block h-[276px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.78)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[332px] lg:h-[350px]">
+					<span className="relative block h-[276px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.78)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-[332px] lg:h-[350px] 2xl:h-[412px] min-[1920px]:h-[450px]">
 						<IphoneProFrame
 							finish="silver"
 							priority
 							className="h-full"
 							screenClassName="bg-[#0E0F12]"
-							sizes="(max-width: 1024px) 38vw, 180px"
+							sizes="(max-width: 1024px) 38vw, 240px"
 						>
 							<DeviceScreenSkeleton
 								tone="dark"
@@ -332,7 +335,7 @@ export function AdaPenyuBentoStage({
 								alt="AdaPenyu iOS facial-scale comparison"
 								fill
 								priority
-								sizes="(max-width: 1024px) 34vw, 170px"
+								sizes="(max-width: 1024px) 34vw, 220px"
 								onLoad={() => setIosPosterLoaded(true)}
 								onError={() => setIosPosterLoaded(true)}
 								className={cn(

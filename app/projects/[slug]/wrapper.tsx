@@ -18,6 +18,7 @@ import {
 	DeviceScreenSkeleton,
 	MediaWellSkeleton,
 } from "@/components/portfolio/PortfolioSkeleton";
+import { TechStackBadges } from "@/components/portfolio/TechStackBadges";
 import { Mdx } from "@/components/ui/Mdx";
 import {
 	type CatalogProject,
@@ -263,7 +264,7 @@ function AdaPenyuDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 			<div
 				role="tabpanel"
 				aria-label={activeViewMeta.label}
-				className="relative flex min-h-[340px] w-full items-center justify-center py-4 sm:min-h-[500px] sm:py-6"
+				className="relative flex min-h-[340px] w-full items-center justify-center py-4 sm:min-h-[500px] sm:py-6 2xl:min-h-[560px]"
 			>
 				<AnimatePresence mode="wait" initial={false}>
 					<motion.div
@@ -283,10 +284,10 @@ function AdaPenyuDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 						className="relative flex w-full items-center justify-center"
 					>
 						{media.kind === "mac-video" ? (
-							<div className="relative w-full max-w-[840px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
+							<div className="relative w-full max-w-[840px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] 2xl:max-w-[940px]">
 								<MacBookPro16Frame
 									priority
-									sizes="(max-width: 980px) 94vw, 840px"
+									sizes="(max-width: 980px) 94vw, (max-width: 1536px) 840px, 940px"
 								>
 									<ViewportVideo
 										key={media.src}
@@ -296,18 +297,18 @@ function AdaPenyuDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 										reducedMotion={reducedMotion}
 										skeletonTone="dark"
 										skeletonVariant="mac"
-										sizes="(max-width: 980px) 84vw, 720px"
+										sizes="(max-width: 980px) 84vw, (max-width: 1536px) 720px, 820px"
 										className="h-full w-full object-cover object-top"
 									/>
 								</MacBookPro16Frame>
 							</div>
 						) : media.kind === "iphone-video" ? (
-							<div className="relative h-[440px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] sm:h-[540px]">
+							<div className="relative h-[440px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] sm:h-[540px] 2xl:h-[580px]">
 								<IphoneProFrame
 									finish="silver"
 									priority
 									className="h-full"
-									sizes="270px"
+									sizes="(max-width: 1536px) 270px, 290px"
 								>
 									<ViewportVideo
 										key={media.src}
@@ -317,17 +318,17 @@ function AdaPenyuDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 										reducedMotion={reducedMotion}
 										skeletonTone="dark"
 										skeletonVariant="iphone-portrait"
-										sizes="270px"
+										sizes="(max-width: 1536px) 270px, 290px"
 										className="h-full w-full object-cover object-top"
 									/>
 								</IphoneProFrame>
 							</div>
 						) : (
-							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:bg-[#141416] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)]">
+							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:bg-[#141416] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)] 2xl:max-w-[1000px]">
 								<DocShowcaseImage
 									src={media.src}
 									alt={media.alt}
-									sizes="(max-width: 980px) 94vw, 880px"
+									sizes="(max-width: 980px) 94vw, (max-width: 1536px) 880px, 1000px"
 									className="object-cover object-top"
 								/>
 							</div>
@@ -424,7 +425,7 @@ function BotcilDocShowcase({
 						className="relative flex h-full w-full items-center justify-center p-4 sm:p-8"
 					>
 						{currentSlide.frame === "mac" ? (
-							<div className="relative w-full max-w-[740px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_52px_rgba(0,0,0,0.28)] dark:bg-[#151E2B]">
+							<div className="relative w-full max-w-[740px] overflow-hidden rounded-[14px] bg-white shadow-[0_24px_52px_rgba(0,0,0,0.28)] dark:bg-[#151E2B] 2xl:max-w-[840px]">
 								<div className="flex h-5 items-center gap-1.5 border-b border-[#D8ECFA] bg-[#F5FCFF] px-3 dark:border-[#1E2D3D] dark:bg-[#101824]">
 									<span className="h-2 w-2 rounded-full bg-[#FF5F57]/85" />
 									<span className="h-2 w-2 rounded-full bg-[#FEBC2E]/85" />
@@ -531,15 +532,15 @@ function DodoroDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 
 	return (
 		<div>
-			<div className="relative flex min-h-[440px] w-full items-center justify-center py-2 sm:min-h-[540px]">
+			<div className="relative flex min-h-[440px] w-full items-center justify-center py-2 sm:min-h-[540px] 2xl:min-h-[580px]">
 				{activeTab === "demo" ? (
-					<div className="relative h-[450px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px]">
+					<div className="relative h-[450px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px] 2xl:h-[580px]">
 						<IphoneProFrame
 							finish="silver"
 							priority
 							className="h-full"
 							screenClassName="bg-[#FAF8F4]"
-							sizes="270px"
+							sizes="(max-width: 1536px) 270px, 290px"
 						>
 							<ViewportVideo
 								src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
@@ -548,13 +549,13 @@ function DodoroDocShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 								reducedMotion={reducedMotion}
 								skeletonTone="light"
 								skeletonVariant="iphone-portrait"
-								sizes="270px"
+								sizes="(max-width: 1536px) 270px, 290px"
 								className="h-full w-full object-cover object-top"
 							/>
 						</IphoneProFrame>
 					</div>
 				) : (
-					<div className="relative aspect-[16/10] w-full max-w-[880px]">
+					<div className="relative aspect-[16/10] w-full max-w-[880px] 2xl:max-w-[1000px]">
 						<AnimatePresence mode="wait" initial={false}>
 							<motion.div
 								key={currentSlide.id}
@@ -697,11 +698,11 @@ function ProjectVisualPlate({
 		return (
 			<div>
 				<div className="relative flex w-full items-center justify-center py-4 sm:py-8">
-					<div className="relative w-full max-w-[780px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
+					<div className="relative w-full max-w-[780px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] 2xl:max-w-[880px]">
 						<IphoneProLandscapeFrame
 							priority
 							screenClassName="bg-[#FAF8F4]"
-							sizes="(max-width: 980px) 94vw, 780px"
+							sizes="(max-width: 980px) 94vw, (max-width: 1536px) 780px, 880px"
 						>
 							<ViewportVideo
 								src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
@@ -710,7 +711,7 @@ function ProjectVisualPlate({
 								reducedMotion={reducedMotion}
 								skeletonTone="light"
 								skeletonVariant="iphone-landscape"
-								sizes="(max-width: 980px) 90vw, 750px"
+								sizes="(max-width: 980px) 90vw, (max-width: 1536px) 750px, 850px"
 								className="h-full w-full object-cover object-center"
 							/>
 						</IphoneProLandscapeFrame>
@@ -859,7 +860,7 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 				tabIndex={-1}
 				className="min-h-screen bg-white font-jakarta text-[#121212] transition-colors duration-300 focus:outline-none dark:bg-[#0A0A0A] dark:text-white"
 			>
-				<div className="mx-auto max-w-[980px] px-4 py-6 sm:px-8 lg:py-10">
+				<div className="mx-auto max-w-[980px] px-4 py-6 sm:px-8 lg:py-10 2xl:max-w-[1160px]">
 					{/* Top Bar: Home + All Projects + Theme Toggle */}
 					<motion.header
 						initial={reducedMotion ? false : { opacity: 0, y: -10 }}
@@ -1011,22 +1012,17 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 							</div>
 
 							{(project.description || project.teaser) && (
-								<p className="mt-4 max-w-[66ch] text-[17px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA] sm:text-[18px]">
+								<p className="mt-4 max-w-[70ch] text-[17px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA] sm:text-[18px]">
 									{project.description || project.teaser}
 								</p>
 							)}
 
 							{project.tags && project.tags.length > 0 && (
-								<div className="mt-5 flex flex-wrap gap-2">
-									{project.tags.map((tag) => (
-										<span
-											key={tag}
-											className="rounded-full bg-[#F4F4F5] px-3 py-1 text-[12px] font-medium text-[#555555] dark:bg-white/[0.07] dark:text-[#A1A1AA]"
-										>
-											{tag}
-										</span>
-									))}
-								</div>
+								<TechStackBadges
+									tags={project.tags}
+									label="Tech stack"
+									className="mt-6"
+								/>
 							)}
 
 							{references.length > 0 && (
@@ -1101,7 +1097,7 @@ export function ProjectWrapper({ project, accession, views, next }: Props) {
 										<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
 											Highlights
 										</p>
-										<ul className="mt-4 space-y-3 text-[15px] leading-[1.65] text-[#121212] dark:text-[#E5E5E5]">
+										<ul className="mt-4 max-w-[70ch] space-y-3 text-[15px] leading-[1.65] text-[#121212] dark:text-[#E5E5E5]">
 											{project.highlights.map((item) => (
 												<li key={item} className="flex items-start gap-3">
 													<span

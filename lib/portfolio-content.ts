@@ -74,6 +74,11 @@ export const ADA_PENYU_SPOTLIGHT = {
 			href: "https://kumparan.com/kumparantekno/apple-developer-academy-dan-institute-cetak-840-talenta-digital-berkualitas-28gDMfQtxPL",
 		},
 		{
+			outlet: "CNBC Indonesia",
+			title: "Developer RI Pakai AI Buat Lacak Penyu",
+			href: "https://www.cnbcindonesia.com/tech/20261204075254-37-791037/developer-ri-pakai-ai-buat-peta-ramah-kursi-roda-hingga-lacak-penyu",
+		},
+		{
 			outlet: "SuaraGarut.ID",
 			title: "Anak Muda RI Kembangkan AdaPenyu",
 			href: "https://suaragarut.id/anak-muda-kembangkan-adapenyu",

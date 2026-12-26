@@ -1,41 +1,75 @@
 ---
 title: "On-Device Spam Check"
-description: "Privacy-first iOS SMS spam classifier comparing Create ML MaxEnt against a hand-written Multinomial Naive Bayes baseline, 100% offline."
-teaser: "100% on-device SMS spam detection with Create ML, SwiftData, and actor-isolated Swift Concurrency."
+description: "Privacy-first offline iOS SMS spam detector (Skemmer) benchmarking a hand-written Swift Multinomial Naive Bayes baseline against a 143 KB Create ML MaxEnt model on a leakage-free UCI split."
+teaser: "100% on-device SMS spam check comparing scratch Swift Naive Bayes against Create ML MaxEnt with zero-leakage evaluation."
 date: "2026-09-28"
 published: true
 image: /images/projects/spam-check-hero.png
 repository: gungfebrian/Challenge6
 tags:
-  - "iOS"
   - "Swift"
   - "SwiftUI"
   - "Core ML"
-  - "SwiftData"
-  - "NaturalLanguage"
-  - "Featured"
+  - "Create ML"
+  - "Natural Language"
+  - "Naive Bayes"
+  - "MVVM"
+  - "iOS"
 status: "Completed"
 platform: "iOS"
 highlights:
-  - "Core ML MaxEnt (143 KB): 97.72% accuracy, 91.16% F1 on grouped deduplicated UCI SMS holdout (5,574 rows)"
-  - "Hand-written Multinomial Naive Bayes baseline: 99.04% accuracy, 96.30% F1"
-  - "Protocol-based MLService DI, actor-isolated inference, cancellation guards & local-only SwiftData"
+  - "Leakage-free UCI SMS split (5,574 rows deduplicated before 3,903 / 836 / 835 train-val-holdout folds)"
+  - "Scratch Swift Multinomial Naive Bayes: 99.04% acc · 96.30% F1 · 104/111 spam caught · 1/724 ham false positive"
+  - "Create ML MaxEnt (143 KB NLModel): 97.72% acc · 91.16% F1 · 98/111 spam caught · 6/724 ham false positives"
+  - "Sendable MLService DI, actor-isolated NLModel inference, cancellation guards & CloudKit-disabled SwiftData"
 ---
 
-# Offline SMS Classification & Evaluation
+## Overview & Motivation (Challenge 6 — *Skemmer*)
 
-On-Device Spam Check is a 100% offline iOS SMS spam detector built at Apple Developer Academy @ BINUS — Bali to benchmark a shipping Create ML model against a hand-written statistical baseline under leakage-free splits.
+Built as a solo engineering sprint during **Challenge 6 (September 7–18, 2026)** at Apple Developer Academy @ BINUS — Bali (known in class as **Skemmer**), **On-Device Spam Check** applies an industry-standard ML lifecycle to a concrete privacy problem: inspecting suspicious English SMS messages **100% offline on iPhone** without ever uploading personal text to a cloud server.
 
-## Architecture
+**Lifecycle:** `Problem Framing → Requirements → MVVM Architecture → Deduplicated Split → Scratch Naive Bayes → Evaluation → Core ML Integration → Verification`
 
-- **Concurrency & DI**: `@MainActor` `@Observable` MVVM view model calling an `actor CoreMLTextClassifierService` behind a `Sendable` `MLService` protocol, with structured task cancellation guards for rapid text edits.
-- **Local-Only Storage**: SwiftData persistence configured with CloudKit disabled so inspected messages remain exclusively on-device.
-- **Reproducible Split Discipline**: Training scripts deduplicate and group identical SMS rows prior to splitting, verifying zero text overlap between training and holdout folds (5,574-row UCI SMS corpus).
+Rather than promising a misleading *"100% safe"* badge, the UI presents transparent risk levels (*High risk*, *Some risk*, *No obvious risk detected*), displays the exact model version and confidence score, and keeps up to 50 saved checks in **local-only SwiftData** with CloudKit explicitly disabled.
 
-## Holdout Benchmarks
+## Leakage-Free Dataset Discipline
 
-| Model | Accuracy | Spam F1 | Notes |
-| :--- | :--- | :--- | :--- |
-| Majority Baseline (all ham) | 86.71% | 0.00% | Reference floor |
-| Multinomial Naive Bayes | 99.04% | 96.30% | Hand-written baseline |
-| Create ML MaxEnt (`NLModel`) | 97.72% | 91.16% | 143 KB on-device model |
+Text benchmarks routinely inflate accuracy when identical or near-identical SMS templates land in both training and test sets. Our reproducible training pipeline ingests the **UCI SMS Spam Collection** (Almeida & Hidalgo, 2011; **5,574 labeled English SMS rows**, mapping `spam`/`ham` to `suspicious`/`legitimate`) and enforces strict hygiene:
+
+1. Verifies the pinned source archive checksum and rejects malformed rows.
+2. Sanitizes obvious identifiers and assigns deterministic SHA-256 record IDs.
+3. **Groups exact and normalized duplicates *before* splitting** into fixed-seed stratified folds — **3,903 train / 836 validation / 835 holdout** (`111` suspicious, `724` legitimate in holdout) — with automated scripts verifying zero text overlap across folds.
+
+## Scratch Swift Naive Bayes vs. Create ML MaxEnt
+
+Before adopting Apple's Create ML runtime, Gung implemented **Multinomial Naive Bayes** from scratch in Swift — writing tokenization, per-class `documentCount` / `tokenCount` / `countsByToken` tables, `+1` Laplace smoothing (`+ vocabularySize` denominator), and log-probability scoring — then evaluated it head-to-head against a Create ML Maximum Entropy model (`SpamClassifierMaxEntV1.mlmodel`, **143,456 bytes**) loaded through `NaturalLanguage.NLModel` on the exact same frozen holdout split:
+
+| Model | Accuracy | Spam Precision | Spam Recall | Spam F1 | Spam Caught (`n=111`) | Ham False Positives (`n=724`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Majority Baseline** (all legitimate) | 86.71% | 0.00% | 0.00% | 0.00% | 0 / 111 | 0 / 724 |
+| **Scratch Swift Multinomial Naive Bayes** | **99.04%** | **99.05%** | **93.69%** | **96.30%** | **104 / 111** | **1 / 724** |
+| **Create ML MaxEnt 1.0.0 (`NLModel`, 143 KB)** | 97.72% | 94.23% | 88.29% | 91.16% | 98 / 111 | 6 / 724 |
+
+> "Building Naive Bayes in Swift taught me the **how**, switching to Core ML taught me the **when**."
+
+**Why MaxEnt ships despite lower holdout F1:** Create ML MaxEnt was deliberately bundled as the default demo engine to validate the native `Create ML → Core ML → NaturalLanguage.NLModel` integration lifecycle — **not** because it outperformed the scratch statistical baseline. On the same 835-message holdout, MaxEnt missed 6 more suspicious messages (`98` vs. `104`) and raised 5 more false alarms on legitimate SMS (`6` vs. `1`). Measuring and documenting that exact cost — rather than hiding it behind a headline accuracy number — was the core learning goal. Furthermore, Naive Bayes is deliberately **not** wired as a silent runtime fallback: if Core ML fails to load, the UI surfaces a typed recoverable error instead of quietly switching models behind the user's back.
+
+## Swift Concurrency & Protocol-Oriented MVVM
+
+After evaluating MVC, VIPER, and MVI, the app uses a strict **MVVM + protocol dependency-injection** boundary so SwiftUI never imports or touches classifier internals:
+
+- **`MLService: Sendable` Protocol:** Decouples `AnalysisViewModel` (`@MainActor` `@Observable`) from concrete inference engines (`CoreMLTextClassifierService` vs. `MultinomialNaiveBayesClassifier`).
+- **Actor-Isolated Inference:** `actor CoreMLTextClassifierService` safely owns the non-`Sendable` `NLModel`, while `AnalysisViewModel` enforces structured task cancellation, duplicate-request suppression, and stale-result guards during rapid edits.
+- **Automated Verification:** Dedicated shell verification harnesses (`run-classifier-checks.sh` and `run-training-checks.sh`) assert mapping contracts, local SwiftData retention, deterministic splits, zero leakage, and metric reproduction.
+
+## What Worked Well vs. Honest Tradeoffs
+
+### What Worked Well
+
+- **Error decomposition over vanity accuracy:** Breaking holdout mistakes into missed scams (`111 - caught`) vs. legitimate false alarms (`FP / 724`) directly shaped how Gung later separated **DIR** and **FPIR** in AdaPenyu's open-set sea turtle re-identification experiments.
+- **Clean runtime swapability:** Keeping ML behind `MLService: Sendable` proved how cleanly an iOS app can evolve from a scratch statistical baseline to Core ML without rewriting view logic.
+
+### Honest Tradeoffs & Scope Boundaries
+
+- **Dataset vintage & language scope:** The 2011 UCI corpus is English-only and predates modern multi-turn social engineering, Bahasa Indonesia scams, QR phishing, and contemporary link shorteners.
+- **Demo, not a security product:** High accuracy on a static academic split does not certify production fraud defense; model confidence is an uncalibrated score, never certainty, and users must still verify unexpected messages independently.

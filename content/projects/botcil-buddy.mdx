@@ -1,35 +1,79 @@
 ---
 title: "Botcil / Buddy — AI Body-Doubling Robot"
-description: "A voice-first physical companion that combines an ESP32 edge robot with a Swift desktop brain to support focused work through presence, reminders, and proactive interventions."
-teaser: "A small desk robot that sees, listens, responds, and helps people stay accountable while working alone."
+description: "Dual-brain physical desk companion pairing an ESP32-S3 OLED robot with a macOS Apple Vision & real-time voice companion to support solo deep work."
+teaser: "A physical desk robot that sees, listens, nudges posture breaks, and brings ambient body-doubling accountability to solo work."
 date: "2026-07-08"
 published: true
 image: /showcase-assets/02-botcil/dashboard-main.png
 tags:
-  - Robotics
-  - IoT
-  - ESP32
-  - Swift
-  - AI
-  - Featured
+  - "ESP32-S3"
+  - "Swift"
+  - "macOS"
+  - "Apple Vision"
+  - "WebSockets"
+  - "Gemini Live"
+  - "I2S Audio"
+  - "OLED"
+  - "3D Printing"
+  - "Robotics"
+  - "IoT"
+  - "Featured"
 status: "In Progress"
-platform: "ESP32 + macOS"
+platform: "ESP32-S3 + macOS"
 highlights:
-  - "Low-latency PCM audio over local WebSockets"
-  - "Apple Vision monitoring for posture, phone checks, and presence"
-  - "Expressive OLED face, touch input, voice, and physical gestures"
-  - "25/25 Swift Hummingbird server tests passing; 15s WS heartbeat & 30s watchdog"
+  - "Dual-brain split: ESP32-S3 edge hardware (1.3-inch OLED, INMP441 I2S mic, DRV8833/N20 motors) + macOS Apple Vision companion"
+  - "Low-latency raw PCM audio over local Wi-Fi WebSockets with 15s heartbeat & 30s watchdog recovery"
+  - "Escalating 30m / 60m / 2h ergonomic break ladder + Deep Work phone-distraction & absence cues"
+  - "25/25 Swift Hummingbird server tests passing; pivoted from wake-word & BLE to tap-to-talk + local WebSockets"
 ---
 
-# A physical presence for focused work
+## Overview & The Body-Doubling Problem
 
-Botcil—also called Buddy—is an AI-powered body-doubling robot for students, remote workers, and freelancers. Instead of waiting behind a screen for a prompt, it lives on the desk and provides a lightweight sense of shared focus.
+Built during **Challenge 4 (*iStack Challenge*, June 22 – July 10, 2026)** at Apple Developer Academy @ BINUS — Bali by team **3G + Abui / 5 Genius** (**Gung** on Hardware, **Mayun** on Frontend, **Abui** on Backend, **Gabby** on Design, and **Tio** on PM), **Botcil** (*Robot Kecil*, also called **Buddy**) explores physical *body doubling* for students, remote workers, and freelancers.
 
-The system is split into two parts. An **ESP32-S3 edge robot** handles touch, audio, an expressive OLED face, and movement. A **Swift desktop companion** handles behavioral monitoring, realtime voice interaction, reasoning, and productivity integrations. The two communicate over a local WebSocket connection.
+Desk research compiled during Week 1 linked prolonged solo remote work to loneliness, screen fatigue, and focus drift — including a 49-study review covering 14,000+ workers and a University of Cincinnati survey where 54% of 64,988 students reported feeling lonely. Chat-based AI assistants stay trapped behind browser tabs and offer zero ambient presence once minimized. Botcil moves lightweight accountability onto the physical desk: *"The app isn't the product, the experience is."*
 
-## Engineering pivots
+## Dual-Brain Architecture
 
-- Replaced an unreliable on-device wake-word pipeline with tap-to-talk and voice activity detection
-- Moved from BLE to Wi-Fi WebSockets for stable raw audio streaming
-- Shelved emotion recognition and focused on dependable signals such as prolonged sitting, phone checking, and user presence
-- Added reconnect and watchdog behavior so failed voice turns cannot leave the robot stuck in a thinking state
+Rather than overloading a microcontroller with cloud logic or routing raw microphone streams through UI code, Botcil separates responsibilities cleanly across three layers:
+
+1. **ESP32-S3 Edge Robot:** Custom 3D-printed two-wheeled chassis housing an **ESP32-S3 Mini**, a **1.3" cyan OLED** for expressive eyes, an **INMP441 I2S microphone** and speaker/amplifier for voice I/O, **DRV8833 motor driver + N20 gear motors** for physical micro-gestures, a **capacitive touch sensor**, and a `3.7V 1200mAh` LiPo cell.
+2. **macOS Swift Companion App:** Uses **Apple Vision** and **Core Image** via the desktop camera to monitor behavioral context (presence, sitting-to-standing resets, phone pickups during Deep Work), runs focus timers, syncs Google Calendar and Google Tasks, stores voice history, and manages robot personality and volume.
+3. **Real-Time Voice Backend (Swift Hummingbird + Streaming Voice LLM):** Coordinates low-latency streaming voice turns (exploring **Gemini Live** and real-time speech-to-speech backends) over local Wi-Fi WebSockets so audio, OLED expressions, and servo/wheel responses stay synchronized.
+
+![Exposed Botcil 3D-printed two-wheeled chassis, ESP32-S3 Mini wiring, breadboard OLED display, and external speaker during hardware integration](/images/projects/botcil/hardware-internals.webp)
+
+![Hardware bench testing showing the 3D-printed Botcil enclosure, LiPo battery, audio amplifier breadboard, quadruped reference testbed, and MacBook companion](/images/projects/botcil/hardware-bench.webp)
+
+![BOCIL Challenge 4 exhibition poster documenting the user journey, Apple Frameworks (Vision, Core Image, Network, AVFoundation), hardware stack, and 5-member team](/images/projects/botcil/exhibition-poster.webp)
+
+## Key Engineering Pivots
+
+Bench testing forced five pragmatic architecture pivots that made the difference between a fragile slide deck and a working physical prototype by the July 10 showcase:
+
+| Initial Concept | Bottleneck Observed on Hardware | Shipped Engineering Pivot |
+| :--- | :--- | :--- |
+| **Always-on offline wake word (`"buddy"`)** | Continuous keyword spotting consumed tight ESP32-S3 RAM/compute and increased accidental triggers in noisy rooms. | Replaced with **capacitive touch tap-to-talk + voice activity detection (VAD)** — giving users unmistakable control over when Botcil listens. |
+| **Bluetooth Low Energy (BLE)** | BLE throughput and packet overhead struggled with continuous raw PCM audio streaming. | Migrated to **local Wi-Fi WebSockets** with a `15s` heartbeat and `30s` turn watchdog (`25/25` Swift Hummingbird server tests passing). |
+| **6-class facial emotion classifier** | Single-frame mood inference flickered wildly under desk lighting and shifting head angles. | Shelved fragile emotion labels in favor of **windowed behavioral signals**: camera absence (`Hilang dari cam`), phone pickup (`Main HP`), and sitting vs. standing (`Berdiri`). |
+| **Ad-hoc break nudges** | Random reminders interrupted deep work without respecting physiological fatigue windows. | Implemented a **3-tier ergonomic ladder**: **25–30 min** (1-min stand micro-break) → **50–60 min** (3–5 min stretch, resetting when standing is detected) → **2 hours** (10-min focus recovery break). |
+| **LLM-driven hardware control** | Network hiccups or stalled LLM turns could leave OLED eyes frozen in `Thinking` or drop motor states. | Separated the **stateless voice LLM** from a **deterministic local state machine** (`OFF → Idle → Listening → Thinking → Speaking → Error`) with explicit fault recovery. |
+
+## Gung's Hardware & Systems Ownership
+
+- Assembled and debugged the ESP32-S3 breadboard and 3D-printed chassis wiring (I2S microphone, speaker amplifier, DRV8833 motor driver, OLED face).
+- Stabilized the bidirectional PCM audio stream and wired conversational state transitions directly to OLED eye expressions and motor cues so stalled voice turns could be isolated from display/actuator bugs.
+- Tuned persona prompt parameters and motor gesture verification, then distilled the hardware & actuator lessons into the September 2 **Introduction to IoT Class 101** workshop for fellow Academy learners.
+
+## What Worked Well vs. Honest Limitations
+
+### What Worked Well
+
+- **Clean fault isolation:** Separating commands, OLED expression rendering, and motor actuation let us pinpoint whether a bug lived in WebSocket streaming, LLM latency, or GPIO wiring within minutes.
+- **Physical presence beat screen notifications:** Watchers at the July 10 showcase responded far more naturally to a wheeled OLED companion tapping for attention than to desktop banner alerts.
+- **Reliable server scaffolding:** The `15s` heartbeat, `30s` watchdog, and `25/25` passing Hummingbird tests prevented silent socket stalls during live demonstrations.
+
+### Honest Limitations & Next Steps
+
+- **Prototype wiring & power:** Breadboard jumper wires and an unshielded LiPo setup work for bench demos but require a custom PCB, clean buck/charging circuit, and acoustic isolation between the speaker and INMP441 mic.
+- **Webcam & local Wi-Fi dependency:** Behavioral monitoring relies on clear desktop webcam framing and stable local LAN connectivity; moving posture/presence sensing closer to the robot or supporting local offline TTS fallback remains future work.

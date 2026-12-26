@@ -119,7 +119,7 @@ const components = {
 	blockquote: ({ className, ...props }) => (
 		<blockquote
 			className={clsx(
-				"mt-6 border-l-2 border-zinc-700 pl-6 italic text-zinc-300 [&>*]:text-zinc-400",
+				"my-6 rounded-r-2xl border-l-2 border-black/20 bg-[#F5F5F7] px-5 py-4 text-[15px] leading-[1.7] text-[#3F3F46] dark:border-white/25 dark:bg-[#141416] dark:text-[#D4D4D8]",
 				className,
 			)}
 			{...props}
@@ -132,27 +132,45 @@ const components = {
 		decoding = "async",
 		...props
 	}: React.ImgHTMLAttributes<HTMLImageElement>) => (
-		// eslint-disable-next-line @next/next/no-img-element
-		<img
-			{...props}
-			className={clsx("rounded-xl border border-zinc-800", className)}
-			alt={alt}
-			loading={loading}
-			decoding={decoding}
-		/>
+		<span className="mdx-figure my-6 block">
+			<span className="mdx-figure-frame block overflow-hidden rounded-2xl border border-black/[0.06] bg-[#F5F5F7] dark:border-white/10 dark:bg-[#141416]">
+				{/* eslint-disable-next-line @next/next/no-img-element */}
+				<img
+					{...props}
+					className={clsx(
+						"mx-auto block h-auto max-h-[600px] w-full object-contain",
+						className,
+					)}
+					alt={alt}
+					loading={loading}
+					decoding={decoding}
+				/>
+			</span>
+			{alt ? (
+				<span className="mdx-figure-caption mt-2.5 block text-center text-[12px] font-medium leading-[1.5] text-[#666666] dark:text-[#9E9E9E]">
+					{alt}
+				</span>
+			) : null}
+		</span>
 	),
 	hr: ({ ...props }) => (
 		<hr className="my-4 border-zinc-800 md:my-8" {...props} />
 	),
 	table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-		<div className="w-full my-6 overflow-y-auto rounded-lg border border-zinc-800">
-			<table className={clsx("w-full text-sm", className)} {...props} />
+		<div className="mdx-table-wrap my-6 w-full overflow-x-auto rounded-2xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-[#111113]">
+			<table
+				className={clsx(
+					"w-full min-w-[460px] border-collapse text-left text-[13.5px] tabular-nums",
+					className,
+				)}
+				{...props}
+			/>
 		</div>
 	),
 	tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
 		<tr
 			className={clsx(
-				"m-0 border-t border-zinc-800 p-0 even:bg-zinc-900/50 hover:bg-zinc-900 transition-colors",
+				"m-0 border-t border-black/[0.06] p-0 transition-colors dark:border-white/10",
 				className,
 			)}
 			{...props}
@@ -161,7 +179,7 @@ const components = {
 	th: ({ className, ...props }) => (
 		<th
 			className={clsx(
-				"border border-zinc-800 px-4 py-3 text-left font-bold text-zinc-200 bg-zinc-900 [&[align=center]]:text-center [&[align=right]]:text-right",
+				"border-b border-black/[0.08] bg-[#F5F5F7] px-4 py-3 text-left font-semibold text-[#121212] dark:border-white/10 dark:bg-[#1A1A1E] dark:text-white [&[align=center]]:text-center [&[align=right]]:text-right",
 				className,
 			)}
 			{...props}
@@ -170,7 +188,7 @@ const components = {
 	td: ({ className, ...props }) => (
 		<td
 			className={clsx(
-				"border border-zinc-800 px-4 py-3 text-left text-zinc-400 [&[align=center]]:text-center [&[align=right]]:text-right",
+				"px-4 py-3 align-top text-left text-[#3F3F46] dark:text-[#D4D4D8] [&[align=center]]:text-center [&[align=right]]:text-right",
 				className,
 			)}
 			{...props}

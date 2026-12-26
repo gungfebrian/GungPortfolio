@@ -1,12 +1,14 @@
 import { SkeletonBlock } from "@/components/portfolio/PortfolioSkeleton";
 
 const PROJECT_CARD_KEYS = [
-	"proj-1",
-	"proj-2",
-	"proj-3",
-	"proj-4",
-	"proj-5",
-	"proj-6",
+	{ id: "proj-1", wideOnly: false },
+	{ id: "proj-2", wideOnly: false },
+	{ id: "proj-3", wideOnly: false },
+	{ id: "proj-4", wideOnly: false },
+	{ id: "proj-5", wideOnly: false },
+	{ id: "proj-6", wideOnly: false },
+	{ id: "proj-7", wideOnly: true },
+	{ id: "proj-8", wideOnly: true },
 ] as const;
 
 const FILTER_PILLS = [
@@ -24,7 +26,7 @@ export default function ProjectsLoading() {
 			aria-label="Loading projects"
 			className="min-h-screen bg-[#F0F0F0] font-jakarta dark:bg-[#000000]"
 		>
-			<div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:px-12 lg:py-10">
+			<div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 lg:px-12 lg:py-10 2xl:max-w-[1680px] 2xl:px-16 min-[1920px]:max-w-[1880px] min-[2400px]:max-w-[2160px]">
 				{/* Top Bar */}
 				<header className="flex items-center justify-between gap-4">
 					<SkeletonBlock className="h-10 w-[124px] rounded-full" />
@@ -53,13 +55,15 @@ export default function ProjectsLoading() {
 					</div>
 				</section>
 
-				{/* 6-Card Archive Grid */}
+				{/* Archive Grid */}
 				<section className="mt-8 pb-20">
-					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-						{PROJECT_CARD_KEYS.map((key) => (
+					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:gap-8 min-[1920px]:grid-cols-4">
+						{PROJECT_CARD_KEYS.map(({ id, wideOnly }) => (
 							<div
-								key={key}
-								className="flex flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-black/[0.06] dark:bg-[#121212] dark:ring-white/10"
+								key={id}
+								className={`flex-col overflow-hidden rounded-[28px] bg-white ring-1 ring-black/[0.06] dark:bg-[#121212] dark:ring-white/10 ${
+									wideOnly ? "hidden min-[1920px]:flex" : "flex"
+								}`}
 							>
 								<SkeletonBlock className="aspect-[16/10] w-full rounded-none" />
 

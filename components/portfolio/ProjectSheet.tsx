@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Moon, Sun, X } from "lucide-react";
 import Image from "next/image";
 import {
 	type ReactNode,
+	type SyntheticEvent,
 	useCallback,
 	useEffect,
 	useMemo,
@@ -25,6 +26,7 @@ import {
 	DeviceScreenSkeleton,
 	MediaWellSkeleton,
 } from "@/components/portfolio/PortfolioSkeleton";
+import { TechStackBadges } from "@/components/portfolio/TechStackBadges";
 import {
 	type CatalogProject,
 	buildProjectReferences,
@@ -299,6 +301,79 @@ function ShowcaseImage({
 	);
 }
 
+function CaseStudyFigureImage({
+	src,
+	alt,
+	sizes,
+	compact = false,
+}: {
+	src: string;
+	alt: string;
+	sizes: string;
+	compact?: boolean;
+}) {
+	const [loaded, setLoaded] = useState(false);
+	const [isPortrait, setIsPortrait] = useState(false);
+
+	useEffect(() => {
+		setLoaded(false);
+		setIsPortrait(false);
+	}, [src]);
+
+	const handleLoad = useCallback((event: SyntheticEvent<HTMLImageElement>) => {
+		const img = event.currentTarget;
+		if (img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * 1.15) {
+			setIsPortrait(true);
+		}
+		setLoaded(true);
+	}, []);
+
+	const isLocal = src.startsWith("/");
+	const frameClass = `relative overflow-hidden rounded-2xl bg-[#F5F5F7] ring-1 ring-black/[0.06] dark:bg-[#141416] dark:ring-white/10 ${
+		!loaded ? (compact ? "min-h-[200px]" : "min-h-[240px]") : ""
+	} ${isPortrait ? "p-3 sm:p-4" : ""}`;
+	const imgClass = `mx-auto block transition-opacity duration-300 ${
+		loaded ? "opacity-100" : "opacity-0"
+	} ${
+		isPortrait
+			? compact
+				? "h-auto max-h-[460px] w-auto max-w-full rounded-xl object-contain"
+				: "h-auto max-h-[540px] w-auto max-w-full rounded-xl object-contain"
+			: compact
+			? "h-auto max-h-[460px] w-full object-contain"
+			: "h-auto max-h-[600px] w-full object-contain"
+	}`;
+
+	return (
+		<div className={frameClass}>
+			<MediaWellSkeleton loaded={loaded} className="rounded-2xl" />
+			{isLocal ? (
+				<Image
+					src={src}
+					alt={alt}
+					width={1600}
+					height={1000}
+					sizes={sizes}
+					onLoad={handleLoad}
+					onError={() => setLoaded(true)}
+					className={imgClass}
+				/>
+			) : (
+				// eslint-disable-next-line @next/next/no-img-element
+				<img
+					src={src}
+					alt={alt}
+					loading="lazy"
+					decoding="async"
+					onLoad={handleLoad}
+					onError={() => setLoaded(true)}
+					className={imgClass}
+				/>
+			)}
+		</div>
+	);
+}
+
 function SheetReelViewport({
 	slide,
 	reducedMotion,
@@ -339,7 +414,7 @@ function SheetReelViewport({
 						</IphoneProFrame>
 					</div>
 				) : slide.frame === "mac" ? (
-					<div className="relative w-full max-w-[660px]">
+					<div className="relative w-full max-w-[660px] 2xl:max-w-[780px]">
 						<div
 							className={`overflow-hidden rounded-[14px] shadow-[0_22px_46px_rgba(0,0,0,0.42)] ring-1 ${
 								variant === "botcil"
@@ -461,7 +536,7 @@ function AdaPenyuSheetShowcase({
 			<div
 				role="tabpanel"
 				aria-label={activeViewMeta.label}
-				className="relative flex min-h-[340px] w-full items-center justify-center py-4 sm:min-h-[500px] sm:py-6"
+				className="relative flex min-h-[340px] w-full items-center justify-center py-4 sm:min-h-[500px] sm:py-6 2xl:min-h-[560px]"
 			>
 				<AnimatePresence mode="wait" initial={false}>
 					<motion.div
@@ -481,10 +556,10 @@ function AdaPenyuSheetShowcase({
 						className="relative flex w-full items-center justify-center"
 					>
 						{media.kind === "mac-video" ? (
-							<div className="relative w-full max-w-[840px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
+							<div className="relative w-full max-w-[840px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] 2xl:max-w-[940px]">
 								<MacBookPro16Frame
 									priority
-									sizes="(max-width: 980px) 94vw, 840px"
+									sizes="(max-width: 980px) 94vw, (max-width: 1536px) 840px, 940px"
 								>
 									<ViewportVideo
 										key={media.src}
@@ -494,18 +569,18 @@ function AdaPenyuSheetShowcase({
 										reducedMotion={reducedMotion}
 										skeletonTone="dark"
 										skeletonVariant="mac"
-										sizes="(max-width: 980px) 84vw, 720px"
+										sizes="(max-width: 980px) 84vw, (max-width: 1536px) 720px, 820px"
 										className="h-full w-full object-cover object-top"
 									/>
 								</MacBookPro16Frame>
 							</div>
 						) : media.kind === "iphone-video" ? (
-							<div className="relative h-[440px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] sm:h-[540px]">
+							<div className="relative h-[440px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] sm:h-[540px] 2xl:h-[580px]">
 								<IphoneProFrame
 									finish="silver"
 									priority
 									className="h-full"
-									sizes="270px"
+									sizes="(max-width: 1536px) 270px, 290px"
 								>
 									<ViewportVideo
 										key={media.src}
@@ -515,17 +590,17 @@ function AdaPenyuSheetShowcase({
 										reducedMotion={reducedMotion}
 										skeletonTone="dark"
 										skeletonVariant="iphone-portrait"
-										sizes="270px"
+										sizes="(max-width: 1536px) 270px, 290px"
 										className="h-full w-full object-cover object-top"
 									/>
 								</IphoneProFrame>
 							</div>
 						) : (
-							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:bg-[#141416] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)]">
+							<div className="relative aspect-[16/10] w-full max-w-[880px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-[0_24px_60px_rgba(0,0,0,0.14)] dark:bg-[#141416] dark:shadow-[0_28px_68px_rgba(0,0,0,0.72)] 2xl:max-w-[1000px]">
 								<ShowcaseImage
 									src={media.src}
 									alt={media.alt}
-									sizes="(max-width: 980px) 94vw, 880px"
+									sizes="(max-width: 980px) 94vw, (max-width: 1536px) 880px, 1000px"
 									className="object-cover object-top"
 								/>
 							</div>
@@ -683,15 +758,15 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 
 	return (
 		<div className="mt-10">
-			<div className="relative flex min-h-[440px] w-full items-center justify-center py-2 sm:min-h-[540px]">
+			<div className="relative flex min-h-[440px] w-full items-center justify-center py-2 sm:min-h-[540px] 2xl:min-h-[580px]">
 				{activeTab === "demo" ? (
-					<div className="relative h-[450px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px]">
+					<div className="relative h-[450px] shrink-0 drop-shadow-[0_28px_54px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.75)] sm:h-[540px] 2xl:h-[580px]">
 						<IphoneProFrame
 							finish="silver"
 							priority
 							className="h-full"
 							screenClassName="bg-[#FAF8F4]"
-							sizes="270px"
+							sizes="(max-width: 1536px) 270px, 290px"
 						>
 							<ViewportVideo
 								src="/showcase-assets/03-dodoro/dodoro-ios-reel.mp4?v=2"
@@ -700,13 +775,13 @@ function DodoroSheetShowcase({ reducedMotion }: { reducedMotion: boolean }) {
 								reducedMotion={reducedMotion}
 								skeletonTone="light"
 								skeletonVariant="iphone-portrait"
-								sizes="270px"
+								sizes="(max-width: 1536px) 270px, 290px"
 								className="h-full w-full object-cover object-top"
 							/>
 						</IphoneProFrame>
 					</div>
 				) : (
-					<div className="relative aspect-[16/10] w-full max-w-[880px]">
+					<div className="relative aspect-[16/10] w-full max-w-[880px] 2xl:max-w-[1000px]">
 						<SheetReelViewport
 							slide={currentSlide}
 							reducedMotion={reducedMotion}
@@ -1201,7 +1276,7 @@ export function ProjectSheet({
 									duration: reducedMotion ? 0 : 0.46,
 									ease: REEL_EASE,
 								}}
-								className="mx-auto max-w-[980px]"
+								className="mx-auto max-w-[980px] 2xl:max-w-[1160px]"
 							>
 								{/* Dousanmiao-style Title + Horizontal Status Header */}
 								<motion.div
@@ -1251,9 +1326,18 @@ export function ProjectSheet({
 
 									{/* Summary */}
 									{(project.description || project.teaser) && (
-										<p className="mt-4 max-w-[66ch] text-[16px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA] sm:text-[17px]">
+										<p className="mt-4 max-w-[70ch] text-[16px] leading-[1.6] text-[#555555] dark:text-[#A1A1AA] sm:text-[17px]">
 											{project.description || project.teaser}
 										</p>
+									)}
+
+									{/* Tech Stack Badges */}
+									{project.tags && project.tags.length > 0 && (
+										<TechStackBadges
+											tags={project.tags}
+											label="Tech stack"
+											className="mt-6"
+										/>
 									)}
 								</motion.div>
 
@@ -1287,11 +1371,11 @@ export function ProjectSheet({
 									) : isWordCatch ? (
 										<div className="relative mt-10">
 											<div className="relative flex w-full items-center justify-center py-4 sm:py-8">
-												<div className="relative w-full max-w-[780px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)]">
+												<div className="relative w-full max-w-[780px] drop-shadow-[0_28px_56px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_32px_68px_rgba(0,0,0,0.78)] 2xl:max-w-[880px]">
 													<IphoneProLandscapeFrame
 														priority
 														screenClassName="bg-[#FAF8F4]"
-														sizes="(max-width: 980px) 94vw, 780px"
+														sizes="(max-width: 980px) 94vw, (max-width: 1536px) 780px, 880px"
 													>
 														<ViewportVideo
 															src="/showcase-assets/04-wordcatch/wordcatch-reel.mp4?v=2"
@@ -1300,7 +1384,7 @@ export function ProjectSheet({
 															reducedMotion={Boolean(reducedMotion)}
 															skeletonTone="light"
 															skeletonVariant="iphone-landscape"
-															sizes="(max-width: 980px) 90vw, 750px"
+															sizes="(max-width: 980px) 90vw, (max-width: 1536px) 750px, 850px"
 															className="h-full w-full object-cover object-center"
 														/>
 													</IphoneProLandscapeFrame>
@@ -1452,7 +1536,7 @@ export function ProjectSheet({
 										<p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#666666] dark:text-[#9E9E9E]">
 											Highlights
 										</p>
-										<ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[#121212] dark:text-[#E5E5E5]">
+										<ul className="mt-4 max-w-[70ch] space-y-3 text-[15px] leading-[1.6] text-[#121212] dark:text-[#E5E5E5]">
 											{project.highlights.map((item) => (
 												<li key={item} className="flex items-start gap-3">
 													<span
@@ -1529,7 +1613,7 @@ export function ProjectSheet({
 														return (
 															<h3
 																key={`b-${blockIdx}`}
-																className="pt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#121212] first:pt-0 dark:text-white"
+																className="max-w-[70ch] pt-3 text-[19px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#121212] first:pt-0 dark:text-white"
 															>
 																{block.text}
 															</h3>
@@ -1538,7 +1622,7 @@ export function ProjectSheet({
 													return (
 														<h4
 															key={`b-${blockIdx}`}
-															className="pt-2 text-[15px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#121212] dark:text-white"
+															className="max-w-[70ch] pt-2 text-[15px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#121212] dark:text-white"
 														>
 															{block.text}
 														</h4>
@@ -1549,10 +1633,85 @@ export function ProjectSheet({
 													return (
 														<p
 															key={`b-${blockIdx}`}
-															className="text-[15px] leading-[1.7] text-[#444444] dark:text-[#C4C4C9]"
+															className="max-w-[70ch] text-[15px] leading-[1.7] text-[#444444] dark:text-[#C4C4C9]"
 														>
 															{renderInlineMarkdown(block.text)}
 														</p>
+													);
+												}
+
+												if (block.type === "blockquote") {
+													return (
+														<blockquote
+															key={`b-${blockIdx}`}
+															className="my-5 max-w-[70ch] rounded-r-2xl border-l-2 border-black/20 bg-[#F5F5F7] px-5 py-4 text-[14.5px] leading-[1.68] text-[#3F3F46] dark:border-white/25 dark:bg-[#141416] dark:text-[#D4D4D8]"
+														>
+															{block.text.split("\n\n").map((para, pIdx) => (
+																<p
+																	key={`bq-${pIdx}`}
+																	className={pIdx > 0 ? "mt-2.5" : undefined}
+																>
+																	{renderInlineMarkdown(para)}
+																</p>
+															))}
+														</blockquote>
+													);
+												}
+
+												if (block.type === "figure") {
+													return (
+														<figure key={`b-${blockIdx}`} className="my-6">
+															<CaseStudyFigureImage
+																src={block.image.src}
+																alt={block.image.alt}
+																sizes="(max-width: 980px) 94vw, (max-width: 1536px) 940px, 1120px"
+															/>
+															{block.image.caption && (
+																<figcaption className="mt-2.5 text-center text-[12px] font-medium leading-[1.5] text-[#666666] dark:text-[#9E9E9E]">
+																	{block.image.caption}
+																</figcaption>
+															)}
+														</figure>
+													);
+												}
+
+												if (block.type === "figure-row") {
+													const gridCols =
+														block.images.length === 3
+															? "grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5"
+															: "grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5";
+													return (
+														<div key={`b-${blockIdx}`} className="my-6">
+															<div className={`grid items-start ${gridCols}`}>
+																{block.images.map((img, imgIdx) => (
+																	<figure
+																		key={`${img.src}-${imgIdx}`}
+																		className="flex flex-col"
+																	>
+																		<CaseStudyFigureImage
+																			src={img.src}
+																			alt={img.alt}
+																			compact
+																			sizes={
+																				block.images.length === 3
+																					? "(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 360px"
+																					: "(max-width: 640px) 94vw, (max-width: 1536px) 460px, 560px"
+																			}
+																		/>
+																		{img.caption && !block.caption && (
+																			<figcaption className="mt-2 text-center text-[12px] font-medium leading-[1.5] text-[#666666] dark:text-[#9E9E9E]">
+																				{img.caption}
+																			</figcaption>
+																		)}
+																	</figure>
+																))}
+															</div>
+															{block.caption && (
+																<p className="mt-2.5 text-center text-[12px] font-medium leading-[1.5] text-[#666666] dark:text-[#9E9E9E]">
+																	{block.caption}
+																</p>
+															)}
+														</div>
 													);
 												}
 
@@ -1563,8 +1722,8 @@ export function ProjectSheet({
 															key={`b-${blockIdx}`}
 															className={
 																block.ordered
-																	? "list-decimal space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
-																	: "space-y-2.5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+																	? "max-w-[70ch] list-decimal space-y-2.5 pl-5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
+																	: "max-w-[70ch] space-y-2.5 text-[15px] leading-[1.65] text-[#444444] dark:text-[#C4C4C9]"
 															}
 														>
 															{block.items.map((item, itemIdx) => (
@@ -1592,11 +1751,11 @@ export function ProjectSheet({
 												return (
 													<div
 														key={`b-${blockIdx}`}
-														className="overflow-x-auto rounded-2xl bg-[#F6F6F7] ring-1 ring-black/[0.06] dark:bg-[#141414] dark:ring-white/10"
+														className="my-5 overflow-x-auto rounded-2xl bg-white ring-1 ring-black/[0.07] dark:bg-[#111113] dark:ring-white/10"
 													>
-														<table className="w-full min-w-[420px] border-collapse text-left text-[13px]">
+														<table className="w-full min-w-[460px] border-collapse text-left text-[13px] tabular-nums">
 															<thead>
-																<tr className="border-b border-black/[0.06] bg-black/[0.02] text-[#121212] dark:border-white/10 dark:bg-white/[0.03] dark:text-white">
+																<tr className="border-b border-black/[0.07] bg-[#F5F5F7] text-[#121212] dark:border-white/10 dark:bg-[#1A1A1E] dark:text-white">
 																	{block.headers.map((header, hIdx) => (
 																		<th
 																			key={`h-${hIdx}`}
@@ -1607,9 +1766,12 @@ export function ProjectSheet({
 																	))}
 																</tr>
 															</thead>
-															<tbody className="divide-y divide-black/[0.05] text-[#444444] dark:divide-white/10 dark:text-[#C4C4C9]">
+															<tbody className="divide-y divide-black/[0.06] text-[#444444] dark:divide-white/10 dark:text-[#C4C4C9]">
 																{block.rows.map((row, rIdx) => (
-																	<tr key={`r-${rIdx}`}>
+																	<tr
+																		key={`r-${rIdx}`}
+																		className="transition-colors even:bg-black/[0.018] hover:bg-black/[0.032] dark:even:bg-white/[0.024] dark:hover:bg-white/[0.045]"
+																	>
 																		{row.map((cell, cIdx) => (
 																			<td
 																				key={`c-${cIdx}`}

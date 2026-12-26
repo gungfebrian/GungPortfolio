@@ -1,27 +1,65 @@
 ---
 title: "Dodoro"
-description: "Gamified spin-wheel Pomodoro iOS app refactored from scattered bindings into a centralized SwiftUI phase architecture."
-teaser: "Notebook-styled Pomodoro iOS app built at Apple Developer Academy Challenge 2."
+description: "Notebook-styled spin-wheel Pomodoro iOS app built at Apple Developer Academy Challenge 2 and refactored into a centralized SwiftUI AppViewModel + AppPhase architecture."
+teaser: "Tactile spin-wheel Pomodoro timer with paper-craft stationery pointers and a clean SwiftUI phase router."
 date: "2026-05-22"
 published: true
 image: /images/projects/dodoro-icon.png
 repository: gungfebrian/Dodoro
 tags:
-  - "iOS"
   - "Swift"
   - "SwiftUI"
+  - "Core Haptics"
+  - "iOS"
+  - "State Management"
+  - "Featured"
 status: "Completed"
 platform: "iOS"
 highlights:
-  - "Refactored fragmented @Binding overlays into centralized AppViewModel + AppPhase router"
-  - "Reduced view code by 44.5% (TimerView) and 42.7% (BreakTimerView) via shared Theme & Components"
+  - "Pair sprint with Alan (Challenge 2, April 15–28, 2026): remixed Apple Clock into a randomized spin-wheel Pomodoro timer"
+  - "Refactored scattered @Binding overlays into a centralized AppViewModel + AppPhase router (-44.5% TimerView, -42.7% BreakTimerView)"
+  - "Pragmatic textured PNG wheel rotation + 5–8 randomized fakeSpins & Core Haptics feedback"
+  - "8 unlockable stationery & origami-cat pointers, respectful HoldToExitBar friction, and verified QA bug fixes"
 ---
 
-# Centralized SwiftUI Phase Architecture
+## Overview & The Clock Remix Prompt
 
-Dodoro is a notebook-styled spin-wheel Pomodoro iOS app built at Apple Developer Academy @ BINUS — Bali (Challenge 2), pairing timed focus blocks with spin-wheel break prompts.
+**Dodoro** (*Dodoro Timer*) was built as a two-week pair sprint with **Alan** during **Challenge 2 (*Recreate & Remix*, April 15–28, 2026)** at Apple Developer Academy @ BINUS — Bali. The brief challenged learners to take an existing native iOS app — Apple's **Clock** — and reimagine it through one deliberate mechanic:
 
-## Architectural Refactor
+> *"An iOS app that takes a feature from Clock that works as a Pomodoro Timer, but it's fun because most of the time it's randomized."*
 
-- **Single State Router**: Replaced scattered `@Binding` modal overlays and duplicated timer controls with a centralized `AppViewModel` driving an explicit `AppPhase` state machine.
-- **Shared UI System**: Extracted common visual styling and controls into reusable `Theme` tokens and `Components`, reducing `TimerView` by 44.5% and `BreakTimerView` by 42.7%.
+Early Figma explorations leaned heavily on guilt mechanics (a black cat mascot named Dodit and an angry-cat quit penalty). Moving into SwiftUI, we pivoted toward calm **tactile paper craft**: a dot-grid notebook background (`PaperBackground()`), a randomized blue focus spin wheel alongside a single-column custom `MINUTES` picker, a warm kraft-paper break wheel mixing break durations (`+1m`, `+4m`) with bonus fish-coin wedges (`+15`), and an **8-item Pointer Shop** featuring everyday desk stationery (**Default, Paper Clip, Pencil, Pin, Ruler, Compass, Scissors**) plus **PointerKucing** (an origami cat pointer).
+
+## Pragmatic Spin-Wheel Engineering & Phase Refactor
+
+### 1. Textured PNG Rotation Over Brittle Custom `Path` Geometry
+
+Drawing curved text labels and hand-textured wedges programmatically in SwiftUI `Path` code quickly becomes fragile across screen sizes. In `SpinWheelView.swift`, we paired a hand-textured PNG wheel asset with `withAnimation(.easeOut(duration: Timing.spinDuration))`, computing the deterministic `targetAngle` for the winning segment plus `5...8` randomized `fakeSpins` full rotations (`360.0°`) paired with tactile haptic cues. That pragmatic trade gave us crisp rotational physics and exact pointer-to-segment correspondence without maintaining complex arc math.
+
+### 2. Centralized `AppViewModel` + `AppPhase` Architecture
+
+Early Challenge 2 prototypes passed fragmented `@Binding` flags across nested sheets and views, duplicating timer displays and losing selected durations across transitions. Refactoring the codebase around a single `@EnvironmentObject var vm: AppViewModel` driving an explicit `AppPhase` state machine — plus shared `Theme` tokens and reusable components (`PaperBackground`, `TimerDisplay`, `HoldToExitBar`, `CoinBadge`) — delivered measurable code reduction:
+
+- **`TimerView.swift`:** reduced view code by **44.5%**, replacing impulsive cancel buttons with a calm **`HoldToExitBar`** at the bottom of the countdown screen.
+- **`BreakTimerView.swift`:** reduced view code by **42.7%** while keeping reward transitions and pointer state synchronized across every screen.
+
+### 3. QA Bug Fixes & Scope Control
+
+Using an Eisenhower Matrix to cut non-essential extras (streaks, end-of-session journaling, and analytics) let us ship and verify a complete end-to-end iPhone loop by 28 April 2026, resolving four concrete bugs logged during testing:
+
+- **Double-spin race guard:** Added `guard !isSpinning else { return }` in `SpinWheelView.swift` so rapid taps cannot stack conflicting spin animations or corrupt target angles.
+- **Break-time coin leak:** Separated break-wheel coin wedges from standard break timers so passive break countdowns no longer awarded focus coins erroneously.
+- **Exit timer invalidation:** Fixed an issue where countdown timers continued ticking in the background after triggering `HoldToExitBar`.
+- **Navigation & picker ergonomics:** Added explicit `< Shop` back navigation and collapsed custom duration entry into a single vertical `MINUTES` wheel picker.
+
+## What Worked Well vs. Honest Limitations
+
+### What Worked Well
+
+- **Reactive state mastery:** Understanding when a view owns local `@State`, shares `@Binding`, or reads a single source of truth (`@EnvironmentObject` / `AppPhase`) directly informed how Gung later structured persistent body-condition markers and multi-screen workflows in AdaPenyu.
+- **Respectful friction over guilt:** Replacing the angry-cat penalty screen with `HoldToExitBar` discouraged accidental focus quits without punishing users emotionally.
+
+### Honest Limitations & Next Steps
+
+- **Fixed wheel segments:** Rotating a pre-rendered PNG keeps asset craft high but locks slice counts and duration labels at build time; supporting user-defined custom wedges would require programmatic slice rendering.
+- **Foreground-first session loop:** Built as an Academy sprint without Live Activities, Dynamic Island countdowns, or background local notifications when the app is suspended.

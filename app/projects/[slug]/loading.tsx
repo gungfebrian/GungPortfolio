@@ -7,7 +7,7 @@ export default function ProjectDetailLoading() {
 			aria-label="Loading project documentation"
 			className="min-h-screen bg-white font-jakarta dark:bg-[#0A0A0A]"
 		>
-			<div className="mx-auto max-w-[980px] px-4 py-6 sm:px-8 lg:py-10">
+			<div className="mx-auto w-full max-w-[980px] px-4 py-6 sm:px-8 lg:py-10 2xl:max-w-[1160px]">
 				{/* Top Bar */}
 				<header className="flex flex-wrap items-center justify-between gap-3">
 					<div className="flex flex-wrap items-center gap-2.5">

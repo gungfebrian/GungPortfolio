@@ -1,7 +1,7 @@
 ---
 title: "AdaPenyu"
-description: "AI photo-ID for sea turtles across iOS, macOS, and web — human-in-the-loop conservation tooling built at Apple Developer Academy Bali."
-teaser: "Facial-scale photo-ID for sea turtles across iPhone, Mac, and web — in early field trials on Pulau Nikoi & Cempedak and featured in national press."
+description: "Human-in-the-loop sea turtle photo-ID across iOS, macOS, and web — combining on-device Core ML quality gating, MiewID + XFeat/LighterGlue matching, and scientist scale verification."
+teaser: "Facial-scale photo-ID for sea turtles across iPhone, Mac, and web — early field trials on Pulau Nikoi & Cempedak, App Store release, and national press."
 date: "2026-11-25"
 published: true
 image: /images/projects/ada-penyu/mac-overview.webp
@@ -13,53 +13,236 @@ links:
 press:
   - "detikINET|Keren! Anak Muda RI Bikin 'Face ID' untuk Identifikasi Penyu|https://inet.detik.com/cyberlife/d-8778572/keren-anak-muda-ri-bikin-face-id-untuk-identifikasi-penyu"
   - "kumparanTEKNO|Apple Developer Academy dan Institute Cetak 840 Talenta Digital Berkualitas|https://kumparan.com/kumparantekno/apple-developer-academy-dan-institute-cetak-840-talenta-digital-berkualitas-28gDMfQtxPL"
+  - "CNBC Indonesia|Developer RI Pakai AI Buat Peta Ramah Kursi Roda Hingga Lacak Penyu|https://www.cnbcindonesia.com/tech/20261204075254-37-791037/developer-ri-pakai-ai-buat-peta-ramah-kursi-roda-hingga-lacak-penyu"
   - "SuaraGarut.ID|Anak Muda RI Kembangkan AdaPenyu untuk Identifikasi Penyu|https://suaragarut.id/anak-muda-kembangkan-adapenyu"
 tags:
-  - "iOS"
-  - "macOS"
   - "Swift"
   - "SwiftUI"
+  - "AppKit"
   - "Core ML"
-  - "Computer Vision"
+  - "YOLO11n"
+  - "Apple Vision"
   - "MapKit"
+  - "H3 Grid"
+  - "Python"
+  - "FastAPI"
+  - "PostgreSQL"
+  - "pgvector"
+  - "MiewID-msv3"
+  - "XFeat"
+  - "LighterGlue"
+  - "WildFusion"
+  - "RANSAC"
+  - "I3S Pattern"
+  - "Next.js"
   - "Featured"
 status: "Completed"
 platform: "iOS · macOS · Web"
 highlights:
-  - "Early field trials on Pulau Nikoi & Pulau Cempedak (138,500 ha marine conservation area)"
-  - "Apple Developer Academy 2026 Graduation Showcase · detikINET, kumparanTEKNO & SuaraGarut.ID"
-  - "macOS SwiftUI + AppKit workspace: 233/233 unit tests, 97/97 I3S reference parity (<1e-6), 13/13 bundled Top-1"
-  - "iOS field app: Core ML YOLO11 head detection, universal deep links & XCTest suite (App Store, org-gated)"
-  - "MiewID + XFeat/LighterGlue backend: 84.5% Rank-1 (ReunionTurtles) · 86.5% open-set DIR · 739.6 ms median pair latency"
+  - "Approved on the iOS App Store (29 Nov 2026, org-gated) & selected for Indonesia Graduate Showcase national press"
+  - "Early TestFlight field-testing partnership on Pulau Nikoi & Pulau Cempedak (Bintan, Riau Islands)"
+  - "Bilateral open-set benchmark (272 two-sided IDs, 4 Wildlife Datasets): 88.76% Rank-1 · 68.21% DIR · 4.15% FPIR"
+  - "Red-light night-patrol simulation (50 IDs / 200 photos): 90% single Top-1, 100% Top-5 (Red→Orig), 98% Pair Top-1 (Red→Red)"
+  - "On-device Core ML YOLO11n + Laplacian blur gate (V_L >= 14) on iOS; macOS scientist workspace with 215+ tests, H3 density maps & I3S parity"
 ---
 
-# Facial-Scale Sea Turtle Photo-ID
+## Overview & Conservation Context
 
-AdaPenyu is a human-in-the-loop sea turtle identification platform linking field rangers on iOS, marine scientists on macOS, and public records on the web. Rather than auto-assigning identities, the system ranks facial-scale candidates and hands geometric verification to a human reviewer.
+Indonesia is home to **six of the world's seven sea turtle species**, yet frontline conservation groups still face a structural blind spot: rangers count **encounters**, not **individuals**. Daily beach logs sit inside paper notebooks, chat threads, and disconnected spreadsheets. Without reliable individual re-identification, sightings never turn into longitudinal survival or site-fidelity records — leaving marine scientists without underwater population baselines and hindering traceability in illegal wildlife trade cases (such as the seizure of 21 live green sea turtles in Pegametan, Buleleng in June 2026).
 
-<div className="my-8">
-  <Image src="/images/projects/ada-penyu/mac-h3-map.webp" alt="AdaPenyu macOS workspace showing MapKit viewport with H3 hexagonal sighting clusters" width={1600} height={973} className="rounded-xl border border-zinc-800 shadow-2xl" />
-</div>
+Physical alternatives — metal flipper tags, PIT microchips, and satellite transmitters (~USD 3,000 per animal) — are invasive, prone to shedding over multi-year intervals, and financially out of reach for most community sanctuaries. Post-ocular facial scales behind a sea turtle's eyes offer a natural biometric alternative: unique per individual, asymmetric between left and right sides, and stable throughout life (Jean et al., 2010). **AdaPenyu** links quick non-invasive field capture on iPhone with geometric scale verification on Mac so rangers and scientists stay in control of every identity decision.
 
-<div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-6 justify-items-center">
-  <div className="w-full max-w-xs">
-    <Image src="/images/projects/ada-penyu/ios-camera.webp" alt="AdaPenyu iOS field camera with on-device head detection and capture guidance" width={675} height={1380} className="rounded-xl border border-zinc-800 shadow-xl" />
-  </div>
-  <div className="w-full max-w-xs">
-    <Image src="/images/projects/ada-penyu/ios-match.webp" alt="AdaPenyu iOS match verification screen displaying ranked facial-scale candidates" width={675} height={1380} className="rounded-xl border border-zinc-800 shadow-xl" />
-  </div>
-</div>
+### Bali Field Immersion & The Reception Filter
 
-<div className="my-8">
-  <Image src="/images/projects/ada-penyu/web-desktop.png" alt="adapenyu.com desktop interface with public sea turtle sighting catalog" width={1440} height={900} className="rounded-xl border border-zinc-800 shadow-2xl" />
-</div>
+AdaPenyu began in **Challenge 5 (Community, July–August 2026)** at Apple Developer Academy @ BINUS — Bali with a strict rule: reject *savior mentality* and visit local conservationists before proposing any software.
 
-## Engineering Contributions
+- **25 July 2026 (02:28–02:45 WITA):** Joined **Bali Sea Turtle Society (BSTS)** in Kuta for night patrol and hatchling handling on dark sand — revealing how brief, dark, and hands-full real turtle encounters are.
+- **29 July 2026:** Mapped end-to-end patrol, nesting, and release operations on a whiteboard with senior BSTS practitioner **Gung Aji**, drawing on 26 years of local conservation led alongside BSTS founder **Pak Wayan Wiradnyana**.
+- **31 July & 14 August 2026:** Conducted comparative field visits to **Turtle Conservation and Education Center (TCEC) Desa Adat Serangan** and **Coral Triangle Center (CTC) Sanur** to compare sighting protocols and coordinate precision.
+- **19 August 2026:** Ran unassisted usability testing of the first iOS prototype at BSTS with **Pak Wayan, Gung Wah, and Mas Agus**, exposing field friction (unpractical weight inputs replaced with `CCL`/`CCW` carapace measurements, location permission firing too early, map-pin adjustment for rangers logging back at base, and offline beach tolerance).
 
-- **macOS Desktop (`Ada_Penyu_Mac`)**: Owned the SwiftUI + AppKit scientist workspace — MapKit viewport and H3 clustering, organization-wide "Not Sure" review queue, custom underwater Scale Contour Engine, deterministic RANSAC/CoreImage pixel-warped Curtain/Blend/Blink alignment, native Swift I3S Pattern v4.02 port (97/97 reference parity within `1e-6`, bundled Top-1 lifted from `10/13` to `13/13`), batch CSV/JSON/HEIC import/export, Keychain `SessionCoordinator`, and 233 passing unit tests.
-- **iOS Field App**: Implemented universal deep links for password reset, invitations, and email confirmation with associated-domain setup, bilingual copy, and XCTest coverage; worked alongside on-device Core ML YOLO11 head detection (`KepalaDetector.mlpackage`) and Laplacian blur gating.
-- **CV Pipeline & Web (`adaPenyuWeb`, `PCV`)**: Designed deterministic year-split Re-ID evaluation (MiewID-msv3 + XFeat/LighterGlue: 84.5% Rank-1 on ReunionTurtles, 86.5% open-set DIR, 739.6 ms median pair latency) and built `adapenyu.com` (Next.js, public turtle gallery, Universal Links manifest) plus the offline exhibition PhotoBooth kiosk.
+![Night patrol and hatchling handling with Bali Sea Turtle Society rangers at 02:28 AM on July 25, 2026](/images/projects/ada-penyu/field-bsts-patrol.webp)
 
-## Conservation Context
+![Workflow whiteboard mapping night patrol, nesting, hatchling, and release bottlenecks with Gung Aji from BSTS on July 29, 2026](/images/projects/ada-penyu/field-bsts-whiteboard.webp)
 
-Built by 5 learners at Apple Developer Academy @ BINUS — Bali with input from 30+ conservation experts. Tested on real Cempedak photographs and in early field trials with rangers and scientists on Pulau Nikoi and Pulau Cempedak (138,500 ha marine conservation area). App Store access is organization-gated to prevent poaching misuse.
+![AdaPenyu team following unassisted iOS prototype usability testing at Bali Sea Turtle Society in Kuta](/images/projects/ada-penyu/field-bsts-usability.webp)
+
+From Gung Aji's account of past university apps abandoned after graduation and borrowed Australian tracking hardware sitting idle due to maintenance barriers, the team formulated a **Reception Filter**: *build only what rangers will adopt and run independently two years later without developers on site.* Between 27 July and 4 August, that filter eliminated three initially popular ideas:
+
+1. **Satellite tags & IoT nest sensors:** Reviewed *TurtleSense* accelerometer nest hardware (Clabough et al., 2022) and ruled it out due to USD 3,000 satellite unit costs and 45–60 day per-nest installation/maintenance overhead.
+2. **Tourist education quiz apps:** Conservation literature confirms factual awareness rarely closes the *knowledge-action gap*, while BSTS's visitor education faced structural rather than app bottlenecks.
+3. **Hatchling photo-ID & white-flash beach photography:** Released hatchlings enter multi-year pelagic stages with minimal recapture probability, and bright white flash disturbs nesting females — a boundary later reinforced by **Meriussoni Zai (Yayasan Penyu Indonesia)** recounting why a flash photo-ID trial was halted in 2021.
+
+---
+
+## Global Stakeholder Discovery & Nikoi / Cempedak Early Field Trial
+
+Entering the final **Sunrise** phase (28 September 2026), the team mapped 30+ global researchers and organizations (starting from 18 initial contacts: 6 Indonesian, 12 international) and conducted **eight deep validation interviews** across 7–19 October, followed by Apple Team design reviews (21–23 October).
+
+| Date (2026) | Expert / Organization | Key Engineering & Product Impact |
+| :--- | :--- | :--- |
+| **7 Oct** | **Amandine Vuylsteke** (Nikoi Island, Riau Islands) | Validated photo-ID for return frequency & site fidelity; emphasized AI as human decision support; requested barnacle & algae tags alongside injuries. |
+| **8 Oct** | **Yusup Jentewo** (West Papua / PNG) & **Prof. Irwandi Hipiny** (i-CATS Malaysia) | Flagged costly PIT scanners, offline capture, CSV/Excel exports, and red-light night testing; stressed training data quality and ranked candidate lists over model complexity. |
+| **9 Oct** | **Dr. Kostas Papafitsoros** (QMUL) & **Lukáš Adam** (UWB — *SeaTurtleID2022* / *WildFusion*) | Prioritized GoPro/action-camera photo import, explicit **open-set** unknown handling, and cross-database embedding interoperability. |
+| **10 Oct** | **Retno Kusuma Ningrum** (Sealife Foundation / Buru Island) | Split beach vs. underwater behavior taxonomies; added *bycatch*, *cold stunning*, and *false crawl* records. |
+| **13 Oct** | **Sabrina Aeluro** (Kitizen Science) | Recommended EXIF GPS extraction, mandatory human verification, and strict organization-level GPS privacy to prevent poaching. |
+| **14–15 Oct** | **Nikoi Island Team** (Andrew Dixon, Oliver Dixon, Jacob Laird, Amandine Vuylsteke) + **Joe Sibayan** | Demonstrated field logging in **EarthRanger** without automated individual ID; established non-exclusive API boundary (returning IDs/scores without exposing model weights). |
+| **19 Oct** | **Prof. Kartik Shanker & Mohammed Serfas Khan** (IISc / Dakshin Foundation, India) | Live walkthrough of 35-point manual annotation in **I3S Pattern v4.0.2**, quantifying annotation fatigue while confirming photo-ID complements physical tagging. |
+| **Oct 2026** | **Meriussoni Zai** (Yayasan Penyu Indonesia — YPI) | Written critique warning against white-flash photography on nesting beaches, anchoring our flash-free capture and red-light benchmark track. |
+| **21–23 Oct** | **Apple Team Review** (Gilbert, Dickson, Jemma) & **Mentor Phil** | Sharpened iOS (fast capture + Top-3 compare) vs. macOS (analytics + verification) split; replaced dashed "migration" lines on maps with H3 density cells; clarified processing states. |
+
+![Online discovery and iOS map demo session with the Nikoi Island team — Andrew Dixon, Oliver Dixon, and Jacob Laird — on October 14, 2026](/images/projects/ada-penyu/stakeholder-nikoi-demo.webp)
+
+![Privacy-redacted TestFlight onboarding and EarthRanger workflow walkthrough with Nikoi Island on October 22, 2026](/images/projects/ada-penyu/stakeholder-nikoi-earthranger.webp)
+
+![Live walkthrough of 35-keypoint manual annotation in I3S Pattern v4.0.2 with Prof. Kartik Shanker and Mohammed Serfas Khan of Dakshin Foundation on October 19, 2026](/images/projects/ada-penyu/stakeholder-dakshin-i3s.webp)
+
+### Early Field-Testing Partners: Pulau Nikoi & Pulau Cempedak
+
+> **Scope & Claim Boundary:** Rangers and scientists on **Pulau Nikoi** and **Pulau Cempedak** (Bintan, Riau Islands) served as **early field-testing partners** via TestFlight starting 22 October 2026 — not a signed MoU or full production deployment. All Bali map views shown in product demos use synthetic demonstration records to avoid exposing real nesting coordinates.
+
+Following the 22 October TestFlight onboarding, early written feedback from the two-island trial (received 26 October, followed up 28 October) confirmed intuitive navigation and profile sighting timelines, successfully retrieving an existing profile when re-uploading a photo, and surfaced **five concrete workflow requirements**:
+
+1. Keep date-range controls accessible even when the filtered map displays an empty state (*"No sightings in this date range"*).
+2. Separate active organization accounts from pending staff invitations so invites are easy to track and resend.
+3. Add explicit site/island filtering so multi-island teams can separate Pulau Nikoi and Pulau Cempedak logs.
+4. Record and display **observer attribution** on each sighting so data curators know who to contact for corrections.
+5. Separate **new-individual enrollment notifications** from routine resighting alerts.
+
+The trial also yielded **four real red-light night-patrol photographs** from Pulau Cempedak (two turtles, one left and one right profile each). Because no same-side repeat capture existed yet, we ran an exploratory cross-side check against the 2-candidate gallery: MiewID ranked the matching label top-1 on `4/4` queries (both unflipped and horizontally mirrored), **but all fused scores fell below the `0.03` backend acceptance threshold**, and unflipped XFeat local matching alone selected the wrong turtle on `4/4` queries. With only two individuals and correlated opposite-side pairs, this sample validates end-to-end TestFlight ingestion under real red light — not general field accuracy.
+
+![Pulau Cempedak real red-light TestFlight sighting entry (Turtle 1, October 26, 2026) inside the AdaPenyu iOS Sea Turtle Group catalog](/images/projects/ada-penyu/field-cempedak-redlight.webp)
+
+---
+
+## Design & Architecture Evolution: Iteration 1 → Iteration 2
+
+Early studio prototyping began on 11 August 2026 with a live desktop script (`penyu_live.py`) testing `MegaDescriptor-L-384` + `XFeat` + `RANSAC MAGSAC`. Benchmarks exposed a severe domain drop: `MegaDescriptor` achieved **86.2%** on Mediterranean loggerheads (Zakynthos) but collapsed to **26%** on Indo-Pacific green and hawksbill turtles (Réunion), where local keypoint matching (SIFT) held **65%**. That failure drove the full Sunrise architecture shift.
+
+| Dimension | Iteration 1 — Challenge 5 (`AdaPenyu v1.0`, Aug 2026) | Iteration 2 — Final Sunrise (`v2`, Nov 2026) |
+| :--- | :--- | :--- |
+| **Matching Pipeline** | `MegaDescriptor-L-384` (86.2% Zakynthos → 26% Réunion) + `XFeat` / `RANSAC MAGSAC` | `MiewID-msv3` (2,152-d) + `XFeat` / `LighterGlue` + `WildFusion` calibration + `OSNN` & bilateral fusion |
+| **Platform Split** | Single iOS prototype + basic macOS list viewer | Focused iOS field logger (side-locked capture, offline queue, Top-3 compare) + macOS scientist review & analytics workspace |
+| **Candidate Verification** | Separate candidate cards without interactive scale guidance | Side-by-side comparison with interactive numbered scale contours (`Q#10 ↔ C#15`), Mesh/Contours/Threads toggles & macOS `Not Sure Review` queue |
+| **Sighting & Body Diagram** | Early location prompt; impractical body-weight field | Contextual GPS on `Log Sighting` with pin correction; `CCL`/`CCW`/`TTL` + flipper tag + persistent dorsal/ventral body-condition markers |
+| **Map & Spatial Privacy** | Dashed polylines between sightings (misread as swim routes) | Chronological iOS sighting history + macOS **H3 Resolution-6 hexagonal density grid** (~36 km²) protecting exact beach coordinates |
+| **Data Isolation & Release** | Local single-organization demo at community showcase | Per-organization **multi-tenant** PostgreSQL/`pgvector`, TestFlight field trial, and org-gated iOS App Store release |
+
+![Early studio live computer-vision prototype (penyu_live.py, August 11, 2026) testing keypoint extraction and top-5 candidate re-ranking](/images/projects/ada-penyu/evolution-cv-live.webp)
+
+![Iteration 1 Challenge 5 iOS interface (AdaPenyu v1.0, August 18, 2026) showing early settings and Bali demonstration map pins](/images/projects/ada-penyu/evolution-v1-ui.webp)
+
+![Production iOS bilateral capture onboarding guiding rangers to photograph both left and right facial profiles for higher accuracy](/images/projects/ada-penyu/ios-capture-guide.webp)
+
+![Production iOS field camera with real-time on-device YOLO11n head framing, side locking, and blur quality guidance](/images/projects/ada-penyu/ios-camera.webp)
+
+![Production iOS Log Sighting form capturing flipper tag retention, CCL/CCW/TTL carapace biometrics, and body-condition markers](/images/projects/ada-penyu/ios-sighting-form.webp)
+
+![Iteration 2 production iOS Compare screen (November 23, 2026) displaying interactive numbered facial-scale contour pairs (Q#10 to C#15)](/images/projects/ada-penyu/evolution-v2-scale-compare.webp)
+
+![macOS scientist Numbered Scale Review workspace with side-by-side boundary confirmation and explicit non-correspondence disclaimer](/images/projects/ada-penyu/macos-scale-review.webp)
+
+![macOS MapKit workspace displaying H3 Resolution-6 hexagonal sighting density across Bali using demonstration records](/images/projects/ada-penyu/mac-h3-map.webp)
+
+---
+
+## System Architecture & Computer Vision Research
+
+AdaPenyu divides processing across **three explicit zones** so photo quality is enforced while the turtle is still in front of the ranger, shared organization galleries stay centralized and isolated, and final identity decisions always pass through human verification.
+
+![Three-zone AdaPenyu identification pipeline from on-device iOS YOLO11n and Laplacian gating to MiewID, XFeat/LighterGlue, WildFusion, OSNN, and human verification](/images/projects/ada-penyu/pipeline-3zone.png)
+
+![System architecture linking the iOS field app, macOS scientist workspace, FastAPI matching API, PostgreSQL pgvector multi-tenant database, and adapenyu.com web portal](/images/projects/ada-penyu/system-architecture.png)
+
+### Zone 1 — On-Device iOS Capture & Quality Gate
+
+- **Side-Locked Capture:** Left and right head-side metadata is locked from capture through comparison. Flipping a right-side photo horizontally does not reconstruct the asymmetric scale layout on the turtle's left side.
+- **Core ML `YOLO11n` Head Detection:** Runs via `VNCoreMLRequest` (`conf >= 0.25`, bounding box area `>= 3%` of image area), selecting the highest-confidence head crop. For extreme close-ups where the head fills the frame, a secondary image-classification check falls back to the central `70% × 70%` region.
+- **Vision-to-UIKit Coordinate Conversion:** Translates Vision's normalized bottom-left origin `(y, h)` to UIKit/SwiftUI's top-left origin via `y_top = 1 - y - h` (preventing vertical crop drift into water or sand backgrounds).
+- **Laplacian Variance Blur Gate (`V_L >= 14`):** Resizes the detected head ROI to `128×128` grayscale and computes variance over a `3×3` 4-neighbor Laplacian kernel (`V_L`). Sharp post-ocular scale edges yield high variance (e.g. `V_L = 852.3`), whereas motion-blurred frames drop below `14` (e.g. `V_L = 4.33`) and trigger an immediate retake warning while debouncing rapid shutter presses.
+
+### Zone 2 — Matching Pipeline & Multi-Tenant Vector Gallery
+
+- **Stage 1 (Global Retrieval):** `MiewID-msv3` encodes each query into an L2-normalized **2,152-dimensional** embedding, computing cosine similarity against same-side reference vectors stored in **PostgreSQL (`pgvector`)** (strictly multi-tenant per organization, indexed by 6-digit `profile_code`, with representation-version fingerprinting to prevent cross-version vector mismatch). The top **40%** of same-side gallery photos advance to local matching.
+- **Stage 2 (Local Keypoint Correspondence):** `XFeat` + `LighterGlue` matches fine post-ocular scale landmarks against cached local gallery features stored on server disk.
+- **Stage 3 (Calibrated Fusion & Open-Set Gate):** `WildFusion` applies monotonic calibration functions `f_g(s_g)` and `f_l(s_l)` into `[0, 1]` before equal-weighted fusion `S = (f_g(s_g) + f_l(s_l)) / 2`, deduplicating candidates per individual. **Open-Set Nearest Neighbor (`OSNN`)** computes the distance ratio `r = d_1 / d_2` between the closest candidate and closest rival identity to flag ambiguous or unseen turtles (requiring `>= 2` distinct identities in the gallery).
+
+### Red-Light Night-Patrol Simulation (26 Oct 2026)
+
+Because white flash is forbidden on nesting beaches, we simulated red-light night photography (color-channel shift + `0.6 px` Gaussian blur) on **50 Réunion green sea turtles (200 photos: 100 single-photo queries / 50 bilateral pairs)**, splitting source images *before* augmentation so no photo and its red-light variant ever appeared on opposite sides of the split. Five-fold identity calibration used original pairs only.
+
+| Query → Gallery (`seed0`) | Single Top-1 | Single Top-3 | Single Top-5 | Pair Top-1 | Left–Right Agree |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Original → Original** | 95% | 97% | 99% | 94% | 90% |
+| **Red-Light → Original** | 90% | 96% | **100%** | 94% | 82% |
+| **Original → Red-Light** | 92% | 95% | 98% | 94% | 84% |
+| **Red-Light → Red-Light** | 90% | 94% | 98% | **98%** | 82% |
+
+Under the realistic `Red-Light → Original` regime (a night patrol photo queried against an existing daylight gallery), single-photo Top-1 dropped from `95%` to `90%` (`6` correct→wrong, `1` wrong→correct), and bilateral left–right agreement fell from `90%` to `82%` — **yet shortlist recall remained `100%` and `100%` of true identities appeared within the Top-5**. On a chronological (older gallery → newer query) split, single-photo Top-1 moved only from `93%` to `92%`. Presenting a ranked candidate list rather than a single forced prediction directly leverages this Top-5 resilience.
+
+### Cross-Dataset Open-Set Benchmark (6 Nov 2026)
+
+An earlier local API enrollment test (30 Oct) revealed a critical risk: **`10/10` enrolled turtles matched correctly, yet `6/20` (`30%`) unseen out-of-gallery turtles were falsely accepted**. We therefore ran a sealed cross-dataset open-set evaluation across **4 Wildlife Datasets collections** (Amvrakikos, Réunion, Zakynthos, Zindi) spanning **272 two-sided turtle identities** (`8,160` known and `8,160` unknown single-side decisions; `4,080` known and `4,080` unknown paired decisions across 3 seeds, audited across 522,240 repeated decisions at a `1%` source FPIR budget).
+
+| Configuration (Frozen / Adapted) | Pre-Gate Rank-1 | Macro DIR | Macro FPIR | Engineering Outcome |
+| :--- | ---: | ---: | ---: | :--- |
+| **Frozen MiewID + Global OSNN** | 78.80% | 22.73% | **0.49%** | Very safe against unknowns, but holds `88.33%` for manual review |
+| **Frozen MiewID + Single-Side Fusion** | 83.06% | 60.54% | 15.04% | Higher coverage, but unacceptable false acceptance on unseen turtles |
+| **Frozen MiewID + Bilateral Fusion** | **88.76%** | **68.21%** | **4.15%** | Strongest overall balance; residual `4.15%` FPIR still requires human verification |
+| **Standard Rank-1 + Learned Gate (Single)** | 83.01% | 79.96% | **62.77%** | **Rejected** — severe false-accept collapse under gallery-size shift |
+| **Standard Rank-1 + Learned Gate (Paired)** | 88.44% | 87.84% | **76.16%** | **Rejected** — calibration galleries (`2–8` IDs) failed to transfer to holdout (`17–49` IDs) |
+
+> **Why Automated Acceptance Was Rejected:** Even on the best frozen bilateral pipeline (`88.76%` Rank-1, `68.21%` DIR, `4.15%` FPIR), roughly 1 in 24 unseen turtles could still be falsely merged into an existing profile. Worse, learned acceptance gates that looked spotless during small-gallery calibration (`2–8` IDs) exploded to **`76.16%` FPIR** when transferred to larger holdout galleries (`17–49` IDs). Keeping human visual confirmation mandatory is not a UI compromise — it is a data-integrity requirement.
+
+Visual forensics on Amvrakikos demonstrate why raw keypoint match counts can mislead reviewers if shown without original photos:
+
+![Amvrakikos true-positive match for individual 01 with 248 raw XFeat/LighterGlue correspondences (50 drawn)](/images/projects/ada-penyu/research-true-match.webp)
+
+![Amvrakikos open-set false acceptance where unseen individual 24 was falsely matched to reference 45 despite 169 raw XFeat/LighterGlue correspondences](/images/projects/ada-penyu/research-false-accept.webp)
+
+---
+
+## Engineering Ownership & Team Attribution
+
+AdaPenyu was built by a 5-member team at Apple Developer Academy @ BINUS — Bali (**Abui, Balqis, Gaby, Gung, and Mayun**). Responsibilities were split clearly across domains:
+
+- **Gung's Direct Ownership:**
+  - **iOS CV, Scale Verification & Sighting UX:** Integrated `YOLO11n` Core ML + Vision coordinate conversion and `128×128` Laplacian blur gating into the camera flow; built the interactive numbered facial-scale contour comparison overlay (`Q# ↔ C#`) and zoom/pan clamping; fixed persistent dorsal/ventral body-condition marker state and *examined-empty vs. unexamined* status semantics; wired Universal Links & email auth actions (`associated-domains`, password reset, invitations) and functional XCTest scenarios.
+  - **CV Research & Open-Set Evaluation:** Designed and audited the red-light simulation, Cempedak real red-light cross-side evaluation, local API open-set probe test, 4-dataset cross-collection open-set benchmark (`272` IDs), and gallery representation-version compatibility checks.
+  - **macOS Scientist Workspace:** Built the universal SwiftUI + AppKit macOS app — `Not Sure Review` queue, interactive numbered scale contour verification, native Swift `I3S Pattern v4.0.2` port (`97/97` reference parity within `1e-6`), MapKit + **H3 Resolution-6** hexagonal density map, CSV/JSON/HEIC batch import/export, and `215+` passing unit tests (`233/233` on the latest branch).
+  - **Web & Exhibition Tooling:** Built `adapenyu.com` (Next.js, *Penyu Gallery* sample photos for zero-setup onboarding, Universal Links / email confirmation routes) and the standalone offline **Citizens of the Sea** QR PhotoBooth kept strictly separate from conservation databases.
+- **Team Attribution:** Production **PostgreSQL (`pgvector`)** multi-tenant schema design, multi-organization auth backend, and live server infrastructure were primarily led by backend teammate **Abui**, alongside UX/product design, fieldwork coordination, and cross-platform delivery with **Balqis**, **Gaby**, and **Mayun**.
+
+---
+
+## What Worked Well vs. Honest Limitations & Next Steps
+
+### What Worked Well
+
+- **Field-first Reception Filter:** Killing satellite tags, nest IoT hardware, tourist quizzes, and flash photography early saved months and produced a tool rangers could actually run on existing smartphones.
+- **Human-in-the-loop architecture backed by evidence:** Translating open-set FPIR limits directly into ranked Top-5 candidates, side-by-side scale contours, and a `Not Sure Review` queue keeps conservation databases clean.
+- **Clear iOS vs. macOS role split:** Fast field logging and offline `Waiting to Match` queueing on iPhone; spacious multi-candidate review, I3S parity, and H3 spatial aggregation on Mac.
+
+### Honest Limitations & Next Steps
+
+- **Open-set FPIR transfer gap:** Residual `4.15%` bilateral FPIR and the `76.16%` learned-gate collapse under gallery-size shift prove automatic identity assignment is unsafe; future calibration must match deployment gallery sizes and expand independent unknown calibration identities.
+- **Network dependency for matching:** While `Waiting to Match` preserves sightings on offline beaches, gallery retrieval against shared multi-tenant embeddings still requires connectivity when triggering a match.
+- **Contour boundary noise:** Faint scute edges, water glare, or tight crops can split a single scute into two contours or merge neighbors — numbered indices are local to each photo and never prove correspondence on their own.
+- **Empirical blur threshold (`V_L = 14`):** Needs empirical re-calibration across newer iPhone sensors, underwater housings, and dim red-light conditions.
+- **Small real red-light field sample:** The Pulau Cempedak sample contains only 4 cross-side photos from 2 turtles; collecting same-side multi-session recaptures under real red light (separating color shift from optical blur) is the top ML data priority.
+- **Controlled ranger A/B usability study:** Planned evaluation comparing raw side-by-side photos vs. photos + numbered scale contours (randomized order, measuring decision accuracy, review time, and deferral rate), plus multi-island observer-attribution workflows.
+
+---
+
+## Launch, App Store & National Press
+
+- **26–27 November 2026:** Submitted AdaPenyu iOS to App Store Connect and showcased the full iOS, macOS, and web platform alongside the QR PhotoBooth at **Sunrise Festival Bali**.
+- **28 November – 1 December 2026:** Selected as one of three Bali **Spotlight** teams for the **Indonesia Graduate Showcase** in Jakarta.
+- **29 November 2026:** Approved on the **iOS App Store** (`id6804198634`), with organization-gated login to keep real sighting coordinates safe from poaching.
+- **1–4 December 2026:** Presented directly to national technology and business press in Jakarta, earning features in **detikINET**, **kumparanTEKNO**, **CNBC Indonesia**, and **SuaraGarut.ID**.
+
+![Full five-member AdaPenyu team at the Sunrise Festival Bali exhibition booth on November 27, 2026](/images/projects/ada-penyu/launch-sunrise-team.webp)
+
+![Gung presenting AdaPenyu live on iPhone and Mac to national technology journalists at the Jakarta Media Spotlight on December 1, 2026](/images/projects/ada-penyu/launch-jakarta-media.webp)
+
+![adapenyu.com web portal introducing the platform, public Penyu Gallery demo photos, and account verification flows](/images/projects/ada-penyu/web-desktop.png)

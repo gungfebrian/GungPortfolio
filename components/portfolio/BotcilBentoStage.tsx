@@ -122,7 +122,7 @@ export function BotcilBentoStage({
 	return (
 		<span
 			ref={stageRef}
-			className="relative flex min-h-[252px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] transition-colors duration-300 dark:bg-[#0D141E] dark:ring-[#2B3D4F] lg:min-h-[268px]"
+			className="relative flex min-h-[252px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#EAF9FF] ring-1 ring-[#9FD8F5] transition-colors duration-300 dark:bg-[#0D141E] dark:ring-[#2B3D4F] lg:min-h-[268px] 2xl:min-h-[316px] min-[1920px]:min-h-[348px]"
 		>
 			{/* Botcil signature dot-grid canvas */}
 			<span
@@ -160,9 +160,9 @@ export function BotcilBentoStage({
 
 			{/* Live macOS BocilDashboard + Floating 3D-Printed Botcil Cutout */}
 			<span className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14 lg:justify-center lg:px-8 lg:pb-5 lg:pt-12">
-				<span className="relative flex w-full max-w-[560px] items-end justify-start">
+				<span className="relative flex w-full max-w-[560px] items-end justify-start 2xl:max-w-[670px] min-[1920px]:max-w-[740px]">
 					{/* Crisp macOS Window Frame */}
-					<span className="relative block w-[82%] max-w-[430px] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F]">
+					<span className="relative block w-[82%] max-w-[430px] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F] 2xl:max-w-[520px] min-[1920px]:max-w-[580px]">
 						{/* Slim macOS Window Header */}
 						<span className="flex h-4 items-center gap-1 border-b border-[#D8ECFA] bg-[#F5FCFF] px-2 dark:border-[#1E2D3D] dark:bg-[#101824]">
 							<span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]/80" />
@@ -204,7 +204,7 @@ export function BotcilBentoStage({
 											src={slide.src}
 											alt={slide.alt}
 											fill
-											sizes="(max-width: 1024px) 82vw, 430px"
+											sizes="(max-width: 1024px) 82vw, (max-width: 1535px) 430px, 580px"
 											onLoad={() => {
 												if (slide.id === "main" || isActive) {
 													setDashboardLoaded(true);
@@ -231,7 +231,7 @@ export function BotcilBentoStage({
 								  }
 								: { duration: 0 }
 						}
-						className={`pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] lg:right-2 lg:max-w-[152px] ${
+						className={`pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] lg:right-2 lg:max-w-[152px] 2xl:max-w-[180px] min-[1920px]:max-w-[198px] ${
 							robotLoaded ? "drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)]" : ""
 						} ${shouldAnimate ? "will-change-transform" : ""}`}
 					>
@@ -248,7 +248,7 @@ export function BotcilBentoStage({
 							src="/showcase-assets/02-botcil/botcil-robot-cutout.png"
 							alt="3D-printed Botcil desk companion robot chassis"
 							fill
-							sizes="(max-width: 1024px) 34vw, 160px"
+							sizes="(max-width: 1024px) 34vw, 200px"
 							onLoad={() => setRobotLoaded(true)}
 							className="object-contain"
 						/>
