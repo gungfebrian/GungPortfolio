@@ -1606,6 +1606,7 @@ export function SimplePortfolio({
 									<BotcilBentoStage
 										isDark={isDark}
 										reducedMotion={reducedMotion}
+										paused={activeSlug !== null}
 									/>
 
 									<span className="mt-4 block min-w-0">

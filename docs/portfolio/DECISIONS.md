@@ -213,6 +213,33 @@ contained only short summaries.
   authored deep, honest case studies for `ada-penyu`, `botcil-buddy`,
   `word-catch`, `virtual-button`, `dodoro`, and `on-device-spam-check`.
 
+### Real Botcil hardware-in-motion reels (SDR BT.709) on Bento, `ProjectSheet`, and `/projects/botcil-buddy` — 2026-12-27
+
+**Was:** Botcil's homepage card showed a static robot PNG cutout with CSS-animated
+eyes, and its opened `ProjectSheet` / `/projects/botcil-buddy` showcase only
+cycled static dashboard and workbench photos even though real 4K footage existed
+of Botcil responding to voice commands, animating OLED eyes, and driving forward
+on its N20 gear-motor wheels.
+
+**Now:**
+- Tone-mapped source iPhone Dolby Vision HLG clips via Apple's native
+  `avconvert` (`Preset1920x1080`) into true SDR BT.709 and encoded 3 muted
+  `+faststart` H.264 reels + poster frames in `public/showcase-assets/02-botcil/`:
+  - `botcil-robot-reel.mp4` (`2.0 MB`, `14.37s`, `608×1080`): capacitive tap →
+    `"Listening"` → `"Thinking..."` → `"Speaking"` (`^ ^`) → live transcript →
+    forward wheel drive → July 10 showcase booth → 4K macro OLED blink.
+  - `botcil-booth-clip.mp4` (`578 KB`, `8.5s`, `648×864`): steady showcase desk
+    with blinking Botcil + crouching/standing quadruped companion.
+  - `botcil-bench-motion.mp4` (`810 KB`, `5.5s`, `608×1080`): workbench N20
+    drivetrain pivoting + OLED eye tracking.
+- Upgraded `BotcilBentoStage.tsx` to pair `BocilDashboard` with a floating 9:16
+  `<ViewportVideo>` hardware card (`preload="none"` until scrolled into view,
+  `paused={activeSlug !== null}`), unifying all four flagship Bento cards with
+  real, offscreen-pausing motion.
+- Made **`Live Robot`** the default tab in both `ProjectSheet.tsx` and
+  `app/projects/[slug]/wrapper.tsx` with manual clip-switcher pills (`Voice &
+  Drive`, `Showcase Booth`, `Bench Pivot`) and no auto-cut timer mid-video.
+
 ---
 
 ## Durable Platform & Tooling Rules

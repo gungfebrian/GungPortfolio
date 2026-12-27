@@ -5,7 +5,7 @@
 [`DECISIONS.md`](DECISIONS.md); visual rules live in
 [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
 ---
 
@@ -49,7 +49,9 @@ Last updated: 2026-12-26.
     - Rows 3 & 4 (`4×2` + `8` / `8`): Tall portrait **Dodoro** (`1.0x` Silver
       iPhone 17 Pro reel), landscape **WordCatch** (`Apple Vision · ML`, `1.0x`
       Landscape iPhone 17 Pro reel), and **Botcil / Buddy** (`BotcilBentoStage.tsx`
-      macOS dashboard + blinking OLED robot).
+      pairing the cycling macOS dashboard with the live offscreen-pausing SDR
+      hardware video `botcil-robot-reel.mp4` showing capacitive tap, OLED
+      expressions, and autonomous N20 wheel drive).
   - **Below Bento:** Clean centered **`Show all projects (17) ↗`** Liquid-Glass
     CTA directly below Dodoro & Botcil (`More projects` shelf retired to draft),
     followed directly by reverse-chronological clickable `Experience.` rows

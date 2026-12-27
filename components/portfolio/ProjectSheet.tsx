@@ -37,7 +37,7 @@ import {
 import { ADA_PENYU_SPOTLIGHT } from "@/lib/portfolio-content";
 
 type AdaViewId = typeof ADA_PENYU_SPOTLIGHT.views[number]["id"];
-type BotcilTabId = "dashboard" | "hardware";
+type BotcilTabId = "robot" | "dashboard" | "hardware";
 
 export type ProjectSheetProps = {
 	projects: readonly CatalogProject[];
@@ -73,6 +73,8 @@ const VERIFIED_SHEET_SLUGS = new Set([
 type ReelSlide = {
 	id: string;
 	src: string;
+	poster?: string;
+	shortLabel?: string;
 	alt: string;
 	caption: string;
 	frame:
@@ -82,7 +84,9 @@ type ReelSlide = {
 		| "browser"
 		| "photo"
 		| "cutout"
-		| "poster";
+		| "poster"
+		| "video-portrait"
+		| "video-booth";
 };
 
 type AdaVideoConfig =
@@ -141,11 +145,44 @@ const ADA_SECTION_MEDIA: Record<AdaViewId, AdaVideoConfig> = {
 };
 
 const BOTCIL_TABS: readonly { id: BotcilTabId; label: string }[] = [
+	{ id: "robot", label: "Live Robot" },
 	{ id: "dashboard", label: "macOS Dashboard" },
-	{ id: "hardware", label: "Desk Hardware" },
+	{ id: "hardware", label: "Hardware Photos" },
 ] as const;
 
 const BOTCIL_REELS: Record<BotcilTabId, readonly ReelSlide[]> = {
+	robot: [
+		{
+			id: "robot-voice-drive",
+			shortLabel: "Voice & Drive",
+			src: "/showcase-assets/02-botcil/botcil-robot-reel.mp4",
+			poster: "/showcase-assets/02-botcil/botcil-robot-poster.jpg",
+			alt: "Botcil robot capacitive tap to talk, happy cyan OLED eyes, live transcript, and autonomous wheel drive forward",
+			caption:
+				"Live Demo · Capacitive tap, OLED expressions & autonomous wheel drive",
+			frame: "video-portrait",
+		},
+		{
+			id: "robot-booth",
+			shortLabel: "Showcase Booth",
+			src: "/showcase-assets/02-botcil/botcil-booth-clip.mp4",
+			poster: "/showcase-assets/02-botcil/botcil-booth-poster.jpg",
+			alt: "July 10 Academy showcase booth with blinking Botcil robot and crouching quadruped companion under BOCIL display",
+			caption:
+				"July 10 Showcase · Blinking Botcil & crouching quadruped under BOCIL display",
+			frame: "video-booth",
+		},
+		{
+			id: "robot-bench",
+			shortLabel: "Bench Pivot",
+			src: "/showcase-assets/02-botcil/botcil-bench-motion.mp4",
+			poster: "/showcase-assets/02-botcil/botcil-bench-poster.jpg",
+			alt: "Botcil ESP32-S3 workbench test pivoting on N20 gear-motor wheels with live OLED eyes",
+			caption:
+				"Bench Bring-Up · N20 gear-motor pivoting & OLED eye tracking on breadboard",
+			frame: "video-portrait",
+		},
+	],
 	dashboard: [
 		{
 			id: "dash-main",
@@ -192,6 +229,13 @@ const BOTCIL_REELS: Record<BotcilTabId, readonly ReelSlide[]> = {
 			frame: "photo",
 		},
 		{
+			id: "hw-internals",
+			src: "/images/projects/botcil/hardware-internals.webp",
+			alt: "Exposed Botcil 3D-printed chassis, ESP32-S3 Mini wiring, and breadboard OLED",
+			caption: "Exposed 3D-printed chassis · ESP32-S3 Mini, OLED & speaker",
+			frame: "photo",
+		},
+		{
 			id: "hw-cutout",
 			src: "/showcase-assets/02-botcil/botcil-robot-cutout.png",
 			alt: "3D-printed matte-black Botcil chassis studio render",
@@ -234,6 +278,7 @@ function useReelIndex(
 	length: number,
 	resetKey: string,
 	reducedMotion: boolean,
+	autoAdvance = true,
 ): [number, (idx: number) => void] {
 	const [index, setIndex] = useState(0);
 
@@ -242,12 +287,12 @@ function useReelIndex(
 	}, [resetKey]);
 
 	useEffect(() => {
-		if (reducedMotion || length <= 1) return;
+		if (!autoAdvance || reducedMotion || length <= 1) return;
 		const timer = window.setInterval(() => {
 			setIndex((prev) => (prev + 1) % length);
 		}, REEL_INTERVAL_MS);
 		return () => window.clearInterval(timer);
-	}, [length, reducedMotion, resetKey]);
+	}, [autoAdvance, length, reducedMotion, resetKey]);
 
 	return [index % Math.max(1, length), setIndex];
 }
@@ -482,6 +527,25 @@ function SheetReelViewport({
 							className="object-cover object-top"
 						/>
 					</div>
+				) : slide.frame === "video-portrait" ||
+				  slide.frame === "video-booth" ? (
+					<div
+						className={`relative h-full max-h-full overflow-hidden rounded-[22px] bg-[#0D141E] shadow-[0_24px_54px_rgba(0,0,0,0.34)] ring-1 ring-black/10 dark:ring-white/15 ${
+							slide.frame === "video-booth" ? "aspect-[3/4]" : "aspect-[9/16]"
+						}`}
+					>
+						<ViewportVideo
+							key={slide.src}
+							src={slide.src}
+							poster={slide.poster ?? ""}
+							alt={slide.alt}
+							reducedMotion={reducedMotion}
+							skeletonTone="dark"
+							skeletonVariant="iphone-portrait"
+							sizes="(max-width: 980px) 60vw, 420px"
+							className="h-full w-full object-cover object-center"
+						/>
+					</div>
 				) : slide.frame === "cutout" ? (
 					<div className="relative h-full max-h-[340px] w-full max-w-[260px]">
 						<ShowcaseImage
@@ -649,12 +713,14 @@ function BotcilSheetShowcase({
 	isDark: boolean;
 	reducedMotion: boolean;
 }) {
-	const [activeTab, setActiveTab] = useState<BotcilTabId>("dashboard");
+	const [activeTab, setActiveTab] = useState<BotcilTabId>("robot");
 	const slides = BOTCIL_REELS[activeTab];
+	const isVideoTab = activeTab === "robot";
 	const [slideIndex, setSlideIndex] = useReelIndex(
 		slides.length,
 		`botcil-${activeTab}`,
 		reducedMotion,
+		!isVideoTab,
 	);
 	const currentSlide = slides[slideIndex] ?? slides[0];
 
@@ -663,9 +729,15 @@ function BotcilSheetShowcase({
 			<div
 				role="tabpanel"
 				aria-label={
-					activeTab === "dashboard" ? "macOS Dashboard" : "Desk Hardware"
+					activeTab === "robot"
+						? "Live Robot"
+						: activeTab === "dashboard"
+						? "macOS Dashboard"
+						: "Hardware Photos"
 				}
-				className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-[#EAF9FF] dark:bg-[#0D141E]"
+				className={`relative w-full overflow-hidden rounded-[28px] bg-[#EAF9FF] dark:bg-[#0D141E] ${
+					isVideoTab ? "h-[440px] sm:h-[540px] 2xl:h-[590px]" : "aspect-[16/10]"
+				}`}
 				style={{
 					backgroundImage: isDark
 						? "radial-gradient(rgba(120, 216, 248, 0.14) 1px, transparent 1px)"
@@ -702,7 +774,7 @@ function BotcilSheetShowcase({
 									role="tab"
 									aria-selected={isActive}
 									onClick={() => setActiveTab(tab.id)}
-									className={`cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
+									className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] sm:px-4 ${
 										isActive
 											? "bg-[#121212] text-white shadow-sm dark:bg-white dark:text-[#121212]"
 											: "text-[#555555] hover:bg-black/[0.06] hover:text-[#121212] dark:text-[#A1A1AA] dark:hover:bg-white/10 dark:hover:text-white"
@@ -715,33 +787,65 @@ function BotcilSheetShowcase({
 					</GlassPill>
 				</div>
 
-				<div className="flex flex-wrap items-center justify-center gap-3">
-					<p className="text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
-						{currentSlide.caption}
-					</p>
-					<div
-						className="flex items-center gap-1.5"
-						aria-label="Slide controls"
-					>
-						{slides.map((slide, idx) => {
-							const active = idx === slideIndex;
-							return (
-								<button
-									key={slide.id}
-									type="button"
-									aria-label={`Show ${slide.caption}`}
-									aria-pressed={active}
-									onClick={() => setSlideIndex(idx)}
-									className={`h-1.5 cursor-pointer rounded-full transition-all ${
-										active
-											? "w-5 bg-[#121212] dark:bg-white"
-											: "w-1.5 bg-black/15 hover:bg-black/35 dark:bg-white/25 dark:hover:bg-white/45"
-									}`}
-								/>
-							);
-						})}
+				{isVideoTab ? (
+					<div className="flex flex-col items-center gap-2.5">
+						<div
+							className="flex flex-wrap items-center justify-center gap-1.5"
+							role="group"
+							aria-label="Robot demo clips"
+						>
+							{slides.map((slide, idx) => {
+								const active = idx === slideIndex;
+								return (
+									<button
+										key={slide.id}
+										type="button"
+										aria-pressed={active}
+										onClick={() => setSlideIndex(idx)}
+										className={`cursor-pointer rounded-full px-3 py-1 text-[12px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] ${
+											active
+												? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
+												: "bg-black/[0.05] text-[#555555] hover:bg-black/10 hover:text-[#121212] dark:bg-white/[0.08] dark:text-[#A1A1AA] dark:hover:bg-white/15 dark:hover:text-white"
+										}`}
+									>
+										{slide.shortLabel ?? slide.caption}
+									</button>
+								);
+							})}
+						</div>
+						<p className="text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+							{currentSlide.caption}
+						</p>
 					</div>
-				</div>
+				) : (
+					<div className="flex flex-wrap items-center justify-center gap-3">
+						<p className="text-[12px] font-medium text-[#666666] dark:text-[#9E9E9E]">
+							{currentSlide.caption}
+						</p>
+						<div
+							className="flex items-center gap-1.5"
+							aria-label="Slide controls"
+						>
+							{slides.map((slide, idx) => {
+								const active = idx === slideIndex;
+								return (
+									<button
+										key={slide.id}
+										type="button"
+										aria-label={`Show ${slide.caption}`}
+										aria-pressed={active}
+										onClick={() => setSlideIndex(idx)}
+										className={`h-1.5 cursor-pointer rounded-full transition-all ${
+											active
+												? "w-5 bg-[#121212] dark:bg-white"
+												: "w-1.5 bg-black/15 hover:bg-black/35 dark:bg-white/25 dark:hover:bg-white/45"
+										}`}
+									/>
+								);
+							})}
+						</div>
+					</div>
+				)}
 			</div>
 		</div>
 	);

@@ -3,10 +3,12 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ViewportVideo } from "./AppleDeviceFrames";
 
 type BotcilBentoStageProps = {
 	isDark: boolean;
 	reducedMotion: boolean;
+	paused?: boolean;
 };
 
 type DashboardSlideId = "main" | "bocam" | "calendar" | "settings";
@@ -44,17 +46,18 @@ const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Animated Botcil / Buddy Bento stage built in Botcil's own brand language
- * (`#EAF9FF` / `#0D141E` dot-grid, `#78D8F8` cyan OLED eyes):
- * Shows the live macOS BocilDashboard window smoothly cycling views alongside
- * the floating 3D-printed Botcil cutout with live blinking cyan OLED eyes.
- * Physical desk-hardware photography is shown when the Botcil sheet is opened.
+ * (`#EAF9FF` / `#0D141E` dot-grid, `#78D8F8` cyan OLED accent):
+ * Pairs the live macOS BocilDashboard window cycling views on the left with
+ * a real looping hardware video card of Botcil tapping, blinking its cyan OLED
+ * eyes, and driving forward on its N20 gear-motor wheels on the right.
  *
- * Strictly uses phrasing elements (`<span>`, `<Image>`) so it remains valid HTML
- * inside the Bento card's `<button type="button">` trigger.
+ * Strictly uses phrasing elements (`<span>`, `<Image>`, `<ViewportVideo>`) so it
+ * remains valid HTML inside the Bento card's `<button type="button">` trigger.
  */
 export function BotcilBentoStage({
 	isDark,
 	reducedMotion,
+	paused = false,
 }: BotcilBentoStageProps) {
 	const stageRef = useRef<HTMLSpanElement | null>(null);
 	const [isInView, setIsInView] = useState(false);
@@ -62,7 +65,6 @@ export function BotcilBentoStage({
 	const [isPageVisible, setIsPageVisible] = useState(true);
 	const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 	const [dashboardLoaded, setDashboardLoaded] = useState(false);
-	const [robotLoaded, setRobotLoaded] = useState(false);
 
 	useEffect(() => {
 		const node = stageRef.current;
@@ -99,7 +101,7 @@ export function BotcilBentoStage({
 		};
 	}, []);
 
-	const shouldAnimate = isInView && isPageVisible && !reducedMotion;
+	const shouldAnimate = isInView && isPageVisible && !reducedMotion && !paused;
 
 	useEffect(() => {
 		if (reducedMotion) {
@@ -158,11 +160,11 @@ export function BotcilBentoStage({
 				/>
 			</span>
 
-			{/* Live macOS BocilDashboard + Floating 3D-Printed Botcil Cutout */}
+			{/* Live macOS BocilDashboard + Floating Live Physical Robot Motion Card */}
 			<span className="relative z-10 flex h-full w-full items-end justify-start px-3.5 pb-4 pt-14 lg:justify-center lg:px-8 lg:pb-5 lg:pt-12">
 				<span className="relative flex w-full max-w-[560px] items-end justify-start 2xl:max-w-[670px] min-[1920px]:max-w-[740px]">
 					{/* Crisp macOS Window Frame */}
-					<span className="relative block w-[82%] max-w-[430px] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F] 2xl:max-w-[520px] min-[1920px]:max-w-[580px]">
+					<span className="relative block w-[75%] max-w-[400px] overflow-hidden rounded-[12px] bg-white shadow-[0_14px_30px_-8px_rgba(16,41,66,0.22)] ring-1 ring-[#9FD8F5] transition-transform duration-300 group-hover:-translate-y-0.5 dark:bg-[#151E2B] dark:shadow-[0_16px_34px_rgba(0,0,0,0.65)] dark:ring-[#2B3D4F] sm:w-[76%] 2xl:max-w-[485px] min-[1920px]:max-w-[540px]">
 						{/* Slim macOS Window Header */}
 						<span className="flex h-4 items-center gap-1 border-b border-[#D8ECFA] bg-[#F5FCFF] px-2 dark:border-[#1E2D3D] dark:bg-[#101824]">
 							<span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]/80" />
@@ -204,7 +206,7 @@ export function BotcilBentoStage({
 											src={slide.src}
 											alt={slide.alt}
 											fill
-											sizes="(max-width: 1024px) 82vw, (max-width: 1535px) 430px, 580px"
+											sizes="(max-width: 1024px) 76vw, (max-width: 1535px) 400px, 540px"
 											onLoad={() => {
 												if (slide.id === "main" || isActive) {
 													setDashboardLoaded(true);
@@ -218,82 +220,20 @@ export function BotcilBentoStage({
 						</span>
 					</span>
 
-					{/* Foreground Floating 3D-Printed Botcil Cutout with Live Blinking Cyan OLED Eyes */}
-					<motion.span
-						initial={false}
-						animate={shouldAnimate ? { y: [0, -4, 0] } : { y: 0 }}
-						transition={
-							shouldAnimate
-								? {
-										duration: 3.4,
-										repeat: Number.POSITIVE_INFINITY,
-										ease: "easeInOut",
-								  }
-								: { duration: 0 }
-						}
-						className={`pointer-events-none absolute -bottom-2 right-0 z-20 block aspect-[896/1185] w-[34%] max-w-[132px] lg:right-2 lg:max-w-[152px] 2xl:max-w-[180px] min-[1920px]:max-w-[198px] ${
-							robotLoaded ? "drop-shadow-[0_14px_24px_rgba(0,0,0,0.38)]" : ""
-						} ${shouldAnimate ? "will-change-transform" : ""}`}
-					>
-						<span
-							aria-hidden="true"
-							data-loaded={robotLoaded ? "true" : undefined}
-							className={`pointer-events-none absolute inset-2 z-20 rounded-[22px] bg-[#BCE7FA]/45 ring-1 ring-[#8CCDF0]/45 transition-opacity duration-300 dark:bg-white/[0.05] dark:ring-white/10 ${
-								robotLoaded
-									? "opacity-0"
-									: "animate-pulse opacity-100 motion-reduce:animate-none"
-							}`}
+					{/* Foreground Floating Live Hardware Video Card (9:16 real Botcil moving, blinking, & rolling) */}
+					<span className="pointer-events-none absolute -bottom-1 right-0 z-20 block aspect-[9/16] w-[28%] max-w-[118px] overflow-hidden rounded-[16px] bg-[#0D141E] shadow-[0_18px_36px_rgba(16,41,66,0.34)] ring-2 ring-white/95 transition-transform duration-300 group-hover:-translate-y-1 dark:shadow-[0_20px_42px_rgba(0,0,0,0.78)] dark:ring-white/15 sm:max-w-[130px] lg:right-2 lg:max-w-[138px] 2xl:max-w-[164px] min-[1920px]:max-w-[180px]">
+						<ViewportVideo
+							src="/showcase-assets/02-botcil/botcil-robot-reel.mp4"
+							poster="/showcase-assets/02-botcil/botcil-robot-poster.jpg"
+							alt="Physical Botcil robot tapping to listen, animating cyan OLED eyes, and rolling forward on its wheels"
+							reducedMotion={reducedMotion}
+							paused={paused}
+							skeletonTone="dark"
+							skeletonVariant="iphone-portrait"
+							sizes="(max-width: 1024px) 28vw, 180px"
+							className="h-full w-full object-cover object-center"
 						/>
-						<Image
-							src="/showcase-assets/02-botcil/botcil-robot-cutout.png"
-							alt="3D-printed Botcil desk companion robot chassis"
-							fill
-							sizes="(max-width: 1024px) 34vw, 200px"
-							onLoad={() => setRobotLoaded(true)}
-							className="object-contain"
-						/>
-
-						{/* Live Glowing #78D8F8 Cyan OLED Eyes mapped cleanly onto Botcil's matte-black screen */}
-						<span
-							aria-hidden="true"
-							className={`absolute left-[18%] top-[33%] flex h-[25%] w-[36%] -rotate-[1.5deg] items-center justify-center gap-[18%] transition-opacity duration-300 ${
-								robotLoaded ? "opacity-100" : "opacity-0"
-							}`}
-						>
-							<motion.span
-								animate={
-									shouldAnimate ? { scaleY: [1, 1, 0.14, 1, 1] } : { scaleY: 1 }
-								}
-								transition={
-									shouldAnimate
-										? {
-												duration: 3.6,
-												times: [0, 0.86, 0.9, 0.94, 1],
-												repeat: Number.POSITIVE_INFINITY,
-												ease: "easeInOut",
-										  }
-										: { duration: 0 }
-								}
-								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
-							/>
-							<motion.span
-								animate={
-									shouldAnimate ? { scaleY: [1, 1, 0.14, 1, 1] } : { scaleY: 1 }
-								}
-								transition={
-									shouldAnimate
-										? {
-												duration: 3.6,
-												times: [0, 0.86, 0.9, 0.94, 1],
-												repeat: Number.POSITIVE_INFINITY,
-												ease: "easeInOut",
-										  }
-										: { duration: 0 }
-								}
-								className="block h-[54%] w-[24%] rounded-full bg-[#78D8F8] shadow-[0_0_10px_rgba(120,216,248,0.95)]"
-							/>
-						</span>
-					</motion.span>
+					</span>
 				</span>
 			</span>
 		</span>

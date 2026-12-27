@@ -292,9 +292,16 @@ export function ViewportVideo({
 		const video = videoRef.current;
 		if (!video || reducedMotion) return;
 		if (isInView && isPageVisible && !paused) {
+			if (video.readyState >= 2) {
+				setIsFrameReady(true);
+			}
 			const p = video.play();
-			if (p && typeof p.catch === "function") {
-				p.catch(() => {
+			if (p && typeof p.then === "function") {
+				p.then(() => {
+					if (video.readyState >= 2) {
+						setIsFrameReady(true);
+					}
+				}).catch(() => {
 					// Ignore autoplay restriction
 				});
 			}
@@ -357,6 +364,7 @@ export function ViewportVideo({
 				preload={hasEntered ? "metadata" : "none"}
 				onLoadedData={() => setIsFrameReady(true)}
 				onCanPlay={() => setIsFrameReady(true)}
+				onPlaying={() => setIsFrameReady(true)}
 				aria-label={alt}
 				className={cn(
 					"relative z-[2] transition-opacity duration-300",
